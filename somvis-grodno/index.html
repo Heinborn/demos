@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ООО «Сомвис» — Жалюзи и рольшторы собственного производства в Гродно</title>
+  <meta name="description" content="Собственное производство солнцезащитных систем в Гродно с 1994 года: рольшторы День-Ночь, горизонтальные и вертикальные жалюзи, шторы-плиссе, бамбук, деревянные жалюзи VIP. Бесплатный выезд замерщика." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stone: {
+              50: '#F8F9FA',
+              100: '#F2F4F6',
+              200: '#E2E6EA',
+            },
+            slatearch: {
+              900: '#1C252C',
+              700: '#33414D',
+              500: '#52606D',
+            },
+            brass: {
+              500: '#D98A2B',
+              600: '#C2761D',
+              50: '#FDF5EA',
+            },
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1C252C;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .louver-grid-bg {
+      background-image: repeating-linear-gradient(
+        180deg,
+        rgba(28, 37, 44, 0.03) 0px,
+        rgba(28, 37, 44, 0.03) 1px,
+        transparent 1px,
+        transparent 24px
+      );
+    }
+    .arch-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .arch-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 38px -16px rgba(28, 37, 44, 0.14);
+      border-color: #D98A2B;
+    }
+    .modal-backdrop {
+      background-color: rgba(28, 37, 44, 0.56);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="bg-white text-[#1C252C] pb-20 md:pb-0">
+
+  <!-- TOP ARCHITECTURAL UTILITY STRIP (Desktop) -->
+  <div class="hidden lg:block bg-[#F2F4F6] border-b border-[#E2E6EA] text-[12px] text-[#52606D]">
+    <div class="max-w-[1380px] mx-auto px-6 h-9 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-5 whitespace-nowrap">
+        <span>г. Гродно, ул. Свердлова, 3А</span>
+        <span class="text-[#CBD2D9]">|</span>
+        <span>Пн–Пт 09:00–19:00 · Сб 11:00–15:00</span>
+        <span class="text-[#CBD2D9]">|</span>
+        <span class="text-[#1C252C] font-medium">★ 4.4 Яндекс Карты (12 отз. / 21 оц.)</span>
+      </div>
+      <div class="flex items-center gap-4 whitespace-nowrap">
+        <button type="button" onclick="openWpModal('Раздел «Распродажа» готовых жалюзи')" class="hover:text-[#D98A2B] transition-colors font-medium">
+          Распродажа готовых позиций
+        </button>
+        <span class="text-[#CBD2D9]">|</span>
+        <span class="text-[#52606D]">Концепт главной · ООО «Сомвис»</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SINGLE-ROW STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E6EA]">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 h-16 lg:h-[72px] flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 whitespace-nowrap group">
+        <span class="w-9 h-9 bg-[#1C252C] text-white flex items-center justify-center rounded-sm group-hover:bg-[#D98A2B] transition-colors" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" rx="1"/>
+            <line x1="3" y1="7.5" x2="21" y2="7.5"/>
+            <line x1="3" y1="11.5" x2="21" y2="11.5"/>
+            <line x1="3" y1="15.5" x2="21" y2="15.5"/>
+            <line x1="17" y1="3" x2="17" y2="19"/>
+          </svg>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display font-bold text-[17px] tracking-tight text-[#1C252C]">СОМВИС</span>
+          <span class="text-[11px] text-[#52606D] tracking-wide mt-0.5">Гродно · с 1994 года</span>
+        </span>
+      </a>
+
+      <!-- Live Minsk Status Badge -->
+      <div id="live-status-badge" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-[#F2F4F6] border border-[#E2E6EA] text-[12px] font-medium text-[#1C252C] whitespace-nowrap shrink-0">
+        <span id="live-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+        <span id="live-status-text">Проверяем график...</span>
+      </div>
+
+      <!-- Desktop Single-Row Nav -->
+      <nav class="hidden xl:flex items-center gap-6 text-[14px] font-medium text-[#33414D] whitespace-nowrap">
+        <a href="#catalog" class="hover:text-[#D98A2B] transition-colors">Системы</a>
+        <a href="#picker" class="hover:text-[#D98A2B] transition-colors">Подбор</a>
+        <a href="#production" class="hover:text-[#D98A2B] transition-colors">Производство</a>
+        <a href="#news" class="hover:text-[#D98A2B] transition-colors">Разделы и новости</a>
+        <a href="#contacts" class="hover:text-[#D98A2B] transition-colors">Контакты</a>
+      </nav>
+
+      <!-- Right Actions: Clean Monochrome Icons + Unbroken Phone + CTA -->
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 whitespace-nowrap">
+        <!-- Monochrome architectural icons (Viber + Instagram) -->
+        <div class="hidden md:flex items-center gap-1.5">
+          <a href="viber://chat?number=%2B375336868100" title="Написать в Viber" aria-label="Viber"
+             class="w-9 h-9 rounded-sm border border-[#E2E6EA] text-[#1C252C] hover:border-[#D98A2B] hover:text-[#D98A2B] flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/jaluzigrodno/" target="_blank" rel="noopener noreferrer" title="Instagram @jaluzigrodno" aria-label="Instagram"
+             class="w-9 h-9 rounded-sm border border-[#E2E6EA] text-[#1C252C] hover:border-[#D98A2B] hover:text-[#D98A2B] flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+        </div>
+
+        <a href="tel:+375336868100" class="text-[14px] sm:text-[15px] font-semibold text-[#1C252C] hover:text-[#D98A2B] transition-colors whitespace-nowrap">
+          +375 (33) 68-68-100
+        </a>
+
+        <a href="#booking" class="hidden sm:inline-flex items-center justify-center px-4 h-10 rounded-sm bg-[#1C252C] hover:bg-[#D98A2B] text-white text-[13px] font-semibold transition-colors whitespace-nowrap">
+          Вызвать замерщика
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ARCHITECTURAL WINDOW-WIDE HERO (NO 2-column arch split-screen!) -->
+    <section class="relative bg-[#F2F4F6] border-b border-[#E2E6EA]">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-6 lg:py-10">
+        <!-- Wide Architectural Frame -->
+        <div class="relative overflow-hidden rounded-sm border border-[#E2E6EA] bg-[#1C252C] min-h-[470px] sm:min-h-[540px] flex flex-col justify-between">
+          <!-- Full-width architectural sunlit blinds background -->
+          <img
+            src="https://images.unsplash.com/photo-1609423433459-a65b330ef5da?auto=format&fit=crop&w=1600&q=85"
+            alt="Солнцезащитные жалюзи и свет в современном интерьере"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-85"
+          />
+          <!-- Architectural daylight vignette overlay -->
+          <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(28,37,44,0.88) 0%, rgba(28,37,44,0.68) 48%, rgba(28,37,44,0.18) 100%);"></div>
+          <!-- Subtle louver hairline frame -->
+          <div class="absolute inset-4 sm:inset-6 border border-white/20 pointer-events-none"></div>
+
+          <!-- Top architectural marker row inside window frame -->
+          <div class="relative z-10 px-6 sm:px-10 pt-7 sm:pt-10 flex flex-wrap items-center justify-between gap-3 text-[12px] uppercase tracking-[0.12em] text-white/90">
+            <span class="inline-flex items-center gap-2 font-medium">
+              <span class="w-5 h-[1px] bg-[#D98A2B]"></span>
+              Производство солнцезащитных систем · Гродно
+            </span>
+            <span id="mobile-live-status" class="sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-white/15 border border-white/20 text-[11px] normal-case tracking-normal text-white font-medium">
+              <span id="mobile-live-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <span id="mobile-live-text">Проверяем график...</span>
+            </span>
+            <span class="hidden sm:inline-block font-medium text-white/80">
+              ООО «Сомвис» · УНП 591009947
+            </span>
+          </div>
+
+          <!-- Core Editorial Headline Box -->
+          <div class="relative z-10 px-6 sm:px-10 py-8 sm:py-12 max-w-2xl">
+            <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[54px] text-white leading-[1.08] tracking-tight">
+              Точный контроль света для&nbsp;ваших окон в&nbsp;Гродно
+            </h1>
+            <p class="mt-4 sm:mt-5 text-[15px] sm:text-[17px] text-white/90 leading-relaxed max-w-xl">
+              Изготавливаем рольшторы «День-Ночь», горизонтальные и&nbsp;вертикальные жалюзи, шторы-плиссе и&nbsp;деревянные системы на&nbsp;собственном производстве с&nbsp;1994&nbsp;года. Срок готовности&nbsp;— от&nbsp;1&nbsp;дня.
+            </p>
+
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <a href="#booking" class="inline-flex items-center justify-center px-6 h-12 rounded-sm bg-[#D98A2B] hover:bg-[#C2761D] text-white text-[14px] font-semibold tracking-wide transition-colors">
+                Заказать бесплатный замер
+              </a>
+              <a href="#picker" class="inline-flex items-center justify-center px-6 h-12 rounded-sm bg-white/95 hover:bg-white text-[#1C252C] text-[14px] font-semibold transition-colors">
+                Подобрать систему за 2 клика
+              </a>
+            </div>
+          </div>
+
+          <!-- Bottom Architectural Telemetry Bar -->
+          <div class="relative z-10 bg-white/95 backdrop-blur-md border-t border-[#E2E6EA] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E6EA]">
+            <div class="px-5 py-4">
+              <div class="font-display font-bold text-[18px] text-[#1C252C]">С 1994 года</div>
+              <div class="text-[12px] text-[#52606D] mt-0.5">32 года на рынке Беларуси</div>
+            </div>
+            <div class="px-5 py-4">
+              <div class="font-display font-bold text-[18px] text-[#1C252C]">От 1–2 дней</div>
+              <div class="text-[12px] text-[#52606D] mt-0.5">Собственный цех в Гродно</div>
+            </div>
+            <div class="px-5 py-4">
+              <div class="font-display font-bold text-[18px] text-[#1C252C]">Частные и B2B</div>
+              <div class="text-[12px] text-[#52606D] mt-0.5">Квартиры, офисы, школы и клиники</div>
+            </div>
+            <div class="px-5 py-4">
+              <div class="font-display font-bold text-[18px] text-[#1C252C]">★ 4.4 Яндекс Карты</div>
+              <div class="text-[12px] text-[#52606D] mt-0.5">12 отзывов · 21 оценка</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG SECTION: 8 REAL PRODUCT CATEGORIES FROM SOMVIS.BY (NO FAKE PRICES!) -->
+    <section id="catalog" class="py-16 lg:py-24 bg-white">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#E2E6EA]">
+          <div>
+            <div class="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#D98A2B]">Продукция собственного производства</div>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-[#1C252C] mt-2 tracking-tight">
+              Все виды солнцезащитных систем
+            </h2>
+          </div>
+          <p class="text-[15px] text-[#52606D] max-w-md leading-relaxed">
+            Изготовление строго по&nbsp;размерам вашего проёма без торговых наценок. Приезжаем на&nbsp;замер с&nbsp;каталогами тканей и&nbsp;образцами ламелей.
+          </p>
+        </div>
+
+        <!-- Primary 4 Visual Systems Grid -->
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Card 1: Рольшторы / День-Ночь -->
+          <article class="arch-card border border-[#E2E6EA] bg-[#F2F4F6]/50 rounded-sm overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] bg-[#F2F4F6] overflow-hidden relative">
+              <img src="https://somvis.by/wp-content/uploads/2019/07/0001.jpg" alt="Рольшторы День-Ночь в светлой гостиной" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-white/95 text-[#1C252C] text-[11px] font-semibold tracking-wide rounded-sm border border-[#E2E6EA]">
+                1–2 дня
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-xl text-[#1C252C]">Рольшторы и «День-Ночь»</h3>
+                <p class="mt-2.5 text-[14px] text-[#52606D] leading-relaxed">
+                  Свободновисящие, мини, кассетные системы и&nbsp;шторы «День-Ночь» (в&nbsp;том числе увеличенных размеров над проёмом). Ткани от&nbsp;рассеивающих до&nbsp;блэкаута с&nbsp;антистатической пропиткой.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-[#E2E6EA] flex items-center justify-between gap-3">
+                <button type="button" onclick="openWpModal('Раздел каталога «Рольшторы (рулонные шторы)»')" class="text-[13px] font-semibold text-[#1C252C] hover:text-[#D98A2B] transition-colors">
+                  Подробнее о системах →
+                </button>
+                <button type="button" onclick="selectSystemAndBook('Рольшторы / День-Ночь')" class="text-[13px] font-semibold text-[#D98A2B] hover:text-[#C2761D] transition-colors">
+                  Заказать замер
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Горизонтальные жалюзи -->
+          <article class="arch-card border border-[#E2E6EA] bg-[#F2F4F6]/50 rounded-sm overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] bg-[#F2F4F6] overflow-hidden relative">
+              <img src="https://somvis.by/wp-content/uploads/2019/07/10.jpg" alt="Горизонтальные жалюзи в спальне" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-white/95 text-[#1C252C] text-[11px] font-semibold tracking-wide rounded-sm border border-[#E2E6EA]">
+                от 1 дня
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-xl text-[#1C252C]">Горизонтальные жалюзи</h3>
+                <p class="mt-2.5 text-[14px] text-[#52606D] leading-relaxed">
+                  Алюминиевая ламель 16, 25 и&nbsp;50&nbsp;мм: классика, система Isotra на&nbsp;створку ПВХ-окна, матовые, перфорированные и&nbsp;фактуры под дерево. Точная регулировка потока света.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-[#E2E6EA] flex items-center justify-between gap-3">
+                <button type="button" onclick="openWpModal('Раздел каталога «Горизонтальные жалюзи»')" class="text-[13px] font-semibold text-[#1C252C] hover:text-[#D98A2B] transition-colors">
+                  Подробнее о системах →
+                </button>
+                <button type="button" onclick="selectSystemAndBook('Горизонтальные жалюзи')" class="text-[13px] font-semibold text-[#D98A2B] hover:text-[#C2761D] transition-colors">
+                  Заказать замер
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Вертикальные жалюзи -->
+          <article class="arch-card border border-[#E2E6EA] bg-[#F2F4F6]/50 rounded-sm overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] bg-[#F2F4F6] overflow-hidden relative">
+              <img src="https://somvis.by/wp-content/uploads/2017/09/3-min.jpg" alt="Вертикальные жалюзи в переговорной комнате" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-white/95 text-[#1C252C] text-[11px] font-semibold tracking-wide rounded-sm border border-[#E2E6EA]">
+                от 1 дня
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-xl text-[#1C252C]">Вертикальные жалюзи</h3>
+                <p class="mt-2.5 text-[14px] text-[#52606D] leading-relaxed">
+                  Практичное решение для больших проёмов, офисов, медицинских и&nbsp;учебных учреждений. Тканевые и&nbsp;мультифактурные ламели с&nbsp;антибактериальной пропиткой.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-[#E2E6EA] flex items-center justify-between gap-3">
+                <button type="button" onclick="openWpModal('Раздел каталога «Вертикальные жалюзи»')" class="text-[13px] font-semibold text-[#1C252C] hover:text-[#D98A2B] transition-colors">
+                  Подробнее о системах →
+                </button>
+                <button type="button" onclick="selectSystemAndBook('Вертикальные жалюзи')" class="text-[13px] font-semibold text-[#D98A2B] hover:text-[#C2761D] transition-colors">
+                  Заказать замер
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Шторы-плиссе -->
+          <article class="arch-card border border-[#E2E6EA] bg-[#F2F4F6]/50 rounded-sm overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] bg-[#F2F4F6] overflow-hidden relative">
+              <img src="https://somvis.by/wp-content/uploads/2017/09/8e9b085342119ca798ae7dcf298af4248c.jpg" alt="Шторы-плиссе в светлом интерьере" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-white/95 text-[#1C252C] text-[11px] font-semibold tracking-wide rounded-sm border border-[#E2E6EA]">
+                2–5 дней
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-xl text-[#1C252C]">Шторы-плиссе</h3>
+                <p class="mt-2.5 text-[14px] text-[#52606D] leading-relaxed">
+                  Открываются как сверху вниз, так и&nbsp;снизу вверх. Идеальны для первых этажей, мансардных окон, арок, трапеций и&nbsp;панорамного остекления.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-[#E2E6EA] flex items-center justify-between gap-3">
+                <button type="button" onclick="openWpModal('Раздел каталога «Шторы-плиссе»')" class="text-[13px] font-semibold text-[#1C252C] hover:text-[#D98A2B] transition-colors">
+                  Подробнее о системах →
+                </button>
+                <button type="button" onclick="selectSystemAndBook('Шторы-плиссе')" class="text-[13px] font-semibold text-[#D98A2B] hover:text-[#C2761D] transition-colors">
+                  Заказать замер
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5: Шторы из бамбука и джута -->
+          <article class="arch-card border border-[#E2E6EA] bg-[#F2F4F6]/50 rounded-sm overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] bg-[#F2F4F6] overflow-hidden relative">
+              <img src="https://somvis.by/wp-content/uploads/2019/07/0004.jpg" alt="Рулонные системы и тёплое зонирование светом" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-white/95 text-[#1C252C] text-[11px] font-semibold tracking-wide rounded-sm border border-[#E2E6EA]">
+                1–2 дня
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-xl text-[#1C252C]">Шторы из бамбука и джута</h3>
+                <p class="mt-2.5 text-[14px] text-[#52606D] leading-relaxed">
+                  Плетёное полотно из&nbsp;натуральной бамбуковой соломки и&nbsp;джутового волокна в&nbsp;рулонном и&nbsp;римском исполнении. Мягкое рассеивание солнечного света и&nbsp;эко-фактура.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-[#E2E6EA] flex items-center justify-between gap-3">
+                <button type="button" onclick="openWpModal('Раздел каталога «Шторы из бамбука»')" class="text-[13px] font-semibold text-[#1C252C] hover:text-[#D98A2B] transition-colors">
+                  Подробнее о системах →
+                </button>
+                <button type="button" onclick="selectSystemAndBook('Шторы из бамбука и джута')" class="text-[13px] font-semibold text-[#D98A2B] hover:text-[#C2761D] transition-colors">
+                  Заказать замер
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6: Деревянные VIP + Фотожалюзи + Москитные сетки -->
+          <article class="arch-card border border-[#E2E6EA] bg-[#1C252C] text-white rounded-sm overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] bg-[#1C252C] overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1523181349018-de4228d5e009?auto=format&fit=crop&w=1200&q=85" alt="Тёплый свет сквозь деревянные жалюзи" class="w-full h-full object-cover opacity-85" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-[#D98A2B] text-white text-[11px] font-semibold tracking-wide rounded-sm">
+                VIP и спецзаказы
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-xl text-white">Деревянные VIP, фотопечать и сетки</h3>
+                <ul class="mt-3 space-y-2 text-[13.5px] text-white/80">
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#D98A2B] font-bold">—</span>
+                    <button type="button" onclick="openWpModal('Раздел «Деревянные жалюзи класса VIP»')" class="text-left hover:text-white underline decoration-white/30 underline-offset-4">Деревянные жалюзи 50 мм класса VIP</button>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#D98A2B] font-bold">—</span>
+                    <button type="button" onclick="openWpModal('Раздел «Фотожалюзи (фотопечать)»')" class="text-left hover:text-white underline decoration-white/30 underline-offset-4">Фотожалюзи с индивидуальным изображением</button>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#D98A2B] font-bold">—</span>
+                    <button type="button" onclick="openWpModal('Раздел «Москитные сетки»')" class="text-left hover:text-white underline decoration-white/30 underline-offset-4">Рамочные и дверные москитные сетки</button>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between gap-3">
+                <button type="button" onclick="openWpModal('Раздел «Распродажа готовых горизонтальных жалюзи»')" class="text-[13px] font-semibold text-white/90 hover:text-[#D98A2B] transition-colors">
+                  Распродажа →
+                </button>
+                <button type="button" onclick="selectSystemAndBook('Деревянные жалюзи VIP / Спецзаказ')" class="text-[13px] font-semibold text-[#D98A2B] hover:text-white transition-colors">
+                  Заказать замер
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNATURE FEATURE (3): 2-CLICK ARCHITECTURAL PICKER -->
+    <section id="picker" class="py-16 lg:py-24 bg-[#F2F4F6] border-y border-[#E2E6EA] louver-grid-bg">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <div class="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#D98A2B]">Быстрый ориентир за 2 клика</div>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-[#1C252C] mt-2 tracking-tight">
+            Подберите систему под тип вашего окна
+          </h2>
+          <p class="mt-3 text-[15px] text-[#52606D]">
+            Выберите тип помещения или окна и желаемый уровень затемнения — сразу подставим подходящие варианты в заявку на бесплатный замер с образцами.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Step 1 & Step 2 Controls -->
+          <div class="lg:col-span-7 bg-white border border-[#E2E6EA] rounded-sm p-6 sm:p-8 space-y-8">
+            <!-- Step 1 -->
+            <div>
+              <div class="flex items-center gap-2.5 text-[13px] font-semibold uppercase tracking-wider text-[#52606D]">
+                <span class="w-6 h-6 rounded-sm bg-[#1C252C] text-white text-[12px] flex items-center justify-center">1</span>
+                Тип окна или объекта
+              </div>
+              <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3" id="picker-window-group">
+                <button type="button" data-window="Пластиковое окно ПВХ" class="picker-win-btn text-left px-4 py-3.5 rounded-sm border-2 border-[#D98A2B] bg-[#FDF5EA] text-[#1C252C] font-semibold text-[14px] transition-all">
+                  Пластиковое окно
+                  <span class="block text-[12px] font-normal text-[#52606D] mt-0.5">Створки с откидыванием, балконный блок</span>
+                </button>
+                <button type="button" data-window="Панорамное остекление / лоджия" class="picker-win-btn text-left px-4 py-3.5 rounded-sm border border-[#E2E6EA] bg-white hover:border-[#1C252C] text-[#1C252C] font-semibold text-[14px] transition-all">
+                  Панорамное / лоджия
+                  <span class="block text-[12px] font-normal text-[#52606D] mt-0.5">Широкие проёмы, крепление на стену/потолок</span>
+                </button>
+                <button type="button" data-window="Мансардное или фигурное окно" class="picker-win-btn text-left px-4 py-3.5 rounded-sm border border-[#E2E6EA] bg-white hover:border-[#1C252C] text-[#1C252C] font-semibold text-[14px] transition-all">
+                  Мансардное / сложное
+                  <span class="block text-[12px] font-normal text-[#52606D] mt-0.5">Наклонные створки, арки, первые этажи</span>
+                </button>
+                <button type="button" data-window="Офис / учреждение" class="picker-win-btn text-left px-4 py-3.5 rounded-sm border border-[#E2E6EA] bg-white hover:border-[#1C252C] text-[#1C252C] font-semibold text-[14px] transition-all">
+                  Офис / учреждение
+                  <span class="block text-[12px] font-normal text-[#52606D] mt-0.5">Кабинеты, школы, клиники, переговорные</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div>
+              <div class="flex items-center gap-2.5 text-[13px] font-semibold uppercase tracking-wider text-[#52606D]">
+                <span class="w-6 h-6 rounded-sm bg-[#1C252C] text-white text-[12px] flex items-center justify-center">2</span>
+                Желаемая солнцезащитная система
+              </div>
+              <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3" id="picker-system-group">
+                <button type="button" data-system="Рольшторы День-Ночь" class="picker-sys-btn text-left px-4 py-3.5 rounded-sm border-2 border-[#D98A2B] bg-[#FDF5EA] text-[#1C252C] font-semibold text-[14px] transition-all">
+                  Рольшторы День-Ночь
+                  <span class="block text-[12px] font-normal text-[#52606D] mt-0.5">Плавная регулировка света полосами</span>
+                </button>
+                <button type="button" data-system="Рулонные шторы Блэкаут" class="picker-sys-btn text-left px-4 py-3.5 rounded-sm border border-[#E2E6EA] bg-white hover:border-[#1C252C] text-[#1C252C] font-semibold text-[14px] transition-all">
+                  Блэкаут (плотная ткань)
+                  <span class="block text-[12px] font-normal text-[#52606D] mt-0.5">Максимальное затемнение спальни или детской</span>
+                </button>
+                <button type="button" data-system="Жалюзи (горизонтальные / вертикальные)" class="picker-sys-btn text-left px-4 py-3.5 rounded-sm border border-[#E2E6EA] bg-white hover:border-[#1C252C] text-[#1C252C] font-semibold text-[14px] transition-all">
+                  Жалюзи (гориз. / вертик.)
+                  <span class="block text-[12px] font-normal text-[#52606D] mt-0.5">Алюминий 16/25/50 мм или тканевые ламели</span>
+                </button>
+                <button type="button" data-system="Шторы-плиссе" class="picker-sys-btn text-left px-4 py-3.5 rounded-sm border border-[#E2E6EA] bg-white hover:border-[#1C252C] text-[#1C252C] font-semibold text-[14px] transition-all">
+                  Шторы-плиссе
+                  <span class="block text-[12px] font-normal text-[#52606D] mt-0.5">Фиксация на любой высоте окна</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Architectural Recommendation Output -->
+          <div class="lg:col-span-5 bg-[#1C252C] text-white rounded-sm p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D98A2B]">Рекомендация технолога</div>
+              <h3 id="picker-result-title" class="font-display font-bold text-2xl mt-2 leading-snug">
+                Рольшторы День-Ночь · Пластиковое окно ПВХ
+              </h3>
+              <p id="picker-result-desc" class="mt-3 text-[14px] text-white/80 leading-relaxed">
+                Оптимально устанавливать кассетную систему с направляющими на каждую створку — окно свободно открывается на проветривание, а подоконник остаётся полностью свободным.
+              </p>
+
+              <dl class="mt-6 pt-6 border-t border-white/15 space-y-3 text-[13.5px]">
+                <div class="flex justify-between gap-4">
+                  <dt class="text-white/65">Срок изготовления</dt>
+                  <dd id="picker-result-term" class="font-semibold text-white text-right">1–2 рабочих дня</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-white/65">Замер по Гродно</dt>
+                  <dd class="font-semibold text-white text-right">Бесплатно с каталогами</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-white/65">Расчёт стоимости</dt>
+                  <dd class="font-semibold text-[#D98A2B] text-right">Точно после замера</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="mt-8">
+              <button type="button" onclick="applyPickerToBooking()" class="w-full h-12 rounded-sm bg-[#D98A2B] hover:bg-[#C2761D] text-white font-semibold text-[14px] transition-colors">
+                Записаться на замер с этим выбором →
+              </button>
+              <p class="mt-3 text-[12px] text-white/60 text-center">
+                Мастер привезёт реальные образцы тканей, бамбука и ламелей прямо на объект.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTION & REAL SWATCHES SECTION -->
+    <section id="production" class="py-16 lg:py-24 bg-white">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-5">
+            <div class="border border-[#E2E6EA] bg-[#F2F4F6] p-3 rounded-sm">
+              <img
+                src="https://somvis.by/wp-content/uploads/2017/09/Sborka-782x782.jpg"
+                alt="Веер реальных оттенков алюминиевых ламелей ООО Сомвис"
+                class="w-full aspect-square object-cover rounded-sm"
+                loading="lazy"
+              />
+            </div>
+            <p class="mt-2.5 text-[12px] text-[#52606D]">
+              Реальная палитра оттенков и фактур комплектующих (белый матовый, дуб, бук, перфорированные и металлизированные ламели).
+            </p>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#D98A2B]">ООО «Сомвис» · С 1994 года</div>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-[#1C252C] mt-2 tracking-tight">
+              Собственное производство в&nbsp;Гродно и&nbsp;работа с&nbsp;госзаказами
+            </h2>
+            <p class="mt-4 text-[15.5px] text-[#52606D] leading-relaxed">
+              Мы не перепродаём готовые изделия — весь раскрой, сборка и контроль качества проходят в нашем цехе. Это позволяет держать честные цены без посредников и выдавать заказы в кратчайшие сроки: от 1 дня на жалюзи и 1–2 дня на рулонные шторы.
+            </p>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 border border-[#E2E6EA] bg-[#F2F4F6]/60 rounded-sm">
+                <div class="font-display font-bold text-[16px] text-[#1C252C]">Безопасные комплектующие</div>
+                <p class="mt-1.5 text-[13.5px] text-[#52606D] leading-relaxed">
+                  Ткани с антистатической и антибактериальной пропиткой разрешены для детских садов, школ, университетов, больниц и поликлиник.
+                </p>
+              </div>
+              <div class="p-5 border border-[#E2E6EA] bg-[#F2F4F6]/60 rounded-sm">
+                <div class="font-display font-bold text-[16px] text-[#1C252C]">Соблюдение сроков по договору</div>
+                <p class="mt-1.5 text-[13.5px] text-[#52606D] leading-relaxed">
+                  Более 32 лет опыта на рынке Беларуси, работа с частными заказчиками и бюджетными организациями с полным пакетом документов.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-7 flex flex-wrap gap-3">
+              <button type="button" onclick="openWpModal('Раздел «О компании и сертификаты»')" class="px-5 h-11 rounded-sm border border-[#1C252C] text-[#1C252C] hover:bg-[#1C252C] hover:text-white text-[13.5px] font-semibold transition-colors">
+                О компании и госзаказах
+              </button>
+              <button type="button" onclick="openWpModal('Раздел «Дилерам и партнёрам»')" class="px-5 h-11 rounded-sm border border-[#E2E6EA] text-[#33414D] hover:border-[#D98A2B] hover:text-[#D98A2B] text-[13.5px] font-semibold transition-colors">
+                Сотрудничество для дилеров
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORDPRESS SECTIONS & NEWS PREVIEW (Tariff 2 Demo Modal Triggers) -->
+    <section id="news" class="py-14 lg:py-20 bg-[#F2F4F6] border-t border-[#E2E6EA]">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#D98A2B]">Архив материалов и разделы сайта</div>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1C252C] mt-1.5 tracking-tight">
+              Новости, инструкции и отзывы
+            </h2>
+          </div>
+          <button type="button" onclick="openWpModal('Раздел «Все новости компании»')" class="text-[13.5px] font-semibold text-[#1C252C] hover:text-[#D98A2B] transition-colors self-start sm:self-auto">
+            Все новости и статьи →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <button type="button" onclick="openWpModal('Статья «Алюминиевые горизонтальные жалюзи 50 мм»')" class="text-left bg-white border border-[#E2E6EA] hover:border-[#D98A2B] rounded-sm p-6 transition-colors">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#D98A2B]">Каталог · 50 мм</div>
+            <h3 class="font-display font-bold text-[17px] text-[#1C252C] mt-2">
+              Алюминиевые горизонтальные жалюзи 50 мм
+            </h3>
+            <p class="mt-2 text-[13.5px] text-[#52606D] leading-relaxed">
+              Широкая архитектурная ламель для панорамных окон и современных гостиных.
+            </p>
+          </button>
+
+          <button type="button" onclick="openWpModal('Статья «Шторы День-Ночь больших размеров»')" class="text-left bg-white border border-[#E2E6EA] hover:border-[#D98A2B] rounded-sm p-6 transition-colors">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#D98A2B]">Новинка цеха</div>
+            <h3 class="font-display font-bold text-[17px] text-[#1C252C] mt-2">
+              Шторы «День-Ночь» больших размеров над проёмом
+            </h3>
+            <p class="mt-2 text-[13.5px] text-[#52606D] leading-relaxed">
+              Усиленный вал и точная геометрия полотна для перекрытия широких оконных проёмов.
+            </p>
+          </button>
+
+          <button type="button" onclick="openWpModal('Раздел «Инструкции по замеру и уходу»')" class="text-left bg-white border border-[#E2E6EA] hover:border-[#D98A2B] rounded-sm p-6 transition-colors">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#D98A2B]">Покупателям</div>
+            <h3 class="font-display font-bold text-[17px] text-[#1C252C] mt-2">
+              Инструкции по эксплуатации, замеру и отзывы клиентов
+            </h3>
+            <p class="mt-2 text-[13.5px] text-[#52606D] leading-relaxed">
+              Схемы крепления, рекомендации по уходу за тканями и реальные отзывы заказчиков из Гродно.
+            </p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING FORM & CONTACTS SECTION -->
+    <section id="booking" class="py-16 lg:py-24 bg-white border-t border-[#E2E6EA]">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <!-- Left: Verified Contacts & Map Details -->
+          <div id="contacts" class="lg:col-span-5 flex flex-col justify-between space-y-8">
+            <div>
+              <div class="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#D98A2B]">Контакты в Гродно</div>
+              <h2 class="font-display font-bold text-2xl sm:text-4xl text-[#1C252C] mt-2 tracking-tight">
+                Приезжайте в офис или вызовите мастера
+              </h2>
+              <p class="mt-3 text-[15px] text-[#52606D] leading-relaxed">
+                Согласуем удобное время выезда, привезём образцы материалов и сразу сделаем точный замер.
+              </p>
+
+              <div class="mt-8 space-y-5 border-t border-[#E2E6EA] pt-6">
+                <div>
+                  <div class="text-[12px] uppercase tracking-wider text-[#52606D] font-semibold">Телефоны (исправлены ссылки набора)</div>
+                  <div class="mt-1.5 flex flex-col gap-1.5">
+                    <a href="tel:+375336868100" class="text-xl font-display font-bold text-[#1C252C] hover:text-[#D98A2B] transition-colors whitespace-nowrap">
+                      +375 (33) 68-68-100 <span class="text-[12px] font-normal text-[#52606D]">МТС</span>
+                    </a>
+                    <a href="tel:+375152555060" class="text-[16px] font-semibold text-[#33414D] hover:text-[#D98A2B] transition-colors whitespace-nowrap">
+                      +375 (152) 55-50-60 <span class="text-[12px] font-normal text-[#52606D]">городской</span>
+                    </a>
+                    <div class="text-[13px] text-[#52606D]">Факс: +375 (152) 55-89-09</div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="text-[12px] uppercase tracking-wider text-[#52606D] font-semibold">Адрес офиса и производства</div>
+                  <div class="mt-1 text-[15px] font-medium text-[#1C252C]">
+                    230025, Республика Беларусь, г. Гродно, ул. Свердлова, 3А
+                  </div>
+                  <a href="mailto:somvis@yandex.ru" class="inline-block mt-1 text-[14px] text-[#D98A2B] hover:underline">
+                    somvis@yandex.ru
+                  </a>
+                </div>
+
+                <div>
+                  <div class="text-[12px] uppercase tracking-wider text-[#52606D] font-semibold">Режим работы</div>
+                  <div class="mt-1 text-[14.5px] text-[#1C252C]">
+                    Пн–Пт: 09:00 – 19:00 · Сб: 11:00 – 15:00 · Вс: выходной
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2.5 pt-2">
+                  <a href="viber://chat?number=%2B375336868100" class="inline-flex items-center gap-2 px-4 h-10 rounded-sm border border-[#E2E6EA] bg-[#F2F4F6] hover:border-[#D98A2B] text-[13px] font-semibold text-[#1C252C] transition-colors">
+                    Написать в Viber
+                  </a>
+                  <a href="https://www.instagram.com/jaluzigrodno/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 h-10 rounded-sm border border-[#E2E6EA] bg-[#F2F4F6] hover:border-[#D98A2B] text-[13px] font-semibold text-[#1C252C] transition-colors">
+                    Instagram
+                  </a>
+                  <a href="https://vk.com/club129609991" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 h-10 rounded-sm border border-[#E2E6EA] bg-[#F2F4F6] hover:border-[#D98A2B] text-[13px] font-semibold text-[#1C252C] transition-colors">
+                    ВКонтакте
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 bg-[#F2F4F6] border border-[#E2E6EA] rounded-sm text-[13px] text-[#52606D] flex items-center justify-between gap-3">
+              <span>Рейтинг на Яндекс Картах: <strong class="text-[#1C252C]">★ 4.4</strong> (12 отзывов · 21 оценка)</span>
+              <a href="https://yandex.by/maps/?text=Гродно%20ул.%20Свердлова%203А%20Сомвис" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#D98A2B] hover:underline whitespace-nowrap">
+                На карте →
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Compliant Booking Form (Law 99-Z + Honeypot) -->
+          <div class="lg:col-span-7 bg-[#F2F4F6] border border-[#E2E6EA] rounded-sm p-6 sm:p-10">
+            <h3 class="font-display font-bold text-2xl text-[#1C252C]">Заявка на бесплатный замер</h3>
+            <p class="mt-1.5 text-[14px] text-[#52606D]">
+              Перезвоним в рабочее время, уточним детали и согласуем удобный визит мастера по Гродно и области.
+            </p>
+
+            <form id="lead-form" class="mt-6 space-y-4" novalidate>
+              <!-- Honeypot anti-spam field -->
+              <div class="hidden" aria-hidden="true">
+                <label for="website-trap">Ваш сайт</label>
+                <input type="text" id="website-trap" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="booking-name" class="block text-[13px] font-semibold text-[#1C252C] mb-1.5">Ваше имя *</label>
+                  <input type="text" id="booking-name" name="name" required placeholder="Например, Александр"
+                    class="w-full h-11 px-3.5 rounded-sm border border-[#E2E6EA] bg-white text-[14px] text-[#1C252C] focus:outline-none focus:border-[#D98A2B]" />
+                </div>
+                <div>
+                  <label for="booking-phone" class="block text-[13px] font-semibold text-[#1C252C] mb-1.5">Телефон для связи *</label>
+                  <input type="tel" id="booking-phone" name="phone" required placeholder="+375 (__) ___-__-__"
+                    class="w-full h-11 px-3.5 rounded-sm border border-[#E2E6EA] bg-white text-[14px] text-[#1C252C] focus:outline-none focus:border-[#D98A2B]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="booking-window" class="block text-[13px] font-semibold text-[#1C252C] mb-1.5">Тип окна / объекта</label>
+                  <select id="booking-window" name="windowType"
+                    class="w-full h-11 px-3.5 rounded-sm border border-[#E2E6EA] bg-white text-[14px] text-[#1C252C] focus:outline-none focus:border-[#D98A2B]">
+                    <option value="Пластиковое окно ПВХ">Пластиковое окно ПВХ</option>
+                    <option value="Панорамное остекление / лоджия">Панорамное остекление / лоджия</option>
+                    <option value="Мансардное или фигурное окно">Мансардное или фигурное окно</option>
+                    <option value="Офис / учреждение">Офис / учреждение</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="booking-system" class="block text-[13px] font-semibold text-[#1C252C] mb-1.5">Интересующая система</label>
+                  <select id="booking-system" name="systemType"
+                    class="w-full h-11 px-3.5 rounded-sm border border-[#E2E6EA] bg-white text-[14px] text-[#1C252C] focus:outline-none focus:border-[#D98A2B]">
+                    <option value="Рольшторы День-Ночь">Рольшторы День-Ночь</option>
+                    <option value="Рулонные шторы Блэкаут">Рулонные шторы Блэкаут</option>
+                    <option value="Горизонтальные жалюзи">Горизонтальные жалюзи</option>
+                    <option value="Вертикальные жалюзи">Вертикальные жалюзи</option>
+                    <option value="Жалюзи (горизонтальные / вертикальные)">Жалюзи (горизонтальные / вертикальные)</option>
+                    <option value="Шторы-плиссе">Шторы-плиссе</option>
+                    <option value="Шторы из бамбука и джута">Шторы из бамбука и джута</option>
+                    <option value="Деревянные жалюзи VIP / Спецзаказ">Деревянные жалюзи VIP / Спецзаказ</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="booking-comment" class="block text-[13px] font-semibold text-[#1C252C] mb-1.5">Комментарий (количество окон, район Гродно)</label>
+                <textarea id="booking-comment" name="comment" rows="3" placeholder="Например: 3 окна в кухню и спальню, микрорайон Вишневец"
+                  class="w-full p-3.5 rounded-sm border border-[#E2E6EA] bg-white text-[14px] text-[#1C252C] focus:outline-none focus:border-[#D98A2B]"></textarea>
+              </div>
+
+              <!-- Law 99-Z Unchecked Required Consent Checkbox -->
+              <div class="pt-1">
+                <label class="flex items-start gap-3 cursor-pointer select-none">
+                  <input type="checkbox" id="pd-consent" required
+                    class="mt-1 w-4 h-4 rounded-sm border-[#52606D] text-[#D98A2B] focus:ring-[#D98A2B]" />
+                  <span class="text-[12.5px] text-[#52606D] leading-relaxed">
+                    Я ознакомлен(а) с
+                    <button type="button" onclick="openLegalModal('policy')" class="text-[#1C252C] underline hover:text-[#D98A2B]">Политикой обработки персональных данных</button>
+                    и даю
+                    <button type="button" onclick="openLegalModal('consent')" class="text-[#1C252C] underline hover:text-[#D98A2B]">согласие на обработку и трансграничную передачу ПД</button>
+                    в соответствии с Законом Республики Беларусь № 99-З.
+                  </span>
+                </label>
+              </div>
+
+              <div id="form-feedback" class="hidden p-4 rounded-sm text-[13.5px] font-medium"></div>
+
+              <button type="submit" class="w-full h-12 rounded-sm bg-[#1C252C] hover:bg-[#D98A2B] text-white font-semibold text-[14.5px] transition-colors">
+                Отправить заявку на замер
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER WITH RB COMPLIANCE & REQUISITES -->
+  <footer class="bg-[#1C252C] text-white/80 py-12 border-t border-white/10">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10 text-[13.5px]">
+        <div>
+          <div class="font-display font-bold text-white text-[17px]">ООО «Сомвис»</div>
+          <p class="mt-2 text-white/65 leading-relaxed">
+            УНП 591009947<br />
+            230025, Республика Беларусь, г. Гродно, ул. Свердлова, 3А<br />
+            Режим работы: Пн–Пт 09:00–19:00, Сб 11:00–15:00, Вс — выходной
+          </p>
+        </div>
+
+        <div>
+          <div class="font-semibold text-white">Связь</div>
+          <p class="mt-2 space-y-1 text-white/65">
+            <a href="tel:+375336868100" class="block hover:text-[#D98A2B] whitespace-nowrap">+375 (33) 68-68-100</a>
+            <a href="tel:+375152555060" class="block hover:text-[#D98A2B] whitespace-nowrap">+375 (152) 55-50-60</a>
+            <a href="mailto:somvis@yandex.ru" class="block hover:text-[#D98A2B]">somvis@yandex.ru</a>
+          </p>
+        </div>
+
+        <div>
+          <div class="font-semibold text-white">Правовая информация (РБ)</div>
+          <div class="mt-2 flex flex-col items-start gap-1.5 text-white/65">
+            <button type="button" onclick="openLegalModal('policy')" class="hover:text-[#D98A2B] underline underline-offset-4">Политика обработки персональных данных</button>
+            <button type="button" onclick="openLegalModal('consent')" class="hover:text-[#D98A2B] underline underline-offset-4">Согласие на обработку и трансграничную передачу ПД</button>
+            <button type="button" onclick="openCookieSettings()" class="hover:text-[#D98A2B] underline underline-offset-4">Настройки cookie</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between gap-4 text-[12px] text-white/55">
+        <div>© 1994–2026 ООО «Сомвис». Все права защищены.</div>
+        <div class="max-w-2xl sm:text-right">
+          Информация, размещённая на данном сайте, носит исключительно справочный характер и не является публичной офертой в соответствии со ст. 407 Гражданского кодекса Республики Беларусь.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SIGNATURE FEATURE (1): APP-LIKE STICKY MOBILE DOCK (md:hidden) -->
+  <!-- Automatically hidden while cookie banner is open -->
+  <nav id="mobile-dock" aria-label="Быстрые действия"
+    class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E2E6EA] shadow-[0_-8px_28px_rgba(28,37,44,0.10)] px-3 py-2 grid grid-cols-3 gap-2 transition-transform duration-300">
+    <a href="tel:+375336868100" class="h-11 rounded-sm bg-[#F2F4F6] border border-[#E2E6EA] text-[#1C252C] text-[13px] font-semibold flex items-center justify-center gap-1.5">
+      <svg class="w-4 h-4 text-[#1C252C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Позвонить</span>
+    </a>
+    <a href="viber://chat?number=%2B375336868100" class="h-11 rounded-sm bg-[#F2F4F6] border border-[#E2E6EA] text-[#1C252C] text-[13px] font-semibold flex items-center justify-center gap-1.5">
+      <svg class="w-4 h-4 text-[#1C252C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>Viber</span>
+    </a>
+    <a href="#booking" class="h-11 rounded-sm bg-[#D98A2B] text-white text-[13px] font-semibold flex items-center justify-center">
+      Замер
+    </a>
+  </nav>
+
+  <!-- НЦЗПД COOKIE BANNER (Equal-weight buttons + hides mobile dock while visible) -->
+  <div id="cookie-banner" role="dialog" aria-label="Настройки cookie"
+    class="hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t-2 border-[#1C252C] shadow-[0_-10px_40px_rgba(28,37,44,0.16)]">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="text-[13px] text-[#33414D] leading-relaxed max-w-3xl">
+        <strong class="text-[#1C252C]">Файлы cookie.</strong>
+        Мы используем технические файлы cookie для корректной работы сайта и аналитические cookie (Яндекс.Метрика) с вашего согласия в соответствии с требованиями НЦЗПД Республики Беларусь.
+        <button type="button" onclick="openCookieSettings()" class="text-[#1C252C] font-semibold underline hover:text-[#D98A2B] ml-1">
+          Настройки cookie
+        </button>
+      </div>
+      <!-- Two visually equal buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex items-center gap-2.5 shrink-0">
+        <button type="button" onclick="saveCookiePrefs(true)" class="h-10 px-4 rounded-sm border border-[#1C252C] bg-[#F2F4F6] hover:bg-[#E2E6EA] text-[#1C252C] text-[13px] font-semibold transition-colors text-center">
+          Принять все
+        </button>
+        <button type="button" onclick="saveCookiePrefs(false)" class="h-10 px-4 rounded-sm border border-[#1C252C] bg-white hover:bg-[#F2F4F6] text-[#1C252C] text-[13px] font-semibold transition-colors text-center">
+          Отклонить необязательные
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COOKIE SETTINGS MODAL -->
+  <div id="cookie-modal" class="hidden fixed inset-0 z-[60] modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white border border-[#E2E6EA] rounded-sm max-w-lg w-full p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <h3 class="font-display font-bold text-xl text-[#1C252C]">Настройки файлов cookie</h3>
+        <button type="button" onclick="closeModal('cookie-modal')" class="text-[#52606D] hover:text-[#1C252C] text-xl leading-none" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="mt-4 space-y-4 text-[13.5px] text-[#33414D]">
+        <div class="p-3.5 bg-[#F2F4F6] rounded-sm border border-[#E2E6EA] flex items-start justify-between gap-3">
+          <div>
+            <div class="font-semibold text-[#1C252C]">Технические (обязательные)</div>
+            <p class="text-[12.5px] text-[#52606D] mt-0.5">Необходимы для работы формы заявки и сохранения ваших настроек приватности.</p>
+          </div>
+          <span class="text-[12px] font-semibold text-[#1C252C] shrink-0">Всегда вкл.</span>
+        </div>
+        <label class="p-3.5 bg-white rounded-sm border border-[#E2E6EA] flex items-start justify-between gap-3 cursor-pointer">
+          <div>
+            <div class="font-semibold text-[#1C252C]">Аналитические (Яндекс.Метрика)</div>
+            <p class="text-[12.5px] text-[#52606D] mt-0.5">Помогают оценивать посещаемость разделов каталога в обезличенном виде.</p>
+          </div>
+          <input type="checkbox" id="cookie-analytics-toggle" class="mt-1 w-4 h-4 rounded-sm border-[#52606D] text-[#D98A2B]" />
+        </label>
+      </div>
+      <div class="mt-6 grid grid-cols-2 gap-3">
+        <button type="button" onclick="saveCookiePrefsFromModal()" class="h-10 px-4 rounded-sm border border-[#1C252C] bg-[#F2F4F6] hover:bg-[#E2E6EA] text-[#1C252C] text-[13px] font-semibold">
+          Сохранить выбор
+        </button>
+        <button type="button" onclick="closeModal('cookie-modal')" class="h-10 px-4 rounded-sm border border-[#E2E6EA] bg-white hover:bg-[#F2F4F6] text-[#1C252C] text-[13px] font-semibold">
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TARIFF 2 WORDPRESS MIGRATION MODAL -->
+  <div id="wp-modal" class="hidden fixed inset-0 z-[60] modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white border border-[#E2E6EA] rounded-sm max-w-lg w-full p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#D98A2B]">Концепт главной страницы</span>
+          <h3 id="wp-modal-title" class="font-display font-bold text-xl text-[#1C252C] mt-1">Переход в раздел каталога</h3>
+        </div>
+        <button type="button" onclick="closeModal('wp-modal')" class="text-[#52606D] hover:text-[#1C252C] text-xl leading-none" aria-label="Закрыть">&times;</button>
+      </div>
+      <p class="mt-4 text-[14px] text-[#33414D] leading-relaxed">
+        Это визуальный концепт главной страницы. В боевой версии перенесём всё на полноценный WordPress с сохранением ваших разделов/статей, всех старых URL и настройкой Yoast SEO.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-end gap-2.5">
+        <button type="button" onclick="closeModal('wp-modal')" class="px-4 h-10 rounded-sm border border-[#E2E6EA] text-[#1C252C] text-[13px] font-semibold hover:bg-[#F2F4F6]">
+          Понятно
+        </button>
+        <a href="#booking" onclick="closeModal('wp-modal')" class="px-4 h-10 rounded-sm bg-[#1C252C] hover:bg-[#D98A2B] text-white text-[13px] font-semibold inline-flex items-center">
+          Перейти к заявке на замер
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAW 99-Z LEGAL MODALS (Policy & Consent) -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-[60] modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white border border-[#E2E6EA] rounded-sm max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="px-6 py-4 border-b border-[#E2E6EA] flex items-center justify-between gap-4">
+        <h3 id="legal-modal-title" class="font-display font-bold text-lg text-[#1C252C]">Правовая информация</h3>
+        <button type="button" onclick="closeModal('legal-modal')" class="text-[#52606D] hover:text-[#1C252C] text-xl leading-none" aria-label="Закрыть">&times;</button>
+      </div>
+      <div id="legal-modal-body" class="p-6 overflow-y-auto text-[13.5px] text-[#33414D] leading-relaxed space-y-3"></div>
+      <div class="px-6 py-4 border-t border-[#E2E6EA] flex justify-end">
+        <button type="button" onclick="closeModal('legal-modal')" class="px-5 h-10 rounded-sm bg-[#1C252C] text-white text-[13px] font-semibold hover:bg-[#D98A2B] transition-colors">
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SITE_CONFIG = {
+      companyName: 'ООО «Сомвис»',
+      unp: '591009947',
+      city: 'г. Гродно',
+      address: '230025, Республика Беларусь, г. Гродно, ул. Свердлова, 3А',
+      phoneDisplay: '+375 (33) 68-68-100',
+      phoneHref: 'tel:+375336868100',
+      landlineDisplay: '+375 (152) 55-50-60',
+      landlineHref: 'tel:+375152555060',
+      email: 'somvis@yandex.ru',
+      viberHref: 'viber://chat?number=%2B375336868100',
+      demoMode: true,
+      gasEndpoint: '',
+      schedule: {
+        // 0 = Sun, 1 = Mon ... 6 = Sat (Europe/Minsk)
+        0: null,
+        1: [9 * 60, 19 * 60],
+        2: [9 * 60, 19 * 60],
+        3: [9 * 60, 19 * 60],
+        4: [9 * 60, 19 * 60],
+        5: [9 * 60, 19 * 60],
+        6: [11 * 60, 15 * 60],
+      },
+    };
+
+    // 1. Live Europe/Minsk Status Indicator
+    function updateMinskStatus() {
+      const dotEl = document.getElementById('live-status-dot');
+      const textEl = document.getElementById('live-status-text');
+      const mDotEl = document.getElementById('mobile-live-dot');
+      const mTextEl = document.getElementById('mobile-live-text');
+      if (!dotEl || !textEl) return;
+
+      const now = new Date();
+      const fmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Minsk',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      });
+      const parts = Object.fromEntries(fmt.formatToParts(now).map((p) => [p.type, p.value]));
+      const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const dayIdx = dayMap[parts.weekday] ?? 1;
+      const mins = parseInt(parts.hour, 10) * 60 + parseInt(parts.minute, 10);
+      const todaySlot = SITE_CONFIG.schedule[dayIdx];
+
+      let isOpen = false;
+      let label = '';
+      if (todaySlot && mins >= todaySlot[0] && mins < todaySlot[1]) {
+        isOpen = true;
+        label = 'Открыто сейчас · до ' + (dayIdx === 6 ? '15:00' : '19:00');
+      } else if (todaySlot && mins < todaySlot[0]) {
+        label = 'Ответим с ' + (dayIdx === 6 ? '11:00' : '09:00');
+      } else if (dayIdx === 5) {
+        label = 'Ответим в Сб с 11:00';
+      } else if (dayIdx === 6 || dayIdx === 0) {
+        label = 'Ответим в Пн с 09:00';
+      } else {
+        label = 'Ответим завтра с 09:00';
+      }
+
+      dotEl.className = 'w-2 h-2 rounded-full shrink-0 ' + (isOpen ? 'bg-emerald-500' : 'bg-[#D98A2B]');
+      textEl.textContent = label;
+      if (mDotEl && mTextEl) {
+        mDotEl.className = 'w-2 h-2 rounded-full shrink-0 ' + (isOpen ? 'bg-emerald-400' : 'bg-[#D98A2B]');
+        mTextEl.textContent = label;
+      }
+    }
+    updateMinskStatus();
+    setInterval(updateMinskStatus, 60000);
+
+    // 2. 2-Click Picker Logic
+    let selectedWindow = 'Пластиковое окно ПВХ';
+    let selectedSystem = 'Рольшторы День-Ночь';
+
+    const pickerDetails = {
+      'Рольшторы День-Ночь': {
+        term: '1–2 рабочих дня',
+        desc: 'Двухслойное полотно с чередованием плотных и прозрачных полос позволяет плавно настраивать освещённость без поднятия шторы.',
+      },
+      'Рулонные шторы Блэкаут': {
+        term: '1–2 рабочих дня',
+        desc: 'Светонепроницаемые ткани с защитой от выгорания и антистатической пропиткой блокируют прямые солнечные лучи и блики на экранах.',
+      },
+      'Жалюзи (горизонтальные / вертикальные)': {
+        term: 'от 1 рабочего дня',
+        desc: 'Алюминиевые ламели 16/25/50 мм для точного поворота светового потока либо вертикальные тканевые ламели для широких проёмов и офисов.',
+      },
+      'Шторы-плиссе': {
+        term: '2–5 рабочих дней',
+        desc: 'Компактная гофрированная система с возможностью движения полотна как сверху вниз, так и снизу вверх — идеально для первых этажей и мансард.',
+      },
+    };
+
+    function renderPickerResult() {
+      const titleEl = document.getElementById('picker-result-title');
+      const descEl = document.getElementById('picker-result-desc');
+      const termEl = document.getElementById('picker-result-term');
+      const info = pickerDetails[selectedSystem] || pickerDetails['Рольшторы День-Ночь'];
+      titleEl.textContent = selectedSystem + ' · ' + selectedWindow;
+      descEl.textContent = info.desc;
+      termEl.textContent = info.term;
+    }
+
+    document.querySelectorAll('.picker-win-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedWindow = btn.dataset.window;
+        document.querySelectorAll('.picker-win-btn').forEach((b) => {
+          b.classList.remove('border-2', 'border-[#D98A2B]', 'bg-[#FDF5EA]');
+          b.classList.add('border', 'border-[#E2E6EA]', 'bg-white');
+        });
+        btn.classList.remove('border', 'border-[#E2E6EA]', 'bg-white');
+        btn.classList.add('border-2', 'border-[#D98A2B]', 'bg-[#FDF5EA]');
+        renderPickerResult();
+      });
+    });
+
+    document.querySelectorAll('.picker-sys-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedSystem = btn.dataset.system;
+        document.querySelectorAll('.picker-sys-btn').forEach((b) => {
+          b.classList.remove('border-2', 'border-[#D98A2B]', 'bg-[#FDF5EA]');
+          b.classList.add('border', 'border-[#E2E6EA]', 'bg-white');
+        });
+        btn.classList.remove('border', 'border-[#E2E6EA]', 'bg-white');
+        btn.classList.add('border-2', 'border-[#D98A2B]', 'bg-[#FDF5EA]');
+        renderPickerResult();
+      });
+    });
+
+    function applyPickerToBooking() {
+      const winSel = document.getElementById('booking-window');
+      const sysSel = document.getElementById('booking-system');
+      const commentEl = document.getElementById('booking-comment');
+      if (winSel) winSel.value = selectedWindow;
+      if (sysSel) {
+        const mapped = selectedSystem === 'Жалюзи (горизонтальные / вертикальные)'
+          ? 'Жалюзи (горизонтальные / вертикальные)'
+          : selectedSystem;
+        sysSel.value = mapped;
+      }
+      if (commentEl && !commentEl.value.trim()) {
+        commentEl.value = 'Интересует подбор: ' + selectedSystem + ' (' + selectedWindow + ').';
+      }
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectSystemAndBook(systemName) {
+      const sysSel = document.getElementById('booking-system');
+      if (sysSel) sysSel.value = systemName;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 3. Modals (WordPress Migration + Law 99-Z + Cookie Settings)
+    function openWpModal(sectionName) {
+      document.getElementById('wp-modal-title').textContent = sectionName;
+      document.getElementById('wp-modal').classList.remove('hidden');
+    }
+
+    function openLegalModal(type) {
+      const title = document.getElementById('legal-modal-title');
+      const body = document.getElementById('legal-modal-body');
+      if (type === 'policy') {
+        title.textContent = 'Политика обработки персональных данных';
+        body.innerHTML = `
+          <p><strong>1. Оператор персональных данных:</strong> ${SITE_CONFIG.companyName}, УНП ${SITE_CONFIG.unp}, адрес: ${SITE_CONFIG.address}.</p>
+          <p><strong>2. Цели обработки:</strong> приём и обработка заявок на выезд замерщика, расчёт ориентировочной стоимости и обратная связь с клиентом по телефону или в мессенджере Viber.</p>
+          <p><strong>3. Перечень данных:</strong> имя, номер телефона, тип объекта/изделия и комментарий, добровольно указанные пользователем в форме обратной связи.</p>
+          <p><strong>4. Правовые основания:</strong> Закон Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных» (свободное, однозначное, информированное согласие субъекта ПД, ст. 5 и ст. 9).</p>
+          <p><strong>5. Срок хранения:</strong> до достижения целей обработки либо до момента отзыва согласия субъектом персональных данных.</p>
+          <p><strong>6. Права субъекта ПД (ст. 10–15 Закона № 99-З):</strong> вы вправе в любое время получить информацию об обработке своих данных, потребовать их изменения, прекращения обработки или удаления, направив обращение на ${SITE_CONFIG.email}.</p>
+        `;
+      } else {
+        title.textContent = 'Согласие на обработку и трансграничную передачу ПД';
+        body.innerHTML = `
+          <p>Заполняя форму на сайте и проставляя отметку согласия, я свободно, однозначно и информированно даю согласие <strong>${SITE_CONFIG.companyName}</strong> (УНП ${SITE_CONFIG.unp}, ${SITE_CONFIG.address}) на обработку моих персональных данных (имя, номер телефона, сведения о заказе).</p>
+          <p><strong>Трансграничная передача (ст. 9 Закона № 99-З):</strong> уведомлён(а), что при обработке заявок и уведомлении менеджера через мессенджер Telegram и облачные сервисы Google передача персональных данных может осуществляться на территории иностранных государств, в том числе не обеспечивающих надлежащий уровень защиты прав субъектов персональных данных.</p>
+          <p><strong>Права субъекта персональных данных (ст. 10–15 Закона № 99-З):</strong> мне разъяснены мои права на отзыв согласия, получение информации о передаче ПД третьим лицам, требование уточнения, блокирования или удаления моих данных путём направления письменного заявления либо электронного письма на <strong>${SITE_CONFIG.email}</strong>.</p>
+        `;
+      }
+      document.getElementById('legal-modal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // Close modal on backdrop click
+    ['cookie-modal', 'wp-modal', 'legal-modal'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', (e) => {
+          if (e.target === el) closeModal(id);
+        });
+      }
+    });
+
+    // 4. НЦЗПД Cookie Banner & Mobile Dock Auto-Hide
+    const COOKIE_KEY = 'somvis_cookie_prefs_v1';
+
+    function setMobileDockHidden(hidden) {
+      const dock = document.getElementById('mobile-dock');
+      if (!dock) return;
+      if (hidden) {
+        dock.classList.add('translate-y-full', 'pointer-events-none');
+      } else {
+        dock.classList.remove('translate-y-full', 'pointer-events-none');
+      }
+    }
+
+    function initCookieBanner() {
+      try {
+        const saved = localStorage.getItem(COOKIE_KEY);
+        if (!saved) {
+          document.getElementById('cookie-banner').classList.remove('hidden');
+          setMobileDockHidden(true);
+        } else {
+          setMobileDockHidden(false);
+        }
+      } catch (e) {
+        document.getElementById('cookie-banner').classList.remove('hidden');
+        setMobileDockHidden(true);
+      }
+    }
+
+    function saveCookiePrefs(allowAnalytics) {
+      try {
+        localStorage.setItem(COOKIE_KEY, JSON.stringify({ technical: true, analytics: !!allowAnalytics, ts: Date.now() }));
+      } catch (e) {}
+      document.getElementById('cookie-banner').classList.add('hidden');
+      setMobileDockHidden(false);
+    }
+
+    function openCookieSettings() {
+      const toggle = document.getElementById('cookie-analytics-toggle');
+      try {
+        const saved = JSON.parse(localStorage.getItem(COOKIE_KEY) || '{}');
+        toggle.checked = !!saved.analytics;
+      } catch (e) {
+        toggle.checked = false;
+      }
+      document.getElementById('cookie-modal').classList.remove('hidden');
+    }
+
+    function saveCookiePrefsFromModal() {
+      const allow = document.getElementById('cookie-analytics-toggle').checked;
+      saveCookiePrefs(allow);
+      closeModal('cookie-modal');
+    }
+
+    initCookieBanner();
+
+    // 5. Demo Form Validation & Submission (Law 99-Z + Honeypot)
+    document.getElementById('lead-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const feedback = document.getElementById('form-feedback');
+      const hp = document.getElementById('website-trap').value;
+      if (hp) return; // Honeypot triggered
+
+      const name = document.getElementById('booking-name').value.trim();
+      const phone = document.getElementById('booking-phone').value.trim();
+      const consent = document.getElementById('pd-consent').checked;
+
+      if (!name || !phone) {
+        feedback.className = 'p-4 rounded-sm text-[13.5px] font-medium bg-amber-50 border border-[#D98A2B] text-[#1C252C]';
+        feedback.textContent = 'Пожалуйста, укажите имя и контактный телефон.';
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      if (!consent) {
+        feedback.className = 'p-4 rounded-sm text-[13.5px] font-medium bg-amber-50 border border-[#D98A2B] text-[#1C252C]';
+        feedback.textContent = 'Для отправки заявки необходимо отметить согласие на обработку персональных данных (Закон № 99-З).';
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      feedback.className = 'p-4 rounded-sm text-[13.5px] font-medium bg-emerald-50 border border-emerald-500 text-emerald-950';
+      feedback.textContent = 'Заявка принята (демо-режим). В боевой версии сайта уведомление мгновенно отправляется менеджеру ООО «Сомвис» в Telegram/почту с фиксацией согласия.';
+      feedback.classList.remove('hidden');
+      this.reset();
+    });
+  </script>
+</body>
+</html>

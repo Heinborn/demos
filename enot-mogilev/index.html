@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Енот-Полоскун — Клининг и химчистка в Могилёве с 2017 года</title>
+  <meta name="description" content="Профессиональная уборка квартир, домов и офисов, химчистка мягкой мебели и салонов авто в Могилёве. ООО «Енот сервис», выезд с собственной техникой и биоразлагаемой химией.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            studio: {
+              bg: '#FFFDF7',
+              surface: '#F7F3E8',
+              ink: '#18181B',
+              muted: '#52525B',
+              yellow: '#FACC15',
+              amber: '#EAB308',
+              line: '#E6E0D0'
+            }
+          },
+          fontFamily: {
+            display: ['Rubik', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFDF7;
+      color: #18181B;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Rubik', sans-serif;
+    }
+    .yellow-mark {
+      background: linear-gradient(180deg, transparent 58%, #FACC15 58%, #FACC15 92%, transparent 92%);
+      padding: 0 4px;
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: #18181B;
+      color: #FFFDF7;
+      border-color: #18181B;
+    }
+    .choice-btn.is-active {
+      background-color: #18181B;
+      color: #FFFDF7;
+      border-color: #18181B;
+    }
+    .choice-btn.is-active .choice-price {
+      color: #FACC15;
+    }
+    .modal-backdrop {
+      background: rgba(24, 24, 27, 0.72);
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#FACC15] selection:text-[#18181B]">
+
+<script>
+  const SITE_CONFIG = {
+    brand: 'Енот-Полоскун',
+    city: 'Могилёв',
+    address: 'г. Могилёв, ул. Первомайская, 67',
+    legalEntity: 'ООО «Енот сервис»',
+    unp: '791337487',
+    phoneA1Display: '+375 (29) 657-04-40',
+    phoneA1Href: 'tel:+375296570440',
+    phoneMtsDisplay: '+375 (33) 357-04-40',
+    phoneMtsHref: 'tel:+375333570440',
+    viberHref: 'viber://chat?number=%2B375296570440',
+    email: 'opt.enot@mail.ru',
+    scheduleText: '10:00 – 22:00 (приём и выезд 24/7 по согласованию)',
+    openHour: 10,
+    closeHour: 22,
+    yandexRating: '★ 4.6 (9 оценок / 5 отзывов)',
+    demoMode: true,
+    telegramEndpoint: '',
+    gasEndpoint: ''
+  };
+</script>
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-[#FFFDF7]/92 backdrop-blur-md border-b border-studio-line">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+    <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-studio-ink text-studio-yellow flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
+          <path d="M5 17l.8 1.8L7.6 19.6l-1.8.8L5 22l-.8-1.6-1.8-.8 1.8-.8L5 17z"/>
+        </svg>
+      </span>
+      <span class="flex flex-col leading-none whitespace-nowrap">
+        <span class="font-display font-bold text-base sm:text-lg tracking-tight text-studio-ink">Енот-Полоскун</span>
+        <span class="text-[11px] font-medium text-studio-muted uppercase tracking-wider mt-0.5">Клининг · Могилёв</span>
+      </span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-studio-ink whitespace-nowrap">
+      <a href="#picker" class="hover:text-studio-amber transition-colors whitespace-nowrap">Подбор услуги</a>
+      <a href="#prices" class="hover:text-studio-amber transition-colors whitespace-nowrap">Прайс-лист</a>
+      <a href="#portfolio" class="hover:text-studio-amber transition-colors whitespace-nowrap">До / После</a>
+      <a href="#faq" class="hover:text-studio-amber transition-colors whitespace-nowrap">Вопросы</a>
+      <a href="#contacts" class="hover:text-studio-amber transition-colors whitespace-nowrap">Контакты</a>
+    </nav>
+
+    <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+      <div id="live-status" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-studio-surface border border-studio-line text-xs font-medium text-studio-ink whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Загрузка…</span>
+      </div>
+
+      <a href="viber://chat?number=%2B375296570440" aria-label="Написать в Viber" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-xl border border-studio-line bg-white text-studio-ink hover:border-studio-ink hover:bg-studio-yellow/25 transition-colors shrink-0">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+      </a>
+
+      <a href="tel:+375296570440" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-studio-ink text-white hover:bg-zinc-800 text-sm font-semibold transition-colors whitespace-nowrap shrink-0">
+        <svg class="w-4 h-4 text-studio-yellow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span class="whitespace-nowrap">+375 (29) 657-04-40</span>
+      </a>
+
+      <a href="tel:+375296570440" class="sm:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-studio-ink text-white text-xs font-semibold whitespace-nowrap shrink-0">
+        <span class="w-2 h-2 rounded-full bg-studio-yellow"></span>
+        <span>Позвонить</span>
+      </a>
+
+      <button id="mobile-menu-btn" type="button" aria-label="Меню" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-studio-line bg-white text-studio-ink">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-studio-line bg-[#FFFDF7] px-4 py-4 space-y-3">
+    <div id="live-status-mobile" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-studio-surface border border-studio-line text-xs font-medium text-studio-ink"></div>
+    <nav class="grid grid-cols-2 gap-2 text-sm font-medium">
+      <a href="#picker" class="px-3 py-2 rounded-lg bg-studio-surface">Подбор услуги</a>
+      <a href="#prices" class="px-3 py-2 rounded-lg bg-studio-surface">Прайс-лист</a>
+      <a href="#portfolio" class="px-3 py-2 rounded-lg bg-studio-surface">До / После</a>
+      <a href="#faq" class="px-3 py-2 rounded-lg bg-studio-surface">Вопросы</a>
+      <a href="#contacts" class="px-3 py-2 rounded-lg bg-studio-surface">Контакты</a>
+      <a href="#booking" class="px-3 py-2 rounded-lg bg-studio-yellow font-semibold text-studio-ink">Заказать уборку</a>
+    </nav>
+    <div class="pt-2 border-t border-studio-line flex flex-wrap gap-3 text-sm font-semibold">
+      <a href="tel:+375296570440" class="whitespace-nowrap">+375 (29) 657-04-40 (A1)</a>
+      <a href="tel:+375333570440" class="whitespace-nowrap">+375 (33) 357-04-40 (МТС)</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Bold Typographic Top-Band Hero -->
+  <section class="pt-5 pb-10 sm:pt-12 sm:pb-16 border-b border-studio-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Studio Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 sm:pb-6 border-b border-studio-line text-xs sm:text-sm text-studio-muted">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-medium">
+          <span class="inline-flex items-center gap-1.5 text-studio-ink font-semibold">
+            <span class="w-2.5 h-2.5 rounded-sm bg-studio-yellow border border-studio-ink/20"></span>
+            Могилёв · Работаем с 2017 года
+          </span>
+          <span>ул. Первомайская, 67</span>
+        </div>
+        <div class="flex items-center gap-3 font-medium text-studio-ink">
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-studio-surface border border-studio-line">
+            <span class="text-studio-amber">★</span> 4.6 на Яндекс Картах <span class="text-studio-muted">(9 оценок)</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Typographic Hero Headline + Direct Actions -->
+      <div class="pt-5 sm:pt-10 pb-6 sm:pb-10">
+        <h1 class="font-display font-extrabold text-[1.85rem] sm:text-5xl lg:text-[3.5rem] leading-[1.1] tracking-tight text-studio-ink max-w-4xl">
+          Химчистка и <span class="yellow-mark">клининговые услуги</span> в Могилёве с фиксированной ценой
+        </h1>
+        <div class="mt-4 sm:mt-6 flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
+          <p class="text-sm sm:text-lg text-studio-muted max-w-2xl leading-relaxed">
+            Уборка квартир, домов и офисов, выездная химчистка мягкой мебели и салонов авто. Привозим профессиональное оборудование, стремянки и биоразлагаемую химию. Оплата только после приёмки работы.
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
+            <a href="#picker" class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-studio-yellow hover:bg-studio-amber text-studio-ink font-bold text-sm sm:text-base transition-colors shadow-sm whitespace-nowrap">
+              Подобрать уборку
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#prices" class="inline-flex items-center justify-center px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl border border-studio-ink/20 bg-white hover:border-studio-ink text-studio-ink font-semibold text-sm sm:text-base transition-colors whitespace-nowrap">
+              Смотреть прайс
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Panel Architectural Visual Showcase -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-6 relative rounded-2xl overflow-hidden bg-studio-ink aspect-[16/10] md:aspect-auto md:h-[360px] group">
+          <img src="https://images.pexels.com/photos/6197122/pexels-photo-6197122.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Профессиональный клининг квартир и домов в Могилёве" class="w-full h-full object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-studio-ink/85 via-studio-ink/20 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-md bg-studio-yellow text-studio-ink text-xs font-bold uppercase tracking-wide mb-2">Квартиры и коттеджи</span>
+              <p class="font-display font-bold text-lg sm:text-xl text-white">Поддерживающая, генеральная и после ремонта</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-lg bg-white/95 text-studio-ink font-bold text-sm whitespace-nowrap shrink-0">от 36 BYN/ч</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 relative rounded-2xl overflow-hidden bg-studio-ink aspect-[4/3] md:aspect-auto md:h-[360px] group">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1400&q=85" alt="Химчистка диванов, кресел и ковров" class="w-full h-full object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-studio-ink/85 via-studio-ink/20 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4">
+            <span class="inline-block px-2.5 py-1 rounded-md bg-white/90 text-studio-ink text-xs font-bold mb-1.5">Диван от 75 BYN</span>
+            <p class="font-display font-bold text-base sm:text-lg text-white leading-snug">Химчистка мебели и ковров на дому</p>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 relative rounded-2xl overflow-hidden bg-studio-ink aspect-[4/3] md:aspect-auto md:h-[360px] group">
+          <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1400&q=85" alt="Химчистка салонов авто в Могилёве" class="w-full h-full object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-studio-ink/85 via-studio-ink/20 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4">
+            <span class="inline-block px-2.5 py-1 rounded-md bg-studio-yellow text-studio-ink text-xs font-bold mb-1.5">Авто от 350 BYN</span>
+            <p class="font-display font-bold text-base sm:text-lg text-white leading-snug">Глубокая химчистка салона авто</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Key Guarantees -->
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="p-4 rounded-xl bg-studio-surface border border-studio-line flex items-start gap-3">
+          <span class="w-8 h-8 rounded-lg bg-studio-yellow/60 text-studio-ink flex items-center justify-center font-bold text-sm shrink-0">01</span>
+          <div>
+            <p class="font-semibold text-sm text-studio-ink">Своя техника и химия</p>
+            <p class="text-xs text-studio-muted mt-0.5">Экстракторы, стремянки и биоразлагаемые составы привозим сами.</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-studio-surface border border-studio-line flex items-start gap-3">
+          <span class="w-8 h-8 rounded-lg bg-studio-yellow/60 text-studio-ink flex items-center justify-center font-bold text-sm shrink-0">02</span>
+          <div>
+            <p class="font-semibold text-sm text-studio-ink">Фиксированная смета</p>
+            <p class="text-xs text-studio-muted mt-0.5">Согласованная стоимость до старта работ не меняется на месте.</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-studio-surface border border-studio-line flex items-start gap-3">
+          <span class="w-8 h-8 rounded-lg bg-studio-yellow/60 text-studio-ink flex items-center justify-center font-bold text-sm shrink-0">03</span>
+          <div>
+            <p class="font-semibold text-sm text-studio-ink">Физ. и юр. лица</p>
+            <p class="text-xs text-studio-muted mt-0.5">Наличный и безналичный расчёт, договоры с организациями.</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-studio-surface border border-studio-line flex items-start gap-3">
+          <span class="w-8 h-8 rounded-lg bg-studio-yellow/60 text-studio-ink flex items-center justify-center font-bold text-sm shrink-0">04</span>
+          <div>
+            <p class="font-semibold text-sm text-studio-ink">Оплата после приёмки</p>
+            <p class="text-xs text-studio-muted mt-0.5">Проверяете качество уборки и только потом рассчитываетесь.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2-Click Interactive Request Picker -->
+  <section id="picker" class="py-14 sm:py-16 bg-studio-surface border-b border-studio-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-studio-ink text-studio-yellow text-xs font-bold uppercase tracking-wider mb-3">Быстрый подбор</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-studio-ink">Укажите задачу за 2 клика</h2>
+        </div>
+        <p class="text-sm text-studio-muted max-w-md">Выберите услугу и объект — заявка ниже заполнится автоматически, чтобы менеджер сразу назвал точное время выезда и расчёт.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-6 bg-[#FFFDF7] p-5 sm:p-7 rounded-2xl border border-studio-line">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-studio-muted mb-3">Шаг 1 · Что нужно сделать?</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="picker-services">
+              <button type="button" data-service="Поддерживающая уборка" data-price="от 36 BYN/час" class="choice-btn is-active text-left p-3.5 rounded-xl border border-studio-line bg-white hover:border-studio-ink transition-colors">
+                <span class="block font-semibold text-sm">Поддерживающая уборка</span>
+                <span class="choice-price block text-xs font-bold text-studio-amber mt-0.5">от 36 BYN / час</span>
+              </button>
+              <button type="button" data-service="Генеральная или после ремонта" data-price="от 6,4 BYN/м²" class="choice-btn text-left p-3.5 rounded-xl border border-studio-line bg-white hover:border-studio-ink transition-colors">
+                <span class="block font-semibold text-sm">Генеральная / после ремонта</span>
+                <span class="choice-price block text-xs font-bold text-studio-amber mt-0.5">от 6,4 BYN / м²</span>
+              </button>
+              <button type="button" data-service="Экспресс-уборка квартиры" data-price="56 / 76 / 92 BYN" class="choice-btn text-left p-3.5 rounded-xl border border-studio-line bg-white hover:border-studio-ink transition-colors">
+                <span class="block font-semibold text-sm">Экспресс-уборка квартиры</span>
+                <span class="choice-price block text-xs font-bold text-studio-amber mt-0.5">от 56 BYN (1–3 комн.)</span>
+              </button>
+              <button type="button" data-service="Химчистка мебели или ковров" data-price="диван от 75 BYN · кресло от 35 BYN" class="choice-btn text-left p-3.5 rounded-xl border border-studio-line bg-white hover:border-studio-ink transition-colors">
+                <span class="block font-semibold text-sm">Химчистка мебели / ковров</span>
+                <span class="choice-price block text-xs font-bold text-studio-amber mt-0.5">диван от 75 BYN</span>
+              </button>
+              <button type="button" data-service="Химчистка салона авто" data-price="от 350 BYN" class="choice-btn text-left p-3.5 rounded-xl border border-studio-line bg-white hover:border-studio-ink transition-colors">
+                <span class="block font-semibold text-sm">Химчистка салона авто</span>
+                <span class="choice-price block text-xs font-bold text-studio-amber mt-0.5">от 350 BYN</span>
+              </button>
+              <button type="button" data-service="Мытьё окон / уборка после ЧП" data-price="от 10 BYN/м²" class="choice-btn text-left p-3.5 rounded-xl border border-studio-line bg-white hover:border-studio-ink transition-colors">
+                <span class="block font-semibold text-sm">Мытьё окон / после ЧП</span>
+                <span class="choice-price block text-xs font-bold text-studio-amber mt-0.5">от 10 BYN / м²</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-studio-muted mb-3">Шаг 2 · Объект и удобное время</p>
+            <div class="flex flex-wrap gap-2" id="picker-objects">
+              <button type="button" data-object="1-комн. квартира" class="choice-btn is-active px-3.5 py-2 rounded-lg border border-studio-line bg-white text-sm font-medium hover:border-studio-ink transition-colors">1-комн. кв.</button>
+              <button type="button" data-object="2-комн. квартира" class="choice-btn px-3.5 py-2 rounded-lg border border-studio-line bg-white text-sm font-medium hover:border-studio-ink transition-colors">2-комн. кв.</button>
+              <button type="button" data-object="3+ комн. / дом" class="choice-btn px-3.5 py-2 rounded-lg border border-studio-line bg-white text-sm font-medium hover:border-studio-ink transition-colors">3+ комн. / дом</button>
+              <button type="button" data-object="Офис / магазин" class="choice-btn px-3.5 py-2 rounded-lg border border-studio-line bg-white text-sm font-medium hover:border-studio-ink transition-colors">Офис / объект</button>
+              <button type="button" data-object="Салон автомобиля" class="choice-btn px-3.5 py-2 rounded-lg border border-studio-line bg-white text-sm font-medium hover:border-studio-ink transition-colors">Автомобиль</button>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-3" id="picker-times">
+              <button type="button" data-time="Ближайший выезд" class="choice-btn is-active px-3 py-1.5 rounded-lg border border-studio-line bg-white text-xs font-medium hover:border-studio-ink transition-colors">Ближайший выезд</button>
+              <button type="button" data-time="В будни днём" class="choice-btn px-3 py-1.5 rounded-lg border border-studio-line bg-white text-xs font-medium hover:border-studio-ink transition-colors">В будни днём</button>
+              <button type="button" data-time="В выходные" class="choice-btn px-3 py-1.5 rounded-lg border border-studio-line bg-white text-xs font-medium hover:border-studio-ink transition-colors">В выходные</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Picker Summary Card -->
+        <div class="lg:col-span-4 bg-studio-ink text-white p-6 sm:p-7 rounded-2xl border border-studio-ink shadow-lg">
+          <span class="text-xs font-bold uppercase tracking-wider text-studio-yellow">Выбранная конфигурация</span>
+          <div class="mt-4 space-y-3 text-sm border-b border-white/15 pb-5">
+            <div class="flex justify-between gap-3">
+              <span class="text-zinc-400">Услуга:</span>
+              <span id="summary-service" class="font-semibold text-right">Поддерживающая уборка</span>
+            </div>
+            <div class="flex justify-between gap-3">
+              <span class="text-zinc-400">Объект:</span>
+              <span id="summary-object" class="font-semibold text-right">1-комн. квартира</span>
+            </div>
+            <div class="flex justify-between gap-3">
+              <span class="text-zinc-400">Формат:</span>
+              <span id="summary-time" class="font-semibold text-right">Ближайший выезд</span>
+            </div>
+            <div class="flex justify-between gap-3 pt-2 border-t border-white/10">
+              <span class="text-zinc-400">Ориентир по прайсу:</span>
+              <span id="summary-price" class="font-display font-bold text-lg text-studio-yellow text-right">от 36 BYN/час</span>
+            </div>
+          </div>
+          <p class="mt-4 text-xs text-zinc-400 leading-relaxed">
+            Точная стоимость зависит от площади и степени загрязнения и фиксируется до начала уборки (ст. 407 ГК РБ).
+          </p>
+          <a href="#booking" id="apply-picker-btn" class="mt-5 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-studio-yellow hover:bg-studio-amber text-studio-ink font-bold text-sm transition-colors">
+            Передать в заявку
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabbed Real Price List -->
+  <section id="prices" class="py-14 sm:py-20 border-b border-studio-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-studio-yellow/50 text-studio-ink text-xs font-bold uppercase tracking-wider mb-3">Честный прайс</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-studio-ink">Услуги и стоимость работ</h2>
+        </div>
+        <div role="tablist" aria-label="Категории услуг" class="inline-flex flex-wrap gap-2">
+          <button type="button" role="tab" aria-selected="true" data-tab="cleaning" class="tab-btn px-4 py-2.5 rounded-xl border border-studio-line bg-white text-sm font-semibold transition-colors">Уборка</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="dryclean" class="tab-btn px-4 py-2.5 rounded-xl border border-studio-line bg-white text-sm font-semibold transition-colors">Химчистка и сертификаты</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="auto" class="tab-btn px-4 py-2.5 rounded-xl border border-studio-line bg-white text-sm font-semibold transition-colors">Авто</button>
+        </div>
+      </div>
+
+      <!-- Tab: Уборка -->
+      <div id="tab-cleaning" class="tab-panel grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="p-5 rounded-2xl bg-white border border-studio-line flex flex-col justify-between gap-4 hover:border-studio-ink transition-colors">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display font-bold text-lg text-studio-ink">Поддерживающая уборка</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-studio-yellow font-bold text-xs text-studio-ink whitespace-nowrap shrink-0">от 36 BYN/ч</span>
+            </div>
+            <p class="mt-2 text-sm text-studio-muted">Регулярное поддержание порядка в квартире или доме: сухая и влажная уборка, санузел, кухня.</p>
+          </div>
+          <button type="button" data-prefill="Поддерживающая уборка (от 36 BYN/ч)" class="prefill-trigger text-left text-xs font-bold text-studio-ink hover:text-studio-amber transition-colors">Заказать расчёт →</button>
+        </article>
+
+        <article class="p-5 rounded-2xl bg-white border border-studio-line flex flex-col justify-between gap-4 hover:border-studio-ink transition-colors">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display font-bold text-lg text-studio-ink">Генеральная уборка</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-studio-yellow font-bold text-xs text-studio-ink whitespace-nowrap shrink-0">от 6,4 BYN/м²</span>
+            </div>
+            <p class="mt-2 text-sm text-studio-muted">Глубокая уборка всех помещений с удалением жира, налёта, водного камня и труднодоступной пыли.</p>
+          </div>
+          <button type="button" data-prefill="Генеральная уборка (от 6,4 BYN/м²)" class="prefill-trigger text-left text-xs font-bold text-studio-ink hover:text-studio-amber transition-colors">Заказать расчёт →</button>
+        </article>
+
+        <article class="p-5 rounded-2xl bg-white border border-studio-line flex flex-col justify-between gap-4 hover:border-studio-ink transition-colors">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display font-bold text-lg text-studio-ink">Уборка после ремонта</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-studio-yellow font-bold text-xs text-studio-ink whitespace-nowrap shrink-0">от 6,4 BYN/м²</span>
+            </div>
+            <p class="mt-2 text-sm text-studio-muted">Удаление строительной пыли, следов шпатлёвки, краски, клея и наклеек с рам, стёкол и покрытий.</p>
+          </div>
+          <button type="button" data-prefill="Уборка после ремонта (от 6,4 BYN/м²)" class="prefill-trigger text-left text-xs font-bold text-studio-ink hover:text-studio-amber transition-colors">Заказать расчёт →</button>
+        </article>
+
+        <article class="p-5 rounded-2xl bg-white border border-studio-line flex flex-col justify-between gap-4 hover:border-studio-ink transition-colors">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display font-bold text-lg text-studio-ink">Экспресс-уборка квартир</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-studio-surface border border-studio-line font-bold text-xs text-studio-ink whitespace-nowrap shrink-0">56 / 76 / 92 BYN</span>
+            </div>
+            <p class="mt-2 text-sm text-studio-muted">1-комн. — от 56 BYN, 2-комн. — от 76 BYN, 3-комн. — от 92 BYN. Без труднодоступных мест, водного камня, жира и въевшихся пятен.</p>
+          </div>
+          <button type="button" data-prefill="Экспресс-уборка квартиры (56 / 76 / 92 BYN)" class="prefill-trigger text-left text-xs font-bold text-studio-ink hover:text-studio-amber transition-colors">Заказать расчёт →</button>
+        </article>
+
+        <article class="p-5 rounded-2xl bg-white border border-studio-line flex flex-col justify-between gap-4 hover:border-studio-ink transition-colors">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display font-bold text-lg text-studio-ink">Уборка после ЧП</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-studio-yellow font-bold text-xs text-studio-ink whitespace-nowrap shrink-0">от 10 BYN/м²</span>
+            </div>
+            <p class="mt-2 text-sm text-studio-muted">Ликвидация последствий пожаров, затоплений и сложных загрязнений с применением спецхимии.</p>
+          </div>
+          <button type="button" data-prefill="Уборка после ЧП (от 10 BYN/м²)" class="prefill-trigger text-left text-xs font-bold text-studio-ink hover:text-studio-amber transition-colors">Заказать расчёт →</button>
+        </article>
+
+        <article class="p-5 rounded-2xl bg-white border border-studio-line flex flex-col justify-between gap-4 hover:border-studio-ink transition-colors">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display font-bold text-lg text-studio-ink">Мытьё окон</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-studio-yellow font-bold text-xs text-studio-ink whitespace-nowrap shrink-0">от 10 BYN/м²</span>
+            </div>
+            <p class="mt-2 text-sm text-studio-muted">Сезонное мытьё и очистка после ремонта: стёкла, рамы, откосы и подоконники без разводов.</p>
+          </div>
+          <button type="button" data-prefill="Мытьё окон (от 10 BYN/м²)" class="prefill-trigger text-left text-xs font-bold text-studio-ink hover:text-studio-amber transition-colors">Заказать расчёт →</button>
+        </article>
+
+        <article class="p-5 rounded-2xl bg-white border border-studio-line flex flex-col justify-between gap-4 hover:border-studio-ink transition-colors">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display font-bold text-lg text-studio-ink">Подготовка к продаже под ключ</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-studio-yellow font-bold text-xs text-studio-ink whitespace-nowrap shrink-0">от 208 BYN</span>
+            </div>
+            <p class="mt-2 text-sm text-studio-muted">Предпродажный клининг квартиры, чтобы объект выглядел опрятно на показах и фотографиях.</p>
+          </div>
+          <button type="button" data-prefill="Подготовка квартиры к продаже под ключ (от 208 BYN)" class="prefill-trigger text-left text-xs font-bold text-studio-ink hover:text-studio-amber transition-colors">Заказать расчёт →</button>
+        </article>
+
+        <article class="p-5 rounded-2xl bg-white border border-studio-line flex flex-col justify-between gap-4 hover:border-studio-ink transition-colors">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display font-bold text-lg text-studio-ink">Холодильник и духовой шкаф</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-studio-yellow font-bold text-xs text-studio-ink whitespace-nowrap shrink-0">от 45 BYN</span>
+            </div>
+            <p class="mt-2 text-sm text-studio-muted">Деликатное обезжиривание, удаление нагара и неприятных запахов внутри и снаружи техники.</p>
+          </div>
+          <button type="button" data-prefill="Мытьё холодильника и духового шкафа (от 45 BYN)" class="prefill-trigger text-left text-xs font-bold text-studio-ink hover:text-studio-amber transition-colors">Заказать расчёт →</button>
+        </article>
+
+        <article class="p-5 rounded-2xl bg-white border border-studio-line flex flex-col justify-between gap-4 hover:border-studio-ink transition-colors">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display font-bold text-lg text-studio-ink">Офисы, магазины, рестораны</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-studio-surface border border-studio-line font-bold text-xs text-studio-ink whitespace-nowrap shrink-0">Договорная</span>
+            </div>
+            <p class="mt-2 text-sm text-studio-muted">Постоянное и разовое обслуживание коммерческих площадей с безналичным расчётом по договору.</p>
+          </div>
+          <button type="button" data-prefill="Уборка офиса/коммерции на постоянной основе" class="prefill-trigger text-left text-xs font-bold text-studio-ink hover:text-studio-amber transition-colors">Запросить КП →</button>
+        </article>
+
+        <article class="p-5 rounded-2xl bg-studio-surface border border-studio-line flex flex-col justify-between gap-3">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-display font-bold text-base text-studio-ink">Бактерицидная обработка</h3>
+            <span class="font-bold text-sm text-studio-ink whitespace-nowrap">от 1 BYN/м³</span>
+          </div>
+          <button type="button" data-prefill="Бактерицидная обработка (от 1 BYN/м³)" class="prefill-trigger text-left text-xs font-bold text-studio-ink hover:text-studio-amber">Выбрать →</button>
+        </article>
+
+        <article class="p-5 rounded-2xl bg-studio-surface border border-studio-line flex flex-col justify-between gap-3">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-display font-bold text-base text-studio-ink">Дезинсекция, дератизация</h3>
+            <span class="font-bold text-sm text-studio-ink whitespace-nowrap">от 70 BYN</span>
+          </div>
+          <button type="button" data-prefill="Дезинсекция, дератизация (от 70 BYN)" class="prefill-trigger text-left text-xs font-bold text-studio-ink hover:text-studio-amber">Выбрать →</button>
+        </article>
+
+        <article class="p-5 rounded-2xl bg-studio-surface border border-studio-line flex flex-col justify-between gap-3">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-display font-bold text-base text-studio-ink">Вывоз мусора</h3>
+            <span class="font-bold text-sm text-studio-ink whitespace-nowrap">от 50 BYN</span>
+          </div>
+          <button type="button" data-prefill="Вывоз мусора (от 50 BYN)" class="prefill-trigger text-left text-xs font-bold text-studio-ink hover:text-studio-amber">Выбрать →</button>
+        </article>
+      </div>
+
+      <!-- Tab: Химчистка -->
+      <div id="tab-dryclean" class="tab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="p-6 rounded-2xl bg-white border border-studio-line flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display font-bold text-xl text-studio-ink">Химчистка дивана (3-х мест.)</h3>
+              <span class="px-3 py-1 rounded-lg bg-studio-yellow font-bold text-sm text-studio-ink whitespace-nowrap">от 75 BYN</span>
+            </div>
+            <p class="mt-2 text-sm text-studio-muted">Выездная экстракторная чистка обивки и подушек, выведение пятен, следов животных и запахов.</p>
+          </div>
+          <button type="button" data-prefill="Химчистка дивана 3-х мест. (от 75 BYN)" class="prefill-trigger text-left text-sm font-bold text-studio-ink hover:text-studio-amber">Заказать химчистку дивана →</button>
+        </article>
+
+        <article class="p-6 rounded-2xl bg-white border border-studio-line flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display font-bold text-xl text-studio-ink">Химчистка кресла</h3>
+              <span class="px-3 py-1 rounded-lg bg-studio-yellow font-bold text-sm text-studio-ink whitespace-nowrap">от 35 BYN</span>
+            </div>
+            <p class="mt-2 text-sm text-studio-muted">Бережная глубокая промывка текстильных и велюровых кресел с безопасными моющими средствами.</p>
+          </div>
+          <button type="button" data-prefill="Химчистка кресла (от 35 BYN)" class="prefill-trigger text-left text-sm font-bold text-studio-ink hover:text-studio-amber">Заказать химчистку кресла →</button>
+        </article>
+
+        <article class="p-6 rounded-2xl bg-white border border-studio-line flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display font-bold text-xl text-studio-ink">Химчистка ковров</h3>
+              <span class="px-3 py-1 rounded-lg bg-studio-yellow font-bold text-sm text-studio-ink whitespace-nowrap">от 10 BYN/м²</span>
+            </div>
+            <p class="mt-2 text-sm text-studio-muted">Выбивание пыли, глубокая очистка ворса и устранение сложных бытовых загрязнений.</p>
+          </div>
+          <button type="button" data-prefill="Химчистка ковров (от 10 BYN/м²)" class="prefill-trigger text-left text-sm font-bold text-studio-ink hover:text-studio-amber">Заказать чистку ковра →</button>
+        </article>
+
+        <article class="p-6 rounded-2xl bg-studio-ink text-white flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display font-bold text-xl">Подарочный сертификат</h3>
+              <span class="px-3 py-1 rounded-lg bg-studio-yellow font-bold text-sm text-studio-ink whitespace-nowrap">50 – 200 BYN</span>
+            </div>
+            <p class="mt-2 text-sm text-zinc-300">Подарите чистоту близким: номинал от 50 до 200 рублей на любую уборку или химчистку в Могилёве.</p>
+          </div>
+          <button type="button" data-prefill="Подарочный сертификат (номинал 50–200 BYN)" class="prefill-trigger text-left text-sm font-bold text-studio-yellow hover:underline">Заказать сертификат →</button>
+        </article>
+      </div>
+
+      <!-- Tab: Авто -->
+      <div id="tab-auto" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-white p-6 sm:p-8 rounded-2xl border border-studio-line">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-studio-yellow text-studio-ink font-bold text-xs uppercase tracking-wider">Химчистка авто в Могилёве</div>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-studio-ink">Комплексная химчистка салона автомобиля — от 350 BYN</h3>
+          <p class="text-sm sm:text-base text-studio-muted leading-relaxed">
+            Убираем въевшиеся пятна с тканевых сидений, подлокотников и ковролина, чистим дверные карты, потолок, багажник и пластик без едкого запаха.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button type="button" data-prefill="Химчистка салона авто (от 350 BYN)" class="prefill-trigger px-5 py-3 rounded-xl bg-studio-ink text-white hover:bg-zinc-800 text-sm font-semibold transition-colors">Записаться на химчистку авто</button>
+            <a href="tel:+375296570440" class="px-5 py-3 rounded-xl border border-studio-line hover:border-studio-ink text-sm font-semibold text-studio-ink transition-colors whitespace-nowrap">Уточнить по телефону</a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <img src="https://enotpoloskyn.com/images/1b.jpg" alt="Реальный результат химчистки автокресел до и после в Могилёве" class="w-full h-64 sm:h-72 object-cover rounded-xl border border-studio-line">
+        </div>
+      </div>
+
+      <p class="mt-6 text-xs text-studio-muted">
+        * Указанные расценки носят справочный характер и не являются публичной офертой (ст. 407 ГК РБ). Точная стоимость определяется до начала работ и не меняется после согласования.
+      </p>
+    </div>
+  </section>
+
+  <!-- Portfolio Before / After + Lightbox -->
+  <section id="portfolio" class="py-14 sm:py-20 bg-studio-surface border-b border-studio-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-white border border-studio-line text-studio-ink text-xs font-bold uppercase tracking-wider mb-3">Реальные объекты в Могилёве</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-studio-ink">Примеры работ «До / После»</h2>
+        </div>
+        <p class="text-sm text-studio-muted">Нажмите на любое фото, чтобы рассмотреть детали ближе.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <button type="button" data-gallery-src="https://enotpoloskyn.com/images/1b.jpg" data-gallery-caption="Химчистка тканевых сидений авто — Могилёв" class="gallery-item group text-left bg-white rounded-2xl overflow-hidden border border-studio-line hover:border-studio-ink transition-colors">
+          <div class="aspect-square overflow-hidden">
+            <img src="https://enotpoloskyn.com/images/1b.jpg" alt="Химчистка сидений автомобиля до и после" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-3.5">
+            <span class="text-xs font-bold uppercase text-studio-amber">Автосалон</span>
+            <p class="text-sm font-semibold text-studio-ink mt-0.5">Сиденья до и после экстракции</p>
+          </div>
+        </button>
+
+        <button type="button" data-gallery-src="https://enotpoloskyn.com/images/4b.jpg" data-gallery-caption="Химчистка углового дивана на дому — Могилёв" class="gallery-item group text-left bg-white rounded-2xl overflow-hidden border border-studio-line hover:border-studio-ink transition-colors">
+          <div class="aspect-square overflow-hidden">
+            <img src="https://enotpoloskyn.com/images/4b.jpg" alt="Химчистка углового дивана до и после" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-3.5">
+            <span class="text-xs font-bold uppercase text-studio-amber">Мягкая мебель</span>
+            <p class="text-sm font-semibold text-studio-ink mt-0.5">Угловой диван · вывод засаленности</p>
+          </div>
+        </button>
+
+        <button type="button" data-gallery-src="https://enotpoloskyn.com/images/enotpoloskyn-mogilev-1.jpg" data-gallery-caption="Мытьё панорамных окон после ремонта — Могилёв" class="gallery-item group text-left bg-white rounded-2xl overflow-hidden border border-studio-line hover:border-studio-ink transition-colors">
+          <div class="aspect-square overflow-hidden">
+            <img src="https://enotpoloskyn.com/images/enotpoloskyn-mogilev-1.jpg" alt="Мытьё окон после ремонта в коттедже" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-3.5">
+            <span class="text-xs font-bold uppercase text-studio-amber">После ремонта</span>
+            <p class="text-sm font-semibold text-studio-ink mt-0.5">Очистка стёкол и рам от раствора</p>
+          </div>
+        </button>
+
+        <button type="button" data-gallery-src="https://enotpoloskyn.com/images/enotpoloskyn-mogilev-2.jpg" data-gallery-caption="Мытьё окон и удаление монтажных наклеек — Могилёв" class="gallery-item group text-left bg-white rounded-2xl overflow-hidden border border-studio-line hover:border-studio-ink transition-colors">
+          <div class="aspect-square overflow-hidden">
+            <img src="https://enotpoloskyn.com/images/enotpoloskyn-mogilev-2.jpg" alt="Окна после удаления наклеек и пыли" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-3.5">
+            <span class="text-xs font-bold uppercase text-studio-amber">Остекление</span>
+            <p class="text-sm font-semibold text-studio-ink mt-0.5">Удаление плёнки и следов скотча</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process + FAQ -->
+  <section id="faq" class="py-14 sm:py-20 border-b border-studio-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-5">
+        <span class="inline-block px-3 py-1 rounded-full bg-studio-yellow/50 text-studio-ink text-xs font-bold uppercase tracking-wider mb-3">Как мы работаем</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-studio-ink mb-6">От заявки до чистой квартиры в 4 шага</h2>
+        <ol class="space-y-4">
+          <li class="flex gap-3.5 p-4 rounded-xl bg-studio-surface border border-studio-line">
+            <span class="w-7 h-7 rounded-lg bg-studio-ink text-studio-yellow font-bold text-xs flex items-center justify-center shrink-0">1</span>
+            <div>
+              <p class="font-semibold text-sm">Звонок или заявка с сайта</p>
+              <p class="text-xs text-studio-muted mt-0.5">Оставляете задачу в форме или звоните по A1 / МТС.</p>
+            </div>
+          </li>
+          <li class="flex gap-3.5 p-4 rounded-xl bg-studio-surface border border-studio-line">
+            <span class="w-7 h-7 rounded-lg bg-studio-ink text-studio-yellow font-bold text-xs flex items-center justify-center shrink-0">2</span>
+            <div>
+              <p class="font-semibold text-sm">Быстрая консультация и смета</p>
+              <p class="text-xs text-studio-muted mt-0.5">Фиксируем состав работ, время приезда и стоимость.</p>
+            </div>
+          </li>
+          <li class="flex gap-3.5 p-4 rounded-xl bg-studio-surface border border-studio-line">
+            <span class="w-7 h-7 rounded-lg bg-studio-ink text-studio-yellow font-bold text-xs flex items-center justify-center shrink-0">3</span>
+            <div>
+              <p class="font-semibold text-sm">Выезд бригады со всем инвентарём</p>
+              <p class="text-xs text-studio-muted mt-0.5">Привозим технику, химию и стремянки — от вас только доступ.</p>
+            </div>
+          </li>
+          <li class="flex gap-3.5 p-4 rounded-xl bg-studio-surface border border-studio-line">
+            <span class="w-7 h-7 rounded-lg bg-studio-ink text-studio-yellow font-bold text-xs flex items-center justify-center shrink-0">4</span>
+            <div>
+              <p class="font-semibold text-sm">Приёмка и оплата по факту</p>
+              <p class="text-xs text-studio-muted mt-0.5">Звоним перед завершением, принимаете работу и оплачиваете.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="lg:col-span-7">
+        <span class="inline-block px-3 py-1 rounded-full bg-studio-surface border border-studio-line text-studio-ink text-xs font-bold uppercase tracking-wider mb-3">Частые вопросы</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-studio-ink mb-6">Что важно знать перед уборкой</h2>
+        <div class="space-y-3" id="faq-list">
+          <details open class="group p-5 rounded-2xl bg-white border border-studio-line">
+            <summary class="font-display font-bold text-base sm:text-lg text-studio-ink cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Нужно ли мне присутствовать во время уборки в квартире?</span>
+              <span class="w-7 h-7 rounded-full bg-studio-surface flex items-center justify-center text-sm shrink-0 group-open:bg-studio-yellow">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-studio-muted leading-relaxed">
+              Присутствие заказчика не обязательно (на ваше усмотрение). Вам или вашему представителю достаточно предоставить доступ на объект и заниматься своими делами. Мы позвоним перед окончанием работ — вы приедете, примете работу и рассчитаетесь.
+            </p>
+          </details>
+
+          <details class="group p-5 rounded-2xl bg-white border border-studio-line">
+            <summary class="font-display font-bold text-base sm:text-lg text-studio-ink cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Сколько по времени занимает уборка?</span>
+              <span class="w-7 h-7 rounded-full bg-studio-surface flex items-center justify-center text-sm shrink-0 group-open:bg-studio-yellow">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-studio-muted leading-relaxed">
+              В среднем уборка объекта занимает от 4 до 10 часов в зависимости от сложности, площади и объёма выполняемых работ.
+            </p>
+          </details>
+
+          <details class="group p-5 rounded-2xl bg-white border border-studio-line">
+            <summary class="font-display font-bold text-base sm:text-lg text-studio-ink cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Нужно ли предоставлять инвентарь или моющие средства?</span>
+              <span class="w-7 h-7 rounded-full bg-studio-surface flex items-center justify-center text-sm shrink-0 group-open:bg-studio-yellow">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-studio-muted leading-relaxed">
+              Вам ничего не нужно готовить. Всё необходимое мы привозим с собой: профессиональную технику, биоразлагаемую химию, расходники и стремянки.
+            </p>
+          </details>
+
+          <details class="group p-5 rounded-2xl bg-white border border-studio-line">
+            <summary class="font-display font-bold text-base sm:text-lg text-studio-ink cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Работаете ли с организациями по безналичному расчёту?</span>
+              <span class="w-7 h-7 rounded-full bg-studio-surface flex items-center justify-center text-sm shrink-0 group-open:bg-studio-yellow">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-studio-muted leading-relaxed">
+              Да, ООО «Енот сервис» работает с физическими и юридическими лицами за наличный и безналичный расчёт, заключаем договоры на разовое и постоянное обслуживание офисов, магазинов и ресторанов.
+            </p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form + Contacts -->
+  <section id="booking" class="py-14 sm:py-20 bg-studio-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Form -->
+      <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-studio-line shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-studio-yellow text-studio-ink text-xs font-bold uppercase tracking-wider mb-3">Заявка на расчёт</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-studio-ink">Рассчитаем стоимость и согласуем время выезда</h2>
+        <p class="mt-2 text-sm text-studio-muted">Оставьте телефон — перезвоним в рабочее время с 10:00 до 22:00 и зафиксируем точную цену.</p>
+
+        <form id="booking-form" class="mt-6 space-y-4" novalidate>
+          <!-- Honeypot -->
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="client-name" class="block text-xs font-semibold text-studio-ink mb-1.5">Ваше имя</label>
+              <input id="client-name" name="name" type="text" placeholder="Например, Ольга" class="w-full px-4 py-3 rounded-xl border border-studio-line bg-[#FFFDF7] text-sm focus:outline-none focus:border-studio-ink">
+            </div>
+            <div>
+              <label for="client-phone" class="block text-xs font-semibold text-studio-ink mb-1.5">Телефон *</label>
+              <input id="client-phone" name="phone" type="tel" required placeholder="+375 (29) ___-__-__" class="w-full px-4 py-3 rounded-xl border border-studio-line bg-[#FFFDF7] text-sm focus:outline-none focus:border-studio-ink">
+            </div>
+          </div>
+
+          <div>
+            <label for="client-task" class="block text-xs font-semibold text-studio-ink mb-1.5">Услуга и объект</label>
+            <input id="client-task" name="task" type="text" value="Поддерживающая уборка · 1-комн. квартира · Ближайший выезд" class="w-full px-4 py-3 rounded-xl border border-studio-line bg-[#FFFDF7] text-sm focus:outline-none focus:border-studio-ink">
+          </div>
+
+          <div class="pt-1">
+            <label class="flex items-start gap-2.5 text-xs text-studio-muted cursor-pointer">
+              <input id="consent-checkbox" type="checkbox" required class="mt-0.5 w-4 h-4 rounded border-studio-line accent-studio-ink shrink-0">
+              <span>
+                Я даю согласие на обработку и трансграничную передачу персональных данных в соответствии с Законом РБ № 99-З, а также ознакомлен(а) с
+                <button type="button" data-open-modal="modal-privacy" class="underline text-studio-ink font-medium hover:text-studio-amber">Политикой обработки ПД</button>
+                и
+                <button type="button" data-open-modal="modal-consent" class="underline text-studio-ink font-medium hover:text-studio-amber">Согласием (ст. 9, ст. 10–15)</button>.
+              </span>
+            </label>
+          </div>
+
+          <div id="form-feedback" class="hidden p-3.5 rounded-xl text-sm font-medium"></div>
+
+          <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-studio-ink hover:bg-zinc-800 text-white font-bold text-sm transition-colors">
+            Отправить заявку на расчёт
+          </button>
+        </form>
+      </div>
+
+      <!-- Contacts & Requisites -->
+      <div id="contacts" class="lg:col-span-5 space-y-5">
+        <div class="bg-studio-ink text-white p-6 sm:p-8 rounded-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-studio-yellow">Контакты в Могилёве</span>
+          <h3 class="font-display font-bold text-2xl mt-2">Свяжитесь напрямую</h3>
+
+          <div class="mt-6 space-y-4 text-sm">
+            <div>
+              <p class="text-xs text-zinc-400">Телефоны (A1 / МТС)</p>
+              <div class="mt-1 flex flex-col gap-1.5 font-semibold text-base">
+                <a href="tel:+375296570440" class="hover:text-studio-yellow transition-colors whitespace-nowrap">+375 (29) 657-04-40 (A1)</a>
+                <a href="tel:+375333570440" class="hover:text-studio-yellow transition-colors whitespace-nowrap">+375 (33) 357-04-40 (МТС)</a>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs text-zinc-400">Офис</p>
+              <p class="mt-0.5 font-medium">г. Могилёв, ул. Первомайская, 67</p>
+            </div>
+
+            <div>
+              <p class="text-xs text-zinc-400">График</p>
+              <p class="mt-0.5 font-medium">Ежедневно 10:00 – 22:00 (приём и выезд 24/7 по согласованию)</p>
+            </div>
+
+            <div>
+              <p class="text-xs text-zinc-400">Почта и мессенджер</p>
+              <div class="mt-1 flex flex-wrap items-center gap-3">
+                <a href="mailto:opt.enot@mail.ru" class="underline hover:text-studio-yellow">opt.enot@mail.ru</a>
+                <a href="viber://chat?number=%2B375296570440" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-studio-yellow hover:text-studio-ink font-semibold text-xs transition-colors">Написать в Viber</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-white/15 text-xs text-zinc-400 space-y-1">
+            <p class="text-zinc-200 font-semibold">ООО «Енот сервис» · УНП 791337487</p>
+            <p>Яндекс Карты: ★ 4.6 (9 оценок / 5 отзывов)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-[#FFFDF7] border-t border-studio-line py-8 pb-24 md:pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-studio-muted">
+    <div class="space-y-1">
+      <p class="font-semibold text-studio-ink">© 2017–2026 Енот-Полоскун · ООО «Енот сервис» · УНП 791337487 · г. Могилёв, ул. Первомайская, 67</p>
+      <p>Цены и материалы на сайте не являются публичной офертой (ст. 407 ГК РБ).</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-4">
+      <button type="button" data-open-modal="modal-privacy" class="underline hover:text-studio-ink">Политика ПД (99-З)</button>
+      <button type="button" data-open-modal="modal-consent" class="underline hover:text-studio-ink">Согласие на передачу ПД</button>
+      <button type="button" data-open-modal="modal-cookie-settings" class="underline hover:text-studio-ink">Настройки cookie</button>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky Mobile Dock (auto-hides while cookie banner is open) -->
+<div id="mobile-dock" class="hidden md:hidden fixed bottom-3 left-3 right-3 z-40 rounded-2xl bg-studio-ink/95 backdrop-blur-md border border-white/10 shadow-xl p-1.5 grid grid-cols-3 gap-1.5">
+  <a href="tel:+375296570440" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-white text-xs font-semibold">
+    <svg class="w-4 h-4 text-studio-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Позвонить
+  </a>
+  <a href="viber://chat?number=%2B375296570440" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/10 text-white text-xs font-semibold">
+    <svg class="w-4 h-4 text-studio-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    Viber
+  </a>
+  <a href="#booking" class="flex items-center justify-center py-2.5 rounded-xl bg-studio-yellow text-studio-ink text-xs font-bold">
+    Заказать
+  </a>
+</div>
+
+<!-- НЦЗПД Cookie Banner -->
+<div id="cookie-banner" class="hidden fixed bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-md z-50 bg-white border border-studio-ink/20 rounded-2xl shadow-2xl p-3.5 sm:p-5">
+  <p class="font-display font-bold text-xs sm:text-sm text-studio-ink">Настройки файлов cookie (НЦЗПД РБ)</p>
+  <p class="mt-1 text-[11px] sm:text-xs text-studio-muted leading-snug sm:leading-relaxed">
+    Технические cookie нужны для работы сайта, аналитические (Яндекс.Метрика) подключаем только с вашего согласия.
+  </p>
+  <div class="mt-3 grid grid-cols-2 gap-2">
+    <button id="cookie-accept-all" type="button" class="px-3 py-2 sm:py-2.5 rounded-xl border border-studio-ink bg-studio-ink text-white text-xs font-semibold hover:bg-zinc-800 transition-colors">
+      Принять все
+    </button>
+    <button id="cookie-reject-optional" type="button" class="px-3 py-2 sm:py-2.5 rounded-xl border border-studio-ink bg-white text-studio-ink text-xs font-semibold hover:bg-studio-surface transition-colors">
+      Отклонить необязательные
+    </button>
+  </div>
+  <button type="button" data-open-modal="modal-cookie-settings" class="mt-2 text-[11px] underline text-studio-muted hover:text-studio-ink">
+    Настройки cookie
+  </button>
+</div>
+
+<!-- Lightbox Modal -->
+<div id="lightbox-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+  <div class="relative max-w-3xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl">
+    <button id="lightbox-close" type="button" aria-label="Закрыть" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-studio-ink/85 text-white flex items-center justify-center text-lg">×</button>
+    <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain bg-zinc-950">
+    <p id="lightbox-caption" class="p-4 text-sm font-semibold text-studio-ink"></p>
+  </div>
+</div>
+
+<!-- Modal: Политика обработки ПД -->
+<div id="modal-privacy" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+  <div class="max-w-lg w-full bg-white rounded-2xl p-6 shadow-2xl max-h-[85vh] overflow-y-auto space-y-3 text-xs text-studio-muted leading-relaxed">
+    <div class="flex items-center justify-between">
+      <h3 class="font-display font-bold text-base text-studio-ink">Политика обработки персональных данных</h3>
+      <button type="button" data-close-modal class="w-8 h-8 rounded-full bg-studio-surface text-studio-ink font-bold">×</button>
+    </div>
+    <p>Оператор: ООО «Енот сервис» (УНП 791337487), адрес: г. Могилёв, ул. Первомайская, 67, e-mail: opt.enot@mail.ru.</p>
+    <p>Обработка персональных данных (имя, номер телефона, сведения о заказе) осуществляется в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных» исключительно в целях расчёта стоимости, согласования выезда бригады и исполнения договора оказания клининговых услуг.</p>
+    <p>Срок хранения данных — до достижения целей обработки или до отзыва согласия субъектом персональных данных.</p>
+  </div>
+</div>
+
+<!-- Modal: Согласие и трансграничная передача ПД -->
+<div id="modal-consent" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+  <div class="max-w-lg w-full bg-white rounded-2xl p-6 shadow-2xl max-h-[85vh] overflow-y-auto space-y-3 text-xs text-studio-muted leading-relaxed">
+    <div class="flex items-center justify-between">
+      <h3 class="font-display font-bold text-base text-studio-ink">Согласие на обработку и трансграничную передачу ПД</h3>
+      <button type="button" data-close-modal class="w-8 h-8 rounded-full bg-studio-surface text-studio-ink font-bold">×</button>
+    </div>
+    <p><strong>Ст. 9 Закона № 99-З (Трансграничная передача):</strong> при отправке онлайн-заявки через мессенджер Telegram или веб-формы Google данные могут передаваться на серверы указанных сервисов за пределами Республики Беларусь, в том числе в государства без надлежащего уровня защиты прав субъектов ПД. В качестве альтернативы без трансграничной передачи вы всегда можете оформить заказ по телефону +375 (29) 657-04-40.</p>
+    <p><strong>Права субъекта ПД (ст. 10–15 Закона № 99-З):</strong> вы вправе в любое время отозвать согласие, запросить информацию об обработке своих данных, потребовать их изменения, прекращения обработки или удаления, направив обращение на opt.enot@mail.ru или по адресу г. Могилёв, ул. Первомайская, 67.</p>
+  </div>
+</div>
+
+<!-- Modal: Настройки cookie -->
+<div id="modal-cookie-settings" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+  <div class="max-w-md w-full bg-white rounded-2xl p-6 shadow-2xl space-y-4 text-xs text-studio-muted">
+    <div class="flex items-center justify-between">
+      <h3 class="font-display font-bold text-base text-studio-ink">Настройки cookie</h3>
+      <button type="button" data-close-modal class="w-8 h-8 rounded-full bg-studio-surface text-studio-ink font-bold">×</button>
+    </div>
+    <label class="flex items-start gap-2.5 p-3 rounded-xl bg-studio-surface border border-studio-line">
+      <input type="checkbox" checked disabled class="mt-0.5 accent-studio-ink">
+      <span><strong class="text-studio-ink block">Технические (обязательные)</strong>Сохраняют ваш выбор cookie и корректную работу формы.</span>
+    </label>
+    <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-studio-line cursor-pointer">
+      <input id="cookie-analytics-toggle" type="checkbox" class="mt-0.5 accent-studio-ink">
+      <span><strong class="text-studio-ink block">Аналитические (Яндекс.Метрика)</strong>Помогают понимать посещаемость сайта. По умолчанию отключены.</span>
+    </label>
+    <div class="flex justify-end gap-2">
+      <button id="cookie-save-settings" type="button" class="px-4 py-2.5 rounded-xl bg-studio-ink text-white font-semibold">Сохранить выбор</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 1. Live Europe/Minsk Status
+  function updateMinskStatus() {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Minsk',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).formatToParts(new Date());
+    const hour = Number(parts.find(p => p.type === 'hour')?.value || 12);
+    const isOpen = hour >= SITE_CONFIG.openHour && hour < SITE_CONFIG.closeHour;
+    const html = isOpen
+      ? '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Открыто сейчас · до 22:00</span>'
+      : '<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Ответим с 10:00 (заявки 24/7)</span>';
+    ['live-status', 'live-status-mobile'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = html;
+    });
+  }
+  updateMinskStatus();
+
+  // 2. Mobile menu
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+  // 3. 2-Click Picker -> Booking Form sync
+  const pickerState = {
+    service: 'Поддерживающая уборка',
+    price: 'от 36 BYN/час',
+    object: '1-комн. квартира',
+    time: 'Ближайший выезд'
+  };
+  function syncPickerUI() {
+    document.getElementById('summary-service').textContent = pickerState.service;
+    document.getElementById('summary-object').textContent = pickerState.object;
+    document.getElementById('summary-time').textContent = pickerState.time;
+    document.getElementById('summary-price').textContent = pickerState.price;
+    document.getElementById('client-task').value = `${pickerState.service} (${pickerState.price}) · ${pickerState.object} · ${pickerState.time}`;
+  }
+  function bindChoiceGroup(containerId, key, extraAttr) {
+    const box = document.getElementById(containerId);
+    box?.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        box.querySelectorAll('button').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        pickerState[key] = btn.dataset[key];
+        if (extraAttr && btn.dataset[extraAttr]) pickerState[extraAttr] = btn.dataset[extraAttr];
+        syncPickerUI();
+      });
+    });
+  }
+  bindChoiceGroup('picker-services', 'service', 'price');
+  bindChoiceGroup('picker-objects', 'object');
+  bindChoiceGroup('picker-times', 'time');
+
+  document.querySelectorAll('.prefill-trigger').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('client-task').value = btn.dataset.prefill;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('client-phone').focus();
+    });
+  });
+
+  // 4. Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+      btn.setAttribute('aria-selected', 'true');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${btn.dataset.tab}`)?.classList.remove('hidden');
+    });
+  });
+
+  // 5. Lightbox
+  const lightbox = document.getElementById('lightbox-modal');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCap = document.getElementById('lightbox-caption');
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => {
+      lightboxImg.src = item.dataset.gallerySrc;
+      lightboxImg.alt = item.dataset.galleryCaption;
+      lightboxCap.textContent = item.dataset.galleryCaption;
+      lightbox.classList.remove('hidden');
+    });
+  });
+  document.getElementById('lightbox-close')?.addEventListener('click', () => lightbox.classList.add('hidden'));
+  lightbox?.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.add('hidden'); });
+
+  // 6. Modals
+  document.querySelectorAll('[data-open-modal]').forEach(btn => {
+    btn.addEventListener('click', () => document.getElementById(btn.dataset.openModal)?.classList.remove('hidden'));
+  });
+  document.querySelectorAll('[data-close-modal]').forEach(btn => {
+    btn.addEventListener('click', () => btn.closest('.fixed')?.classList.add('hidden'));
+  });
+  document.querySelectorAll('.modal-backdrop').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) m.classList.add('hidden'); });
+  });
+
+  // 7. Cookie Banner (НЦЗПД) & Mobile Dock coordination
+  const COOKIE_KEY = 'enot_mogilev_cookie_v1';
+  const cookieBanner = document.getElementById('cookie-banner');
+  const mobileDock = document.getElementById('mobile-dock');
+  function applyCookieUI() {
+    const saved = localStorage.getItem(COOKIE_KEY);
+    if (!saved) {
+      cookieBanner.classList.remove('hidden');
+      mobileDock.classList.add('hidden');
+    } else {
+      cookieBanner.classList.add('hidden');
+      mobileDock.classList.remove('hidden');
+    }
+  }
+  function saveCookieConsent(analytics) {
+    localStorage.setItem(COOKIE_KEY, JSON.stringify({ necessary: true, analytics, ts: Date.now() }));
+    document.getElementById('modal-cookie-settings')?.classList.add('hidden');
+    applyCookieUI();
+  }
+  document.getElementById('cookie-accept-all')?.addEventListener('click', () => saveCookieConsent(true));
+  document.getElementById('cookie-reject-optional')?.addEventListener('click', () => saveCookieConsent(false));
+  document.getElementById('cookie-save-settings')?.addEventListener('click', () => {
+    saveCookieConsent(Boolean(document.getElementById('cookie-analytics-toggle')?.checked));
+  });
+  applyCookieUI();
+
+  // 8. Demo Form with Honeypot & 99-З check
+  document.getElementById('booking-form')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const feedback = document.getElementById('form-feedback');
+    if (form.website.value.trim() !== '') return;
+
+    const phone = form.phone.value.trim();
+    const consent = document.getElementById('consent-checkbox').checked;
+    feedback.className = 'p-3.5 rounded-xl text-sm font-medium';
+
+    if (phone.length < 7) {
+      feedback.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
+      feedback.textContent = 'Пожалуйста, укажите корректный номер телефона для связи.';
+      return;
+    }
+    if (!consent) {
+      feedback.classList.add('bg-amber-50', 'text-amber-900', 'border', 'border-amber-300');
+      feedback.textContent = 'Необходимо подтвердить согласие на обработку персональных данных (Закон РБ № 99-З).';
+      return;
+    }
+    feedback.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+    feedback.textContent = SITE_CONFIG.demoMode
+      ? `Демо-заявка принята (${form.task.value}). В боевой версии заявка уходит мгновенно в Telegram / на почту ${SITE_CONFIG.email} с хостинга в РБ.`
+      : 'Заявка отправлена! Мы скоро свяжемся с вами.';
+    form.reset();
+    syncPickerUI();
+  });
+</script>
+</body>
+</html>

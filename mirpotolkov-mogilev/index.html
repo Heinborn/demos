@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мир Потолков — Натяжные потолки и архитектурное освещение в Могилёве</title>
+  <meta name="description" content="Натяжные потолки в Могилёве и Могилёвском районе от 10 BYN/м². Теневой профиль, парящий контур LED, световые линии. Честная итоговая смета под ключ, бесплатный замер 09:00–22:00." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cobalt: '#0E1A2B',
+            cobaltDeep: '#09121E',
+            cobaltCard: '#15243A',
+            paper: '#F7F9FC',
+            steel: '#2B6CB0',
+            steelBright: '#3B82D6',
+            amberLed: '#E6A84C',
+            amberSoft: '#F3C77E',
+            ink: '#101828',
+            muted: '#526075',
+            lineLight: '#DCE4F0',
+          },
+          fontFamily: {
+            display: ['Geologica', 'sans-serif'],
+            sans: ['Onest', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --cobalt: #0E1A2B;
+      --paper: #F7F9FC;
+      --steel: #2B6CB0;
+      --amber: #E6A84C;
+    }
+    html, body {
+      overflow-x: clip;
+      font-family: 'Onest', sans-serif;
+      color: #101828;
+      background-color: #F7F9FC;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Geologica', sans-serif;
+    }
+    .arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(43, 108, 176, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(43, 108, 176, 0.11) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .arch-grid-light {
+      background-image:
+        linear-gradient(to right, rgba(14, 26, 43, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 26, 43, 0.045) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Interactive Ceiling Lighting Rig Simulation */
+    .ceiling-stage {
+      position: relative;
+      background: linear-gradient(165deg, #132238 0%, #0A1320 65%, #070E18 100%);
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ceiling-plane {
+      position: relative;
+      background: linear-gradient(180deg, #1D2E48 0%, #152338 100%);
+      border-radius: 10px;
+      transition: all 0.45s ease;
+    }
+    .rig-shadow-gap {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      border: 6px solid #04080F;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .rig-floating-led {
+      position: absolute;
+      inset: -2px;
+      border-radius: 12px;
+      box-shadow:
+        0 0 28px 6px var(--led-glow, rgba(230, 168, 76, 0.55)),
+        inset 0 0 24px 2px var(--led-glow-soft, rgba(230, 168, 76, 0.25));
+      border: 2px solid var(--led-core, #F5D28E);
+      opacity: 0;
+      transition: opacity 0.45s ease, box-shadow 0.45s ease;
+      pointer-events: none;
+    }
+    .rig-light-lines {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    .rig-light-line-a {
+      position: absolute;
+      top: 24%;
+      left: -10%;
+      width: 120%;
+      height: 10px;
+      transform: rotate(-11deg);
+      background: linear-gradient(90deg, transparent 5%, var(--led-core, #F7DDA4) 20%, #FFFFFF 50%, var(--led-core, #F7DDA4) 80%, transparent 95%);
+      box-shadow: 0 0 26px 8px var(--led-glow, rgba(230, 168, 76, 0.55));
+    }
+    .rig-light-line-b {
+      position: absolute;
+      top: 56%;
+      left: 12%;
+      width: 76%;
+      height: 8px;
+      transform: rotate(-11deg);
+      background: linear-gradient(90deg, transparent 0%, var(--led-core, #F7DDA4) 15%, #FFFFFF 50%, var(--led-core, #F7DDA4) 85%, transparent 100%);
+      box-shadow: 0 0 22px 6px var(--led-glow, rgba(230, 168, 76, 0.45));
+    }
+    .rig-spots {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      place-items: center;
+      padding: 18px 26px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .rig-spot-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #FFFFFF 20%, var(--led-core, #F5D28E) 65%, transparent 100%);
+      box-shadow: 0 0 28px 10px var(--led-glow, rgba(230, 168, 76, 0.5));
+    }
+
+    .ceiling-stage[data-mode="shadow"] .rig-shadow-gap { opacity: 1; }
+    .ceiling-stage[data-mode="shadow"] .ceiling-plane {
+      background: linear-gradient(165deg, #273B59 0%, #17253B 100%);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+    .ceiling-stage[data-mode="floating"] .rig-floating-led { opacity: 1; }
+    .ceiling-stage[data-mode="lines"] .rig-light-lines { opacity: 1; }
+    .ceiling-stage[data-mode="classic"] .rig-spots { opacity: 1; }
+
+    /* Custom range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #E6A84C;
+      border: 3px solid #0E1A2B;
+      box-shadow: 0 0 0 2px rgba(230, 168, 76, 0.45);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #E6A84C;
+      border: 3px solid #0E1A2B;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink selection:bg-amberLed/30 selection:text-cobalt">
+
+  <script>
+    window.SITE_CONFIG = {
+      brand: 'Мир Потолков',
+      legalEntity: 'ИП Путято Н.Л.',
+      unp: '791070682',
+      city: 'г. Могилёв и Могилёвский район',
+      schedule: 'Пн–Вс: 09:00–22:00',
+      phoneDisplay: '+375 (29) 535-43-33',
+      phoneHref: 'tel:+375295354333',
+      telegramHandle: '@potolokmogilevby',
+      telegramHref: 'https://t.me/potolokmogilevby',
+      email: 'potolochkin@mail.ru',
+      instagramHandle: '@potolokmogilevby',
+      instagramHref: 'https://www.instagram.com/potolokmogilevby/',
+      basePricePerSqm: 10,
+      timezone: 'Europe/Minsk',
+    };
+  </script>
+
+  <!-- HEADER: Strictly 1 line on 1440px, whitespace-nowrap, no loud messenger pills -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-cobalt/95 backdrop-blur-md text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 whitespace-nowrap group">
+        <span class="w-9 h-9 rounded-lg bg-cobaltCard border border-white/15 flex items-center justify-center relative overflow-hidden">
+          <span class="absolute inset-x-1.5 top-2 h-[2px] bg-amberLed rounded-full shadow-[0_0_8px_#E6A84C]"></span>
+          <span class="w-4 h-3 border-b-2 border-x-2 border-steelBright/80 rounded-b-sm mt-2"></span>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display font-semibold text-base tracking-tight text-white">Мир Потолков</span>
+          <span class="text-[11px] text-slate-400 mt-0.5">Могилёв · с 2009 г.</span>
+        </span>
+      </a>
+
+      <!-- Nav links (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm text-slate-300 whitespace-nowrap">
+        <a href="#lighting-studio" class="hover:text-white transition-colors">Сценарии света</a>
+        <a href="#catalog" class="hover:text-white transition-colors">Виды потолков</a>
+        <a href="#calculator" class="hover:text-white transition-colors">Калькулятор</a>
+        <a href="#projects" class="hover:text-white transition-colors">Работы</a>
+        <a href="#booking" class="hover:text-white transition-colors">Замер</a>
+      </nav>
+
+      <!-- Right tools: Live Minsk status + TG icon + Phone + CTA -->
+      <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+        <!-- Live Minsk working hours status -->
+        <div id="live-status" class="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-300 whitespace-nowrap">
+          <span id="live-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="live-status-text">Пн–Вс 09:00–22:00</span>
+        </div>
+
+        <!-- Clean Telegram Icon -->
+        <a href="https://t.me/potolokmogilevby" aria-label="Написать в Telegram @potolokmogilevby" title="Telegram @potolokmogilevby" class="w-9 h-9 rounded-lg border border-white/15 bg-white/5 hover:bg-steel/30 hover:border-steelBright/60 flex items-center justify-center text-slate-200 transition-colors shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+          </svg>
+        </a>
+
+        <!-- Phone (never wraps) -->
+        <a href="tel:+375295354333" class="hidden sm:inline-flex items-center gap-1.5 font-display font-medium text-sm text-white hover:text-amberSoft transition-colors whitespace-nowrap shrink-0">
+          <span>+375 (29) 535-43-33</span>
+        </a>
+
+        <!-- Mobile short phone button -->
+        <a href="tel:+375295354333" class="sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-medium text-white whitespace-nowrap shrink-0">
+          <svg class="w-3.5 h-3.5 text-amberLed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>Позвонить</span>
+        </a>
+
+        <!-- Primary Header CTA -->
+        <a href="#booking" class="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-amberLed hover:bg-amberSoft text-cobalt font-display font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0">
+          Вызвать замерщика
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: Architectural Lighting Studio -->
+    <section class="relative bg-cobalt text-white arch-grid overflow-hidden border-b border-white/10">
+      <!-- Dynamic ambient light wash synced with scenario -->
+      <div id="hero-ambient-glow" class="pointer-events-none absolute -top-24 right-0 w-[640px] h-[520px] rounded-full blur-[130px] opacity-35 transition-all duration-700" style="background: radial-gradient(circle, rgba(230,168,76,0.55) 0%, rgba(43,108,176,0.35) 55%, transparent 100%);"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-14 lg:py-16 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+
+          <!-- Left Architectural Copy -->
+          <div class="lg:col-span-6">
+            <div class="flex items-center gap-3 text-[11px] sm:text-xs uppercase tracking-[0.16em] text-amberSoft font-medium mb-3 sm:mb-4">
+              <span class="w-6 sm:w-8 h-[1px] bg-amberLed shrink-0"></span>
+              <span>Могилёв и область · Выезд 09:00–22:00</span>
+            </div>
+
+            <h1 class="font-display font-semibold text-[27px] sm:text-4xl lg:text-[46px] leading-[1.12] tracking-tight text-white">
+              Архитектура света и натяжные потолки с честной сметой под ключ
+            </h1>
+
+            <p class="mt-3 sm:mt-4 text-sm sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+              От <strong class="text-white font-semibold">10 BYN/м²</strong> с фиксированной итоговой суммой на замере: полотно, профиль и монтаж без внезапных доплат. Светильники в подарок при заказе с установкой.
+            </p>
+
+            <!-- Engineering Spec Strip (clean architectural table, not pills) -->
+            <div class="mt-4 sm:mt-6 grid grid-cols-3 gap-3 sm:gap-4 border-y border-white/10 py-3 sm:py-4 max-w-xl">
+              <div>
+                <div class="font-display font-semibold text-base sm:text-xl text-white">от 10 <span class="text-[11px] sm:text-xs font-normal text-amberSoft">BYN/м²</span></div>
+                <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Честная база</div>
+              </div>
+              <div class="border-l border-white/10 pl-3 sm:pl-4">
+                <div class="font-display font-semibold text-base sm:text-xl text-white">0 BYN</div>
+                <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Выезд и смета</div>
+              </div>
+              <div class="border-l border-white/10 pl-3 sm:pl-4">
+                <div class="font-display font-semibold text-base sm:text-xl text-white">70+ <span class="text-[11px] sm:text-xs font-normal text-slate-300">моделей</span></div>
+                <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Света у мастера</div>
+              </div>
+            </div>
+
+            <div class="mt-5 sm:mt-7 flex flex-row flex-wrap items-center gap-2.5 sm:gap-3.5">
+              <a href="#calculator" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-amberLed hover:bg-amberSoft text-cobalt font-display font-semibold text-xs sm:text-base transition-colors shadow-[0_10px_30px_rgba(230,168,76,0.22)] whitespace-nowrap">
+                <span>Рассчитать смету</span>
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#booking" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-display font-medium text-xs sm:text-base transition-colors whitespace-nowrap">
+                <span>Бесплатный замер</span>
+              </a>
+            </div>
+
+            <p class="mt-3 sm:mt-4 text-[11px] sm:text-xs text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span>Монтаж без пыли</span>
+              <span>•</span>
+              <span>Взрывобезопасные баллоны</span>
+              <span>•</span>
+              <span>УНП 791070682</span>
+            </p>
+          </div>
+
+          <!-- Right Interactive Architectural Lighting Stage -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl border border-white/15 bg-cobaltCard/90 backdrop-blur-sm p-4 sm:p-5 shadow-2xl">
+              <!-- Console Header & Kelvin Toggle -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-amberSoft font-semibold">Симулятор узла и подсветки</div>
+                  <div class="text-xs text-slate-400">Переключайте сценарий — меняются свет, профиль и фото объекта</div>
+                </div>
+                <div class="inline-flex items-center rounded-lg bg-cobaltDeep p-1 border border-white/10 text-xs">
+                  <button type="button" data-kelvin="3000" class="kelvin-btn px-2.5 py-1 rounded-md font-medium bg-amberLed text-cobalt transition-colors">3000K Тёплый</button>
+                  <button type="button" data-kelvin="4000" class="kelvin-btn px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white transition-colors">4000K Нейтр.</button>
+                </div>
+              </div>
+
+              <!-- 4 Scenario Buttons -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mt-3">
+                <button type="button" data-scenario="shadow" class="scenario-tab text-left px-3 py-2 rounded-lg border border-amberLed/60 bg-white/10 text-white transition-all">
+                  <div class="text-xs font-display font-semibold">Теневой профиль</div>
+                  <div class="text-[11px] text-slate-300">Зазор 6 мм</div>
+                </button>
+                <button type="button" data-scenario="floating" class="scenario-tab text-left px-3 py-2 rounded-lg border border-white/10 bg-cobaltDeep/60 text-slate-300 hover:text-white transition-all">
+                  <div class="text-xs font-display font-semibold">Парящий LED</div>
+                  <div class="text-[11px] text-slate-400">Контур стен</div>
+                </button>
+                <button type="button" data-scenario="lines" class="scenario-tab text-left px-3 py-2 rounded-lg border border-white/10 bg-cobaltDeep/60 text-slate-300 hover:text-white transition-all">
+                  <div class="text-xs font-display font-semibold">Световые линии</div>
+                  <div class="text-[11px] text-slate-400">Врезной свет</div>
+                </button>
+                <button type="button" data-scenario="classic" class="scenario-tab text-left px-3 py-2 rounded-lg border border-white/10 bg-cobaltDeep/60 text-slate-300 hover:text-white transition-all">
+                  <div class="text-xs font-display font-semibold">Классический мат</div>
+                  <div class="text-[11px] text-slate-400">Точки + люстра</div>
+                </button>
+              </div>
+
+              <!-- Live Visual Stage + Real Photo Specimen -->
+              <div id="ceiling-stage" data-mode="shadow" class="ceiling-stage mt-3 rounded-xl border border-white/10 p-4 sm:p-5 overflow-hidden">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                  <!-- Engineered Ceiling Light Plane -->
+                  <div class="sm:col-span-7">
+                    <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-2 flex items-center justify-between">
+                      <span>Схема примыкания и света</span>
+                      <span id="stage-badge" class="text-amberSoft font-medium">Чёткий теневой кант</span>
+                    </div>
+                    <div class="relative h-44 sm:h-48 p-3 rounded-xl bg-[#080F1A] border border-white/10 flex items-center justify-center">
+                      <div class="ceiling-plane w-full h-full flex items-center justify-center">
+                        <div class="rig-shadow-gap"></div>
+                        <div class="rig-floating-led"></div>
+                        <div class="rig-light-lines">
+                          <div class="rig-light-line-a"></div>
+                          <div class="rig-light-line-b"></div>
+                        </div>
+                        <div class="rig-spots">
+                          <span class="rig-spot-dot"></span>
+                          <span class="rig-spot-dot"></span>
+                          <span class="rig-spot-dot"></span>
+                          <span class="rig-spot-dot"></span>
+                          <span class="rig-spot-dot"></span>
+                          <span class="rig-spot-dot"></span>
+                        </div>
+                        <div class="relative z-10 text-center px-3">
+                          <div id="stage-center-title" class="font-display font-semibold text-sm sm:text-base text-white">Теневое примыкание к стене</div>
+                          <div id="stage-center-sub" class="text-xs text-slate-300 mt-1">Без плинтуса и маскировочной ленты</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Real Client Work Specimen (Native sharp card, zero pixelation) -->
+                  <div class="sm:col-span-5">
+                    <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-2">Реальный монтаж</div>
+                    <div class="rounded-xl overflow-hidden border border-white/15 bg-cobaltDeep">
+                      <div class="aspect-square max-h-44 sm:max-h-48 w-full overflow-hidden">
+                        <img id="stage-photo" src="https://potolok-mogilev.by/images/2.jpg" alt="Реальный натяжной потолок Мир Потолков Могилёв" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+                      </div>
+                      <div class="px-3 py-2 bg-cobaltDeep/95 border-t border-white/10 flex items-center justify-between gap-2">
+                        <span id="stage-photo-caption" class="text-[11px] text-slate-300 truncate">Матовый потолок со скрытым карнизом</span>
+                        <button type="button" id="stage-zoom-btn" class="text-[11px] text-amberSoft hover:underline shrink-0">Крупнее</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Telemetry Footer -->
+                <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div class="min-w-0">
+                    <span class="text-slate-400 block">Узел / профиль</span>
+                    <strong id="stage-spec-profile" class="text-white font-medium">Чёрный теневой багет</strong>
+                  </div>
+                  <div class="min-w-0">
+                    <span class="text-slate-400 block">Куда подходит</span>
+                    <strong id="stage-spec-room" class="text-white font-medium">Гостиная, спальня, кухня</strong>
+                  </div>
+                  <div class="flex items-center gap-3 ml-auto">
+                    <div class="text-right">
+                      <span class="text-slate-400 block">Полотно</span>
+                      <strong id="stage-spec-price" class="text-amberSoft font-semibold whitespace-nowrap">от 10 BYN/м²</strong>
+                    </div>
+                    <button type="button" id="apply-scenario-calc" class="px-3 py-2 rounded-lg bg-steel hover:bg-steelBright text-white font-medium whitespace-nowrap transition-colors shrink-0">
+                      В расчёт →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Honest Pricing & Engineering Standards -->
+    <section id="lighting-studio" class="py-14 sm:py-20 bg-paper arch-grid-light border-b border-lineLight">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <div class="text-xs uppercase tracking-[0.16em] text-steel font-semibold mb-2">Подход к смете</div>
+          <h2 class="font-display font-semibold text-2xl sm:text-3xl lg:text-4xl text-cobalt tracking-tight">
+            Честная итоговая цена вместо рекламной приманки «только за полотно»
+          </h2>
+          <p class="mt-3 text-slate-600 text-base leading-relaxed">
+            Во многих объявлениях пишут цену за голую плёнку, а после приезда замерщика добавляют наценки за багет, вставку и работу. Мы фиксируем полную стоимость под ключ сразу после замера.
+          </p>
+        </div>
+
+        <!-- Comparison Duo -->
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 rounded-2xl border border-lineLight bg-white p-6">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+              <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+              <span>Как бывает у случайных бригад</span>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-cobalt">Дробный ценник с сюрпризом на месте</h3>
+            <ul class="mt-4 space-y-2.5 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <span class="text-slate-400 font-bold mt-0.5">—</span>
+                <span>В рекламе называют цифру только за материал без раскроя</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-slate-400 font-bold mt-0.5">—</span>
+                <span>Отдельно считают периметр профиля, ленту-вставку и базовый монтаж</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-slate-400 font-bold mt-0.5">—</span>
+                <span>Итоговая сумма после монтажа оказывается заметно выше ожидаемой</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl border border-cobalt/15 bg-cobalt text-white p-6 sm:p-7 relative overflow-hidden">
+            <div class="absolute right-0 top-0 w-48 h-48 bg-amberLed/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amberSoft mb-3">
+              <span class="w-2 h-2 rounded-full bg-amberLed"></span>
+              <span>Стандарт «Мир Потолков»</span>
+            </div>
+            <h3 class="font-display font-semibold text-lg sm:text-xl text-white">Полная смета под ключ фиксируется до начала работ</h3>
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+                <div class="font-display font-semibold text-white">1. Прозрачная база</div>
+                <p class="text-slate-300 mt-1 text-xs leading-relaxed">Полотна от 10 BYN/м² (матовые, сатин, глянец) сразу считаются с профилем, монтажом и базовой вставкой.</p>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+                <div class="font-display font-semibold text-white">2. Светильники в подарок</div>
+                <p class="text-slate-300 mt-1 text-xs leading-relaxed">При заказе потолков с монтажом подбираем и комплектуем точечные светильники по акции — каталог 70+ моделей у мастера.</p>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+                <div class="font-display font-semibold text-white">3. Чисто и безопасно</div>
+                <p class="text-slate-300 mt-1 text-xs leading-relaxed">Работаем с пылеудалением и безопасными взрывобезопасными баллонами. Полотна не имеют резкого запаха.</p>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+                <div class="font-display font-semibold text-white">4. Рассрочка без банков</div>
+                <p class="text-slate-300 mt-1 text-xs leading-relaxed">По запросу оформляем честную внутреннюю рассрочку без банковских процентов и скрытых комиссий.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Ceiling Types & Real Photo Catalog -->
+    <section id="catalog" class="py-14 sm:py-20 bg-white border-b border-lineLight">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div class="text-xs uppercase tracking-[0.16em] text-steel font-semibold mb-2">Технологии и фактуры</div>
+            <h2 class="font-display font-semibold text-2xl sm:text-3xl lg:text-4xl text-cobalt tracking-tight">
+              Какие потолки мы устанавливаем
+            </h2>
+          </div>
+          <p class="text-sm text-slate-600 max-w-md">
+            Реальные цены за м² полотна с ориентиром на монтаж. Нажмите на любой вариант, чтобы подставить его в калькулятор.
+          </p>
+        </div>
+
+        <!-- 8 Clean Cards with real photos -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Card 1 -->
+          <article class="group rounded-2xl border border-lineLight bg-paper overflow-hidden flex flex-col hover:border-steel/50 hover:shadow-lg transition-all">
+            <div class="aspect-[4/3] overflow-hidden bg-slate-200 relative">
+              <img src="https://potolok-mogilev.by/images/2.jpg" alt="Матовые натяжные потолки в Могилёве" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-cobalt/90 text-white text-xs font-display font-semibold">от 10 BYN/м²</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-semibold text-base text-cobalt">Матовые</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Ровная поверхность без бликов — выглядит как идеальная штукатурка.</p>
+              </div>
+              <button type="button" data-pick-type="matte" class="pick-type-btn mt-4 w-full py-2 rounded-lg border border-cobalt/15 bg-white hover:bg-cobalt hover:text-white text-xs font-display font-semibold text-cobalt transition-colors">
+                Выбрать для расчёта
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="group rounded-2xl border border-lineLight bg-paper overflow-hidden flex flex-col hover:border-steel/50 hover:shadow-lg transition-all">
+            <div class="aspect-[4/3] overflow-hidden bg-slate-200 relative">
+              <img src="https://potolok-mogilev.by/images/3.jpg" alt="Сатиновые натяжные потолки" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-cobalt/90 text-white text-xs font-display font-semibold">от 10 BYN/м²</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-semibold text-base text-cobalt">Сатиновые</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Деликатный перламутровый отблеск, мягко рассеивает дневной и тёплый свет.</p>
+              </div>
+              <button type="button" data-pick-type="satin" class="pick-type-btn mt-4 w-full py-2 rounded-lg border border-cobalt/15 bg-white hover:bg-cobalt hover:text-white text-xs font-display font-semibold text-cobalt transition-colors">
+                Выбрать для расчёта
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="group rounded-2xl border border-lineLight bg-paper overflow-hidden flex flex-col hover:border-steel/50 hover:shadow-lg transition-all">
+            <div class="aspect-[4/3] overflow-hidden bg-slate-200 relative">
+              <img src="https://potolok-mogilev.by/images/1.jpg" alt="Глянцевые натяжные потолки" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-cobalt/90 text-white text-xs font-display font-semibold">от 10 BYN/м²</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-semibold text-base text-cobalt">Глянцевые</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Визуально поднимают высоту комнаты и добавляют глубину небольшим помещениям.</p>
+              </div>
+              <button type="button" data-pick-type="gloss" class="pick-type-btn mt-4 w-full py-2 rounded-lg border border-cobalt/15 bg-white hover:bg-cobalt hover:text-white text-xs font-display font-semibold text-cobalt transition-colors">
+                Выбрать для расчёта
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="group rounded-2xl border border-lineLight bg-paper overflow-hidden flex flex-col hover:border-steel/50 hover:shadow-lg transition-all">
+            <div class="aspect-[4/3] overflow-hidden bg-slate-200 relative">
+              <img src="https://potolok-mogilev.by/images/10.jpg" alt="Парящие натяжные потолки с LED подсветкой" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-amberLed text-cobalt text-xs font-display font-semibold">от 15 BYN/м²</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-semibold text-base text-cobalt">Парящие с LED</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Контурная светодиодная лента в специальном профиле создаёт эффект парения.</p>
+              </div>
+              <button type="button" data-pick-type="floating" class="pick-type-btn mt-4 w-full py-2 rounded-lg border border-cobalt/15 bg-white hover:bg-cobalt hover:text-white text-xs font-display font-semibold text-cobalt transition-colors">
+                Выбрать для расчёта
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="group rounded-2xl border border-lineLight bg-paper overflow-hidden flex flex-col hover:border-steel/50 hover:shadow-lg transition-all">
+            <div class="aspect-[4/3] overflow-hidden bg-slate-200 relative">
+              <img src="https://potolok-mogilev.by/images/11.jpg" alt="Световые линии на натяжном потолке" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-amberLed text-cobalt text-xs font-display font-semibold">от 30 BYN/м²</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-semibold text-base text-cobalt">Световые линии</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Основное или зонирующее освещение прямо в плоскости полотна без люстр.</p>
+              </div>
+              <button type="button" data-pick-type="lines" class="pick-type-btn mt-4 w-full py-2 rounded-lg border border-cobalt/15 bg-white hover:bg-cobalt hover:text-white text-xs font-display font-semibold text-cobalt transition-colors">
+                Выбрать для расчёта
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="group rounded-2xl border border-lineLight bg-paper overflow-hidden flex flex-col hover:border-steel/50 hover:shadow-lg transition-all">
+            <div class="aspect-[4/3] overflow-hidden bg-slate-200 relative">
+              <img src="https://potolok-mogilev.by/images/9.jpg" alt="Комбинированные и двухуровневые потолки" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-cobalt/90 text-white text-xs font-display font-semibold">от 20 BYN/м²</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-semibold text-base text-cobalt">Комбинированные / 2 уровня</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Спайка цветов и двухуровневые переходы от 20–30 BYN/м² для зонирования.</p>
+              </div>
+              <button type="button" data-pick-type="combined" class="pick-type-btn mt-4 w-full py-2 rounded-lg border border-cobalt/15 bg-white hover:bg-cobalt hover:text-white text-xs font-display font-semibold text-cobalt transition-colors">
+                Выбрать для расчёта
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 7 -->
+          <article class="group rounded-2xl border border-lineLight bg-paper overflow-hidden flex flex-col hover:border-steel/50 hover:shadow-lg transition-all">
+            <div class="aspect-[4/3] overflow-hidden bg-slate-200 relative">
+              <img src="https://potolok-mogilev.by/images/7.jpg" alt="Резные натяжные потолки" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-cobalt/90 text-white text-xs font-display font-semibold">от 20 BYN/м²</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-semibold text-base text-cobalt">Резные и тканевые</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Перфорированные двухуровневые полотна и дышащие ткани без нагрева.</p>
+              </div>
+              <button type="button" data-pick-type="fabric" class="pick-type-btn mt-4 w-full py-2 rounded-lg border border-cobalt/15 bg-white hover:bg-cobalt hover:text-white text-xs font-display font-semibold text-cobalt transition-colors">
+                Выбрать для расчёта
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 8 -->
+          <article class="group rounded-2xl border border-lineLight bg-paper overflow-hidden flex flex-col hover:border-steel/50 hover:shadow-lg transition-all">
+            <div class="aspect-[4/3] overflow-hidden bg-slate-200 relative">
+              <img src="https://potolok-mogilev.by/images/8.jpg" alt="Потолок звёздное небо" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-cobalt/90 text-white text-xs font-display font-semibold">от 80 BYN/м²</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-semibold text-base text-cobalt">Фотопечать и Звёздное небо</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Фотопечать от 25 BYN/м², оптоволоконное звёздное небо для спален и детских.</p>
+              </div>
+              <button type="button" data-pick-type="star" class="pick-type-btn mt-4 w-full py-2 rounded-lg border border-cobalt/15 bg-white hover:bg-cobalt hover:text-white text-xs font-display font-semibold text-cobalt transition-colors">
+                Выбрать для расчёта
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Additional real items strip -->
+        <div class="mt-6 rounded-xl bg-paper border border-lineLight px-5 py-4 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-slate-600">
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <span><strong class="text-cobalt">15+ моделей карнизов</strong> (включая скрытые ниши)</span>
+            <span><strong class="text-cobalt">70+ светильников</strong> (каталог у замерщика)</span>
+            <span><strong class="text-cobalt">Любые обводы</strong> труб, вентиляции и датчиков</span>
+          </div>
+          <a href="#booking" class="font-display font-semibold text-steel hover:underline whitespace-nowrap">Посмотреть образцы на замере →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Honest Turnkey Estimate Calculator -->
+    <section id="calculator" class="py-14 sm:py-20 bg-cobalt text-white arch-grid border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <div class="text-xs uppercase tracking-[0.16em] text-amberSoft font-semibold mb-2">Интерактивный расчёт</div>
+          <h2 class="font-display font-semibold text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight">
+            Честный калькулятор сметы под ключ
+          </h2>
+          <p class="mt-3 text-slate-300 text-sm sm:text-base">
+            Сразу показываем, из чего складывается итог: полотно от 10 BYN/м², профиль, монтаж и световые точки. Одним кликом передайте параметры на бесплатный замер.
+          </p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Controls -->
+          <div class="lg:col-span-7 rounded-2xl border border-white/15 bg-cobaltCard/90 p-5 sm:p-7 space-y-6">
+            <!-- Room type -->
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2.5">1. Тип помещения</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" data-room="Гостиная / зал" class="calc-room-btn px-3 py-2.5 rounded-xl border border-amberLed bg-white/10 text-xs font-medium text-white transition-all">Гостиная / зал</button>
+                <button type="button" data-room="Кухня" class="calc-room-btn px-3 py-2.5 rounded-xl border border-white/10 bg-cobaltDeep/60 text-xs font-medium text-slate-300 hover:text-white transition-all">Кухня</button>
+                <button type="button" data-room="Спальня / детская" class="calc-room-btn px-3 py-2.5 rounded-xl border border-white/10 bg-cobaltDeep/60 text-xs font-medium text-slate-300 hover:text-white transition-all">Спальня / детская</button>
+                <button type="button" data-room="Вся квартира" class="calc-room-btn px-3 py-2.5 rounded-xl border border-white/10 bg-cobaltDeep/60 text-xs font-medium text-slate-300 hover:text-white transition-all">Вся квартира</button>
+              </div>
+            </div>
+
+            <!-- Texture / System -->
+            <div>
+              <label for="calc-type-select" class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2.5">2. Полотно и система освещения</label>
+              <select id="calc-type-select" class="w-full rounded-xl border border-white/15 bg-cobaltDeep px-4 py-3 text-sm text-white focus:border-amberLed focus:outline-none">
+                <option value="matte">Матовый / Сатиновый (полотно от 10 BYN/м²)</option>
+                <option value="gloss">Глянцевый (полотно от 10 BYN/м²)</option>
+                <option value="shadow">Теневой профиль Euro-формат (полотно от 10 BYN/м² + теневой багет)</option>
+                <option value="floating">Парящий с контурной LED-подсветкой (от 15 BYN/м²)</option>
+                <option value="fabric">Тканевый / Резной (от 20 BYN/м²)</option>
+                <option value="combined">Комбинированный / Двухуровневый (от 20–30 BYN/м²)</option>
+                <option value="lines">Световые линии в полотне (от 30 BYN/м²)</option>
+                <option value="star">Звёздное небо / Фотопечать (от 25–80 BYN/м²)</option>
+              </select>
+            </div>
+
+            <!-- Area & Lights sliders -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label for="calc-area" class="text-xs uppercase tracking-wider text-slate-400 font-semibold">3. Площадь потолка</label>
+                  <span class="font-display font-semibold text-lg text-amberSoft"><span id="calc-area-val">18</span> м²</span>
+                </div>
+                <input id="calc-area" type="range" min="4" max="80" value="18" class="w-full" />
+                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                  <span>4 м²</span>
+                  <span>40 м²</span>
+                  <span>80 м²</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label for="calc-lights" class="text-xs uppercase tracking-wider text-slate-400 font-semibold">4. Светильники / точки</label>
+                  <span class="font-display font-semibold text-lg text-amberSoft"><span id="calc-lights-val">6</span> шт.</span>
+                </div>
+                <input id="calc-lights" type="range" min="0" max="24" value="6" class="w-full" />
+                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                  <span>0 (люстра)</span>
+                  <span>12 шт.</span>
+                  <span>24 шт.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Extra options -->
+            <div>
+              <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2.5">5. Дополнительно</div>
+              <div class="flex flex-wrap gap-3">
+                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-white/15 bg-cobaltDeep/70 text-xs text-slate-200 cursor-pointer hover:border-amberLed/50">
+                  <input id="calc-cornice" type="checkbox" class="accent-amberLed w-4 h-4 rounded" checked />
+                  <span>Скрытый / потолочный карниз</span>
+                </label>
+                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-white/15 bg-cobaltDeep/70 text-xs text-slate-200 cursor-pointer hover:border-amberLed/50">
+                  <input id="calc-pipe" type="checkbox" class="accent-amberLed w-4 h-4 rounded" />
+                  <span>Обвод трубы отопления</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transparent Breakdown Panel -->
+          <div class="lg:col-span-5 rounded-2xl border border-amberLed/30 bg-cobaltDeep p-5 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-amberSoft font-semibold">Расшифровка сметы</div>
+                  <div id="calc-summary-subtitle" class="text-xs text-slate-400 mt-0.5">Гостиная / зал · 18 м² · 6 светильников</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 text-[11px] font-medium whitespace-nowrap">Без доплат сверх сметы</span>
+              </div>
+
+              <dl class="mt-4 space-y-3 text-sm">
+                <div class="flex items-center justify-between gap-3">
+                  <dt class="text-slate-300">Полотно и раскрой (<span id="bd-rate">от 10 BYN/м²</span>)</dt>
+                  <dd id="bd-canvas" class="font-display font-medium text-white whitespace-nowrap">180 BYN</dd>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <dt class="text-slate-300">Профиль, вставка и чистый монтаж</dt>
+                  <dd id="bd-profile" class="font-display font-medium text-white whitespace-nowrap">160 BYN</dd>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <dt class="text-slate-300">Световые точки и закладные</dt>
+                  <dd id="bd-lights" class="font-display font-medium text-white whitespace-nowrap">90 BYN</dd>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <dt class="text-slate-300">Карниз / обвод коммуникаций</dt>
+                  <dd id="bd-extras" class="font-display font-medium text-white whitespace-nowrap">45 BYN</dd>
+                </div>
+                <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/10 text-emerald-300">
+                  <dt class="text-xs">Бонус по акции при заказе с монтажом</dt>
+                  <dd class="text-xs font-semibold whitespace-nowrap">Светильники в подарок</dd>
+                </div>
+              </dl>
+
+              <div class="mt-6 rounded-xl bg-white/5 border border-white/10 p-4">
+                <div class="text-xs text-slate-400">Ориентировочная вилка под ключ</div>
+                <div id="calc-total-range" class="font-display font-semibold text-2xl sm:text-3xl text-amberSoft mt-1">450–510 BYN</div>
+                <div class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
+                  Расчёт ориентировочный. Точную фиксированную стоимость назовёт замерщик после осмотра геометрии стен (бесплатно).
+                </div>
+              </div>
+            </div>
+
+            <button type="button" id="transfer-calc-btn" class="mt-6 w-full py-3.5 px-5 rounded-xl bg-amberLed hover:bg-amberSoft text-cobalt font-display font-semibold text-sm sm:text-base transition-colors flex items-center justify-center gap-2">
+              <span>Передать расчёт на бесплатный замер</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Real Works Gallery + Regional Coverage + Honest Instagram -->
+    <section id="projects" class="py-14 sm:py-20 bg-paper border-b border-lineLight">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div class="text-xs uppercase tracking-[0.16em] text-steel font-semibold mb-2">Выполненные объекты</div>
+            <h2 class="font-display font-semibold text-2xl sm:text-3xl lg:text-4xl text-cobalt tracking-tight">
+              Фото реальных монтажей в Могилёве и районе
+            </h2>
+          </div>
+          <p class="text-sm text-slate-600 max-w-md">
+            Все фото с наших объектов без ретуши. Нажмите на снимок, чтобы рассмотреть детали примыкания и света.
+          </p>
+        </div>
+
+        <!-- 6 Clean Real Photos Grid -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <button type="button" data-lb-src="https://potolok-mogilev.by/images/10.jpg" data-lb-cap="Парящий потолок с LED-подсветкой по периметру — Могилёв" class="lb-trigger group text-left rounded-2xl overflow-hidden border border-lineLight bg-white hover:shadow-lg transition-all">
+            <div class="aspect-[4/3] overflow-hidden bg-slate-200">
+              <img src="https://potolok-mogilev.by/images/10.jpg" alt="Парящий потолок с LED подсветкой в Могилёве" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+            <div class="p-4 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-display font-semibold text-sm text-cobalt">Парящий контур + люстра</div>
+                <div class="text-xs text-slate-500 mt-0.5">г. Могилёв · тёплый LED-периметр</div>
+              </div>
+              <span class="text-xs text-steel font-medium shrink-0">Смотреть</span>
+            </div>
+          </button>
+
+          <button type="button" data-lb-src="https://potolok-mogilev.by/images/11.jpg" data-lb-cap="Врезные световые линии и двухуровневая ниша — Могилёв, р-н Спутник" class="lb-trigger group text-left rounded-2xl overflow-hidden border border-lineLight bg-white hover:shadow-lg transition-all">
+            <div class="aspect-[4/3] overflow-hidden bg-slate-200">
+              <img src="https://potolok-mogilev.by/images/11.jpg" alt="Световые линии на натяжном потолке Могилёв" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+            <div class="p-4 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-display font-semibold text-sm text-cobalt">Световые линии в полотне</div>
+                <div class="text-xs text-slate-500 mt-0.5">Могилёв, р-н Спутник · зонирование</div>
+              </div>
+              <span class="text-xs text-steel font-medium shrink-0">Смотреть</span>
+            </div>
+          </button>
+
+          <button type="button" data-lb-src="https://potolok-mogilev.by/images/2.jpg" data-lb-cap="Матовый потолок со скрытой гардиной — Могилёв, ул. Якубовского" class="lb-trigger group text-left rounded-2xl overflow-hidden border border-lineLight bg-white hover:shadow-lg transition-all">
+            <div class="aspect-[4/3] overflow-hidden bg-slate-200">
+              <img src="https://potolok-mogilev.by/images/2.jpg" alt="Матовый потолок со скрытым карнизом Могилёв" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+            <div class="p-4 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-display font-semibold text-sm text-cobalt">Матовый + скрытый карниз</div>
+                <div class="text-xs text-slate-500 mt-0.5">Могилёв, ул. Якубовского</div>
+              </div>
+              <span class="text-xs text-steel font-medium shrink-0">Смотреть</span>
+            </div>
+          </button>
+
+          <button type="button" data-lb-src="https://potolok-mogilev.by/images/4.jpg" data-lb-cap="Сатиновый потолок с точечным светом — г. Шклов" class="lb-trigger group text-left rounded-2xl overflow-hidden border border-lineLight bg-white hover:shadow-lg transition-all">
+            <div class="aspect-[4/3] overflow-hidden bg-slate-200">
+              <img src="https://potolok-mogilev.by/images/4.jpg" alt="Сатиновый потолок с точечными светильниками Шклов" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+            <div class="p-4 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-display font-semibold text-sm text-cobalt">Сатин + точечный ряд</div>
+                <div class="text-xs text-slate-500 mt-0.5">г. Шклов · точечные светильники</div>
+              </div>
+              <span class="text-xs text-steel font-medium shrink-0">Смотреть</span>
+            </div>
+          </button>
+
+          <button type="button" data-lb-src="https://potolok-mogilev.by/images/9.jpg" data-lb-cap="Комбинированное полотно (матовое + тёмный глянец) — Могилёв, пр-кт Димитрова" class="lb-trigger group text-left rounded-2xl overflow-hidden border border-lineLight bg-white hover:shadow-lg transition-all">
+            <div class="aspect-[4/3] overflow-hidden bg-slate-200">
+              <img src="https://potolok-mogilev.by/images/9.jpg" alt="Комбинированный потолок пр-кт Димитрова Могилёв" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+            <div class="p-4 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-display font-semibold text-sm text-cobalt">Спайка двух фактур</div>
+                <div class="text-xs text-slate-500 mt-0.5">Могилёв, пр-кт Димитрова</div>
+              </div>
+              <span class="text-xs text-steel font-medium shrink-0">Смотреть</span>
+            </div>
+          </button>
+
+          <button type="button" data-lb-src="https://potolok-mogilev.by/images/3.jpg" data-lb-cap="Бесшовное полотно в эркерной гостиной — г. Быхов" class="lb-trigger group text-left rounded-2xl overflow-hidden border border-lineLight bg-white hover:shadow-lg transition-all">
+            <div class="aspect-[4/3] overflow-hidden bg-slate-200">
+              <img src="https://potolok-mogilev.by/images/3.jpg" alt="Натяжной потолок в эркере Быхов" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+            <div class="p-4 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-display font-semibold text-sm text-cobalt">Эркерная гостиная</div>
+                <div class="text-xs text-slate-500 mt-0.5">г. Быхов · сложная геометрия</div>
+              </div>
+              <span class="text-xs text-steel font-medium shrink-0">Смотреть</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Geography + Honest Instagram Block -->
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Regional Coverage Schematic -->
+          <div class="lg:col-span-7 rounded-2xl border border-lineLight bg-white p-6 flex flex-col sm:flex-row items-center gap-6">
+            <div class="w-full sm:w-56 shrink-0">
+              <svg viewBox="0 0 240 190" class="w-full h-auto rounded-xl bg-cobalt text-white p-2" role="img" aria-label="Схема выезда по Могилёву и области">
+                <defs>
+                  <radialGradient id="mgGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#E6A84C" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#E6A84C" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <rect width="240" height="190" rx="10" fill="#0E1A2B" />
+                <circle cx="122" cy="95" r="68" fill="url(#mgGlow)" />
+                <!-- Routes -->
+                <line x1="122" y1="95" x2="128" y2="34" stroke="#2B6CB0" stroke-width="1.5" stroke-dasharray="3 3" />
+                <line x1="122" y1="95" x2="48" y2="86" stroke="#2B6CB0" stroke-width="1.5" stroke-dasharray="3 3" />
+                <line x1="122" y1="95" x2="112" y2="156" stroke="#2B6CB0" stroke-width="1.5" stroke-dasharray="3 3" />
+                <line x1="122" y1="95" x2="196" y2="112" stroke="#2B6CB0" stroke-width="1.5" stroke-dasharray="3 3" />
+                <!-- Mogilev Center -->
+                <circle cx="122" cy="95" r="7" fill="#E6A84C" />
+                <circle cx="122" cy="95" r="14" fill="none" stroke="#E6A84C" stroke-opacity="0.5" />
+                <text x="134" y="92" fill="#FFFFFF" font-size="11" font-weight="600" font-family="Geologica, sans-serif">Могилёв</text>
+                <!-- Oblast cities -->
+                <circle cx="128" cy="34" r="4" fill="#3B82D6" />
+                <text x="137" y="38" fill="#CBD5E1" font-size="9.5" font-family="Onest, sans-serif">Шклов</text>
+                <circle cx="48" cy="86" r="4" fill="#3B82D6" />
+                <text x="20" y="75" fill="#CBD5E1" font-size="9.5" font-family="Onest, sans-serif">Белыничи</text>
+                <circle cx="112" cy="156" r="4" fill="#3B82D6" />
+                <text x="122" y="160" fill="#CBD5E1" font-size="9.5" font-family="Onest, sans-serif">Быхов</text>
+                <circle cx="196" cy="112" r="4" fill="#3B82D6" />
+                <text x="180" y="130" fill="#CBD5E1" font-size="9.5" font-family="Onest, sans-serif">Чаусы</text>
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs uppercase tracking-wider text-steel font-semibold">География работы</div>
+              <h3 class="font-display font-semibold text-lg text-cobalt mt-1">Выезд по Могилёву и области</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Замерщик приезжает бесплатно в любой район Могилёва (Спутник, Казимировка, Заднепровье, центр) и по области: Шклов, Белыничи, Быхов, Чаусы, а также соседние агрогородки.
+              </p>
+            </div>
+          </div>
+
+          <!-- Honest Instagram / Reviews Card (no fake ratings or made-up names) -->
+          <div class="lg:col-span-5 rounded-2xl border border-cobalt/15 bg-cobalt text-white p-6 flex flex-col justify-between">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-amberSoft font-semibold">Живое портфолио и отзывы</div>
+              <h3 class="font-display font-semibold text-lg text-white mt-1">Свежие работы и сторис — в Instagram</h3>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                Мы не публикуем на сайте шаблонные «отзывы с картинками». Актуальные фото с объектов, видео подсветки и живые отклики клиентов смотрите в нашем профиле.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <span class="font-display font-medium text-sm text-slate-200">@potolokmogilevby</span>
+              <a href="https://www.instagram.com/potolokmogilevby/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-amberLed hover:text-cobalt text-xs font-display font-semibold text-white transition-colors">
+                <span>Открыть Instagram</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Free Measurement Booking Form (Law 99-Z Compliant) -->
+    <section id="booking" class="py-14 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left Info -->
+          <div class="lg:col-span-5">
+            <div class="text-xs uppercase tracking-[0.16em] text-steel font-semibold mb-2">Бесплатный замер</div>
+            <h2 class="font-display font-semibold text-2xl sm:text-3xl text-cobalt tracking-tight">
+              Запишитесь на выезд замерщика с образцами
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Приедем в удобное для вас время с 09:00 до 22:00 без выходных, привезём каталоги полотен, светильников и карнизов и назовём точную сумму под ключ.
+            </p>
+
+            <div class="mt-6 space-y-4 text-sm">
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-paper border border-lineLight flex items-center justify-center font-display font-semibold text-xs text-steel shrink-0">01</span>
+                <div>
+                  <div class="font-semibold text-cobalt">Лазерный замер помещения</div>
+                  <div class="text-xs text-slate-600 mt-0.5">Учитываем углы, ниши, трубы и геометрию стен с точностью до миллиметра.</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-paper border border-lineLight flex items-center justify-center font-display font-semibold text-xs text-steel shrink-0">02</span>
+                <div>
+                  <div class="font-semibold text-cobalt">Схема света на месте</div>
+                  <div class="text-xs text-slate-600 mt-0.5">Помогаем расставить светильники или световые линии без тёмных углов.</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-paper border border-lineLight flex items-center justify-center font-display font-semibold text-xs text-steel shrink-0">03</span>
+                <div>
+                  <div class="font-semibold text-cobalt">Быстрая связь напрямую</div>
+                  <div class="text-xs text-slate-600 mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <a href="tel:+375295354333" class="font-semibold text-cobalt hover:text-steel">+375 (29) 535-43-33</a>
+                    <a href="https://t.me/potolokmogilevby" class="font-semibold text-steel hover:underline">Telegram @potolokmogilevby</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form -->
+          <div class="lg:col-span-7">
+            <form id="lead-form" class="rounded-2xl border border-lineLight bg-paper p-5 sm:p-8 shadow-sm space-y-4" novalidate>
+              <!-- Honeypot field for spam bots -->
+              <div class="hidden" aria-hidden="true">
+                <label for="hp-company">Не заполняйте это поле</label>
+                <input id="hp-company" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <!-- Attached Calculator Summary Badge -->
+              <div id="attached-calc-box" class="hidden rounded-xl border border-steel/25 bg-white p-3.5 flex items-start justify-between gap-3">
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-steel font-semibold">Прикреплён расчёт из калькулятора</div>
+                  <div id="attached-calc-text" class="text-xs text-cobalt font-medium mt-0.5"></div>
+                </div>
+                <button type="button" id="clear-calc-attach" class="text-xs text-slate-400 hover:text-cobalt px-1.5 py-0.5">Убрать</button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="form-name" class="block text-xs font-semibold text-cobalt mb-1.5">Ваше имя</label>
+                  <input id="form-name" name="name" type="text" placeholder="Например, Андрей" required class="w-full rounded-xl border border-lineLight bg-white px-4 py-3 text-sm text-cobalt placeholder:text-slate-400 focus:border-steel focus:outline-none" />
+                </div>
+                <div>
+                  <label for="form-phone" class="block text-xs font-semibold text-cobalt mb-1.5">Телефон для связи</label>
+                  <input id="form-phone" name="phone" type="tel" placeholder="+375 (29) 000-00-00" required class="w-full rounded-xl border border-lineLight bg-white px-4 py-3 text-sm text-cobalt placeholder:text-slate-400 focus:border-steel focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label for="form-comment" class="block text-xs font-semibold text-cobalt mb-1.5">Район и комментарий (по желанию)</label>
+                <textarea id="form-comment" name="comment" rows="3" placeholder="Например: ул. Якубовского, гостиная ~20 м², интересует теневой профиль" class="w-full rounded-xl border border-lineLight bg-white px-4 py-3 text-sm text-cobalt placeholder:text-slate-400 focus:border-steel focus:outline-none"></textarea>
+              </div>
+
+              <!-- RB Law 99-Z Unchecked Required Consent Checkbox -->
+              <div class="pt-1">
+                <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                  <input id="form-consent" type="checkbox" required class="mt-0.5 w-4 h-4 rounded border-slate-300 text-steel accent-steel shrink-0" />
+                  <span class="text-xs text-slate-600 leading-relaxed">
+                    Я ознакомлен(а) с <button type="button" data-open-modal="policy-modal" class="text-steel underline hover:text-cobalt">Политикой обработки персональных данных</button> и даю <button type="button" data-open-modal="consent-modal" class="text-steel underline hover:text-cobalt">согласие на обработку персональных данных</button> (Закон РБ № 99-З).
+                  </span>
+                </label>
+              </div>
+
+              <div id="form-feedback" class="hidden rounded-xl p-3.5 text-xs leading-relaxed"></div>
+
+              <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <button type="submit" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-cobalt hover:bg-steel text-white font-display font-semibold text-sm transition-colors">
+                  Отправить заявку на замер
+                </button>
+                <span class="text-[11px] text-slate-500">Перезваниваем с 09:00 до 22:00 (Пн–Вс)</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-cobaltDeep text-slate-300 border-t border-white/10 pb-24 md:pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+        <div class="md:col-span-5">
+          <div class="font-display font-semibold text-lg text-white">Мир Потолков</div>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed max-w-sm">
+            ИП Путято Н.Л., УНП 791070682<br />
+            г. Могилёв и Могилёвский район<br />
+            Режим работы: Пн–Вс: 09:00–22:00 (без выходных)
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 text-xs">
+          <div class="text-white font-semibold uppercase tracking-wider text-[11px]">Контакты</div>
+          <div><a href="tel:+375295354333" class="hover:text-amberSoft transition-colors">+375 (29) 535-43-33</a></div>
+          <div><a href="https://t.me/potolokmogilevby" class="hover:text-amberSoft transition-colors">Telegram: @potolokmogilevby</a></div>
+          <div><a href="mailto:potolochkin@mail.ru" class="hover:text-amberSoft transition-colors">potolochkin@mail.ru</a></div>
+          <div><a href="https://www.instagram.com/potolokmogilevby/" target="_blank" rel="noopener noreferrer" class="hover:text-amberSoft transition-colors">Instagram: @potolokmogilevby</a></div>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 text-xs">
+          <div class="text-white font-semibold uppercase tracking-wider text-[11px]">Документы (РБ)</div>
+          <div><button type="button" data-open-modal="policy-modal" class="hover:text-white underline text-left">Политика конфиденциальности</button></div>
+          <div><button type="button" data-open-modal="consent-modal" class="hover:text-white underline text-left">Согласие на обработку ПД (№ 99-З)</button></div>
+          <div><button type="button" data-open-modal="cookie-settings-modal" class="hover:text-white underline text-left">Настройки файлов cookie</button></div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] text-slate-500">
+        <span>© Мир Потолков · ИП Путято Н.Л., УНП 791070682</span>
+        <span>Информация на сайте носит справочный характер и не является публичной офертой (ст. 407 ГК РБ).</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE APP-LIKE STICKY DOCK (<768px): auto-hidden while cookie banner is open -->
+  <div id="mobile-dock" class="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl border border-white/15 bg-cobalt/90 backdrop-blur-md shadow-2xl p-1.5 grid grid-cols-3 gap-1.5 transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+    <a href="tel:+375295354333" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/10 text-white text-xs font-display font-medium">
+      <svg class="w-3.5 h-3.5 text-amberLed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Позвонить</span>
+    </a>
+    <a href="https://t.me/potolokmogilevby" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/10 text-white text-xs font-display font-medium">
+      <svg class="w-3.5 h-3.5 text-steelBright" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      <span>Telegram</span>
+    </a>
+    <a href="#booking" class="flex items-center justify-center py-2.5 rounded-xl bg-amberLed text-cobalt text-xs font-display font-semibold">
+      Заявка
+    </a>
+  </div>
+
+  <!-- COOKIE BANNER (НЦЗПД RB: equal-weight Accept All / Reject Non-essential + Settings, compact on 390px) -->
+  <div id="cookie-banner" role="dialog" aria-label="Уведомление об использовании файлов cookie" class="fixed bottom-3 right-3 left-3 md:left-auto md:max-w-md z-50 rounded-2xl border border-white/15 bg-cobaltDeep/95 backdrop-blur-md text-white p-3 sm:p-4 shadow-2xl">
+    <div class="flex items-center justify-between gap-2">
+      <div class="text-xs font-display font-semibold text-white">Файлы cookie (НЦЗПД РБ)</div>
+      <button type="button" data-open-modal="cookie-settings-modal" class="text-[11px] text-slate-400 hover:text-white underline shrink-0">
+        Настроить
+      </button>
+    </div>
+    <p class="text-[11px] text-slate-300 mt-1 leading-snug">
+      Технические cookie нужны для работы калькулятора; аналитические — только с вашего согласия.
+    </p>
+    <div class="mt-2.5 grid grid-cols-2 gap-2">
+      <button type="button" id="cookie-accept-all" class="px-2.5 py-2 rounded-lg bg-steel hover:bg-steelBright text-white text-[11px] font-display font-semibold transition-colors">
+        Принять все
+      </button>
+      <button type="button" id="cookie-reject-opt" class="px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-[11px] font-display font-semibold transition-colors">
+        Отклонить необязательные
+      </button>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="relative max-w-2xl w-full bg-cobaltDeep border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
+      <button type="button" id="lightbox-close" aria-label="Закрыть просмотр" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 text-white hover:bg-amberLed hover:text-cobalt flex items-center justify-center text-lg">×</button>
+      <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Просмотр работы" class="w-full max-h-[70vh] object-contain bg-black" />
+      <div id="lightbox-cap" class="px-4 py-3 text-xs sm:text-sm text-slate-200 border-t border-white/10"></div>
+    </div>
+  </div>
+
+  <!-- POLICY MODAL (Law 99-Z) -->
+  <div id="policy-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[82vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-lineLight flex items-center justify-between">
+        <h3 class="font-display font-semibold text-base text-cobalt">Политика обработки персональных данных</h3>
+        <button type="button" class="modal-close text-slate-400 hover:text-cobalt text-xl leading-none px-2">×</button>
+      </div>
+      <div class="p-5 overflow-y-auto text-xs text-slate-600 space-y-3 leading-relaxed">
+        <p><strong>1. Оператор персональных данных:</strong> ИП Путято Н.Л., УНП 791070682, г. Могилёв, e-mail: potolochkin@mail.ru, тел.: +375 (29) 535-43-33.</p>
+        <p><strong>2. Правовое основание:</strong> Закон Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p>
+        <p><strong>3. Цели и объём обработки:</strong> имя, контактный телефон и сведения о параметрах помещения обрабатываются исключительно для обратной связи, расчёта стоимости натяжного потолка и согласования бесплатного выезда замерщика.</p>
+        <p><strong>4. Срок хранения и защита:</strong> данные не передаются третьим лицам в рекламных целях и хранятся в течение срока, необходимого для обработки заявки или исполнения договора.</p>
+        <p><strong>5. Права субъекта ПД (ст. 10–15 Закона № 99-З):</strong> вы вправе в любое время отозвать согласие, запросить сведения об обработке, потребовать изменения или удаления данных, направив обращение на potolochkin@mail.ru.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONSENT MODAL (Law 99-Z Art. 9-15) -->
+  <div id="consent-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[82vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-lineLight flex items-center justify-between">
+        <h3 class="font-display font-semibold text-base text-cobalt">Согласие на обработку персональных данных</h3>
+        <button type="button" class="modal-close text-slate-400 hover:text-cobalt text-xl leading-none px-2">×</button>
+      </div>
+      <div class="p-5 overflow-y-auto text-xs text-slate-600 space-y-3 leading-relaxed">
+        <p>Отправляя заявку на сайте, я свободно, однозначно и информированно даю согласие ИП Путято Н.Л. (УНП 791070682) на обработку моих персональных данных (имя, номер телефона, комментарий к замеру) в целях консультации, расчёта сметы и организации выезда замерщика.</p>
+        <p>Способы обработки: сбор, систематизация, хранение, уточнение, использование и удаление с использованием средств автоматизации и без них.</p>
+        <p>Согласие действует до достижения целей обработки или до момента его отзыва путём направления уведомления на адрес электронной почты potolochkin@mail.ru.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COOKIE SETTINGS MODAL -->
+  <div id="cookie-settings-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-lineLight flex items-center justify-between">
+        <h3 class="font-display font-semibold text-base text-cobalt">Настройки файлов cookie</h3>
+        <button type="button" class="modal-close text-slate-400 hover:text-cobalt text-xl leading-none px-2">×</button>
+      </div>
+      <div class="p-5 space-y-4 text-xs text-slate-600">
+        <div class="flex items-start justify-between gap-3 pb-3 border-b border-lineLight">
+          <div>
+            <div class="font-semibold text-cobalt">Технические cookie (обязательные)</div>
+            <div class="mt-0.5">Необходимы для сохранения настроек калькулятора и статуса баннера.</div>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium shrink-0">Вкл.</span>
+        </div>
+        <label class="flex items-start justify-between gap-3 cursor-pointer">
+          <div>
+            <div class="font-semibold text-cobalt">Аналитические cookie</div>
+            <div class="mt-0.5">Помогают оценивать удобство разделов и калькулятора.</div>
+          </div>
+          <input id="cookie-analytics-toggle" type="checkbox" class="w-4 h-4 accent-steel mt-0.5 shrink-0" />
+        </label>
+        <div class="grid grid-cols-2 gap-2 pt-2">
+          <button type="button" id="cookie-save-settings" class="px-3 py-2.5 rounded-lg bg-cobalt text-white font-display font-semibold">Сохранить выбор</button>
+          <button type="button" id="cookie-accept-modal" class="px-3 py-2.5 rounded-lg border border-lineLight text-cobalt font-display font-semibold hover:bg-paper">Принять все</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Live Minsk status (09:00-22:00 daily)
+      function updateLiveStatus() {
+        const dot = document.getElementById('live-status-dot');
+        const text = document.getElementById('live-status-text');
+        if (!dot || !text) return;
+        try {
+          const now = new Date();
+          const minskParts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: window.SITE_CONFIG.timezone,
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+          }).formatToParts(now);
+          const hh = parseInt(minskParts.find(p => p.type === 'hour').value, 10);
+          const isOpen = hh >= 9 && hh < 22;
+          if (isOpen) {
+            dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+            text.textContent = 'На замерах до 22:00 · Пн–Вс';
+          } else {
+            dot.className = 'w-2 h-2 rounded-full bg-amberLed shrink-0';
+            text.textContent = 'Заявки онлайн · Ответим с 09:00';
+          }
+        } catch (e) {
+          text.textContent = 'Пн–Вс: 09:00–22:00';
+        }
+      }
+      updateLiveStatus();
+
+      // 2. Interactive Lighting Scenario Switcher
+      const SCENARIOS = {
+        shadow: {
+          mode: 'shadow',
+          badge: 'Чёткий теневой кант',
+          centerTitle: 'Теневое примыкание к стене',
+          centerSub: 'Зазор 6 мм по периметру без резиновой ленты и плинтуса',
+          photo: 'https://potolok-mogilev.by/images/2.jpg',
+          caption: 'Ровное матовое полотно со скрытым карнизом',
+          profile: 'Чёрный теневой профиль',
+          room: 'Гостиная, спальня, кухня',
+          price: 'от 10 BYN/м² + профиль',
+          calcType: 'shadow',
+          glow3000: 'radial-gradient(circle, rgba(230,168,76,0.45) 0%, rgba(43,108,176,0.38) 55%, transparent 100%)',
+          glow4000: 'radial-gradient(circle, rgba(168,210,255,0.45) 0%, rgba(43,108,176,0.42) 55%, transparent 100%)',
+        },
+        floating: {
+          mode: 'floating',
+          badge: 'Мягкое свечение вдоль стен',
+          centerTitle: 'Парящий контур LED',
+          centerSub: 'Светодиодная лента в нише отрывает плоскость от стен',
+          photo: 'https://potolok-mogilev.by/images/10.jpg',
+          caption: 'Парящий потолок с LED-подсветкой',
+          profile: 'Алюминиевый парящий + LED',
+          room: 'Спальня, гостиная, прихожая',
+          price: 'от 15 BYN/м²',
+          calcType: 'floating',
+          glow3000: 'radial-gradient(circle, rgba(230,168,76,0.65) 0%, rgba(43,108,176,0.3) 60%, transparent 100%)',
+          glow4000: 'radial-gradient(circle, rgba(186,222,255,0.6) 0%, rgba(43,108,176,0.35) 60%, transparent 100%)',
+        },
+        lines: {
+          mode: 'lines',
+          badge: 'Основной свет в полотне',
+          centerTitle: 'Врезные световые линии',
+          centerSub: 'Геометричный свет без накладных люстр — зонирует пространство',
+          photo: 'https://potolok-mogilev.by/images/11.jpg',
+          caption: 'Световые линии в жилой комнате',
+          profile: 'Профиль-канал с рассеивателем',
+          room: 'Студия, коридор, кухня-гостиная',
+          price: 'от 30 BYN/м²',
+          calcType: 'lines',
+          glow3000: 'radial-gradient(circle, rgba(243,199,126,0.6) 0%, rgba(43,108,176,0.32) 60%, transparent 100%)',
+          glow4000: 'radial-gradient(circle, rgba(205,232,255,0.65) 0%, rgba(43,108,176,0.4) 60%, transparent 100%)',
+        },
+        classic: {
+          mode: 'classic',
+          badge: 'Проверенная база',
+          centerTitle: 'Классический матовый + точки',
+          centerSub: 'Ровная фактура без бликов, быстрый монтаж за несколько часов',
+          photo: 'https://potolok-mogilev.by/images/4.jpg',
+          caption: 'Матовый потолок с точечным светом',
+          profile: 'Стеновой багет + вставка',
+          room: 'Любая комната и бюджет',
+          price: 'от 10 BYN/м²',
+          calcType: 'matte',
+          glow3000: 'radial-gradient(circle, rgba(230,168,76,0.38) 0%, rgba(43,108,176,0.3) 60%, transparent 100%)',
+          glow4000: 'radial-gradient(circle, rgba(160,205,255,0.38) 0%, rgba(43,108,176,0.35) 60%, transparent 100%)',
+        },
+      };
+
+      let activeScenario = 'shadow';
+      let activeKelvin = '3000';
+
+      const stage = document.getElementById('ceiling-stage');
+      const heroGlow = document.getElementById('hero-ambient-glow');
+
+      function applyLightingVars() {
+        if (!stage) return;
+        if (activeKelvin === '3000') {
+          stage.style.setProperty('--led-core', '#F6D38E');
+          stage.style.setProperty('--led-glow', 'rgba(230, 168, 76, 0.58)');
+          stage.style.setProperty('--led-glow-soft', 'rgba(230, 168, 76, 0.28)');
+        } else {
+          stage.style.setProperty('--led-core', '#DDF0FF');
+          stage.style.setProperty('--led-glow', 'rgba(138, 198, 255, 0.56)');
+          stage.style.setProperty('--led-glow-soft', 'rgba(138, 198, 255, 0.25)');
+        }
+        const s = SCENARIOS[activeScenario];
+        if (heroGlow && s) {
+          heroGlow.style.background = activeKelvin === '3000' ? s.glow3000 : s.glow4000;
+        }
+      }
+
+      function setScenario(key) {
+        const s = SCENARIOS[key];
+        if (!s || !stage) return;
+        activeScenario = key;
+        stage.setAttribute('data-mode', s.mode);
+        document.getElementById('stage-badge').textContent = s.badge;
+        document.getElementById('stage-center-title').textContent = s.centerTitle;
+        document.getElementById('stage-center-sub').textContent = s.centerSub;
+        const img = document.getElementById('stage-photo');
+        img.src = s.photo;
+        img.alt = s.caption;
+        document.getElementById('stage-photo-caption').textContent = s.caption;
+        document.getElementById('stage-spec-profile').textContent = s.profile;
+        document.getElementById('stage-spec-room').textContent = s.room;
+        document.getElementById('stage-spec-price').textContent = s.price;
+
+        document.querySelectorAll('.scenario-tab').forEach(btn => {
+          const isMatch = btn.getAttribute('data-scenario') === key;
+          btn.className = isMatch
+            ? 'scenario-tab text-left px-3 py-2 rounded-lg border border-amberLed/70 bg-white/10 text-white transition-all'
+            : 'scenario-tab text-left px-3 py-2 rounded-lg border border-white/10 bg-cobaltDeep/60 text-slate-300 hover:text-white transition-all';
+        });
+        applyLightingVars();
+      }
+
+      document.querySelectorAll('.scenario-tab').forEach(btn => {
+        btn.addEventListener('click', () => setScenario(btn.getAttribute('data-scenario')));
+      });
+
+      document.querySelectorAll('.kelvin-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeKelvin = btn.getAttribute('data-kelvin');
+          document.querySelectorAll('.kelvin-btn').forEach(b => {
+            const on = b.getAttribute('data-kelvin') === activeKelvin;
+            b.className = on
+              ? 'kelvin-btn px-2.5 py-1 rounded-md font-medium bg-amberLed text-cobalt transition-colors'
+              : 'kelvin-btn px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white transition-colors';
+          });
+          applyLightingVars();
+        });
+      });
+
+      document.getElementById('stage-zoom-btn')?.addEventListener('click', () => {
+        const s = SCENARIOS[activeScenario];
+        if (s) openLightbox(s.photo, s.caption);
+      });
+
+      applyLightingVars();
+
+      // 3. Honest Turnkey Calculator
+      const TYPE_RATES = {
+        matte: { label: 'Матовый / Сатиновый', rate: 10, rateText: 'от 10 BYN/м²', profileBase: 145 },
+        gloss: { label: 'Глянцевый', rate: 10, rateText: 'от 10 BYN/м²', profileBase: 145 },
+        shadow: { label: 'Теневой профиль', rate: 10, rateText: 'от 10 BYN/м²', profileBase: 225 },
+        floating: { label: 'Парящий LED', rate: 15, rateText: 'от 15 BYN/м²', profileBase: 250 },
+        fabric: { label: 'Тканевый / Резной', rate: 20, rateText: 'от 20 BYN/м²', profileBase: 190 },
+        combined: { label: 'Комбинированный / 2 уровня', rate: 25, rateText: 'от 20–30 BYN/м²', profileBase: 260 },
+        lines: { label: 'Световые линии', rate: 30, rateText: 'от 30 BYN/м²', profileBase: 280 },
+        star: { label: 'Звёздное небо / Фотопечать', rate: 45, rateText: 'от 25–80 BYN/м²', profileBase: 240 },
+      };
+
+      let calcRoom = 'Гостиная / зал';
+      const calcSelect = document.getElementById('calc-type-select');
+      const areaSlider = document.getElementById('calc-area');
+      const lightsSlider = document.getElementById('calc-lights');
+      const corniceChk = document.getElementById('calc-cornice');
+      const pipeChk = document.getElementById('calc-pipe');
+
+      function updateCalc() {
+        const typeKey = calcSelect.value;
+        const cfg = TYPE_RATES[typeKey] || TYPE_RATES.matte;
+        const area = parseInt(areaSlider.value, 10);
+        const lights = parseInt(lightsSlider.value, 10);
+
+        document.getElementById('calc-area-val').textContent = area;
+        document.getElementById('calc-lights-val').textContent = lights;
+
+        const canvasCost = Math.round(area * cfg.rate);
+        const perimeterFactor = Math.max(1, area / 16);
+        const profileCost = Math.round(cfg.profileBase * (0.6 + 0.4 * perimeterFactor));
+        const lightsCost = lights * 15;
+        const extrasCost = (corniceChk.checked ? 45 : 0) + (pipeChk.checked ? 20 : 0);
+
+        const totalMid = canvasCost + profileCost + lightsCost + extrasCost;
+        const low = Math.max(180, Math.round((totalMid * 0.94) / 10) * 10);
+        const high = Math.round((totalMid * 1.07) / 10) * 10;
+
+        document.getElementById('calc-summary-subtitle').textContent = `${calcRoom} · ${area} м² · ${lights} свет.`;
+        document.getElementById('bd-rate').textContent = cfg.rateText;
+        document.getElementById('bd-canvas').textContent = `${canvasCost} BYN`;
+        document.getElementById('bd-profile').textContent = `${profileCost} BYN`;
+        document.getElementById('bd-lights').textContent = `${lightsCost} BYN`;
+        document.getElementById('bd-extras').textContent = extrasCost ? `${extrasCost} BYN` : '0 BYN';
+        document.getElementById('calc-total-range').textContent = `${low}–${high} BYN`;
+
+        return {
+          room: calcRoom,
+          typeLabel: cfg.label,
+          area,
+          lights,
+          cornice: corniceChk.checked,
+          pipe: pipeChk.checked,
+          range: `${low}–${high} BYN`,
+        };
+      }
+
+      document.querySelectorAll('.calc-room-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          calcRoom = btn.getAttribute('data-room');
+          document.querySelectorAll('.calc-room-btn').forEach(b => {
+            const on = b.getAttribute('data-room') === calcRoom;
+            b.className = on
+              ? 'calc-room-btn px-3 py-2.5 rounded-xl border border-amberLed bg-white/10 text-xs font-medium text-white transition-all'
+              : 'calc-room-btn px-3 py-2.5 rounded-xl border border-white/10 bg-cobaltDeep/60 text-xs font-medium text-slate-300 hover:text-white transition-all';
+          });
+          updateCalc();
+        });
+      });
+
+      [calcSelect, areaSlider, lightsSlider, corniceChk, pipeChk].forEach(el => {
+        el?.addEventListener('input', updateCalc);
+        el?.addEventListener('change', updateCalc);
+      });
+
+      function transferToBooking() {
+        const res = updateCalc();
+        const extras = [res.cornice ? 'карниз' : null, res.pipe ? 'обвод трубы' : null].filter(Boolean).join(', ');
+        const summary = `${res.room}, ${res.typeLabel}, ${res.area} м², ${res.lights} светил.${extras ? ', ' + extras : ''} · ориентир ${res.range}`;
+        document.getElementById('attached-calc-text').textContent = summary;
+        document.getElementById('attached-calc-box').classList.remove('hidden');
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      document.getElementById('transfer-calc-btn')?.addEventListener('click', transferToBooking);
+
+      document.getElementById('apply-scenario-calc')?.addEventListener('click', () => {
+        const s = SCENARIOS[activeScenario];
+        if (s && calcSelect) {
+          calcSelect.value = s.calcType;
+          updateCalc();
+          document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      document.querySelectorAll('.pick-type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.getAttribute('data-pick-type');
+          if (t && calcSelect) {
+            calcSelect.value = t;
+            updateCalc();
+            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      document.getElementById('clear-calc-attach')?.addEventListener('click', () => {
+        document.getElementById('attached-calc-box').classList.add('hidden');
+        document.getElementById('attached-calc-text').textContent = '';
+      });
+
+      updateCalc();
+
+      // 4. Lightbox
+      const lbModal = document.getElementById('lightbox-modal');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCap = document.getElementById('lightbox-cap');
+
+      function openLightbox(src, cap) {
+        lbImg.src = src;
+        lbImg.alt = cap;
+        lbCap.textContent = cap;
+        lbModal.classList.remove('hidden');
+      }
+      function closeLightbox() {
+        lbModal.classList.add('hidden');
+      }
+      document.querySelectorAll('.lb-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openLightbox(btn.getAttribute('data-lb-src'), btn.getAttribute('data-lb-cap'));
+        });
+      });
+      document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
+      lbModal?.addEventListener('click', e => { if (e.target === lbModal) closeLightbox(); });
+
+      // 5. Generic Modals (Policy, Consent, Cookie Settings)
+      document.querySelectorAll('[data-open-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-open-modal');
+          document.getElementById(id)?.classList.remove('hidden');
+        });
+      });
+      document.querySelectorAll('.modal-close').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.closest('.modal-backdrop')?.classList.add('hidden');
+        });
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(bg => {
+        bg.addEventListener('click', e => {
+          if (e.target === bg) bg.classList.add('hidden');
+        });
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.add('hidden'));
+        }
+      });
+
+      // 6. Cookie Banner + Mobile Sticky Dock coordination
+      const cookieBanner = document.getElementById('cookie-banner');
+      const mobileDock = document.getElementById('mobile-dock');
+      const analyticsToggle = document.getElementById('cookie-analytics-toggle');
+
+      function showMobileDock() {
+        if (!mobileDock) return;
+        mobileDock.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+      }
+      function hideMobileDock() {
+        if (!mobileDock) return;
+        mobileDock.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+      }
+
+      function saveCookieChoice(analytics) {
+        try {
+          localStorage.setItem('mp_cookie_consent', JSON.stringify({ technical: true, analytics: !!analytics, ts: Date.now() }));
+        } catch (e) {}
+        if (cookieBanner) cookieBanner.classList.add('hidden');
+        if (analyticsToggle) analyticsToggle.checked = !!analytics;
+        showMobileDock();
+      }
+
+      let storedCookie = null;
+      try {
+        storedCookie = localStorage.getItem('mp_cookie_consent');
+      } catch (e) {}
+
+      if (storedCookie) {
+        cookieBanner?.classList.add('hidden');
+        showMobileDock();
+        try {
+          const parsed = JSON.parse(storedCookie);
+          if (analyticsToggle) analyticsToggle.checked = !!parsed.analytics;
+        } catch (e) {}
+      } else {
+        hideMobileDock();
+      }
+
+      document.getElementById('cookie-accept-all')?.addEventListener('click', () => saveCookieChoice(true));
+      document.getElementById('cookie-reject-opt')?.addEventListener('click', () => saveCookieChoice(false));
+      document.getElementById('cookie-accept-modal')?.addEventListener('click', () => {
+        saveCookieChoice(true);
+        document.getElementById('cookie-settings-modal')?.classList.add('hidden');
+      });
+      document.getElementById('cookie-save-settings')?.addEventListener('click', () => {
+        saveCookieChoice(analyticsToggle?.checked);
+        document.getElementById('cookie-settings-modal')?.classList.add('hidden');
+      });
+
+      // 7. Lead Form Validation + Honest Demo Notice
+      const leadForm = document.getElementById('lead-form');
+      const feedback = document.getElementById('form-feedback');
+
+      leadForm?.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const hp = document.getElementById('hp-company')?.value.trim();
+        if (hp) return; // Honeypot trap
+
+        const name = document.getElementById('form-name')?.value.trim();
+        const phone = document.getElementById('form-phone')?.value.trim();
+        const consent = document.getElementById('form-consent')?.checked;
+
+        feedback.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'border-red-200', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
+
+        if (!name || !phone || phone.replace(/\D/g, '').length < 7) {
+          feedback.className = 'rounded-xl p-3.5 text-xs leading-relaxed bg-red-50 text-red-700 border border-red-200';
+          feedback.textContent = 'Пожалуйста, укажите ваше имя и корректный номер телефона для обратной связи.';
+          return;
+        }
+        if (!consent) {
+          feedback.className = 'rounded-xl p-3.5 text-xs leading-relaxed bg-red-50 text-red-700 border border-red-200';
+          feedback.textContent = 'Для отправки заявки необходимо отметить согласие на обработку персональных данных (Закон РБ № 99-З).';
+          return;
+        }
+
+        const attached = document.getElementById('attached-calc-text')?.textContent;
+        feedback.className = 'rounded-xl p-4 text-xs leading-relaxed bg-emerald-50 text-emerald-900 border border-emerald-200';
+        feedback.innerHTML =
+          `<strong>Демо-режим прототипа:</strong> заявка на имя <strong>${name.replace(/</g, '&lt;')}</strong> (${phone.replace(/</g, '&lt;')}) проверена` +
+          (attached ? ` с параметрами расчёта (${attached.replace(/</g, '&lt;')})` : '') +
+          `. В боевой версии на вашем белорусском хостинге форма отправляется напрямую через автономный <code>send.php</code> без сторонних сервисов. Сейчас для быстрой связи: <a href="tel:+375295354333" class="underline font-semibold">+375 (29) 535-43-33</a> или <a href="https://t.me/potolokmogilevby" class="underline font-semibold">@potolokmogilevby</a>.`;
+      });
+    })();
+  </script>
+</body>
+</html>

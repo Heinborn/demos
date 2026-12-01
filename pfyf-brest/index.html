@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Студия массажа PFYF в Бресте — массаж лица и тела | Place For Your Face</title>
+  <meta name="description" content="Индивидуальный массаж лица и тела в центре Бреста: б-р Шевченко, 6, каб. 536. Общий, восстановительный, омолаживающий и расслабляющий массаж. Онлайн-запись." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232B1F23'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23FBF6F4' font-family='Georgia,serif' font-size='26'%3EP%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Lora + Mulish -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            porcelain: '#FBF6F4',
+            beige: '#EFE4E0',
+            dustyrose: '#B87A7A',
+            dustyroseDeep: '#8F5656',
+            plum: '#2B1F23',
+            plumSoft: '#635358',
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Mulish', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FBF6F4;
+      color: #2B1F23;
+      font-family: 'Mulish', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Editorial hairline frame ornament */
+    .editorial-frame {
+      position: relative;
+      border: 1px solid rgba(184, 122, 122, 0.38);
+    }
+    .editorial-frame::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(184, 122, 122, 0.18);
+      pointer-events: none;
+    }
+
+    /* Subtle accordion transition */
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .faq-item[data-open="true"] .faq-answer {
+      grid-template-rows: 1fr;
+    }
+    .faq-answer > div {
+      overflow: hidden;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Hide mobile dock when cookie banner is visible */
+    body.cookie-open #mobile-dock {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(100%);
+    }
+  </style>
+</head>
+<body class="bg-porcelain text-plum overflow-x-hidden pb-20 md:pb-0">
+  <script>
+    const SITE_CONFIG = {
+      brandShort: 'PFYF',
+      brandFull: 'Place For Your Face',
+      city: 'Брест',
+      address: 'г. Брест, б-р Шевченко, д. 6, 5 этаж, кабинет 536',
+      phoneDisplay: '+375 33 917-17-53',
+      phoneHref: 'tel:+375339171753',
+      viberHref: 'viber://chat?number=%2B375339171753',
+      instagramUrl: 'https://www.instagram.com/_PFYF_/',
+      instagramHandle: '@_PFYF_',
+      scheduleDays: 'Пн–Сб: 10:00–20:00, Вс — выходной',
+      workHours: { start: 10, end: 20, workDays: [1, 2, 3, 4, 5, 6] },
+      legal: {
+        entity: '[ИП / ООО]',
+        unp: '[уточнить перед запуском]',
+        note407: 'Информация на сайте носит справочный характер и не является публичной офертой (ст. 407 ГК РБ).'
+      },
+      tracking: {
+        ymId: '87535004',
+        ga4Id: 'G-90S4W6Q548',
+        gtmId: 'GTM-MB452K4B',
+        gadsId: 'AW-10948441034'
+      }
+    };
+  </script>
+
+  <!-- Sticky Clean 1-Row Header -->
+  <header class="sticky top-0 z-40 bg-porcelain/95 backdrop-blur-md border-b border-dustyrose/25">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex flex-col leading-none shrink-0 group">
+        <span class="font-serif text-2xl sm:text-[26px] tracking-[0.14em] text-plum font-medium whitespace-nowrap">PFYF</span>
+        <span class="text-[9px] tracking-[0.22em] uppercase text-dustyroseDeep mt-0.5 whitespace-nowrap">Place For Your Face</span>
+      </a>
+
+      <!-- Desktop Navigation (strictly 1 row) -->
+      <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-plum/85">
+        <a href="#picker" class="whitespace-nowrap hover:text-dustyroseDeep transition-colors">Подбор сеанса</a>
+        <a href="#services" class="whitespace-nowrap hover:text-dustyroseDeep transition-colors">Цены</a>
+        <a href="#about" class="whitespace-nowrap hover:text-dustyroseDeep transition-colors">О студии</a>
+        <a href="#faq" class="whitespace-nowrap hover:text-dustyroseDeep transition-colors">Вопросы</a>
+        <a href="#contacts" class="whitespace-nowrap hover:text-dustyroseDeep transition-colors">Контакты</a>
+      </nav>
+
+      <!-- Live Belarus Status + Contacts + CTA -->
+      <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+        <!-- Live Minsk Time Status -->
+        <div id="live-status" class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-beige/75 border border-dustyrose/25 text-xs text-plum/90 whitespace-nowrap">
+          <span id="live-dot" class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+          <span id="live-text" class="whitespace-nowrap">Пн–Сб 10:00–20:00</span>
+        </div>
+
+        <!-- Subtle Brand-Palette Messengers -->
+        <div class="hidden sm:flex items-center gap-1.5">
+          <a href="viber://chat?number=%2B375339171753" aria-label="Написать в Viber" title="Написать в Viber"
+             class="w-9 h-9 rounded-full border border-dustyrose/35 flex items-center justify-center text-plum/80 hover:border-dustyroseDeep hover:text-dustyroseDeep transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              <path d="M9.5 9.5c.3 1.8 1.7 3.2 3.5 3.5"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/_PFYF_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @_PFYF_" title="Instagram @_PFYF_"
+             class="w-9 h-9 rounded-full border border-dustyrose/35 flex items-center justify-center text-plum/80 hover:border-dustyroseDeep hover:text-dustyroseDeep transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Phone (never wraps) -->
+        <a href="tel:+375339171753" class="hidden md:inline-flex items-center text-[13px] font-semibold tracking-wide text-plum hover:text-dustyroseDeep transition-colors whitespace-nowrap">
+          +375 33 917-17-53
+        </a>
+
+        <!-- Header Booking CTA -->
+        <a href="#booking" class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-plum text-porcelain text-xs sm:text-[13px] font-semibold tracking-wide hover:bg-dustyroseDeep transition-colors whitespace-nowrap">
+          Записаться
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false"
+                class="lg:hidden w-9 h-9 rounded-full border border-dustyrose/35 flex items-center justify-center text-plum">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-dustyrose/20 bg-porcelain px-4 py-4 space-y-3">
+      <div id="live-status-mob" class="flex items-center gap-2 text-xs text-plumSoft pb-2 border-b border-dustyrose/15">
+        <span id="live-dot-mob" class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+        <span id="live-text-mob">Пн–Сб 10:00–20:00</span>
+      </div>
+      <nav class="grid grid-cols-2 gap-2 text-sm font-medium">
+        <a href="#picker" class="mobile-nav-link py-1.5 text-plum">Подбор сеанса</a>
+        <a href="#services" class="mobile-nav-link py-1.5 text-plum">Цены</a>
+        <a href="#about" class="mobile-nav-link py-1.5 text-plum">О студии</a>
+        <a href="#faq" class="mobile-nav-link py-1.5 text-plum">Вопросы</a>
+        <a href="#contacts" class="mobile-nav-link py-1.5 text-plum">Контакты</a>
+        <a href="https://www.instagram.com/_PFYF_/" target="_blank" rel="noopener noreferrer" class="py-1.5 text-dustyroseDeep">Instagram @_PFYF_</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Editorial Beauty Hero with Air & Hairline Frame -->
+    <section class="pt-4 pb-8 sm:pt-7 sm:pb-12 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto editorial-frame bg-porcelain px-4 py-6 sm:px-10 sm:py-9">
+        <div class="relative z-10 text-center max-w-3xl mx-auto">
+          <p class="text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.24em] text-dustyroseDeep font-semibold mb-3">
+            Брест · б-р Шевченко, 6 · кабинет 536
+          </p>
+
+          <h1 class="font-serif text-[27px] sm:text-[42px] lg:text-[48px] leading-[1.15] text-plum font-normal">
+            Массаж лица и тела в спокойной атмосфере
+            <span class="block italic text-dustyroseDeep mt-1">Place For Your Face</span>
+          </h1>
+
+          <p class="mt-3 sm:mt-4 text-sm sm:text-base text-plumSoft leading-relaxed max-w-xl mx-auto">
+            Индивидуальный приём в центре Бреста. Перед началом сеанса уточняем ваши пожелания и подбираем подходящую технику, интенсивность и длительность.
+          </p>
+
+          <div class="mt-5 sm:mt-6 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
+            <a href="#picker" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 rounded-full bg-plum text-porcelain text-sm font-semibold tracking-wide hover:bg-dustyroseDeep transition-colors">
+              Подобрать сеанс за 2 клика
+            </a>
+            <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 rounded-full border border-dustyrose/60 text-plum text-sm font-semibold tracking-wide hover:bg-beige/70 transition-colors">
+              Цены от 35 BYN
+            </a>
+          </div>
+        </div>
+
+        <!-- Panoramic Passe-Partout Beauty Photo -->
+        <div class="relative z-10 mt-6 sm:mt-7">
+          <div class="p-2 sm:p-2.5 bg-beige/60 border border-dustyrose/30">
+            <div class="relative overflow-hidden aspect-[16/9] sm:aspect-[21/8]">
+              <img
+                src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1600&q=85"
+                alt="Сеанс массажа в спокойной атмосфере студии Place For Your Face в Бресте"
+                class="w-full h-full object-cover object-center"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-plum/40 via-transparent to-transparent"></div>
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3.5 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs text-porcelain/95">
+                <span class="px-2.5 py-1 rounded-full bg-plum/70 backdrop-blur-sm">Сеансы от 20 до 95 минут</span>
+                <span class="px-2.5 py-1 rounded-full bg-plum/70 backdrop-blur-sm">Пн–Сб 10:00–20:00 · По записи</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Click Interactive Session Picker -->
+    <section id="picker" class="py-10 sm:py-14 px-4 sm:px-6 bg-beige/65 border-y border-dustyrose/20">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-dustyroseDeep font-semibold">Быстрый подбор</p>
+          <h2 class="font-serif text-2xl sm:text-3xl text-plum mt-2">Подберите процедуру в два клика</h2>
+          <p class="text-sm text-plumSoft mt-2">Выберите зону и время — мы сразу покажем подходящие программы и подставим их в заявку.</p>
+        </div>
+
+        <div class="bg-porcelain border border-dustyrose/30 p-5 sm:p-8 shadow-sm">
+          <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+            <!-- Step 1 -->
+            <div>
+              <p class="text-xs uppercase tracking-[0.16em] text-dustyroseDeep font-semibold mb-3">1. Направление</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-1 gap-2.5" role="group" aria-label="Выбор направления">
+                <button type="button" data-pick-zone="body" class="pick-zone-btn text-left px-4 py-3 rounded-lg border border-dustyrose/35 text-sm font-semibold transition-all">
+                  Массаж тела
+                </button>
+                <button type="button" data-pick-zone="face" class="pick-zone-btn text-left px-4 py-3 rounded-lg border border-dustyrose/35 text-sm font-semibold transition-all">
+                  Массаж лица
+                </button>
+                <button type="button" data-pick-zone="combo" class="pick-zone-btn text-left px-4 py-3 rounded-lg border border-dustyrose/35 text-sm font-semibold transition-all">
+                  Комплекс тело + лицо
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div>
+              <p class="text-xs uppercase tracking-[0.16em] text-dustyroseDeep font-semibold mb-3">2. Желаемое время</p>
+              <div class="grid grid-cols-3 gap-2.5" role="group" aria-label="Выбор длительности">
+                <button type="button" data-pick-time="short" class="pick-time-btn px-3 py-3 rounded-lg border border-dustyrose/35 text-xs sm:text-sm font-semibold text-center transition-all">
+                  20–40 мин
+                </button>
+                <button type="button" data-pick-time="medium" class="pick-time-btn px-3 py-3 rounded-lg border border-dustyrose/35 text-xs sm:text-sm font-semibold text-center transition-all">
+                  50–65 мин
+                </button>
+                <button type="button" data-pick-time="long" class="pick-time-btn px-3 py-3 rounded-lg border border-dustyrose/35 text-xs sm:text-sm font-semibold text-center transition-all">
+                  90–95 мин
+                </button>
+              </div>
+
+              <!-- Recommendation Result Box -->
+              <div id="picker-result" class="mt-5 p-4 sm:p-5 bg-beige/70 border border-dustyrose/30 rounded-lg">
+                <p class="text-[11px] uppercase tracking-[0.16em] text-dustyroseDeep font-semibold">Рекомендуем для вас</p>
+                <h3 id="picker-title" class="font-serif text-lg sm:text-xl text-plum mt-1">Общий массаж тела</h3>
+                <p id="picker-meta" class="text-sm font-semibold text-dustyroseDeep mt-1">60 минут · 65 BYN</p>
+                <p id="picker-desc" class="text-xs sm:text-sm text-plumSoft mt-2 leading-relaxed">
+                  Расслабление мышц, снижение напряжения и восстановление после повседневных нагрузок.
+                </p>
+                <button id="picker-apply-btn" type="button" class="mt-4 w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-plum text-porcelain text-xs sm:text-sm font-semibold hover:bg-dustyroseDeep transition-colors">
+                  Выбрать и перейти к записи →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Real Prices Section with Tabs -->
+    <section id="services" class="py-12 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-dustyroseDeep font-semibold">Прозрачный прайс</p>
+            <h2 class="font-serif text-2xl sm:text-3xl text-plum mt-2">Услуги и цены студии PFYF</h2>
+          </div>
+          <!-- Category Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Категории массажа">
+            <button type="button" data-tab="body" class="service-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors">
+              Массаж тела (7)
+            </button>
+            <button type="button" data-tab="face" class="service-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors">
+              Массаж лица (3)
+            </button>
+            <button type="button" data-tab="combo" class="service-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors">
+              Программы ухода (2)
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Body -->
+        <div id="tab-body" class="service-panel space-y-3">
+          <div class="grid md:grid-cols-2 gap-4">
+            <article class="bg-white/75 border border-dustyrose/25 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-lg text-plum">Общий массаж</h3>
+                  <span class="font-semibold text-base text-dustyroseDeep whitespace-nowrap shrink-0">65 BYN</span>
+                </div>
+                <p class="text-xs uppercase tracking-wider text-plumSoft/80 mt-1">60 минут</p>
+                <p class="text-sm text-plumSoft mt-2.5 leading-relaxed">Направлен на расслабление мышц, снижение ощущения напряжения и общее восстановление после повседневных нагрузок.</p>
+              </div>
+              <button type="button" data-book-service="Общий массаж (60 мин · 65 BYN)" class="book-item-btn mt-4 self-start text-xs font-semibold text-plum border-b border-dustyrose pb-0.5 hover:text-dustyroseDeep transition-colors">
+                Записаться на сеанс →
+              </button>
+            </article>
+
+            <article class="bg-white/75 border border-dustyrose/25 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-lg text-plum">Массаж спины восстановительный</h3>
+                  <span class="font-semibold text-base text-dustyroseDeep whitespace-nowrap shrink-0">50 BYN</span>
+                </div>
+                <p class="text-xs uppercase tracking-wider text-plumSoft/80 mt-1">40 минут</p>
+                <p class="text-sm text-plumSoft mt-2.5 leading-relaxed">Подходит для расслабления мышц спины после сидячей работы, физических нагрузок и напряжённого дня. Помогает уменьшить дискомфорт.</p>
+              </div>
+              <button type="button" data-book-service="Массаж спины восстановительный (40 мин · 50 BYN)" class="book-item-btn mt-4 self-start text-xs font-semibold text-plum border-b border-dustyrose pb-0.5 hover:text-dustyroseDeep transition-colors">
+                Записаться на сеанс →
+              </button>
+            </article>
+
+            <article class="bg-white/75 border border-dustyrose/25 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-lg text-plum">Массаж головы и шейно-воротниковой зоны</h3>
+                  <span class="font-semibold text-base text-dustyroseDeep whitespace-nowrap shrink-0">45 BYN</span>
+                </div>
+                <p class="text-xs uppercase tracking-wider text-plumSoft/80 mt-1">30 минут</p>
+                <p class="text-sm text-plumSoft mt-2.5 leading-relaxed">Помогает снять напряжение в области шеи и плеч, расслабиться после работы за компьютером и уменьшить ощущение усталости.</p>
+              </div>
+              <button type="button" data-book-service="Массаж головы и ШВЗ (30 мин · 45 BYN)" class="book-item-btn mt-4 self-start text-xs font-semibold text-plum border-b border-dustyrose pb-0.5 hover:text-dustyroseDeep transition-colors">
+                Записаться на сеанс →
+              </button>
+            </article>
+
+            <article class="bg-white/75 border border-dustyrose/25 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-lg text-plum">Массаж стоп</h3>
+                  <span class="font-semibold text-base text-dustyroseDeep whitespace-nowrap shrink-0">35 BYN</span>
+                </div>
+                <p class="text-xs uppercase tracking-wider text-plumSoft/80 mt-1">20 минут</p>
+                <p class="text-sm text-plumSoft mt-2.5 leading-relaxed">Расслабляющий массаж стоп для тех, кто проводит много времени на ногах, испытывает усталость после рабочего дня и хочет восстановиться.</p>
+              </div>
+              <button type="button" data-book-service="Массаж стоп (20 мин · 35 BYN)" class="book-item-btn mt-4 self-start text-xs font-semibold text-plum border-b border-dustyrose pb-0.5 hover:text-dustyroseDeep transition-colors">
+                Записаться на сеанс →
+              </button>
+            </article>
+
+            <article class="bg-white/75 border border-dustyrose/25 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-lg text-plum">Массаж ног</h3>
+                  <span class="font-semibold text-base text-dustyroseDeep whitespace-nowrap shrink-0">45 BYN</span>
+                </div>
+                <p class="text-xs uppercase tracking-wider text-plumSoft/80 mt-1">30 минут</p>
+                <p class="text-sm text-plumSoft mt-2.5 leading-relaxed">Помогает снять усталость и напряжение после нагрузок. При регулярной или выраженной отёчности рекомендуется обратиться к врачу и выяснить причину.</p>
+              </div>
+              <button type="button" data-book-service="Массаж ног (30 мин · 45 BYN)" class="book-item-btn mt-4 self-start text-xs font-semibold text-plum border-b border-dustyrose pb-0.5 hover:text-dustyroseDeep transition-colors">
+                Записаться на сеанс →
+              </button>
+            </article>
+
+            <article class="bg-white/75 border border-dustyrose/25 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-lg text-plum">Классический массаж тела</h3>
+                  <span class="font-semibold text-base text-dustyroseDeep whitespace-nowrap shrink-0">90 BYN</span>
+                </div>
+                <p class="text-xs uppercase tracking-wider text-plumSoft/80 mt-1">95 минут</p>
+                <p class="text-sm text-plumSoft mt-2.5 leading-relaxed">Направлен на комплексную проработку мышц, глубокое расслабление и снижение ощущения напряжения. Полноценный длительный сеанс.</p>
+              </div>
+              <button type="button" data-book-service="Классический массаж тела (95 мин · 90 BYN)" class="book-item-btn mt-4 self-start text-xs font-semibold text-plum border-b border-dustyrose pb-0.5 hover:text-dustyroseDeep transition-colors">
+                Записаться на сеанс →
+              </button>
+            </article>
+
+            <article class="md:col-span-2 bg-beige/55 border border-dustyrose/30 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="max-w-2xl">
+                <div class="flex flex-wrap items-baseline gap-3">
+                  <h3 class="font-serif text-lg text-plum">Коррекция фигуры. Фитнес-моделирующий массаж</h3>
+                  <span class="text-xs uppercase tracking-wider text-plumSoft/80">30 / 60 / 90 минут</span>
+                </div>
+                <p class="text-sm text-plumSoft mt-2 leading-relaxed">Комплексная техника для работы с мышечным тонусом и состоянием кожи. В зависимости от программы применяются элементы антицеллюлитного, лимфодренажного, классического и креольского массажа.</p>
+              </div>
+              <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                <span class="font-semibold text-lg text-dustyroseDeep whitespace-nowrap">от 50 BYN</span>
+                <button type="button" data-book-service="Коррекция фигуры / фитнес-моделирующий массаж (от 50 BYN)" class="book-item-btn px-4 py-2 rounded-full bg-plum text-porcelain text-xs font-semibold hover:bg-dustyroseDeep transition-colors whitespace-nowrap">
+                  Выбрать →
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 2: Face -->
+        <div id="tab-face" class="service-panel hidden space-y-3">
+          <div class="grid md:grid-cols-3 gap-4">
+            <article class="bg-white/75 border border-dustyrose/25 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-lg text-plum">Омолаживающий массаж лица</h3>
+                  <span class="font-semibold text-base text-dustyroseDeep whitespace-nowrap shrink-0">65 BYN</span>
+                </div>
+                <p class="text-xs uppercase tracking-wider text-plumSoft/80 mt-1">60 минут</p>
+                <p class="text-sm text-plumSoft mt-2.5 leading-relaxed">Направлен на расслабление мышц лица, улучшение общего тонуса кожи и уменьшение ощущения напряжения. Техники подбираются индивидуально под запрос.</p>
+              </div>
+              <button type="button" data-book-service="Омолаживающий массаж лица (60 мин · 65 BYN)" class="book-item-btn mt-4 self-start text-xs font-semibold text-plum border-b border-dustyrose pb-0.5 hover:text-dustyroseDeep transition-colors">
+                Записаться на сеанс →
+              </button>
+            </article>
+
+            <article class="bg-white/75 border border-dustyrose/25 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-lg text-plum">Расслабляющий массаж лица</h3>
+                  <span class="font-semibold text-base text-dustyroseDeep whitespace-nowrap shrink-0">45 / 55 BYN</span>
+                </div>
+                <p class="text-xs uppercase tracking-wider text-plumSoft/80 mt-1">30 минут · 50 минут</p>
+                <p class="text-sm text-plumSoft mt-2.5 leading-relaxed">Помогает расслабить мышцы лица, снять напряжение и отдохнуть после насыщенного дня. Спокойная процедура с мягкой деликатной проработкой.</p>
+              </div>
+              <button type="button" data-book-service="Расслабляющий массаж лица (30/50 мин · 45/55 BYN)" class="book-item-btn mt-4 self-start text-xs font-semibold text-plum border-b border-dustyrose pb-0.5 hover:text-dustyroseDeep transition-colors">
+                Записаться на сеанс →
+              </button>
+            </article>
+
+            <article class="bg-white/75 border border-dustyrose/25 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-lg text-plum">Массаж лица по Жаке</h3>
+                  <span class="font-semibold text-base text-dustyroseDeep whitespace-nowrap shrink-0">35 BYN</span>
+                </div>
+                <p class="text-xs uppercase tracking-wider text-plumSoft/80 mt-1">20 минут</p>
+                <p class="text-sm text-plumSoft mt-2.5 leading-relaxed">Интенсивная механическая проработка кожи для ухода за жирной и комбинированной кожей. Не проводится при активных воспалениях и повреждениях кожи.</p>
+              </div>
+              <button type="button" data-book-service="Массаж лица по Жаке (20 мин · 35 BYN)" class="book-item-btn mt-4 self-start text-xs font-semibold text-plum border-b border-dustyrose pb-0.5 hover:text-dustyroseDeep transition-colors">
+                Записаться на сеанс →
+              </button>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 3: Care Programs -->
+        <div id="tab-combo" class="service-panel hidden space-y-3">
+          <div class="grid md:grid-cols-2 gap-4">
+            <article class="bg-white/75 border border-dustyrose/25 p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-xl text-plum">Классический массаж тела и лица</h3>
+                  <span class="font-semibold text-lg text-dustyroseDeep whitespace-nowrap shrink-0">90 BYN</span>
+                </div>
+                <p class="text-xs uppercase tracking-wider text-plumSoft/80 mt-1">90 минут</p>
+                <p class="text-sm text-plumSoft mt-3 leading-relaxed">Комплексная программа, объединяющая массаж тела и лица в одном сеансе. Удобный вариант для тех, кто хочет уделить внимание сразу нескольким зонам и сэкономить время.</p>
+              </div>
+              <button type="button" data-book-service="Классический массаж тела и лица (90 мин · 90 BYN)" class="book-item-btn mt-5 self-start px-5 py-2 rounded-full bg-plum text-porcelain text-xs font-semibold hover:bg-dustyroseDeep transition-colors">
+                Записаться на программу →
+              </button>
+            </article>
+
+            <article class="bg-white/75 border border-dustyrose/25 p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-xl text-plum">Массаж спины, груди и лица</h3>
+                  <span class="font-semibold text-lg text-dustyroseDeep whitespace-nowrap shrink-0">70 BYN</span>
+                </div>
+                <p class="text-xs uppercase tracking-wider text-plumSoft/80 mt-1">65 минут</p>
+                <p class="text-sm text-plumSoft mt-3 leading-relaxed">Комплексная программа для расслабления и проработки спины, области груди и лица. Подходит тем, кто хочет объединить несколько зон в одной процедуре.</p>
+              </div>
+              <button type="button" data-book-service="Массаж спины, груди и лица (65 мин · 70 BYN)" class="book-item-btn mt-5 self-start px-5 py-2 rounded-full bg-plum text-porcelain text-xs font-semibold hover:bg-dustyroseDeep transition-colors">
+                Записаться на программу →
+              </button>
+            </article>
+          </div>
+        </div>
+
+        <!-- Additional Studio Note (Certificates & SPA) -->
+        <div class="mt-6 p-4 sm:p-5 bg-beige/50 border border-dustyrose/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
+          <p class="text-plumSoft">
+            В студии также доступны <strong class="text-plum font-semibold">подарочные сертификаты</strong> и <strong class="text-plum font-semibold">СПА-программы</strong> — условия и номинал уточним при обращении.
+          </p>
+          <a href="#booking" class="text-xs font-semibold text-dustyroseDeep hover:text-plum underline underline-offset-4 whitespace-nowrap shrink-0">
+            Уточнить или оформить сертификат →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Studio & Gallery with Lightbox -->
+    <section id="about" class="py-12 sm:py-16 px-4 sm:px-6 bg-beige/45 border-y border-dustyrose/20">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5">
+            <p class="text-[11px] uppercase tracking-[0.22em] text-dustyroseDeep font-semibold">О студии Place For Your Face</p>
+            <h2 class="font-serif text-2xl sm:text-3xl text-plum mt-2 leading-snug">Индивидуальный подход к самочувствию и отдыху</h2>
+            <p class="text-sm sm:text-[15px] text-plumSoft mt-4 leading-relaxed">
+              Мы строим работу вокруг регулярной и бережной заботы о теле и лице. В комфортной и тихой обстановке помогаем справиться с усталостью, вернуть лёгкость движений и отдохнуть от повседневного ритма.
+            </p>
+
+            <ul class="mt-5 space-y-2.5 text-sm text-plum">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-dustyroseDeep mt-2 shrink-0"></span>
+                <span>Напряжение в шее, плечах и спине после офиса или нагрузок</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-dustyroseDeep mt-2 shrink-0"></span>
+                <span>Мышечная усталость, дискомфорт и скованность в суставах</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-dustyroseDeep mt-2 shrink-0"></span>
+                <span>Стресс, тревожность и потребность в спокойном восстановлении</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-dustyroseDeep mt-2 shrink-0"></span>
+                <span>Уход за кожей, снятие мышечного тонуса и свежесть лица</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Editorial Photo Grid (click to open lightbox) -->
+          <div class="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-4">
+            <button type="button" data-lightbox-src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1200&q=85" data-lightbox-caption="Восстановительный массаж спины и шейно-воротниковой зоны"
+                    class="group relative overflow-hidden aspect-[4/3] border border-dustyrose/25 bg-porcelain text-left cursor-zoom-in">
+              <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=900&q=80" alt="Массаж спины в студии PFYF Брест" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </button>
+
+            <button type="button" data-lightbox-src="https://pfyf.by/wp-content/uploads/2024/02/massazh-lica-brest-495x400.webp" data-lightbox-caption="Массаж лица в студии Place For Your Face в Бресте"
+                    class="group relative overflow-hidden aspect-[4/3] border border-dustyrose/25 bg-porcelain text-left cursor-zoom-in">
+              <img src="https://pfyf.by/wp-content/uploads/2024/02/massazh-lica-brest-495x400.webp" alt="Массаж лица в Бресте — Place For Your Face" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </button>
+
+            <button type="button" data-lightbox-src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1200&q=85" data-lightbox-caption="Спокойная атмосфера кабинета на б-ре Шевченко, 6"
+                    class="group relative overflow-hidden aspect-[4/3] border border-dustyrose/25 bg-porcelain text-left cursor-zoom-in">
+              <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=900&q=80" alt="Атмосфера спокойствия и ухода в студии PFYF" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </button>
+
+            <button type="button" data-lightbox-src="https://pfyf.by/wp-content/uploads/2024/02/massazh-v-breste-495x400.webp" data-lightbox-caption="Индивидуальный сеанс массажа в центре Бреста"
+                    class="group relative overflow-hidden aspect-[4/3] border border-dustyrose/25 bg-porcelain text-left cursor-zoom-in">
+              <img src="https://pfyf.by/wp-content/uploads/2024/02/massazh-v-breste-495x400.webp" alt="Процедура массажа в студии PFYF Брест" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion (Real FAQ from pfyf.by) -->
+    <section id="faq" class="py-12 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-dustyroseDeep font-semibold">Перед визитом</p>
+          <h2 class="font-serif text-2xl sm:text-3xl text-plum mt-2">Частые вопросы и противопоказания</h2>
+        </div>
+
+        <div class="space-y-3" id="faq-list">
+          <div class="faq-item border border-dustyrose/30 bg-white/70" data-open="true">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+              <span class="font-serif text-base sm:text-lg text-plum">Как подготовиться к сеансу массажа?</span>
+              <svg class="faq-chevron w-4 h-4 text-dustyroseDeep shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="px-5 pb-4 text-sm text-plumSoft leading-relaxed">
+                Рекомендуется принять душ, не наносить масла или лосьоны на кожу и прийти за 10–15 минут до начала сеанса, чтобы спокойно настроиться на отдых.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item border border-dustyrose/30 bg-white/70" data-open="false">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+              <span class="font-serif text-base sm:text-lg text-plum">Какие противопоказания существуют для массажа?</span>
+              <svg class="faq-chevron w-4 h-4 text-dustyroseDeep shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="px-5 pb-4 text-sm text-plumSoft leading-relaxed">
+                Противопоказания включают острые воспалительные процессы, инфекции, кожные заболевания, опухоли, варикозное расширение вен и беременность. Перед началом курса или при хронических состояниях обязательно проконсультируйтесь с врачом.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item border border-dustyrose/30 bg-white/70" data-open="false">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+              <span class="font-serif text-base sm:text-lg text-plum">Как часто нужно делать массаж и сколько длится сеанс?</span>
+              <svg class="faq-chevron w-4 h-4 text-dustyroseDeep shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="px-5 pb-4 text-sm text-plumSoft leading-relaxed">
+                Длительность зависит от выбранной процедуры и составляет от 20 до 95 минут. Для общего оздоровления рекомендуется 1–2 сеанса в месяц, а для проработки конкретных проблемных зон лучше проходить курс.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item border border-dustyrose/30 bg-white/70" data-open="false">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+              <span class="font-serif text-base sm:text-lg text-plum">Можно ли выбрать интенсивность и какие средства используются?</span>
+              <svg class="faq-chevron w-4 h-4 text-dustyroseDeep shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="px-5 pb-4 text-sm text-plumSoft leading-relaxed">
+                Да, перед началом сеанса мы обсуждаем ваши предпочтения по интенсивности. В работе используются профессиональные массажные средства — если у вас есть аллергия или индивидуальная непереносимость компонентов, обязательно сообщите мастеру заранее.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item border border-dustyrose/30 bg-white/70" data-open="false">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+              <span class="font-serif text-base sm:text-lg text-plum">Можно ли делать массаж при беременности?</span>
+              <svg class="faq-chevron w-4 h-4 text-dustyroseDeep shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="px-5 pb-4 text-sm text-plumSoft leading-relaxed">
+                Возможность проведения массажа во время беременности зависит от срока, самочувствия и индивидуальных особенностей. Перед процедурой рекомендуется проконсультироваться с врачом и обязательно сообщить мастеру о беременности.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Form & Contacts -->
+    <section id="booking" class="py-12 sm:py-16 px-4 sm:px-6 bg-beige/70 border-t border-dustyrose/25">
+      <div class="max-w-5xl mx-auto grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left: Studio Contacts -->
+        <div id="contacts" class="lg:col-span-5 bg-porcelain border border-dustyrose/30 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-dustyroseDeep font-semibold">Контакты в Бресте</p>
+            <h2 class="font-serif text-2xl sm:text-3xl text-plum mt-2">Ждём вас на бульваре Шевченко</h2>
+
+            <dl class="mt-6 space-y-4 text-sm">
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-plumSoft">Адрес</dt>
+                <dd class="font-semibold text-plum mt-0.5">г. Брест, бульвар Шевченко, дом 6, 5 этаж, кабинет 536</dd>
+              </div>
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-plumSoft">Время работы</dt>
+                <dd class="font-semibold text-plum mt-0.5">Пн–Сб: 10:00–20:00 · Вс: выходной</dd>
+              </div>
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-plumSoft">Телефон для записи</dt>
+                <dd class="mt-0.5">
+                  <a href="tel:+375339171753" class="text-base font-bold text-plum hover:text-dustyroseDeep transition-colors whitespace-nowrap">
+                    +375 33 917-17-53
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-plumSoft">Мессенджер и соцсети</dt>
+                <dd class="mt-2 flex flex-wrap gap-2.5">
+                  <a href="viber://chat?number=%2B375339171753" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-dustyrose/45 text-xs font-semibold text-plum hover:bg-beige transition-colors">
+                    Написать в Viber
+                  </a>
+                  <a href="https://www.instagram.com/_PFYF_/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-dustyrose/45 text-xs font-semibold text-plum hover:bg-beige transition-colors">
+                    Instagram @_PFYF_
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-dustyrose/20">
+            <a href="https://maps.google.com/?q=Брест,+бульвар+Шевченко+6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-dustyroseDeep hover:text-plum transition-colors">
+              <span>Открыть маршрут на Google Картах</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Online Booking Form (Law 99-Z compliant) -->
+        <div class="lg:col-span-7 bg-porcelain border border-dustyrose/35 p-6 sm:p-8">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-dustyroseDeep font-semibold">Онлайн-запись</p>
+          <h2 class="font-serif text-2xl sm:text-3xl text-plum mt-2">Записаться на удобное время</h2>
+          <p class="text-sm text-plumSoft mt-1.5">Оставьте контакты — мы свяжемся с вами, уточним пожелания и подтвердим свободное окно.</p>
+
+          <form id="booking-form" class="mt-6 space-y-4" novalidate>
+            <!-- Honeypot anti-spam -->
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="client-name" class="block text-xs font-semibold text-plum mb-1.5">Ваше имя *</label>
+                <input id="client-name" name="name" type="text" required placeholder="Например, Анна"
+                       class="w-full px-3.5 py-2.5 bg-white border border-dustyrose/35 text-sm text-plum placeholder:text-plumSoft/50 focus:outline-none focus:border-dustyroseDeep" />
+              </div>
+              <div>
+                <label for="client-phone" class="block text-xs font-semibold text-plum mb-1.5">Телефон (BY) *</label>
+                <input id="client-phone" name="phone" type="tel" required placeholder="+375 33 000-00-00"
+                       class="w-full px-3.5 py-2.5 bg-white border border-dustyrose/35 text-sm text-plum placeholder:text-plumSoft/50 focus:outline-none focus:border-dustyroseDeep" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="client-service" class="block text-xs font-semibold text-plum mb-1.5">Процедура или программа</label>
+                <input id="client-service" name="service" type="text" value="Общий массаж (60 мин · 65 BYN)"
+                       class="w-full px-3.5 py-2.5 bg-white border border-dustyrose/35 text-sm text-plum focus:outline-none focus:border-dustyroseDeep" />
+              </div>
+              <div>
+                <label for="client-channel" class="block text-xs font-semibold text-plum mb-1.5">Где удобнее ответить</label>
+                <select id="client-channel" name="channel" class="w-full px-3.5 py-2.5 bg-white border border-dustyrose/35 text-sm text-plum focus:outline-none focus:border-dustyroseDeep">
+                  <option value="Viber">Viber</option>
+                  <option value="Звонок">Позвонить по телефону</option>
+                  <option value="Instagram">Instagram Direct</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="client-note" class="block text-xs font-semibold text-plum mb-1.5">Пожелания по дню или времени</label>
+              <textarea id="client-note" name="note" rows="2" placeholder="Например: будний день после 17:00 или суббота утром"
+                        class="w-full px-3.5 py-2.5 bg-white border border-dustyrose/35 text-sm text-plum placeholder:text-plumSoft/50 focus:outline-none focus:border-dustyroseDeep"></textarea>
+            </div>
+
+            <!-- Law 99-Z: Unchecked required checkbox + clickable modals -->
+            <div class="pt-1">
+              <label class="flex items-start gap-2.5 cursor-pointer text-xs text-plumSoft leading-relaxed">
+                <input id="consent-checkbox" type="checkbox" required class="mt-0.5 w-4 h-4 accent-[#8F5656] shrink-0" />
+                <span>
+                  Я ознакомлен(а) с
+                  <button type="button" data-open-modal="policy-modal" class="text-plum underline underline-offset-2 hover:text-dustyroseDeep">Политикой обработки персональных данных</button>
+                  и даю
+                  <button type="button" data-open-modal="consent-modal" class="text-plum underline underline-offset-2 hover:text-dustyroseDeep">согласие на обработку и трансграничную передачу ПД</button>
+                  (Закон № 99-З).
+                </span>
+              </label>
+            </div>
+
+            <p id="form-error" class="hidden text-xs text-red-700 font-medium"></p>
+
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-3">
+              <button type="submit" class="px-7 py-3.5 rounded-full bg-plum text-porcelain text-sm font-semibold hover:bg-dustyroseDeep transition-colors">
+                Отправить заявку
+              </button>
+              <span class="text-xs text-plumSoft">Демо-режим прототипа · Без спама</span>
+            </div>
+
+            <div id="form-success" class="hidden p-4 bg-beige border border-dustyrose/45 text-sm text-plum">
+              <p class="font-serif text-base font-medium">Заявка принята (демо-режим)</p>
+              <p id="form-success-text" class="text-xs text-plumSoft mt-1 leading-relaxed"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (RB Compliance: requisites + Art. 407 + legal modals) -->
+  <footer class="bg-plum text-porcelain/85 py-10 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between gap-6 text-xs leading-relaxed">
+      <div class="space-y-1.5">
+        <p class="font-serif text-lg tracking-[0.14em] text-porcelain">PFYF · Place For Your Face</p>
+        <p>[ИП / ООО] · УНП [уточнить перед запуском]</p>
+        <p>г. Брест, бульвар Шевченко, д. 6, 5 этаж, кабинет 536 · Пн–Сб 10:00–20:00</p>
+        <p class="text-porcelain/65 pt-1">Информация на сайте носит справочный характер и не является публичной офертой (ст. 407 ГК РБ).</p>
+      </div>
+      <div class="flex flex-col sm:items-end justify-between gap-3 shrink-0">
+        <div class="flex flex-wrap gap-4">
+          <button type="button" data-open-modal="policy-modal" class="hover:text-porcelain underline underline-offset-4">Политика обработки ПД</button>
+          <button type="button" data-open-modal="consent-modal" class="hover:text-porcelain underline underline-offset-4">Согласие на ПД</button>
+          <button type="button" data-open-modal="cookie-modal" class="hover:text-porcelain underline underline-offset-4">Настройки cookie</button>
+        </div>
+        <p class="text-porcelain/60">Прототип обновлённого сайта · PFYF Брест</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Glass Bottom Dock (#mobile-dock) -->
+  <nav id="mobile-dock" aria-label="Быстрые действия" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-porcelain/90 backdrop-blur-md border-t border-dustyrose/35 px-3 py-2 transition-all duration-300">
+    <div class="grid grid-cols-3 gap-2 text-xs font-semibold">
+      <a href="tel:+375339171753" class="flex items-center justify-center gap-1.5 py-2.5 rounded-full border border-dustyrose/40 text-plum">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Позвонить</span>
+      </a>
+      <a href="viber://chat?number=%2B375339171753" class="flex items-center justify-center gap-1.5 py-2.5 rounded-full border border-dustyrose/40 text-plum">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>Viber</span>
+      </a>
+      <a href="#booking" class="flex items-center justify-center py-2.5 rounded-full bg-plum text-porcelain">
+        Записаться
+      </a>
+    </div>
+  </nav>
+
+  <!-- NCZPD Cookie Banner (#cookie-banner) -->
+  <aside id="cookie-banner" role="dialog" aria-label="Уведомление об использовании cookie" class="fixed bottom-3 left-3 right-3 sm:bottom-4 sm:left-6 sm:right-6 max-w-4xl mx-auto z-50 bg-porcelain/95 backdrop-blur-md border border-dustyrose/45 shadow-lg px-3.5 py-3 sm:px-5 sm:py-3.5">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-4">
+      <div class="text-[11px] sm:text-xs text-plumSoft leading-snug">
+        <span class="font-semibold text-plum">Файлы cookie (НЦЗПД РБ):</span>
+        обязательные для работы сайта и аналитические/рекламные (Яндекс.Метрика, GA4, Google Ads) — только с вашего согласия.
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="cookie-reject" type="button" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full border border-plum/40 text-[11px] sm:text-xs font-semibold text-plum hover:bg-beige transition-colors">
+          Отклонить необязательные
+        </button>
+        <button id="cookie-accept" type="button" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full border border-plum bg-plum text-porcelain text-[11px] sm:text-xs font-semibold hover:bg-dustyroseDeep hover:border-dustyroseDeep transition-colors">
+          Принять все
+        </button>
+        <button type="button" data-open-modal="cookie-modal" class="px-2 py-1 text-[11px] sm:text-xs font-semibold text-dustyroseDeep underline underline-offset-4 hover:text-plum">
+          Настроить
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-plum/85 backdrop-blur-sm p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <div class="relative max-w-3xl w-full bg-porcelain border border-dustyrose/40 p-3 sm:p-4">
+      <button id="lightbox-close" type="button" aria-label="Закрыть фото" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-plum text-porcelain flex items-center justify-center text-lg shadow">×</button>
+      <img id="lightbox-img" alt="" class="w-full max-h-[75vh] object-contain bg-beige/40" />
+      <p id="lightbox-caption" class="text-xs sm:text-sm text-plumSoft mt-3 text-center"></p>
+    </div>
+  </div>
+
+  <!-- Legal Modal: Policy (99-Z) -->
+  <div id="policy-modal" class="app-modal hidden fixed inset-0 z-50 bg-plum/70 backdrop-blur-sm p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Политика обработки персональных данных">
+    <div class="bg-porcelain border border-dustyrose/40 max-w-xl w-full max-h-[82vh] overflow-y-auto p-6 relative">
+      <button type="button" data-close-modal class="absolute top-4 right-4 w-8 h-8 rounded-full border border-dustyrose/35 text-plum hover:bg-beige">×</button>
+      <h3 class="font-serif text-xl text-plum pr-8">Политика обработки персональных данных</h3>
+      <div class="mt-4 space-y-3 text-xs sm:text-sm text-plumSoft leading-relaxed">
+        <p>Оператор: [ИП / ООО], УНП [уточнить перед запуском], адрес: г. Брест, б-р Шевченко, д. 6, 5 этаж, каб. 536.</p>
+        <p>Настоящая Политика разработана в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p>
+        <p><strong>Цели обработки:</strong> запись на сеансы массажа, уточнение пожеланий и времени визита, обратная связь по телефону или в мессенджере Viber, ведение статистики посещений (при наличии согласия на cookie).</p>
+        <p><strong>Права субъекта ПД:</strong> вы вправе отозвать согласие, запросить информацию о своих данных, их изменение или удаление, обратившись по телефону +375 33 917-17-53.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal Modal: Consent + Cross-border (99-Z) -->
+  <div id="consent-modal" class="app-modal hidden fixed inset-0 z-50 bg-plum/70 backdrop-blur-sm p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Согласие на обработку и трансграничную передачу ПД">
+    <div class="bg-porcelain border border-dustyrose/40 max-w-xl w-full max-h-[82vh] overflow-y-auto p-6 relative">
+      <button type="button" data-close-modal class="absolute top-4 right-4 w-8 h-8 rounded-full border border-dustyrose/35 text-plum hover:bg-beige">×</button>
+      <h3 class="font-serif text-xl text-plum pr-8">Согласие на обработку и трансграничную передачу ПД</h3>
+      <div class="mt-4 space-y-3 text-xs sm:text-sm text-plumSoft leading-relaxed">
+        <p>Отправляя форму заявки на сайте, я свободно, однозначно и информированно даю согласие [ИП / ООО] (УНП [уточнить перед запуском]) на обработку моих персональных данных: имени, номера телефона, выбранной процедуры и комментария.</p>
+        <p><strong>Трансграничная передача:</strong> при выборе связи через мессенджер Viber или аналитических сервисов возможна передача технических данных на серверы, расположенные в государствах, где обеспечивается или не обеспечивается надлежащий уровень защиты прав субъектов ПД, исключительно для обработки вашего обращения и статистики.</p>
+        <p>Согласие действует до достижения целей обработки либо до момента его отзыва субъектом персональных данных.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal Modal: Cookie Settings -->
+  <div id="cookie-modal" class="app-modal hidden fixed inset-0 z-50 bg-plum/70 backdrop-blur-sm p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Настройки cookie">
+    <div class="bg-porcelain border border-dustyrose/40 max-w-lg w-full p-6 relative">
+      <button type="button" data-close-modal class="absolute top-4 right-4 w-8 h-8 rounded-full border border-dustyrose/35 text-plum hover:bg-beige">×</button>
+      <h3 class="font-serif text-xl text-plum pr-8">Настройки файлов cookie</h3>
+      <div class="mt-4 space-y-3 text-xs sm:text-sm">
+        <label class="flex items-center justify-between p-3 bg-beige/60 border border-dustyrose/25">
+          <div>
+            <p class="font-semibold text-plum">Обязательные cookie</p>
+            <p class="text-xs text-plumSoft">Корректная работа формы и сохранение выбора</p>
+          </div>
+          <input type="checkbox" checked disabled class="w-4 h-4 accent-[#8F5656]" />
+        </label>
+        <label class="flex items-center justify-between p-3 bg-white border border-dustyrose/25 cursor-pointer">
+          <div>
+            <p class="font-semibold text-plum">Аналитика (Яндекс.Метрика, GA4)</p>
+            <p class="text-xs text-plumSoft">Помогает улучшать разделы сайта</p>
+          </div>
+          <input id="cookie-analytics" type="checkbox" class="w-4 h-4 accent-[#8F5656]" />
+        </label>
+        <label class="flex items-center justify-between p-3 bg-white border border-dustyrose/25 cursor-pointer">
+          <div>
+            <p class="font-semibold text-plum">Рекламные (Google Ads)</p>
+            <p class="text-xs text-plumSoft">Учёт эффективности рекламных кампаний</p>
+          </div>
+          <input id="cookie-ads" type="checkbox" class="w-4 h-4 accent-[#8F5656]" />
+        </label>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cookie-save-custom" type="button" class="px-5 py-2.5 rounded-full bg-plum text-porcelain text-xs font-semibold hover:bg-dustyroseDeep">
+          Сохранить выбор
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Live Minsk Time Status (Europe/Minsk, Mon-Sat 10:00-20:00)
+      function updateBelarusStatus() {
+        try {
+          const now = new Date();
+          const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/Minsk',
+            weekday: 'short',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).formatToParts(now);
+
+          const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+          const day = map.weekday; // Mon..Sun
+          const hour = parseInt(map.hour, 10);
+          const isWorkDay = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].includes(day);
+          const isOpen = isWorkDay && hour >= 10 && hour < 20;
+
+          let text = '';
+          if (isOpen) {
+            text = 'Открыто сейчас · до 20:00';
+          } else if (day === 'Sun') {
+            text = 'Вс выходной · ответим в Пн с 10:00';
+          } else if (isWorkDay && hour < 10) {
+            text = 'Откроемся сегодня в 10:00';
+          } else {
+            text = day === 'Sat' ? 'Закрыто · ответим в Пн с 10:00' : 'Закрыто · ответим завтра с 10:00';
+          }
+
+          const dots = [document.getElementById('live-dot'), document.getElementById('live-dot-mob')];
+          const texts = [document.getElementById('live-text'), document.getElementById('live-text-mob')];
+
+          dots.forEach(d => {
+            if (!d) return;
+            d.className = 'w-2 h-2 rounded-full shrink-0 ' + (isOpen ? 'bg-emerald-600' : 'bg-dustyroseDeep');
+          });
+          texts.forEach(t => {
+            if (t) t.textContent = text;
+          });
+        } catch (e) {
+          // Safe fallback
+        }
+      }
+      updateBelarusStatus();
+
+      // 2. Mobile Menu Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 3. 2-Click Interactive Session Picker (only real services & prices)
+      const recommendations = {
+        body: {
+          short: {
+            title: 'Массаж спины восстановительный или ШВЗ',
+            meta: '30–40 минут · 45–50 BYN',
+            desc: 'Быстро снимает усталость шеи, плеч и спины после сидячей работы (также доступны массаж стоп 20 мин за 35 BYN и ног 30 мин за 45 BYN).',
+            value: 'Массаж спины восстановительный (40 мин · 50 BYN)'
+          },
+          medium: {
+            title: 'Общий массаж тела',
+            meta: '60 минут · 65 BYN',
+            desc: 'Сбалансированный сеанс для расслабления мышц и общего восстановления после повседневных нагрузок.',
+            value: 'Общий массаж (60 мин · 65 BYN)'
+          },
+          long: {
+            title: 'Классический массаж тела',
+            meta: '95 минут · 90 BYN',
+            desc: 'Полноценная комплексная проработка мышц всего тела и глубокое расслабление.',
+            value: 'Классический массаж тела (95 мин · 90 BYN)'
+          }
+        },
+        face: {
+          short: {
+            title: 'Расслабляющий массаж лица или техника по Жаке',
+            meta: '20–30 минут · 35–45 BYN',
+            desc: 'Мягкое расслабление за 30 минут (45 BYN) или интенсивный уход по Жаке за 20 минут (35 BYN).',
+            value: 'Расслабляющий массаж лица (30 мин · 45 BYN)'
+          },
+          medium: {
+            title: 'Омолаживающий массаж лица',
+            meta: '60 минут · 65 BYN',
+            desc: 'Индивидуальный подбор техник для тонуса кожи и снятия мышечного напряжения лица (или расслабляющий 50 мин за 55 BYN).',
+            value: 'Омолаживающий массаж лица (60 мин · 65 BYN)'
+          },
+          long: {
+            title: 'Омолаживающий массаж лица + тело (комплекс)',
+            meta: '90 минут · 90 BYN',
+            desc: 'Для длительного сеанса идеально подойдёт комплексный классический массаж тела и лица.',
+            value: 'Классический массаж тела и лица (90 мин · 90 BYN)'
+          }
+        },
+        combo: {
+          short: {
+            title: 'Массаж спины, груди и лица',
+            meta: '65 минут · 70 BYN',
+            desc: 'Минимальный по времени комплекс студии для проработки ключевых зон в одном сеансе.',
+            value: 'Массаж спины, груди и лица (65 мин · 70 BYN)'
+          },
+          medium: {
+            title: 'Массаж спины, груди и лица',
+            meta: '65 минут · 70 BYN',
+            desc: 'Удобная программа за час с небольшим: снимает зажимы спины и расслабляет мышцы лица.',
+            value: 'Массаж спины, груди и лица (65 мин · 70 BYN)'
+          },
+          long: {
+            title: 'Классический массаж тела и лица',
+            meta: '90 минут · 90 BYN',
+            desc: 'Большая комплексная программа: объединяет проработку тела и уход за лицом в одном визите.',
+            value: 'Классический массаж тела и лица (90 мин · 90 BYN)'
+          }
+        }
+      };
+
+      let selectedZone = 'body';
+      let selectedTime = 'medium';
+
+      const zoneBtns = document.querySelectorAll('.pick-zone-btn');
+      const timeBtns = document.querySelectorAll('.pick-time-btn');
+      const pTitle = document.getElementById('picker-title');
+      const pMeta = document.getElementById('picker-meta');
+      const pDesc = document.getElementById('picker-desc');
+      const pApply = document.getElementById('picker-apply-btn');
+      const serviceInput = document.getElementById('client-service');
+
+      function renderPicker() {
+        zoneBtns.forEach(btn => {
+          const active = btn.dataset.pickZone === selectedZone;
+          btn.className = 'pick-zone-btn text-left px-4 py-3 rounded-lg border text-sm font-semibold transition-all ' +
+            (active ? 'bg-plum text-porcelain border-plum' : 'bg-white text-plum border-dustyrose/35 hover:border-dustyroseDeep');
+        });
+        timeBtns.forEach(btn => {
+          const active = btn.dataset.pickTime === selectedTime;
+          btn.className = 'pick-time-btn px-3 py-3 rounded-lg border text-xs sm:text-sm font-semibold text-center transition-all ' +
+            (active ? 'bg-plum text-porcelain border-plum' : 'bg-white text-plum border-dustyrose/35 hover:border-dustyroseDeep');
+        });
+
+        const rec = recommendations[selectedZone][selectedTime];
+        pTitle.textContent = rec.title;
+        pMeta.textContent = rec.meta;
+        pDesc.textContent = rec.desc;
+      }
+
+      zoneBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedZone = btn.dataset.pickZone;
+          renderPicker();
+        });
+      });
+      timeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedTime = btn.dataset.pickTime;
+          renderPicker();
+        });
+      });
+
+      if (pApply) {
+        pApply.addEventListener('click', () => {
+          const rec = recommendations[selectedZone][selectedTime];
+          if (serviceInput) serviceInput.value = rec.value;
+          document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+      renderPicker();
+
+      // 4. Services Tabs + Book Item Buttons
+      const tabBtns = document.querySelectorAll('.service-tab');
+      const panels = document.querySelectorAll('.service-panel');
+      let activeTab = 'body';
+
+      function renderTabs() {
+        tabBtns.forEach(btn => {
+          const isActive = btn.dataset.tab === activeTab;
+          btn.className = 'service-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors ' +
+            (isActive ? 'bg-plum text-porcelain border-plum' : 'bg-porcelain text-plum border-dustyrose/40 hover:bg-beige');
+        });
+        panels.forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== 'tab-' + activeTab);
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          renderTabs();
+        });
+      });
+      renderTabs();
+
+      document.querySelectorAll('.book-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (serviceInput) serviceInput.value = btn.dataset.bookService;
+          document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // 5. FAQ Accordion
+      document.querySelectorAll('.faq-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.faq-item');
+          const isOpen = item.getAttribute('data-open') === 'true';
+          item.setAttribute('data-open', String(!isOpen));
+        });
+      });
+
+      // 6. Lightbox
+      const lbModal = document.getElementById('lightbox-modal');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCap = document.getElementById('lightbox-caption');
+      const lbClose = document.getElementById('lightbox-close');
+
+      document.querySelectorAll('[data-lightbox-src]').forEach(el => {
+        el.addEventListener('click', () => {
+          lbImg.src = el.dataset.lightboxSrc;
+          lbImg.alt = el.dataset.lightboxCaption || '';
+          lbCap.textContent = el.dataset.lightboxCaption || '';
+          lbModal.classList.remove('hidden');
+        });
+      });
+      function closeLightbox() {
+        lbModal.classList.add('hidden');
+        lbImg.removeAttribute('src');
+      }
+      if (lbClose) lbClose.addEventListener('click', closeLightbox);
+      if (lbModal) lbModal.addEventListener('click', e => { if (e.target === lbModal) closeLightbox(); });
+
+      // 7. Legal & Cookie Modals
+      document.querySelectorAll('[data-open-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const modal = document.getElementById(btn.dataset.openModal);
+          if (modal) modal.classList.remove('hidden');
+        });
+      });
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.closest('.app-modal')?.classList.add('hidden');
+        });
+      });
+      document.querySelectorAll('.app-modal').forEach(modal => {
+        modal.addEventListener('click', e => {
+          if (e.target === modal) modal.classList.add('hidden');
+        });
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          document.querySelectorAll('.app-modal').forEach(m => m.classList.add('hidden'));
+        }
+      });
+
+      // 8. Cookie Banner + Mobile Dock Coordination
+      const cookieBanner = document.getElementById('cookie-banner');
+      const cookieKey = 'pfyf_cookie_consent_v1';
+
+      function hideCookieBanner(choice) {
+        try { localStorage.setItem(cookieKey, choice); } catch (e) {}
+        if (cookieBanner) cookieBanner.classList.add('hidden');
+        document.body.classList.remove('cookie-open');
+      }
+
+      let savedCookie = null;
+      try { savedCookie = localStorage.getItem(cookieKey); } catch (e) {}
+      if (!savedCookie) {
+        document.body.classList.add('cookie-open');
+      } else if (cookieBanner) {
+        cookieBanner.classList.add('hidden');
+      }
+
+      document.getElementById('cookie-accept')?.addEventListener('click', () => hideCookieBanner('all'));
+      document.getElementById('cookie-reject')?.addEventListener('click', () => hideCookieBanner('essential'));
+      document.getElementById('cookie-save-custom')?.addEventListener('click', () => {
+        const a = document.getElementById('cookie-analytics')?.checked;
+        const ads = document.getElementById('cookie-ads')?.checked;
+        hideCookieBanner(JSON.stringify({ essential: true, analytics: !!a, ads: !!ads }));
+        document.getElementById('cookie-modal')?.classList.add('hidden');
+      });
+
+      // 9. Booking Form Demo Validation (99-Z + honeypot)
+      const form = document.getElementById('booking-form');
+      const formError = document.getElementById('form-error');
+      const formSuccess = document.getElementById('form-success');
+      const formSuccessText = document.getElementById('form-success-text');
+
+      if (form) {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          formError.classList.add('hidden');
+          formSuccess.classList.add('hidden');
+
+          if (form.website && form.website.value.trim() !== '') return;
+
+          const name = form.name.value.trim();
+          const phone = form.phone.value.trim();
+          const consent = document.getElementById('consent-checkbox').checked;
+
+          if (!name || phone.length < 7) {
+            formError.textContent = 'Пожалуйста, укажите имя и контактный телефон для записи.';
+            formError.classList.remove('hidden');
+            return;
+          }
+          if (!consent) {
+            formError.textContent = 'Для отправки заявки необходимо отметить согласие на обработку персональных данных (Закон № 99-З).';
+            formError.classList.remove('hidden');
+            return;
+          }
+
+          formSuccessText.textContent =
+            'Выбранная услуга: ' + (form.service.value.trim() || 'Консультация') +
+            '. Связь: ' + form.channel.value +
+            '. В боевой версии заявка отправляется администратору и фиксируется в Google Ads / Яндекс.Метрике.';
+          formSuccess.classList.remove('hidden');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

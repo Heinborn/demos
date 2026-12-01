@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Клининг для Вас — Профессиональная уборка и химчистка в Гродно</title>
+  <meta name="description" content="Профессиональный клининг в Гродно и районе: уборка после ремонта, генеральная и поддерживающая уборка, мойка окон, уборка бани, химчистка мебели. Опыт более 12 лет, оплата после проверки результата." />
+
+  <!-- Google Fonts: Jost + Golos Text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            porcelain: '#F8FAFC',
+            navy: '#13293D',
+            azure: {
+              DEFAULT: '#1E88E5',
+              dark: '#1565C0',
+              light: '#EBF5FF',
+            },
+            mint: {
+              DEFAULT: '#E6F4F1',
+              ink: '#0F5146',
+            },
+          },
+          fontFamily: {
+            display: ['Jost', 'sans-serif'],
+            sans: ['"Golos Text"', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 24px 60px -18px rgba(19, 41, 61, 0.12)',
+            card: '0 10px 30px -12px rgba(19, 41, 61, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-porcelain: #F8FAFC;
+      --ink-navy: #13293D;
+      --accent-azure: #1E88E5;
+      --soft-mint: #E6F4F1;
+    }
+
+    body {
+      background-color: var(--bg-porcelain);
+      color: var(--ink-navy);
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Jost', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Before / After interactive slider */
+    .ba-stage {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    .ba-before-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .ba-before-img {
+      filter: sepia(0.32) saturate(0.55) brightness(0.75) contrast(0.88) blur(0.45px);
+      transform: scale(1.004);
+    }
+
+    /* Subtle realistic post-repair dust / haze / water-streak layer on Before side */
+    .ba-dust-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(ellipse 46% 38% at 18% 32%, rgba(214, 206, 192, 0.42) 0%, rgba(214, 206, 192, 0) 70%),
+        radial-gradient(ellipse 52% 44% at 68% 66%, rgba(188, 178, 162, 0.40) 0%, rgba(188, 178, 162, 0) 72%),
+        radial-gradient(ellipse 35% 30% at 42% 82%, rgba(226, 220, 208, 0.34) 0%, rgba(226, 220, 208, 0) 70%),
+        linear-gradient(180deg, rgba(19, 41, 61, 0.20) 0%, rgba(88, 79, 66, 0.30) 100%);
+      mix-blend-mode: multiply;
+    }
+
+    .ba-specks {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        radial-gradient(ellipse 28% 12% at 28% 58%, rgba(238, 232, 221, 0.65) 0%, transparent 75%),
+        radial-gradient(ellipse 22% 16% at 62% 28%, rgba(226, 218, 204, 0.55) 0%, transparent 75%),
+        linear-gradient(112deg, transparent 36%, rgba(255, 255, 255, 0.14) 37%, transparent 39%, transparent 68%, rgba(255, 255, 255, 0.10) 69%, transparent 71%);
+    }
+
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #FFFFFF;
+      box-shadow: 0 0 18px rgba(19, 41, 61, 0.45);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .ba-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 2px solid #1E88E5;
+      color: #13293D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(19, 41, 61, 0.25);
+      pointer-events: auto;
+      cursor: ew-resize;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ba-knob:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+      box-shadow: 0 12px 30px rgba(30, 136, 229, 0.35);
+    }
+
+    /* Editorial hairline grid pattern */
+    .editorial-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(19, 41, 61, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(19, 41, 61, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    @media (max-width: 767px) {
+      body.has-sticky-dock {
+        padding-bottom: 76px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-porcelain text-navy antialiased selection:bg-azure selection:text-white">
+  <script>
+    window.SITE_CONFIG = {
+      brandName: 'Клининг для Вас',
+      city: 'Гродно',
+      address: 'г. Гродно, ул. Белые Росы, 3А',
+      ownerName: 'Дайнович Лиана Антоновна',
+      legalNote: 'ИП / физлицо по НПД (форму собственности уточнить)',
+      unp: 'НА 7769486 от 05.09.2014',
+      phonePrimary: '+375 (29) 887-87-56',
+      phonePrimaryHref: 'tel:+375298878756',
+      phoneSecondary: '+375 (25) 910-50-78',
+      phoneSecondaryHref: 'tel:+375259105078',
+      email: 'kliningdlyavas.by@yandex.by',
+      telegramHandle: '@Liana_1966',
+      telegramUrl: 'https://t.me/Liana_1966',
+      yandexMapsUrl: 'https://yandex.by/maps/?text=%D0%93%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%2C%20%D1%83%D0%BB.%20%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%A0%D0%BE%D1%81%D1%8B%2C%203%D0%90%20%D0%9A%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%20%D0%B4%D0%BB%D1%8F%20%D0%92%D0%B0%D1%81',
+      experienceYears: '12+',
+      clientsCount: '3 000+',
+      demoMode: true,
+    };
+  </script>
+
+  <!-- HEADER (Strict 1-line on 1440px, whitespace-nowrap) -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-porcelain/95 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <!-- Brand -->
+      <a href="#top" class="flex shrink-0 items-center gap-2.5 whitespace-nowrap group">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-navy text-white transition-colors group-hover:bg-azure">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 11.5L12 4l9 7.5M5.5 10v9.5h13V10" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 12.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display text-base font-semibold tracking-tight text-navy sm:text-lg">Клининг для Вас</span>
+          <span class="text-[11px] font-medium text-slate-500">Гродно · с 2014 года</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 xl:flex whitespace-nowrap" aria-label="Основная навигация">
+        <a href="#before-after" class="transition-colors hover:text-azure">До / После</a>
+        <a href="#checklist" class="transition-colors hover:text-azure">Регламент работ</a>
+        <a href="#services" class="transition-colors hover:text-azure">Услуги</a>
+        <a href="#reviews" class="transition-colors hover:text-azure">Отзывы</a>
+        <a href="#contacts" class="transition-colors hover:text-azure">Контакты</a>
+      </nav>
+
+      <!-- Right Actions & Live Minsk Status -->
+      <div class="flex shrink-0 items-center gap-3 whitespace-nowrap">
+        <div id="live-status" class="hidden items-center gap-2 rounded-lg bg-mint px-2.5 py-1 text-xs font-medium text-mint-ink lg:flex">
+          <span id="live-status-dot" class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          <span id="live-status-text">Приём заявок · Гродно</span>
+        </div>
+
+        <a href="tel:+375298878756" class="hidden items-center gap-1.5 text-sm font-semibold text-navy transition-colors hover:text-azure sm:inline-flex">
+          <svg class="h-4 w-4 text-azure" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          +375 (29) 887-87-56
+        </a>
+
+        <a href="https://t.me/Liana_1966" aria-label="Написать Лиане в Telegram" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:border-azure hover:text-azure">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.94 4.66c.22-.94-.34-1.3-.97-1.07L2.95 10.54c-.83.33-.82.8-.15 1.01l4.61 1.44 10.67-6.73c.5-.31.96-.14.59.19l-8.64 7.8-.32 4.74c.47 0 .67-.21.93-.46l2.24-2.18 4.66 3.44c.86.47 1.48.23 1.69-.8l3.7-15.33z"/>
+          </svg>
+        </a>
+
+        <a href="#order" class="hidden rounded-xl bg-navy px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-azure sm:inline-flex">
+          Заказать расчёт
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- EDITORIAL HERO (No 3 pills, no dark moon clipart!) -->
+    <section class="relative overflow-hidden border-b border-slate-200/80 editorial-grid-bg">
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-7">
+            <div class="mb-5 flex items-center gap-3">
+              <span class="h-px w-8 bg-azure"></span>
+              <span class="text-xs font-semibold uppercase tracking-[0.14em] text-azure">
+                Гродно и пригород · ул. Белые Росы, 3А
+              </span>
+            </div>
+
+            <h1 class="font-display text-3xl font-semibold leading-[1.1] text-navy sm:text-5xl lg:text-[54px]">
+              Проводите время с дорогими людьми, а чистоту в доме сделаем мы
+            </h1>
+
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              Более 12 лет наводим порядок в квартирах, коттеджах, банях и офисах Гродно. Работаем собственным профессиональным оборудованием и сначала сдаём результат, а оплату принимаем только после вашей проверки.
+            </p>
+
+            <!-- Primary Action Row -->
+            <div class="mt-7 flex flex-wrap items-center gap-3.5">
+              <a href="#order" class="inline-flex items-center gap-2 rounded-xl bg-azure px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-azure-dark focus:outline-none focus:ring-2 focus:ring-azure focus:ring-offset-2">
+                Рассчитать уборку
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </a>
+
+              <a href="https://t.me/Liana_1966" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-navy transition-colors hover:border-azure hover:text-azure">
+                <svg class="h-4 w-4 text-azure" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.94 4.66c.22-.94-.34-1.3-.97-1.07L2.95 10.54c-.83.33-.82.8-.15 1.01l4.61 1.44 10.67-6.73c.5-.31.96-.14.59.19l-8.64 7.8-.32 4.74c.47 0 .67-.21.93-.46l2.24-2.18 4.66 3.44c.86.47 1.48.23 1.69-.8l3.7-15.33z"/>
+                </svg>
+                Написать Лиане в Telegram
+              </a>
+
+              <a href="#before-after" class="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-navy">
+                Сравнить «До / После»
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+
+            <!-- Phone & B2B Inline Fact Line -->
+            <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-200/80 pt-5 text-sm text-slate-600">
+              <div class="flex items-center gap-2">
+                <span class="font-medium text-navy">Частным клиентам и организациям:</span>
+                <span>полный пакет документов для отчётности</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <a href="tel:+375259105078" class="font-medium text-navy underline decoration-slate-300 underline-offset-4 hover:text-azure">
+                  +375 (25) 910-50-78
+                </a>
+                <span class="text-slate-300">/</span>
+                <a href="mailto:kliningdlyavas.by@yandex.by" class="hover:text-azure">
+                  kliningdlyavas.by@yandex.by
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Editorial Visual Frame -->
+          <div class="relative lg:col-span-5">
+            <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-editorial">
+              <div class="relative aspect-[4/3] overflow-hidden rounded-xl sm:aspect-[16/11] lg:aspect-[4/4.3]">
+                <img
+                  src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1400"
+                  alt="Светлая чистая гостиная после генеральной уборки в Гродно"
+                  class="h-full w-full object-cover"
+                />
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy/65 via-navy/20 to-transparent"></div>
+              </div>
+
+              <!-- Editorial Floating Dossier -->
+              <div class="mt-2 grid grid-cols-3 divide-x divide-slate-200 rounded-xl bg-mint/70 px-3 py-3 text-center">
+                <div class="px-1">
+                  <div class="font-display text-lg font-semibold text-navy sm:text-xl">12+ лет</div>
+                  <div class="text-[11px] font-medium text-slate-600">на рынке Гродно</div>
+                </div>
+                <div class="px-1">
+                  <div class="font-display text-lg font-semibold text-navy sm:text-xl">3 000+</div>
+                  <div class="text-[11px] font-medium text-slate-600">чистых объектов</div>
+                </div>
+                <div class="px-1">
+                  <div class="font-display text-lg font-semibold text-mint-ink sm:text-xl">0 BYN</div>
+                  <div class="text-[11px] font-medium text-slate-600">до приёмки работ</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Column Architectural Trust Strip -->
+      <div class="border-t border-slate-200/80 bg-white">
+        <div class="mx-auto grid max-w-7xl divide-y divide-slate-200/80 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+          <div class="px-5 py-5 sm:px-6">
+            <div class="text-xs font-semibold uppercase tracking-wider text-azure">01 · Организациям</div>
+            <div class="mt-1 font-display text-base font-semibold text-navy">Работаем с любыми юрлицами</div>
+            <p class="mt-1 text-sm text-slate-600">Готовим полный пакет документов для предоставления бухгалтерской отчётности.</p>
+          </div>
+          <div class="px-5 py-5 sm:px-6">
+            <div class="text-xs font-semibold uppercase tracking-wider text-azure">02 · Квалификация</div>
+            <div class="mt-1 font-display text-base font-semibold text-navy">Дипломированные мастера</div>
+            <p class="mt-1 text-sm text-slate-600">Опытная команда, знающая деликатные покрытия, камень, массив дерева и текстиль.</p>
+          </div>
+          <div class="px-5 py-5 sm:px-6">
+            <div class="text-xs font-semibold uppercase tracking-wider text-azure">03 · Техника</div>
+            <div class="mt-1 font-display text-base font-semibold text-navy">Профессиональное оборудование</div>
+            <p class="mt-1 text-sm text-slate-600">Используем профильные экстракторы, парогенераторы и сертифицированную химию.</p>
+          </div>
+          <div class="px-5 py-5 sm:px-6">
+            <div class="text-xs font-semibold uppercase tracking-wider text-azure">04 · Гарантия</div>
+            <div class="mt-1 font-display text-base font-semibold text-navy">Оплата после приёмки</div>
+            <p class="mt-1 text-sm text-slate-600">Работа выполнена — затем оплата. Проверяем чистоту вместе с вами по чек-листу.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WOW FEATURE #1: INTERACTIVE BEFORE / AFTER SLIDER -->
+    <section id="before-after" class="scroll-mt-16 py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-azure">Наглядный результат</span>
+            <h2 class="mt-2 font-display text-3xl font-semibold text-navy sm:text-4xl">
+              Потяните ползунок «До / После»
+            </h2>
+            <p class="mt-2 max-w-2xl text-slate-600">
+              Выберите сцену и сравните, как помещение избавляется от строительной пыли, известкового налёта и пятен.
+            </p>
+          </div>
+
+          <!-- Scene Switchers -->
+          <div class="flex flex-wrap shrink-0 gap-2" role="tablist" aria-label="Сценарии сравнения До и После">
+            <button type="button" data-ba-scene="kitchen" class="ba-tab rounded-xl bg-navy px-3.5 py-2 text-sm font-medium text-white transition-colors whitespace-nowrap">
+              Комната после ремонта
+            </button>
+            <button type="button" data-ba-scene="bath" class="ba-tab rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:border-azure hover:text-navy whitespace-nowrap">
+              Душевая и стекло
+            </button>
+            <button type="button" data-ba-scene="sofa" class="ba-tab rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:border-azure hover:text-navy whitespace-nowrap">
+              Химчистка мебели
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-8 grid gap-8 lg:grid-cols-12 lg:items-stretch">
+          <!-- Interactive Slider Canvas -->
+          <div class="lg:col-span-8">
+            <div id="ba-container" class="ba-stage aspect-[16/10] w-full rounded-2xl border border-slate-200 bg-slate-100 shadow-editorial">
+              <!-- AFTER (full crisp photo underneath) -->
+              <img
+                id="ba-after-img"
+                src="https://images.pexels.com/photos/6077368/pexels-photo-6077368.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Результат после клининга"
+                class="h-full w-full object-cover"
+              />
+
+              <!-- BEFORE (clipped overlay with dust/haze) -->
+              <div id="ba-before-wrap" class="ba-before-wrap" style="clip-path: inset(0 48% 0 0);">
+                <img
+                  id="ba-before-img"
+                  src="https://images.pexels.com/photos/6077368/pexels-photo-6077368.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="Состояние до уборки"
+                  class="ba-before-img h-full w-full object-cover"
+                />
+                <div class="ba-dust-layer"></div>
+                <div class="ba-specks"></div>
+              </div>
+
+              <!-- Labels -->
+              <div class="pointer-events-none absolute left-4 top-4 z-20 rounded-lg bg-navy/80 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                До уборки
+              </div>
+              <div class="pointer-events-none absolute right-4 top-4 z-20 rounded-lg bg-mint/95 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-mint-ink shadow-sm">
+                После клининга
+              </div>
+
+              <!-- Draggable Divider -->
+              <div id="ba-divider" class="ba-divider" style="left: 52%;">
+                <button
+                  type="button"
+                  id="ba-handle"
+                  class="ba-knob"
+                  aria-label="Переместить разделитель До и После"
+                  aria-valuemin="5"
+                  aria-valuemax="95"
+                  aria-valuenow="52"
+                >
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Dossier Card for Active Scene -->
+          <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-card lg:col-span-4 sm:p-7">
+            <div>
+              <div class="inline-flex items-center gap-2 rounded-lg bg-mint px-3 py-1 text-xs font-semibold text-mint-ink">
+                Контроль качества
+              </div>
+              <h3 id="ba-scene-title" class="mt-4 font-display text-2xl font-semibold text-navy">
+                Окна, паркет и поверхности после ремонта
+              </h3>
+              <p id="ba-scene-desc" class="mt-2 text-sm leading-relaxed text-slate-600">
+                Удаляем мелкодисперсную строительную пыль с пола, подоконников, радиаторов и панорамных стёкол без царапин на деликатных покрытиях.
+              </p>
+
+              <ul id="ba-scene-points" class="mt-5 space-y-3 border-t border-slate-100 pt-5 text-sm text-navy">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-azure-light text-azure">✓</span>
+                  <span>Обеспыливание стен, розеток и подоконников</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-azure-light text-azure">✓</span>
+                  <span>Бережное снятие следов скотча, грунтовки и затирки</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-azure-light text-azure">✓</span>
+                  <span>Полировка стёкол, рам и фурнитуры без разводов</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 border-t border-slate-100 pt-5">
+              <button type="button" id="ba-apply-btn" class="w-full rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-azure">
+                Рассчитать этот тип уборки
+              </button>
+              <p class="mt-2.5 text-center text-xs text-slate-500">
+                Стоимость зависит от площади и степени загрязнения
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WOW FEATURE #2: INTERACTIVE CHECKLIST BY SERVICE TYPE -->
+    <section id="checklist" class="scroll-mt-16 border-y border-slate-200/80 bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="text-xs font-semibold uppercase tracking-[0.14em] text-azure">Прозрачный регламент</span>
+          <h2 class="mt-2 font-display text-3xl font-semibold text-navy sm:text-4xl">
+            Что именно входит в каждый вид уборки
+          </h2>
+          <p class="mt-2 text-slate-600">
+            Нажмите на нужный формат — откроется подробный чек-лист по зонам, а выбранная услуга сразу подставится в форму расчёта.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="mt-8 flex flex-wrap gap-2.5" role="tablist" aria-label="Выбор регламента уборки">
+          <button type="button" data-cl-tab="Уборка после ремонта" class="cl-tab rounded-xl bg-azure px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all">
+            После ремонта
+          </button>
+          <button type="button" data-cl-tab="Генеральная уборка" class="cl-tab rounded-xl border border-slate-200 bg-porcelain px-4 py-2.5 text-sm font-medium text-navy transition-all hover:border-azure">
+            Генеральная
+          </button>
+          <button type="button" data-cl-tab="Поддерживающая уборка" class="cl-tab rounded-xl border border-slate-200 bg-porcelain px-4 py-2.5 text-sm font-medium text-navy transition-all hover:border-azure">
+            Поддерживающая
+          </button>
+          <button type="button" data-cl-tab="Мойка окон" class="cl-tab rounded-xl border border-slate-200 bg-porcelain px-4 py-2.5 text-sm font-medium text-navy transition-all hover:border-azure">
+            Мойка окон
+          </button>
+          <button type="button" data-cl-tab="Уборка бани и химчистка" class="cl-tab rounded-xl border border-slate-200 bg-porcelain px-4 py-2.5 text-sm font-medium text-navy transition-all hover:border-azure">
+            Баня и химчистка
+          </button>
+        </div>
+
+        <!-- 4-Zone Checklist Grid -->
+        <div id="cl-grid" class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Selected Bar -->
+        <div class="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl bg-mint/65 p-5 sm:flex-row sm:items-center sm:px-7">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-mint-ink">Выбрано для расчёта</div>
+            <div id="cl-selected-label" class="mt-0.5 font-display text-lg font-semibold text-navy">
+              Уборка после ремонта
+            </div>
+          </div>
+          <a href="#order" id="cl-to-order" class="inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-azure">
+            Перейти к короткой заявке
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL 7 REAL SERVICES (Verified Real Photos, NO Cliparts) -->
+    <section id="services" class="scroll-mt-16 py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-azure">Все направления</span>
+            <h2 class="mt-2 font-display text-3xl font-semibold text-navy sm:text-4xl">
+              Услуги клининга в Гродно и районе
+            </h2>
+          </div>
+          <p class="max-w-md text-sm text-slate-600">
+            Берём на себя квартиры, частные дома, бани и коммерческие помещения любого метража.
+          </p>
+        </div>
+
+        <div class="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- 1. Уборка после ремонта -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition-all hover:-translate-y-0.5 hover:border-azure/50">
+            <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+              <img src="https://images.pexels.com/photos/38975400/pexels-photo-38975400/free-photo-of-modern-minimalist-interior.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Уборка после ремонта в Гродно" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+              <div>
+                <h3 class="font-display text-xl font-semibold text-navy">Уборка после ремонта</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                  Полное обеспыливание стен, потолков и мебели, бережное удаление следов краски, шпаклёвки, клея и строительной смеси.
+                </p>
+              </div>
+              <button type="button" data-select-service="Уборка после ремонта" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-azure hover:text-azure-dark">
+                Выбрать услугу <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 2. Генеральная уборка -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition-all hover:-translate-y-0.5 hover:border-azure/50">
+            <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+              <img src="https://images.pexels.com/photos/4107120/pexels-photo-4107120.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Генеральная уборка квартиры и кухни" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+              <div>
+                <h3 class="font-display text-xl font-semibold text-navy">Генеральная уборка</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                  Глубокое очищение кухни от жира, дезинфекция санузлов и плитки, удаление пыли с верхних поверхностей и труднодоступных зон.
+                </p>
+              </div>
+              <button type="button" data-select-service="Генеральная уборка" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-azure hover:text-azure-dark">
+                Выбрать услугу <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. Поддерживающая уборка -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition-all hover:-translate-y-0.5 hover:border-azure/50">
+            <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+              <img src="https://images.pexels.com/photos/4239031/pexels-photo-4239031.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Поддерживающая уборка комнат и зеркал" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+              <div>
+                <h3 class="font-display text-xl font-semibold text-navy">Поддерживающая уборка</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                  Регулярный уход за домом или офисом: сухая и влажная уборка полов, уход за сантехникой, зеркалами и рабочими зонами.
+                </p>
+              </div>
+              <button type="button" data-select-service="Поддерживающая уборка" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-azure hover:text-azure-dark">
+                Выбрать услугу <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. Мойка окон -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition-all hover:-translate-y-0.5 hover:border-azure/50">
+            <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+              <img src="https://images.pexels.com/photos/6197122/pexels-photo-6197122.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Профессиональная мойка окон в Гродно" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+              <div>
+                <h3 class="font-display text-xl font-semibold text-navy">Мойка окон и лоджий</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                  Двусторонняя мойка стёкол, панорамного остекления, рам, откосов и подоконников без разводов с профессиональными стяжками.
+                </p>
+              </div>
+              <button type="button" data-select-service="Мойка окон" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-azure hover:text-azure-dark">
+                Выбрать услугу <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 5. Уборка под ключ -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition-all hover:-translate-y-0.5 hover:border-azure/50">
+            <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+              <img src="https://images.pexels.com/photos/6077368/pexels-photo-6077368.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Уборка коттеджа и квартиры под ключ" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+              <div>
+                <h3 class="font-display text-xl font-semibold text-navy">Уборка под ключ</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                  Комплексная подготовка дома, квартиры или офиса к заселению, сдаче арендаторам или выходу после переезда без вашего участия.
+                </p>
+              </div>
+              <button type="button" data-select-service="Уборка под ключ" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-azure hover:text-azure-dark">
+                Выбрать услугу <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 6. Уборка бани -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition-all hover:-translate-y-0.5 hover:border-azure/50">
+            <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+              <img src="https://images.pexels.com/photos/4239091/pexels-photo-4239091.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Бережная уборка бани и парной" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+              <div>
+                <h3 class="font-display text-xl font-semibold text-navy">Уборка бани и сауны</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                  Безопасная санитарная обработка парной, полков из натурального дерева, душевой зоны, стеклянных дверей и комнаты отдыха.
+                </p>
+              </div>
+              <button type="button" data-select-service="Уборка бани" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-azure hover:text-azure-dark">
+                Выбрать услугу <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- 7. Featured Wide Card: Химчистка мягкой мебели -->
+        <article class="mt-6 grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card lg:grid-cols-12">
+          <div class="aspect-[16/10] overflow-hidden bg-slate-100 lg:col-span-5 lg:aspect-auto">
+            <img src="https://images.pexels.com/photos/4401538/pexels-photo-4401538.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Глубокая экстракторная химчистка мягкой мебели" class="h-full w-full object-cover" />
+          </div>
+          <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+            <div>
+              <span class="inline-flex rounded-lg bg-azure-light px-3 py-1 text-xs font-semibold text-azure-dark">
+                Экстракторная чистка на дому
+              </span>
+              <h3 class="mt-3 font-display text-2xl font-semibold text-navy">
+                Химчистка мягкой мебели и матрасов
+              </h3>
+              <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                Глубокое выведение пятен, пыли и запахов из диванов, кресел, стульев и матрасов профессиональным моющим пылесосом с гипоаллергенными составами. Можно заказать отдельно или добавить к уборке квартиры.
+              </p>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-4">
+              <button type="button" data-select-service="Химчистка мягкой мебели" class="rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-azure">
+                Заказать химчистку
+              </button>
+              <span class="text-xs font-medium text-slate-500">Выезд с оборудованием по Гродно и району</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW WE WORK + REVIEWS + YANDEX MAPS CARD -->
+    <section id="reviews" class="scroll-mt-16 border-y border-slate-200/80 bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- 3 Steps Process -->
+        <div class="rounded-2xl bg-navy p-6 text-white sm:p-10">
+          <div class="flex flex-col justify-between gap-4 border-b border-white/15 pb-6 sm:flex-row sm:items-end">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-[0.14em] text-sky-300">Как мы работаем</span>
+              <h2 class="mt-1.5 font-display text-2xl font-semibold sm:text-3xl">Три понятных шага до чистого дома</h2>
+            </div>
+            <div class="text-sm text-slate-300">Оплата строго после проверки результата</div>
+          </div>
+
+          <div class="mt-7 grid gap-6 md:grid-cols-3">
+            <div>
+              <div class="font-display text-3xl font-semibold text-sky-300">01</div>
+              <h3 class="mt-2 font-display text-lg font-semibold">Вы оставляете заявку</h3>
+              <p class="mt-1.5 text-sm text-slate-300">Заполните 3 коротких поля на сайте или напишите Лиане напрямую в Telegram.</p>
+            </div>
+            <div>
+              <div class="font-display text-3xl font-semibold text-sky-300">02</div>
+              <h3 class="mt-2 font-display text-lg font-semibold">Связываемся и уточняем детали</h3>
+              <p class="mt-1.5 text-sm text-slate-300">Уточняем метраж, задачи, особенности покрытий и согласовываем удобную дату выезда.</p>
+            </div>
+            <div>
+              <div class="font-display text-3xl font-semibold text-sky-300">03</div>
+              <h3 class="mt-2 font-display text-lg font-semibold">Выезжаем на объект и сдаём работу</h3>
+              <p class="mt-1.5 text-sm text-slate-300">Привозим всё оборудование и химию, наводим порядок и принимаем оплату после осмотра.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reviews + Honest Yandex Maps Card -->
+        <div class="mt-12 grid gap-6 lg:grid-cols-12">
+          <div class="lg:col-span-8">
+            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-azure">Отзывы клиентов</span>
+            <h2 class="mt-2 font-display text-3xl font-semibold text-navy">Что говорят заказчики в Гродно</h2>
+
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <blockquote class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-porcelain p-5 sm:p-6">
+                <div>
+                  <div class="flex items-center gap-1 text-amber-500 text-sm" aria-label="Оценка 5 из 5">★★★★★</div>
+                  <p class="mt-3 text-sm leading-relaxed text-slate-700">
+                    «Буду рад опять обратиться к Вам за химчисткой мягкой мебели. Диван стал как новый, все просто супер. Спасибо, Вы лучшие.»
+                  </p>
+                </div>
+                <footer class="mt-4 border-t border-slate-200/80 pt-3 text-xs font-medium text-slate-500">
+                  Пётр · 29.08.2022 · отзыв с сайта компании
+                </footer>
+              </blockquote>
+
+              <blockquote class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-porcelain p-5 sm:p-6">
+                <div>
+                  <div class="flex items-center gap-1 text-amber-500 text-sm" aria-label="Оценка 5 из 5">★★★★★</div>
+                  <p class="mt-3 text-sm leading-relaxed text-slate-700">
+                    «Большое спасибо Лиане за проведенную уборку в квартире. Все было сделано просто на высшем уровне. Устроила оперативность и качество. Все для клиента.»
+                  </p>
+                </div>
+                <footer class="mt-4 border-t border-slate-200/80 pt-3 text-xs font-medium text-slate-500">
+                  Сергей · 29.08.2022 · отзыв с сайта компании
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+
+          <!-- Honest Yandex Maps Card -->
+          <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-mint/55 p-6 lg:col-span-4 sm:p-7">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg bg-white px-3 py-1 text-xs font-semibold text-navy shadow-sm">Яндекс.Карты</span>
+                <span class="text-xs font-semibold text-mint-ink">Гродно</span>
+              </div>
+              <h3 class="mt-4 font-display text-2xl font-semibold text-navy">
+                Высокий рейтинг и свежие отзывы на картах
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                Посмотрите актуальную карточку компании, отметку адреса ул. Белые Росы, 3А и живые отзывы жителей Гродно на Яндекс.Картах.
+              </p>
+            </div>
+
+            <div class="mt-6">
+              <a href="https://yandex.by/maps/?text=%D0%93%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%2C%20%D1%83%D0%BB.%20%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%A0%D0%BE%D1%81%D1%8B%2C%203%D0%90%20%D0%9A%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%20%D0%B4%D0%BB%D1%8F%20%D0%92%D0%B0%D1%81" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-navy shadow-sm transition-colors hover:bg-navy hover:text-white">
+                Открыть в Яндекс.Картах
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPACT 3-FIELD ORDER FORM (RB 99-Z COMPLIANT) -->
+    <section id="order" class="scroll-mt-16 py-14 sm:py-20 editorial-grid-bg">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-editorial">
+          <div class="grid lg:grid-cols-12">
+            <!-- Left Info -->
+            <div class="flex flex-col justify-between bg-navy p-7 text-white sm:p-10 lg:col-span-5">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-[0.14em] text-sky-300">Быстрая заявка</span>
+                <h2 class="mt-2 font-display text-3xl font-semibold leading-tight">
+                  Рассчитаем стоимость и согласуем удобное время
+                </h2>
+                <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                  Всего 3 поля без лишних анкет. Подскажем ориентир по срокам и выезду бригады в Гродно и районе.
+                </p>
+              </div>
+
+              <div class="mt-8 space-y-3 border-t border-white/15 pt-6 text-sm">
+                <a href="tel:+375298878756" class="flex items-center gap-2.5 text-white hover:text-sky-300">
+                  <span class="text-sky-300">МТС:</span>
+                  <span class="font-semibold">+375 (29) 887-87-56</span>
+                </a>
+                <a href="tel:+375259105078" class="flex items-center gap-2.5 text-white hover:text-sky-300">
+                  <span class="text-sky-300">life:):</span>
+                  <span class="font-semibold">+375 (25) 910-50-78</span>
+                </a>
+                <a href="https://t.me/Liana_1966" class="inline-flex items-center gap-2 text-sky-300 hover:text-white">
+                  Telegram: @Liana_1966 (Лиана)
+                </a>
+              </div>
+            </div>
+
+            <!-- Right 3-Field Form -->
+            <div class="p-7 sm:p-10 lg:col-span-7">
+              <form id="order-form" class="space-y-4" novalidate>
+                <!-- Honeypot -->
+                <div class="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                  <label for="hp-website">Website</label>
+                  <input type="text" id="hp-website" name="website" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div>
+                  <label for="lead-name" class="block text-sm font-medium text-navy">Ваше имя</label>
+                  <input
+                    type="text"
+                    id="lead-name"
+                    name="name"
+                    required
+                    placeholder="Например, Елена"
+                    class="mt-1.5 w-full rounded-xl border border-slate-300 bg-porcelain px-4 py-3 text-sm text-navy placeholder:text-slate-400 focus:border-azure focus:bg-white focus:outline-none focus:ring-2 focus:ring-azure/20"
+                  />
+                </div>
+
+                <div>
+                  <label for="lead-phone" class="block text-sm font-medium text-navy">Телефон для связи</label>
+                  <input
+                    type="tel"
+                    id="lead-phone"
+                    name="phone"
+                    required
+                    placeholder="+375 (29) ___-__-__"
+                    class="mt-1.5 w-full rounded-xl border border-slate-300 bg-porcelain px-4 py-3 text-sm text-navy placeholder:text-slate-400 focus:border-azure focus:bg-white focus:outline-none focus:ring-2 focus:ring-azure/20"
+                  />
+                </div>
+
+                <div>
+                  <label for="lead-service" class="block text-sm font-medium text-navy">Вид уборки</label>
+                  <select
+                    id="lead-service"
+                    name="service"
+                    class="mt-1.5 w-full rounded-xl border border-slate-300 bg-porcelain px-4 py-3 text-sm text-navy focus:border-azure focus:bg-white focus:outline-none focus:ring-2 focus:ring-azure/20"
+                  >
+                    <option value="Уборка после ремонта">Уборка после ремонта</option>
+                    <option value="Генеральная уборка">Генеральная уборка</option>
+                    <option value="Поддерживающая уборка">Поддерживающая уборка</option>
+                    <option value="Мойка окон">Мойка окон</option>
+                    <option value="Уборка под ключ">Уборка под ключ</option>
+                    <option value="Уборка бани">Уборка бани</option>
+                    <option value="Химчистка мягкой мебели">Химчистка мягкой мебели</option>
+                    <option value="Уборка бани и химчистка">Уборка бани и химчистка</option>
+                  </select>
+                </div>
+
+                <!-- RB Law 99-Z Unchecked Required Consent -->
+                <div class="pt-1">
+                  <label class="flex items-start gap-2.5 text-xs leading-relaxed text-slate-600 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      id="lead-consent"
+                      name="consent"
+                      required
+                      class="mt-0.5 h-4 w-4 rounded border-slate-300 text-azure focus:ring-azure"
+                    />
+                    <span>
+                      Я даю <button type="button" data-open-modal="consent" class="font-medium text-azure underline underline-offset-2 hover:text-azure-dark">согласие на обработку персональных данных</button> и ознакомлен(а) с <button type="button" data-open-modal="privacy" class="font-medium text-azure underline underline-offset-2 hover:text-azure-dark">Политикой конфиденциальности</button> (Закон РБ № 99-З).
+                    </span>
+                  </label>
+                </div>
+
+                <p id="form-error" class="hidden rounded-lg bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700" role="alert"></p>
+
+                <button type="submit" class="w-full rounded-xl bg-azure px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-azure-dark focus:outline-none focus:ring-2 focus:ring-azure focus:ring-offset-2">
+                  Отправить заявку на расчёт
+                </button>
+              </form>
+
+              <!-- Success Message (Demo Mode) -->
+              <div id="order-success" class="hidden rounded-2xl bg-mint p-6 text-navy">
+                <div class="font-display text-xl font-semibold">Заявка зафиксирована (демо-режим)</div>
+                <p id="order-success-text" class="mt-2 text-sm text-slate-700"></p>
+                <div class="mt-4 flex flex-wrap gap-3">
+                  <a href="tel:+375298878756" class="rounded-xl bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-azure">Позвонить сейчас</a>
+                  <a href="https://t.me/Liana_1966" class="rounded-xl border border-navy/20 bg-white px-4 py-2 text-xs font-semibold text-navy hover:border-azure">Открыть Telegram</a>
+                  <button type="button" id="order-reset" class="px-2 py-2 text-xs font-medium text-slate-600 underline">Отправить ещё раз</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (Contacts + Legal Compliance RB) -->
+  <footer id="contacts" class="border-t border-slate-200 bg-white py-10 text-sm text-slate-600">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 md:grid-cols-3">
+        <div>
+          <div class="font-display text-lg font-semibold text-navy">Клининг для Вас</div>
+          <p class="mt-2 text-xs leading-relaxed text-slate-500">
+            Профессиональная уборка квартир, коттеджей, бань, мойка окон и химчистка мебели в Гродно и Гродненском районе.
+          </p>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-navy">Контакты</div>
+          <div>г. Гродно, ул. Белые Росы, 3А</div>
+          <div><a href="tel:+375298878756" class="font-medium text-navy hover:text-azure">+375 (29) 887-87-56</a> · <a href="tel:+375259105078" class="font-medium text-navy hover:text-azure">+375 (25) 910-50-78</a></div>
+          <div>Email: <a href="mailto:kliningdlyavas.by@yandex.by" class="hover:text-azure">kliningdlyavas.by@yandex.by</a></div>
+          <div>Telegram: <a href="https://t.me/Liana_1966" class="font-medium text-azure hover:underline">@Liana_1966</a> (Лиана)</div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-navy">Реквизиты и документы</div>
+          <div>Дайнович Лиана Антоновна · УНП НА 7769486 от 05.09.2014</div>
+          <div class="text-xs text-slate-500">Полное наименование / ИП / ООО и режим налогообложения уточняются при запуске</div>
+          <div class="text-xs text-slate-500">Информация на сайте не является публичной офертой (ст. 407 ГК РБ).</div>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs">
+            <button type="button" data-open-modal="privacy" class="text-azure hover:underline">Политика конфиденциальности</button>
+            <button type="button" data-open-modal="consent" class="text-azure hover:underline">Согласие (99-З)</button>
+            <button type="button" data-open-modal="cookies" class="text-azure hover:underline">Настройки cookie</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE APP-LIKE STICKY DOCK (<768px) — HIDDEN WHILE COOKIE BANNER IS OPEN -->
+  <div id="sticky-dock" class="fixed inset-x-3 bottom-3 z-40 hidden items-center gap-2 rounded-2xl border border-slate-200/90 bg-white/95 p-2 shadow-editorial backdrop-blur-md md:hidden">
+    <a href="tel:+375298878756" class="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-navy py-2.5 text-xs font-semibold text-white">
+      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+      Позвонить
+    </a>
+    <a href="https://t.me/Liana_1966" class="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-azure-light py-2.5 text-xs font-semibold text-azure-dark">
+      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M21.94 4.66c.22-.94-.34-1.3-.97-1.07L2.95 10.54c-.83.33-.82.8-.15 1.01l4.61 1.44 10.67-6.73c.5-.31.96-.14.59.19l-8.64 7.8-.32 4.74c.47 0 .67-.21.93-.46l2.24-2.18 4.66 3.44c.86.47 1.48.23 1.69-.8l3.7-15.33z"/>
+      </svg>
+      Telegram
+    </a>
+    <a href="#order" class="flex flex-1 items-center justify-center rounded-xl bg-azure py-2.5 text-xs font-semibold text-white">
+      Заказать
+    </a>
+  </div>
+
+  <!-- NCZPD RB COOKIE BANNER (Equal Accept All / Reject Optional + Settings) -->
+  <div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Настройка файлов cookie" class="fixed bottom-3 left-3 right-3 z-50 rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-editorial backdrop-blur-md sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-md sm:p-5 hidden">
+    <div class="text-xs leading-relaxed text-slate-600">
+      <strong class="font-semibold text-navy">Файлы cookie (НЦЗПД РБ):</strong>
+      Используем технические и аналитические cookie. Вы можете принять все или отклонить необязательные.
+    </div>
+    <div class="mt-3 flex flex-wrap items-center gap-2">
+      <button type="button" id="cookie-accept-all" class="flex-1 rounded-xl bg-navy px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-azure whitespace-nowrap">
+        Принять все
+      </button>
+      <button type="button" id="cookie-reject-opt" class="flex-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-navy transition-colors hover:bg-slate-200 whitespace-nowrap">
+        Отклонить необязательные
+      </button>
+      <button type="button" data-open-modal="cookies" class="px-1.5 py-2 text-xs font-medium text-azure hover:underline">
+        Настройки
+      </button>
+    </div>
+  </div>
+
+  <!-- COMPLIANCE MODALS (Privacy Policy, 99-Z Consent, Cookie Settings) -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-6 shadow-editorial sm:p-8">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+        <h3 id="modal-title" class="font-display text-xl font-semibold text-navy">Документ</h3>
+        <button type="button" id="modal-close" aria-label="Закрыть окно" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-navy">✕</button>
+      </div>
+      <div id="modal-body" class="mt-4 space-y-3 text-sm leading-relaxed text-slate-600"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Live Minsk Status (Europe/Minsk)
+      function updateLiveStatus() {
+        const textEl = document.getElementById('live-status-text');
+        const dotEl = document.getElementById('live-status-dot');
+        if (!textEl || !dotEl) return;
+        try {
+          const now = new Date();
+          const minskHour = Number(
+            new Intl.DateTimeFormat('en-GB', {
+              timeZone: 'Europe/Minsk',
+              hour: '2-digit',
+              hour12: false,
+            }).format(now)
+          );
+          if (minskHour >= 8 && minskHour < 21) {
+            textEl.textContent = 'Приём заявок · Гродно';
+            dotEl.className = 'h-2 w-2 rounded-full bg-emerald-500';
+          } else {
+            textEl.textContent = 'Заявки онлайн 24/7 · Гродно';
+            dotEl.className = 'h-2 w-2 rounded-full bg-amber-400';
+          }
+        } catch (e) {
+          textEl.textContent = 'Приём заявок · Гродно';
+        }
+      }
+      updateLiveStatus();
+
+      // 2. Interactive Before/After Slider (Mouse + Touch + Keyboard + 3 Presets)
+      const BA_SCENES = {
+        kitchen: {
+          img: 'https://images.pexels.com/photos/6077368/pexels-photo-6077368.jpeg?auto=compress&cs=tinysrgb&w=1200',
+          title: 'Окна, паркет и поверхности после ремонта',
+          desc: 'Удаляем мелкодисперсную строительную пыль с пола, подоконников, радиаторов и панорамных стёкол без царапин на деликатных покрытиях.',
+          points: [
+            'Обеспыливание стен, розеток и подоконников',
+            'Бережное снятие следов скотча, грунтовки и затирки',
+            'Полировка стёкол, рам и фурнитуры без разводов',
+          ],
+          service: 'Уборка после ремонта',
+        },
+        bath: {
+          img: 'https://images.pexels.com/photos/4239091/pexels-photo-4239091.jpeg?auto=compress&cs=tinysrgb&w=1200',
+          title: 'Душевые перегородки, стекло и плитка',
+          desc: 'Снимаем известковый и мыльный налёт, очищаем межплиточные швы и возвращаем прозрачность стеклянным перегородкам.',
+          points: [
+            'Удаление водного камня со стекла и смесителей',
+            'Санитарная обработка плитки, душевой и сантехники',
+            'Финишная стяжка и полировка без разводов',
+          ],
+          service: 'Генеральная уборка',
+        },
+        sofa: {
+          img: 'https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=1200',
+          title: 'Мягкая мебель и текстиль',
+          desc: 'Экстракторная химчистка диванов, кресел и матрасов вымывает глубокую пыль, пятна и восстанавливает цвет обивки.',
+          points: [
+            'Подбор состава под велюр, рогожку или кожу',
+            'Глубокое вытягивание загрязнений экстрактором',
+            'Нейтрализация запахов безопасной химией',
+          ],
+          service: 'Химчистка мягкой мебели',
+        },
+      };
+
+      let activeBaScene = 'kitchen';
+      const baContainer = document.getElementById('ba-container');
+      const baBeforeWrap = document.getElementById('ba-before-wrap');
+      const baDivider = document.getElementById('ba-divider');
+      const baHandle = document.getElementById('ba-handle');
+      const baAfterImg = document.getElementById('ba-after-img');
+      const baBeforeImg = document.getElementById('ba-before-img');
+      const baTitle = document.getElementById('ba-scene-title');
+      const baDesc = document.getElementById('ba-scene-desc');
+      const baPoints = document.getElementById('ba-scene-points');
+      const baApplyBtn = document.getElementById('ba-apply-btn');
+
+      let sliderPct = 52;
+      function setSlider(pct) {
+        sliderPct = Math.max(5, Math.min(95, pct));
+        if (baBeforeWrap) {
+          baBeforeWrap.style.clipPath = 'inset(0 ' + (100 - sliderPct) + '% 0 0)';
+        }
+        if (baDivider) {
+          baDivider.style.left = sliderPct + '%';
+        }
+        if (baHandle) {
+          baHandle.setAttribute('aria-valuenow', String(Math.round(sliderPct)));
+        }
+      }
+
+      if (baContainer) {
+        let dragging = false;
+        const moveFromClientX = (clientX) => {
+          const rect = baContainer.getBoundingClientRect();
+          if (!rect.width) return;
+          const pct = ((clientX - rect.left) / rect.width) * 100;
+          setSlider(pct);
+        };
+
+        baContainer.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          baContainer.setPointerCapture(e.pointerId);
+          moveFromClientX(e.clientX);
+        });
+        baContainer.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          moveFromClientX(e.clientX);
+        });
+        baContainer.addEventListener('pointerup', (e) => {
+          dragging = false;
+          try { baContainer.releasePointerCapture(e.pointerId); } catch (_) {}
+        });
+        baContainer.addEventListener('pointercancel', () => { dragging = false; });
+
+        if (baHandle) {
+          baHandle.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') setSlider(sliderPct - 5);
+            if (e.key === 'ArrowRight') setSlider(sliderPct + 5);
+          });
+        }
+      }
+
+      document.querySelectorAll('.ba-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-ba-scene');
+          const data = BA_SCENES[key];
+          if (!data) return;
+          activeBaScene = key;
+          document.querySelectorAll('.ba-tab').forEach((b) => {
+            const isCurrent = b === btn;
+            b.className = isCurrent
+              ? 'ba-tab rounded-xl bg-navy px-3.5 py-2 text-sm font-medium text-white transition-colors whitespace-nowrap'
+              : 'ba-tab rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:border-azure hover:text-navy whitespace-nowrap';
+          });
+          if (baAfterImg) baAfterImg.src = data.img;
+          if (baBeforeImg) baBeforeImg.src = data.img;
+          if (baTitle) baTitle.textContent = data.title;
+          if (baDesc) baDesc.textContent = data.desc;
+          if (baPoints) {
+            baPoints.innerHTML = data.points
+              .map(
+                (pt) =>
+                  '<li class="flex items-start gap-2.5"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-azure-light text-azure">✓</span><span>' +
+                  pt +
+                  '</span></li>'
+              )
+              .join('');
+          }
+          setSlider(52);
+        });
+      });
+
+      if (baApplyBtn) {
+        baApplyBtn.addEventListener('click', () => {
+          const scene = BA_SCENES[activeBaScene];
+          if (scene) syncServiceSelection(scene.service, true);
+        });
+      }
+
+      // 3. Interactive Cleaning Checklist + Form Sync
+      const CHECKLIST_DATA = {
+        'Уборка после ремонта': [
+          { zone: 'Жилые комнаты', items: ['Обеспыливание стен, потолков и ниш', 'Удаление следов краски, затирки и скотча', 'Мытьё полов, плинтусов и дверей'] },
+          { zone: 'Кухня', items: ['Очистка фасадов внутри и снаружи', 'Обеспыливание техники и вытяжки', 'Уход за столешницей и фартуком'] },
+          { zone: 'Санузел', items: ['Снятие цементной пыли с плитки', 'Полировка душевого стекла и кранов', 'Дезинфекция сантехники'] },
+          { zone: 'Окна и детали', items: ['Очистка рам от монтажной плёнки', 'Протирка розеток, выключателей, светильников', 'Вынос мелкого мусора'] },
+        ],
+        'Генеральная уборка': [
+          { zone: 'Кухня', items: ['Удаление жирового налёта с плиты и вытяжки', 'Мытьё фасадов, холодильника и СВЧ снаружи', 'Чистка мойки и смесителя'] },
+          { zone: 'Санузел', items: ['Удаление известкового налёта и ржавчины', 'Мытьё кафеля от потолка до пола', 'Дезинфекция ванны, душа, унитаза'] },
+          { zone: 'Жилые комнаты', items: ['Влажная уборка всех открытых и высоких поверхностей', 'Пылесос мягкой мебели и ковров', 'Протирка зеркал, дверей и радиаторов'] },
+          { zone: 'Детали', items: ['Очистка плинтусов и подоконников', 'Протирка светильников и выключателей', 'Сбор и вынос бытового мусора'] },
+        ],
+        'Поддерживающая уборка': [
+          { zone: 'Комнаты и коридор', items: ['Сухая и влажная уборка пола', 'Удаление пыли с мебели и техники', 'Аккуратная расстановка вещей'] },
+          { zone: 'Кухонная зона', items: ['Протирка столешницы, варочной панели и фартука', 'Чистка раковины и фасадов в зоне готовки', 'Замена пакета для мусора'] },
+          { zone: 'Санузел', items: ['Мытьё раковины, зеркала и кранов', 'Дезинфекция санузла и душевой', 'Протирка полотенцесушителя'] },
+          { zone: 'Завершение', items: ['Натирание стеклянных поверхностей без разводов', 'Проветривание помещений', 'Проверка результата с заказчиком'] },
+        ],
+        'Мойка окон': [
+          { zone: 'Стеклопакеты', items: ['Двусторонняя мойка стёкол', 'Удаление уличной копоти и пыльцы', 'Финишная полировка без разводов'] },
+          { zone: 'Рамы и профиль', items: ['Очистка пластиковых или деревянных рам', 'Промывка дренажных пазов и уплотнителей', 'Удаление старого скотча и наклеек'] },
+          { zone: 'Откосы и отливы', items: ['Мытьё наружных металлических отливов', 'Очистка откосов и подоконников', 'Удаление следов ремонта при необходимости'] },
+          { zone: 'Лоджии и балконы', items: ['Панорамное и раздвижное остекление', 'Работа на высоте телескопическими штангами', 'Уборка пола на балконе'] },
+        ],
+        'Уборка бани и химчистка': [
+          { zone: 'Парная и дерево', items: ['Бережная очистка полков и вагонки', 'Удаление нагара и следов веников', 'Без агрессивного хлора на древесине'] },
+          { zone: 'Душевая и купель', items: ['Удаление налёта со стекла и плитки', 'Дезинфекция трапов и полов', 'Мытьё комнаты отдыха'] },
+          { zone: 'Химчистка мебели', items: ['Экстракторная чистка диванов и кресел', 'Выведение пятен и сложных загрязнений', 'Освежение обивки матрасов'] },
+          { zone: 'Безопасность', items: ['Гипоаллергенные профессиональные составы', 'Мощное экстракторное вытягивание влаги', 'Проверка сухости и чистоты после работ'] },
+        ],
+      };
+
+      const clGrid = document.getElementById('cl-grid');
+      const clSelectedLabel = document.getElementById('cl-selected-label');
+      const leadServiceSelect = document.getElementById('lead-service');
+
+      function renderChecklist(serviceKey) {
+        const zones = CHECKLIST_DATA[serviceKey] || CHECKLIST_DATA['Уборка после ремонта'];
+        if (clGrid) {
+          clGrid.innerHTML = zones
+            .map(
+              (z) =>
+                '<div class="rounded-2xl border border-slate-200 bg-porcelain p-5">' +
+                '<div class="text-xs font-semibold uppercase tracking-wider text-azure">' +
+                z.zone +
+                '</div>' +
+                '<ul class="mt-3 space-y-2.5 text-sm text-navy">' +
+                z.items
+                  .map(
+                    (it) =>
+                      '<li class="flex items-start gap-2"><span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-azure"></span><span>' +
+                      it +
+                      '</span></li>'
+                  )
+                  .join('') +
+                '</ul></div>'
+            )
+            .join('');
+        }
+        if (clSelectedLabel) {
+          clSelectedLabel.textContent = serviceKey;
+        }
+        document.querySelectorAll('.cl-tab').forEach((btn) => {
+          const isActive = btn.getAttribute('data-cl-tab') === serviceKey;
+          btn.className = isActive
+            ? 'cl-tab rounded-xl bg-azure px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all'
+            : 'cl-tab rounded-xl border border-slate-200 bg-porcelain px-4 py-2.5 text-sm font-medium text-navy transition-all hover:border-azure';
+        });
+      }
+
+      function syncServiceSelection(serviceName, scrollToOrder) {
+        if (leadServiceSelect) {
+          const match = Array.from(leadServiceSelect.options).find((o) => o.value === serviceName);
+          if (match) {
+            leadServiceSelect.value = serviceName;
+          }
+        }
+        if (CHECKLIST_DATA[serviceName]) {
+          renderChecklist(serviceName);
+        } else if (serviceName === 'Уборка бани' || serviceName === 'Химчистка мягкой мебели') {
+          renderChecklist('Уборка бани и химчистка');
+        }
+        if (scrollToOrder) {
+          const el = document.getElementById('order');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+
+      document.querySelectorAll('.cl-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-cl-tab');
+          syncServiceSelection(key, false);
+        });
+      });
+
+      document.querySelectorAll('[data-select-service]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const srv = btn.getAttribute('data-select-service');
+          syncServiceSelection(srv, true);
+        });
+      });
+
+      renderChecklist('Уборка после ремонта');
+
+      // 4. 3-Field Form Validation (RB Law 99-Z + Honeypot)
+      const orderForm = document.getElementById('order-form');
+      const orderSuccess = document.getElementById('order-success');
+      const orderSuccessText = document.getElementById('order-success-text');
+      const orderReset = document.getElementById('order-reset');
+      const formError = document.getElementById('form-error');
+
+      if (orderForm) {
+        orderForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (formError) formError.classList.add('hidden');
+
+          const hp = document.getElementById('hp-website');
+          if (hp && hp.value.trim() !== '') return;
+
+          const name = (document.getElementById('lead-name')?.value || '').trim();
+          const phone = (document.getElementById('lead-phone')?.value || '').trim();
+          const service = document.getElementById('lead-service')?.value || '';
+          const consent = document.getElementById('lead-consent')?.checked;
+
+          if (!name || phone.replace(/\D/g, '').length < 7) {
+            if (formError) {
+              formError.textContent = 'Пожалуйста, укажите имя и корректный номер телефона для связи.';
+              formError.classList.remove('hidden');
+            }
+            return;
+          }
+
+          if (!consent) {
+            if (formError) {
+              formError.textContent = 'Необходимо подтвердить согласие на обработку персональных данных (Закон РБ № 99-З).';
+              formError.classList.remove('hidden');
+            }
+            return;
+          }
+
+          orderForm.classList.add('hidden');
+          if (orderSuccess && orderSuccessText) {
+            orderSuccessText.textContent =
+              name + ', выбранная услуга: «' + service + '». В рабочем режиме сайта заявка по телефону ' + phone + ' сразу поступает Лиане по защищённому каналу.';
+            orderSuccess.classList.remove('hidden');
+          }
+        });
+      }
+
+      if (orderReset) {
+        orderReset.addEventListener('click', () => {
+          if (orderForm) {
+            orderForm.reset();
+            orderForm.classList.remove('hidden');
+          }
+          if (orderSuccess) orderSuccess.classList.add('hidden');
+        });
+      }
+
+      // 5. Cookie Banner (NCZPD) + Sticky Dock Visibility Coupling
+      const COOKIE_KEY = 'kdv_cookie_consent_v1';
+      const cookieBanner = document.getElementById('cookie-banner');
+      const stickyDock = document.getElementById('sticky-dock');
+
+      function showStickyDock(visible) {
+        if (!stickyDock) return;
+        if (visible) {
+          stickyDock.classList.remove('hidden');
+          stickyDock.classList.add('flex');
+          document.body.classList.add('has-sticky-dock');
+        } else {
+          stickyDock.classList.add('hidden');
+          stickyDock.classList.remove('flex');
+          document.body.classList.remove('has-sticky-dock');
+        }
+      }
+
+      function applyCookieState() {
+        let saved = null;
+        try { saved = localStorage.getItem(COOKIE_KEY); } catch (_) {}
+        if (!saved) {
+          if (cookieBanner) cookieBanner.classList.remove('hidden');
+          showStickyDock(false);
+        } else {
+          if (cookieBanner) cookieBanner.classList.add('hidden');
+          showStickyDock(true);
+        }
+      }
+
+      function saveCookieChoice(analyticsAllowed) {
+        try {
+          localStorage.setItem(COOKIE_KEY, JSON.stringify({ essential: true, analytics: analyticsAllowed, ts: Date.now() }));
+        } catch (_) {}
+        applyCookieState();
+      }
+
+      document.getElementById('cookie-accept-all')?.addEventListener('click', () => saveCookieChoice(true));
+      document.getElementById('cookie-reject-opt')?.addEventListener('click', () => saveCookieChoice(false));
+      applyCookieState();
+
+      // 6. Legal Modals (Privacy, 99-Z Consent, Cookie Settings)
+      const modal = document.getElementById('legal-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+
+      const MODAL_CONTENT = {
+        privacy: {
+          title: 'Политика обработки персональных данных',
+          html:
+            '<p>Настоящая Политика действует в отношении персональных данных, обрабатываемых при работе с заявками сервиса <strong>«Клининг для Вас»</strong> (г. Гродно, ул. Белые Росы, 3А, Дайнович Лиана Антоновна, УНП НА 7769486 от 05.09.2014).</p>' +
+            '<p><strong>Цели обработки:</strong> расчёт стоимости клининговых услуг, согласование выезда на объект и обратная связь по заявке пользователя (Закон Республики Беларусь от 07.05.2021 № 99-З).</p>' +
+            '<p><strong>Перечень данных:</strong> имя, контактный номер телефона, выбранный вид уборки.</p>' +
+            '<p><strong>Права субъекта ПД:</strong> вы вправе в любой момент запросить уточнение, блокирование или удаление данных по телефону +375 (29) 887-87-56 или на email kliningdlyavas.by@yandex.by.</p>',
+        },
+        consent: {
+          title: 'Согласие на обработку персональных данных (ст. 9–15 Закона РБ № 99-З)',
+          html:
+            '<p>Заполняя форму заявки на сайте, я свободно, однозначно и информированно даю согласие на обработку моих персональных данных (имя, телефон, выбранная услуга) в целях консультации и организации уборки в г. Гродно и районе.</p>' +
+            '<p>Согласие действует до достижения цели обработки либо до момента его отзыва путём направления обращения на адрес kliningdlyavas.by@yandex.by.</p>' +
+            '<p>Мне разъяснены права на получение информации об обработке данных, внесение изменений, прекращение обработки и обжалование действий в соответствии со ст. 10–15 Закона РБ № 99-З.</p>',
+        },
+        cookies: {
+          title: 'Настройки файлов cookie',
+          html:
+            '<div class="space-y-4">' +
+            '<div class="rounded-xl border border-slate-200 p-3.5"><div class="font-semibold text-navy">Технические cookie (обязательные)</div><p class="mt-1 text-xs text-slate-500">Необходимы для сохранения вашего выбора cookie и корректной работы интерфейса. Всегда активны.</p></div>' +
+            '<label class="flex items-start justify-between gap-3 rounded-xl border border-slate-200 p-3.5 cursor-pointer"><div><div class="font-semibold text-navy">Аналитические cookie</div><p class="mt-1 text-xs text-slate-500">Помогают оценивать посещаемость страниц в обезличенном виде.</p></div><input type="checkbox" id="modal-cookie-analytics" class="mt-1 h-4 w-4 rounded border-slate-300 text-azure" /></label>' +
+            '<div class="flex flex-wrap gap-2 pt-2"><button type="button" id="modal-cookie-save" class="rounded-xl bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-azure">Сохранить настройки</button><button type="button" id="modal-cookie-accept" class="rounded-xl bg-azure-light px-4 py-2 text-xs font-semibold text-azure-dark">Принять все</button></div>' +
+            '</div>',
+        },
+      };
+
+      function closeModal() {
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const type = trigger.getAttribute('data-open-modal');
+          const item = MODAL_CONTENT[type];
+          if (!item || !modal || !modalTitle || !modalBody) return;
+          modalTitle.textContent = item.title;
+          modalBody.innerHTML = item.html;
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+
+          if (type === 'cookies') {
+            const cb = document.getElementById('modal-cookie-analytics');
+            try {
+              const saved = JSON.parse(localStorage.getItem(COOKIE_KEY) || '{}');
+              if (cb) cb.checked = Boolean(saved.analytics);
+            } catch (_) {}
+            document.getElementById('modal-cookie-save')?.addEventListener('click', () => {
+              saveCookieChoice(Boolean(cb?.checked));
+              closeModal();
+            });
+            document.getElementById('modal-cookie-accept')?.addEventListener('click', () => {
+              saveCookieChoice(true);
+              closeModal();
+            });
+          }
+        });
+      });
+
+      document.getElementById('modal-close')?.addEventListener('click', closeModal);
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>

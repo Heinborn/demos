@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V&V SPA & Wellness Center — СПА-комплекс, бассейн и VIP-сауны в Гомеле</title>
+  <meta name="description" content="V&V SPA & Wellness Center в центре Гомеля (ул. Пролетарская, 6): бассейн от 19 BYN, VIP-сауны (Кедровая, Липовая, Ольховая), общая SPA-зона, массажные ритуалы и косметология. Ежедневно 09:00–22:00." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            anthracite: '#121614',
+            graphite: '#1A211E',
+            eucalyptus: '#273A31',
+            eucalyptusLight: '#334C40',
+            champagne: '#C8A96E',
+            champagneLight: '#DEC594',
+            champagneDark: '#A88950',
+            silk: '#F8F4ED',
+            sand: '#EFE8DC',
+            ink: '#1E2421',
+            muted: '#5D6661',
+          },
+          fontFamily: {
+            display: ['"Cormorant"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Cormorant + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    html, body {
+      overflow-x: clip;
+      background-color: #121614;
+      color: #F8F4ED;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .font-display {
+      font-family: 'Cormorant', Georgia, serif;
+    }
+    .hairline-gold {
+      border-color: rgba(200, 169, 110, 0.24);
+    }
+    .hairline-dark {
+      border-color: rgba(30, 36, 33, 0.12);
+    }
+    .hero-vignette {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(18, 22, 20, 0.56) 0%, rgba(18, 22, 20, 0.78) 65%, rgba(18, 22, 20, 0.94) 100%),
+        linear-gradient(180deg, rgba(18, 22, 20, 0.72) 0%, rgba(18, 22, 20, 0.44) 48%, rgba(18, 22, 20, 0.92) 100%);
+    }
+    .glass-header {
+      background: rgba(18, 22, 20, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(200, 169, 110, 0.18);
+    }
+    .glass-dock {
+      background: rgba(18, 22, 20, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(200, 169, 110, 0.28);
+    }
+    .modal-backdrop {
+      background: rgba(10, 13, 12, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .tab-active {
+      background-color: #273A31;
+      color: #F8F4ED;
+      border-color: #C8A96E;
+    }
+    .picker-btn-active {
+      background-color: #C8A96E;
+      color: #121614;
+      border-color: #C8A96E;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-champagne/30 selection:text-silk">
+
+  <!-- SITE CONFIG -->
+  <script>
+    const SITE_CONFIG = {
+      brand: 'V&V SPA & Wellness Center',
+      shortBrand: 'V&V SPA',
+      legalName: 'ООО «СПА-Медсервис Люкс»',
+      unp: '[уточнить]',
+      city: 'Гомель',
+      address: 'г. Гомель, ул. Пролетарская, 6',
+      hours: 'Ежедневно 09:00–22:00 (без обеда и выходных)',
+      phoneA1: '+375 (29) 125-26-74',
+      phoneA1Tel: '+375291252674',
+      phoneMts: '+375 (33) 617-70-40',
+      phoneMtsTel: '+375336177040',
+      phoneCity: '+375 (232) 25-26-74',
+      phoneCityTel: '+375232252674',
+      phoneEripViber: '+375 (29) 174-70-40',
+      email: 'vvspagomel@gmail.com',
+      viberNumber: '375291252674',
+      rating: '4.7',
+      reviewsCount: '400+',
+      ratingsCount: '1 200+',
+      yandexMetrikaId: '47125764',
+      wpPagesCount: 74,
+      demoMode: true
+    };
+  </script>
+
+  <!-- STICKY SINGLE-ROW HEADER -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 lg:h-[72px] flex items-center justify-between gap-3">
+      <!-- Brand Monogram -->
+      <a href="#top" class="flex items-center gap-3 shrink-0 group">
+        <div class="w-9 h-9 rounded-full border border-champagne/50 bg-eucalyptus/60 flex items-center justify-center">
+          <span class="font-display text-lg font-semibold tracking-tight text-champagneLight">V&amp;V</span>
+        </div>
+        <div class="leading-none">
+          <span class="block font-display text-lg sm:text-xl font-semibold tracking-wide text-silk whitespace-nowrap">V&amp;V SPA Center</span>
+          <span class="block text-[10px] uppercase tracking-[0.22em] text-champagne/85 whitespace-nowrap">Гомель · Пролетарская, 6</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation (single row, whitespace-nowrap) -->
+      <nav class="hidden xl:flex items-center gap-6 text-[13px] font-medium text-silk/85">
+        <a href="#zones" class="hover:text-champagneLight transition-colors whitespace-nowrap">SPA-зоны</a>
+        <a href="#picker" class="hover:text-champagneLight transition-colors whitespace-nowrap">Подбор визита</a>
+        <a href="#prices" class="hover:text-champagneLight transition-colors whitespace-nowrap">Прайс</a>
+        <a href="#team" class="hover:text-champagneLight transition-colors whitespace-nowrap">Специалисты</a>
+        <button type="button" data-open-modal="modal-wp" data-wp-section="Косметология, фитнес и 74 страницы каталога" class="hover:text-champagneLight transition-colors whitespace-nowrap inline-flex items-center gap-1.5">
+          <span>Разделы WP</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-eucalyptus text-champagneLight border border-champagne/30">74</span>
+        </button>
+        <a href="#booking" class="hover:text-champagneLight transition-colors whitespace-nowrap">Контакты</a>
+      </nav>
+
+      <!-- Right Controls: Live Status + Phone + Subtle Viber Icon + CTA -->
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <!-- Signature Element 1: Live Minsk Status -->
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-graphite/90 border hairline-gold text-[11px] font-medium text-silk/90 whitespace-nowrap">
+          <span id="live-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="live-status-text">Открыто до 22:00</span>
+        </div>
+
+        <a href="tel:+375291252674" class="hidden sm:inline-flex items-center gap-1.5 text-xs lg:text-sm font-semibold text-silk hover:text-champagneLight transition-colors whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 text-champagne shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.3a1 1 0 01.95.68l1.2 3.6a1 1 0 01-.23 1.05l-1.9 1.9a15.05 15.05 0 006.45 6.45l1.9-1.9a1 1 0 011.05-.23l3.6 1.2a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.7 21 3 14.3 3 6V5z" />
+          </svg>
+          <span>+375 (29) 125-26-74</span>
+        </a>
+
+        <!-- Subtle Brand-Palette Viber Icon (no screaming purple pill) -->
+        <a href="viber://chat?number=375291252674" aria-label="Написать в Viber" title="Viber +375 (29) 125-26-74" class="hidden sm:inline-flex w-9 h-9 rounded-full border border-champagne/35 hover:border-champagneLight text-champagneLight hover:bg-champagne/10 items-center justify-center transition-colors shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.5C6.8 2.5 2.8 6 2.8 10.6c0 2.6 1.3 4.8 3.3 6.3v3.2l3-1.7c.9.2 1.9.4 2.9.4 5.2 0 9.2-3.5 9.2-8.2S17.2 2.5 12 2.5zm4.5 10.7c-.2.6-1 1.1-1.6 1.2-.4.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .4-.1.2-.2.3-.3.4-.1.1-.3.3-.4.4-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.4.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.7.8 2 .9.3.1.5.2.6.4.1.2.1.8-.1 1.4z"/>
+          </svg>
+        </a>
+
+        <a href="#booking" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-champagne hover:bg-champagneLight text-anthracite text-xs font-semibold tracking-wide transition-colors whitespace-nowrap">
+          Записаться
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" class="xl:hidden w-9 h-9 rounded-full border border-champagne/35 flex items-center justify-center text-silk hover:text-champagneLight">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden xl:hidden bg-anthracite/98 border-t hairline-gold px-5 py-4 space-y-3">
+      <div id="live-status-mobile" class="flex items-center gap-2 text-xs text-silk/85 pb-2 border-b hairline-gold">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>Открыто сейчас · до 22:00</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 text-sm font-medium">
+        <a href="#zones" class="py-1.5 text-silk/90 hover:text-champagneLight">SPA-зоны и VIP</a>
+        <a href="#picker" class="py-1.5 text-silk/90 hover:text-champagneLight">Подбор визита</a>
+        <a href="#prices" class="py-1.5 text-silk/90 hover:text-champagneLight">Прайс-лист</a>
+        <a href="#team" class="py-1.5 text-silk/90 hover:text-champagneLight">Команда центра</a>
+        <a href="#booking" class="py-1.5 text-silk/90 hover:text-champagneLight">Контакты и ЕРИП</a>
+        <button type="button" data-open-modal="modal-wp" data-wp-section="Все 74 страницы сайта на WordPress" class="py-1.5 text-left text-champagneLight">Все разделы (WP)</button>
+      </div>
+      <div class="pt-2 border-t hairline-gold flex flex-wrap gap-3 text-xs text-silk/75">
+        <a href="tel:+375291252674" class="text-champagneLight font-semibold">+375 (29) 125-26-74 (А1)</a>
+        <a href="tel:+375336177040">+375 (33) 617-70-40 (МТС)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION 1: FULL-BLEED CENTERED EDITORIAL LUXURY HERO (NO SPLIT-SCREEN ARCH) -->
+    <section class="relative min-h-[760px] lg:min-h-[820px] flex flex-col justify-between pt-20 sm:pt-24 pb-0 overflow-hidden">
+      <!-- Atmospheric Full-Bleed Background Image (Real V&V Indoor Pool) -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://vvspa.by/content/thumb/01_oG3_960_480.jpg"
+          alt="Крытый бассейн и аквазона V&amp;V SPA &amp; Wellness Center в Гомеле"
+          class="w-full h-full object-cover object-center scale-[1.02]"
+        />
+        <div class="absolute inset-0 hero-vignette"></div>
+      </div>
+
+      <!-- Centered Tall Editorial Copy -->
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-12 pb-8 sm:pb-10 text-center my-auto">
+        <div class="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full border border-champagne/45 bg-anthracite/75 text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-champagneLight mb-4 sm:mb-6 whitespace-nowrap">
+          <span>Гомель · Пролетарская, 6</span>
+          <span class="text-champagne/50">•</span>
+          <span>09:00–22:00</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-[72px] font-medium leading-[1.04] tracking-tight text-silk mb-4 sm:mb-6">
+          Особняк тишины, воды и&nbsp;<span class="italic text-champagneLight font-normal">глубокого восстановления</span>
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-sm sm:text-base lg:text-lg text-silk/88 font-light leading-relaxed mb-6 sm:mb-8">
+          Собственный бассейн, закрытые Кедровая, Липовая и Ольховая VIP-сауны, общая SPA-зона с гималайской солью, авторские массажные ритуалы, косметология и фитобар в самом центре Гомеля.
+        </p>
+
+        <!-- Primary Action Row -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-5 sm:mb-7">
+          <a href="#picker" class="w-full sm:w-auto px-7 py-3 sm:py-3.5 rounded-full bg-champagne hover:bg-champagneLight text-anthracite text-xs sm:text-sm font-semibold tracking-wide transition-colors">
+            Подобрать формат визита
+          </a>
+          <a href="#prices" class="w-full sm:w-auto px-7 py-3 sm:py-3.5 rounded-full border border-silk/40 hover:border-champagneLight bg-anthracite/55 text-silk text-xs sm:text-sm font-medium tracking-wide transition-colors">
+            Смотреть прайс-лист
+          </a>
+        </div>
+
+        <!-- Honest Rating Strip (Exact Verified Yandex Maps Data) -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1.5 text-xs text-silk/85">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="text-champagneLight text-sm">★</span>
+            <strong class="text-silk font-semibold">4.7</strong>
+            <span>на Яндекс Картах</span>
+          </span>
+          <span class="text-champagne/40">|</span>
+          <span>1&nbsp;200+ оценок и 400+ отзывов гостей</span>
+          <span class="text-champagne/40 hidden sm:inline">|</span>
+          <button type="button" data-open-modal="modal-wp" data-wp-section="Онлайн-запись YCLIENTS и 74 страницы" class="underline decoration-champagne/50 underline-offset-4 hover:text-champagneLight transition-colors hidden sm:inline">
+            Онлайн-запись YCLIENTS сохраняется
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Architectural 4-Cell Fact Strip -->
+      <div class="relative z-10 border-t border-b hairline-gold bg-anthracite/85 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-champagne/20">
+          <div class="px-3.5 sm:px-6 py-3 sm:py-4 text-center sm:text-left">
+            <p class="font-display text-xl sm:text-3xl text-champagneLight font-semibold">от 19 BYN</p>
+            <p class="text-[11px] sm:text-xs text-silk/75 mt-0.5">Бассейн 45 минут · абонементы на 4 и 8 визитов</p>
+          </div>
+          <div class="px-3.5 sm:px-6 py-3 sm:py-4 text-center sm:text-left">
+            <p class="font-display text-xl sm:text-3xl text-champagneLight font-semibold">3 VIP-сауны</p>
+            <p class="text-[11px] sm:text-xs text-silk/75 mt-0.5">Кедровая, Липовая, Ольховая · до 10 гостей</p>
+          </div>
+          <div class="px-3.5 sm:px-6 py-3 sm:py-4 text-center sm:text-left">
+            <p class="font-display text-xl sm:text-3xl text-champagneLight font-semibold">от 40 BYN</p>
+            <p class="text-[11px] sm:text-xs text-silk/75 mt-0.5">СПА-ритуалы, стоун-терапия и ручной массаж</p>
+          </div>
+          <div class="px-3.5 sm:px-6 py-3 sm:py-4 text-center sm:text-left">
+            <p class="font-display text-xl sm:text-3xl text-champagneLight font-semibold">ЕРИП + YCLIENTS</p>
+            <p class="text-[11px] sm:text-xs text-silk/75 mt-0.5">Быстрая онлайн-запись и оплата без комиссий</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HONEST WORDPRESS MIGRATION NOTICE STRIP -->
+    <div class="bg-eucalyptus border-b hairline-gold px-4 sm:px-6 py-3">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-silk/90">
+        <p class="text-center sm:text-left">
+          <strong class="text-champagneLight font-semibold">Концепт главной страницы:</strong> в боевой версии перенесём все 74 страницы <span class="underline decoration-champagne/40">vvspa.by</span> на WordPress с сохранением старых URL, виджета <strong class="text-silk">YCLIENTS</strong>, Яндекс.Метрики и настройкой Yoast SEO.
+        </p>
+        <button type="button" data-open-modal="modal-wp" data-wp-section="Архитектура переноса 74 страниц на WordPress" class="shrink-0 px-3.5 py-1.5 rounded-full border border-champagne/45 hover:bg-champagne/15 text-champagneLight font-medium transition-colors whitespace-nowrap">
+          Как перенесём структуру →
+        </button>
+      </div>
+    </div>
+
+    <!-- SECTION 2: SIGNATURE 2-CLICK INTERACTIVE VISIT PICKER -->
+    <section id="picker" class="py-16 sm:py-24 px-4 sm:px-6 bg-silk text-ink">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-2xl mb-10 sm:mb-12">
+          <span class="text-[11px] uppercase tracking-[0.24em] text-champagneDark font-semibold block mb-2">Персональный подбор за 2 клика</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-semibold text-anthracite leading-tight">
+            Какой отдых вам нужен сегодня?
+          </h2>
+          <p class="text-sm sm:text-base text-muted mt-3">
+            Выберите направление и формат компании — мы сразу покажем подходящую программу с актуальной стоимостью и подставим её в форму записи.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left Controls -->
+          <div class="lg:col-span-7 bg-sand/75 border hairline-dark rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-7">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-muted mb-3">1. Выберите формат отдыха</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="picker-format-group">
+                <button type="button" data-format="spa" class="picker-format-btn picker-btn-active px-4 py-3 rounded-2xl border border-ink/15 text-xs sm:text-sm text-left transition-all">
+                  <span class="block font-semibold">SPA и сауны</span>
+                  <span class="block text-[11px] opacity-80 mt-0.5">VIP и общая зона</span>
+                </button>
+                <button type="button" data-format="massage" class="picker-format-btn px-4 py-3 rounded-2xl border border-ink/15 bg-silk/70 hover:border-champagneDark text-xs sm:text-sm text-left transition-all">
+                  <span class="block font-semibold">Массажный ритуал</span>
+                  <span class="block text-[11px] opacity-75 mt-0.5">от 30 до 90 мин</span>
+                </button>
+                <button type="button" data-format="pool" class="picker-format-btn px-4 py-3 rounded-2xl border border-ink/15 bg-silk/70 hover:border-champagneDark text-xs sm:text-sm text-left transition-all">
+                  <span class="block font-semibold">Бассейн и релакс</span>
+                  <span class="block text-[11px] opacity-75 mt-0.5">сеанс 45 мин / пакеты</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-muted mb-3">2. Для кого планируете визит</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="picker-who-group">
+                <button type="button" data-who="solo" class="picker-who-btn picker-btn-active px-4 py-3 rounded-2xl border border-ink/15 text-xs sm:text-sm text-left transition-all">
+                  <span class="block font-semibold">Для себя</span>
+                  <span class="block text-[11px] opacity-80 mt-0.5">индивидуальное восстановление</span>
+                </button>
+                <button type="button" data-who="company" class="picker-who-btn px-4 py-3 rounded-2xl border border-ink/15 bg-silk/70 hover:border-champagneDark text-xs sm:text-sm text-left transition-all">
+                  <span class="block font-semibold">Для двоих / компании</span>
+                  <span class="block text-[11px] opacity-75 mt-0.5">закрытая сауна или парный отдых</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t hairline-dark flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+              <span>Также доступны подарочные сертификаты и оплата через ЕРИП</span>
+              <a href="#prices" class="font-semibold text-eucalyptus hover:text-champagneDark underline underline-offset-4">Весь прайс-лист ↓</a>
+            </div>
+          </div>
+
+          <!-- Right Dynamic Recommendation Card -->
+          <div class="lg:col-span-5 bg-anthracite text-silk rounded-3xl p-6 sm:p-8 border border-champagne/30 flex flex-col justify-between shadow-xl">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-champagneLight font-semibold">Рекомендация V&amp;V</span>
+                <span id="picker-duration" class="text-xs px-3 py-1 rounded-full bg-eucalyptus text-champagneLight border border-champagne/30">60–120 мин</span>
+              </div>
+              <h3 id="picker-title" class="font-display text-2xl sm:text-3xl font-semibold text-silk leading-snug mb-3">
+                Общая SPA-зона (сауны + джакузи)
+              </h3>
+              <p id="picker-desc" class="text-sm text-silk/80 leading-relaxed mb-6">
+                Соляная сауна из гималайской соли, душ впечатлений, джакузи и зона отдыха. Можно дополнить посещением бассейна (105 или 165 минут всего комплекса).
+              </p>
+            </div>
+
+            <div>
+              <div class="flex items-baseline justify-between gap-3 py-4 border-t border-b border-champagne/20 mb-5">
+                <span class="text-xs text-silk/70">Стоимость по прайсу</span>
+                <span id="picker-price" class="font-display text-2xl sm:text-3xl font-semibold text-champagneLight">от 21 BYN</span>
+              </div>
+              <button id="picker-apply-btn" type="button" class="w-full py-3.5 rounded-full bg-champagne hover:bg-champagneLight text-anthracite text-xs sm:text-sm font-semibold tracking-wide transition-colors">
+                Записаться на этот формат →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: REAL SPA ZONES & INTERIOR GALLERY -->
+    <section id="zones" class="py-16 sm:py-24 px-4 sm:px-6 bg-anthracite text-silk border-t hairline-gold">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <span class="text-[11px] uppercase tracking-[0.24em] text-champagneLight font-semibold block mb-2">Реальные пространства особняка</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-semibold leading-tight">
+              Бассейн, 3 VIP-сауны и общая термальная зона
+            </h2>
+          </div>
+          <p class="text-sm text-silk/70 max-w-md">
+            Нажмите на любую фотографию, чтобы открыть полноэкранный просмотр. В боевой версии WordPress каждая зона ведёт на свою подробную страницу с 3D-туром.
+          </p>
+        </div>
+
+        <!-- Architectural Grid of Real Photos + Verified Editorial Shots -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Card 1: Real Indoor Pool -->
+          <article class="group bg-graphite rounded-3xl overflow-hidden border hairline-gold flex flex-col">
+            <button type="button" class="lightbox-trigger relative aspect-[16/10] w-full overflow-hidden text-left" data-src="https://vvspa.by/content/thumb/01_oG3_960_480.jpg" data-caption="Большой крытый бассейн V&amp;V с водопадом и зоной шезлонгов (реальное фото центра)">
+              <img src="https://vvspa.by/content/thumb/01_oG3_960_480.jpg" alt="Крытый бассейн в V&amp;V SPA Center Гомель" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-anthracite/80 border border-champagne/30 text-[11px] text-champagneLight">Фото центра · Бассейн</span>
+            </button>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-2xl font-semibold text-silk mb-2">Аквазона и бассейн</h3>
+                <p class="text-sm text-silk/75 leading-relaxed mb-4">
+                  Просторный бассейн с каскадным водопадом, витражными окнами и тёплыми шезлонгами. Разовый визит 45 минут или выгодные абонементы на 4 и 8 посещений.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-champagne/15 flex items-center justify-between text-xs">
+                <span class="text-champagneLight font-semibold">от 19 BYN / 45 мин</span>
+                <button type="button" data-select-service="Бассейн (45 мин)" class="text-silk/85 hover:text-champagneLight font-medium">Выбрать →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Real Jacuzzi & Lounge -->
+          <article class="group bg-graphite rounded-3xl overflow-hidden border hairline-gold flex flex-col">
+            <button type="button" class="lightbox-trigger relative aspect-[16/10] w-full overflow-hidden text-left" data-src="https://vvspa.by/content/thumb/05_960_480.jpg" data-caption="Джакузи в зоне отдыха V&amp;V SPA Center (реальное фото центра)">
+              <img src="https://vvspa.by/content/thumb/05_960_480.jpg" alt="Джакузи в V&amp;V SPA Center Гомель" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-anthracite/80 border border-champagne/30 text-[11px] text-champagneLight">Фото центра · VIP-сауны</span>
+            </button>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-2xl font-semibold text-silk mb-2">VIP-сауны с джакузи</h3>
+                <p class="text-sm text-silk/75 leading-relaxed mb-4">
+                  Три приватных пространства: <strong class="text-silk">Кедровая</strong> (до 4 чел.), <strong class="text-silk">Липовая</strong> (до 8 чел., хамам или финская) и <strong class="text-silk">Ольховая</strong> (до 10 чел., душ впечатлений).
+                </p>
+              </div>
+              <div class="pt-4 border-t border-champagne/15 flex items-center justify-between text-xs">
+                <span class="text-champagneLight font-semibold">от 76 BYN / 60 мин</span>
+                <button type="button" data-select-service="VIP-сауна (Кедровая / Липовая / Ольховая)" class="text-silk/85 hover:text-champagneLight font-medium">Забронировать →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Real Candlelit SPA -->
+          <article class="group bg-graphite rounded-3xl overflow-hidden border hairline-gold flex flex-col">
+            <button type="button" class="lightbox-trigger relative aspect-[16/10] w-full overflow-hidden text-left" data-src="https://vvspa.by/content/thumb/20181130155750_img_9932_960_480.jpg" data-caption="Общая SPA-зона с гималайской солью, джакузи и свечами (реальное фото центра)">
+              <img src="https://vvspa.by/content/thumb/20181130155750_img_9932_960_480.jpg" alt="Вечерняя атмосфера со свечами в V&amp;V SPA" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-anthracite/80 border border-champagne/30 text-[11px] text-champagneLight">Фото центра · Общая SPA-зона</span>
+            </button>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-2xl font-semibold text-silk mb-2">Общая SPA-зона и соль</h3>
+                <p class="text-sm text-silk/75 leading-relaxed mb-4">
+                  Соляная сауна из гималайской соли, душ впечатлений, джакузи и мягкий полумрак со свечами. Форматы на 60 и 120 минут, а также комбо с бассейном.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-champagne/15 flex items-center justify-between text-xs">
+                <span class="text-champagneLight font-semibold">от 21 BYN / 60 мин</span>
+                <button type="button" data-select-service="Общая SPA-зона с бассейном" class="text-silk/85 hover:text-champagneLight font-medium">Выбрать →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Massage Rituals -->
+          <article class="group bg-graphite rounded-3xl overflow-hidden border hairline-gold flex flex-col">
+            <button type="button" class="lightbox-trigger relative aspect-[16/10] w-full overflow-hidden text-left" data-src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=85" data-caption="СПА-ритуалы, медовый уход и стоун-терапия в V&amp;V SPA">
+              <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=85" alt="Массажный ритуал в V&amp;V SPA Гомель" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-anthracite/80 border border-champagne/30 text-[11px] text-champagneLight">СПА-ритуалы</span>
+            </button>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-2xl font-semibold text-silk mb-2">Массаж и стоун-терапия</h3>
+                <p class="text-sm text-silk/75 leading-relaxed mb-4">
+                  Расслабляющий, тонизирующий, антистрессовый, медовый ритуал «Сияние тела», Императорский, Мужской и глубокая стоун-терапия горячими камнями.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-champagne/15 flex items-center justify-between text-xs">
+                <span class="text-champagneLight font-semibold">от 40 до 103 BYN</span>
+                <button type="button" data-select-service="СПА-ритуал (Стоун-терапия / Расслабляющий)" class="text-silk/85 hover:text-champagneLight font-medium">Выбрать →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5: Cosmetology & Body Care -->
+          <article class="group bg-graphite rounded-3xl overflow-hidden border hairline-gold flex flex-col">
+            <button type="button" class="lightbox-trigger relative aspect-[16/10] w-full overflow-hidden text-left" data-src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=85" data-caption="Косметология лица и тела после консультации специалиста">
+              <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=85" alt="Косметологический уход в V&amp;V SPA Гомель" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-anthracite/80 border border-champagne/30 text-[11px] text-champagneLight">Эстетика и косметология</span>
+            </button>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-2xl font-semibold text-silk mb-2">Косметология и уход</h3>
+                <p class="text-sm text-silk/75 leading-relaxed mb-4">
+                  Уходовые программы за лицом и телом, чистка, пилинги, обёртывания, RF-лифтинг, кавитация, вакуумный массаж и депиляция с предварительной консультацией.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-champagne/15 flex items-center justify-between text-xs">
+                <button type="button" data-open-modal="modal-wp" data-wp-section="Косметология и аппаратные процедуры (отдельные страницы WP)" class="text-champagneLight hover:underline">Смотреть раздел WP</button>
+                <button type="button" data-select-service="Консультация косметолога и уход" class="text-silk/85 hover:text-champagneLight font-medium">Записаться →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6: Real Mansion & Phytobar -->
+          <article class="group bg-graphite rounded-3xl overflow-hidden border hairline-gold flex flex-col">
+            <button type="button" class="lightbox-trigger relative aspect-[16/10] w-full overflow-hidden text-left" data-src="https://vvspa.by/content/thumb/096a8706s_960_480.jpg" data-caption="Особняк V&amp;V SPA &amp; Wellness Center на ул. Пролетарской, 6 в центре Гомеля">
+              <img src="https://vvspa.by/content/thumb/096a8706s_960_480.jpg" alt="Здание V&amp;V SPA Center Гомель ул. Пролетарская 6" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-anthracite/80 border border-champagne/30 text-[11px] text-champagneLight">Пролетарская, 6 · Фитобар и фитнес</span>
+            </button>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-2xl font-semibold text-silk mb-2">Фитнес-зал и фитобар</h3>
+                <p class="text-sm text-silk/75 leading-relaxed mb-4">
+                  Отдельный особняк в центре Гомеля: групповые тренировки, тренажёрный зал, лечебные чаи, фито-коктейли, лёгкие закуски и 3D-тур по всем этажам.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-champagne/15 flex items-center justify-between text-xs">
+                <button type="button" data-open-modal="modal-wp" data-wp-section="Фитнес-зал, фитобар и 3D-тур (WordPress)" class="text-champagneLight hover:underline">3D-тур и фитнес (WP)</button>
+                <button type="button" data-select-service="Фитнес / Подарочный сертификат" class="text-silk/85 hover:text-champagneLight font-medium">Уточнить →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: EXACT TABBED PRICE MATRIX -->
+    <section id="prices" class="py-16 sm:py-24 px-4 sm:px-6 bg-silk text-ink">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.24em] text-champagneDark font-semibold block mb-2">Прозрачный прайс-лист</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-semibold text-anthracite leading-tight">
+              Стоимость посещения и ритуалов
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-muted max-w-md">
+            Актуальные тарифы центра на Пролетарской, 6. Оплата на месте или дистанционно через систему <strong class="text-ink">ЕРИП</strong>.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap gap-2 mb-8" role="tablist">
+          <button type="button" class="price-tab tab-active px-5 py-2.5 rounded-full border border-ink/15 text-xs sm:text-sm font-semibold transition-all" data-tab="tab-pool">
+            Бассейн (45 мин)
+          </button>
+          <button type="button" class="price-tab px-5 py-2.5 rounded-full border border-ink/15 bg-sand/70 text-ink hover:border-champagneDark text-xs sm:text-sm font-semibold transition-all" data-tab="tab-spa">
+            Общая SPA-зона
+          </button>
+          <button type="button" class="price-tab px-5 py-2.5 rounded-full border border-ink/15 bg-sand/70 text-ink hover:border-champagneDark text-xs sm:text-sm font-semibold transition-all" data-tab="tab-vip">
+            VIP-сауны (60 мин)
+          </button>
+          <button type="button" class="price-tab px-5 py-2.5 rounded-full border border-ink/15 bg-sand/70 text-ink hover:border-champagneDark text-xs sm:text-sm font-semibold transition-all" data-tab="tab-rituals">
+            СПА-ритуалы и массаж
+          </button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="bg-white/80 rounded-3xl border hairline-dark shadow-sm overflow-hidden">
+          <!-- TAB 1: POOL -->
+          <div id="tab-pool" class="price-panel divide-y hairline-dark">
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-anthracite">Разовое посещение бассейна (Пн–Пт, 08:00–15:00)</h3>
+                <p class="text-xs text-muted mt-0.5">Сеанс 45 минут в аквазоне</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">19 BYN</span>
+                <button type="button" data-select-service="Бассейн 45 мин (будни до 15:00 — 19 BYN)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Выбрать</button>
+              </div>
+            </div>
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-anthracite">Разовое посещение бассейна (Пн–Пт, 15:00–23:00)</h3>
+                <p class="text-xs text-muted mt-0.5">Сеанс 45 минут в вечернее время</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">24 BYN</span>
+                <button type="button" data-select-service="Бассейн 45 мин (будни после 15:00 — 24 BYN)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Выбрать</button>
+              </div>
+            </div>
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-anthracite">Посещение бассейна (Сб–Вс, 08:00–15:00 / 15:00–23:00)</h3>
+                <p class="text-xs text-muted mt-0.5">Сеанс 45 минут в выходные дни</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">22 / 26 BYN</span>
+                <button type="button" data-select-service="Бассейн 45 мин (выходные — 22 / 26 BYN)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Выбрать</button>
+              </div>
+            </div>
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sand/45">
+              <div>
+                <h3 class="font-semibold text-anthracite">Абонемент на 4 посещения (утро / полный день)</h3>
+                <p class="text-xs text-muted mt-0.5">4 визита по 45 минут (08:00–15:00 или 08:00–23:00)</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">72 / 91 BYN</span>
+                <button type="button" data-select-service="Абонемент в бассейн на 4 посещения (72 / 91 BYN)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Оформить</button>
+              </div>
+            </div>
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sand/45">
+              <div>
+                <h3 class="font-semibold text-anthracite">Абонемент на 8 посещений (08:00–15:00)</h3>
+                <p class="text-xs text-muted mt-0.5">8 визитов по 45 минут по выгодной ставке за занятие</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">140 BYN</span>
+                <button type="button" data-select-service="Абонемент в бассейн на 8 посещений (140 BYN)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Оформить</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: GENERAL SPA ZONE -->
+          <div id="tab-spa" class="price-panel hidden divide-y hairline-dark">
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-anthracite">Комплекс саун (Пн–Пт, 08:00–15:00 · 60 / 120 мин)</h3>
+                <p class="text-xs text-muted mt-0.5">Сауна с гималайской солью, душ впечатлений, джакузи и зона отдыха</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">21 / 33 BYN</span>
+                <button type="button" data-select-service="Общая SPA-зона (будни до 15:00 — 21 / 33 BYN)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Выбрать</button>
+              </div>
+            </div>
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-anthracite">Комплекс саун (Пн–Пт, 15:00–23:00 · 60 / 120 мин)</h3>
+                <p class="text-xs text-muted mt-0.5">Вечернее посещение общей SPA-зоны</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">30 / 52 BYN</span>
+                <button type="button" data-select-service="Общая SPA-зона (будни вечер — 30 / 52 BYN)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Выбрать</button>
+              </div>
+            </div>
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-anthracite">Комплекс саун + бассейн (Пн–Пт · 105 / 165 мин)</h3>
+                <p class="text-xs text-muted mt-0.5">Дневной тариф (08:00–15:00) или вечерний тариф (15:00–23:00)</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">30,50–64 BYN</span>
+                <button type="button" data-select-service="Комплекс саун + бассейн в будни (30,50–64 BYN)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Выбрать</button>
+              </div>
+            </div>
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sand/45">
+              <div>
+                <h3 class="font-semibold text-anthracite">Выходные Сб–Вс: комплекс саун / сауны + бассейн</h3>
+                <p class="text-xs text-muted mt-0.5">60–120 мин (сауны: 30–61 BYN) или 105–165 мин (с бассейном: 41–62 BYN+)</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">30–62 BYN</span>
+                <button type="button" data-select-service="Общая SPA-зона в выходные Сб–Вс" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Выбрать</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: VIP SAUNAS -->
+          <div id="tab-vip" class="price-panel hidden divide-y hairline-dark">
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-anthracite">Кедровая VIP-сауна (компании до 4 человек, 60 мин)</h3>
+                <p class="text-xs text-muted mt-0.5">Джакузи, кедровая сауна, диванная зона со столом и ТВ, раздевалка, душ и санузел</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">76 BYN</span>
+                <button type="button" data-select-service="Кедровая VIP-сауна до 4 чел. (76 BYN / 60 мин)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Забронировать</button>
+              </div>
+            </div>
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-anthracite">Липовая VIP-сауна: джакузи + хамам или финская сауна (до 8 чел., 60 мин)</h3>
+                <p class="text-xs text-muted mt-0.5">На выбор хамам либо финская парная, джакузи, лаунж-зона со столом и ТВ</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">88 BYN</span>
+                <button type="button" data-select-service="Липовая VIP-сауна (1 парная + джакузи, 88 BYN / 60 мин)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Забронировать</button>
+              </div>
+            </div>
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-anthracite">Липовая VIP-сауна: джакузи + хамам + финская сауна (до 8 чел., 60 мин)</h3>
+                <p class="text-xs text-muted mt-0.5">Полный доступ сразу ко всем парным Липовой зоны и комнате отдыха</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">106 BYN</span>
+                <button type="button" data-select-service="Липовая VIP-сауна (хамам + финская + джакузи, 106 BYN / 60 мин)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Забронировать</button>
+              </div>
+            </div>
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sand/45">
+              <div>
+                <h3 class="font-semibold text-anthracite">Ольховая VIP-сауна (компании до 10 человек)</h3>
+                <p class="text-xs text-muted mt-0.5">Просторная VIP-зона с эффектным «душем впечатлений» и зоной отдыха</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="text-xs font-semibold uppercase tracking-wider text-champagneDark">По запросу</span>
+                <button type="button" data-select-service="Ольховая VIP-сауна до 10 человек (уточнить стоимость)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Уточнить</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: MASSAGE & SPA RITUALS -->
+          <div id="tab-rituals" class="price-panel hidden divide-y hairline-dark">
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-anthracite">Медовый ритуал «Сияние тела» (30 / 60 мин)</h3>
+                <p class="text-xs text-muted mt-0.5">Питательный и глубоко очищающий медовый уход</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">40 / 64 BYN</span>
+                <button type="button" data-select-service="Медовый ритуал «Сияние тела» (40 / 64 BYN)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Выбрать</button>
+              </div>
+            </div>
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-anthracite">Расслабляющий / Тонизирующий ритуал (60 мин)</h3>
+                <p class="text-xs text-muted mt-0.5">Снятие мышечного напряжения или мягкий заряд тонуса</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">59 / 61 BYN</span>
+                <button type="button" data-select-service="Расслабляющий / Тонизирующий СПА-ритуал (59 / 61 BYN)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Выбрать</button>
+              </div>
+            </div>
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-anthracite">Антистрессовый ритуал (60 мин)</h3>
+                <p class="text-xs text-muted mt-0.5">Восстановление нервной системы и глубокий релакс</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">67 BYN</span>
+                <button type="button" data-select-service="Антистрессовый СПА-ритуал (67 BYN / 60 мин)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Выбрать</button>
+              </div>
+            </div>
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-anthracite">Императорский ритуал (90 мин)</h3>
+                <p class="text-xs text-muted mt-0.5">Комплексная проработка тела, лица и волосистой части головы</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">79 BYN</span>
+                <button type="button" data-select-service="Императорский ритуал 90 мин (79 BYN)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Выбрать</button>
+              </div>
+            </div>
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-anthracite">Мужской ритуал (90 мин)</h3>
+                <p class="text-xs text-muted mt-0.5">Интенсивное восстановление после нагрузок и стресса</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">98 BYN</span>
+                <button type="button" data-select-service="Мужской СПА-ритуал 90 мин (98 BYN)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Выбрать</button>
+              </div>
+            </div>
+            <div class="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-anthracite">Ритуал камнями «Стоун-терапия» (90 мин)</h3>
+                <p class="text-xs text-muted mt-0.5">Глубокое прогревание и расслабление горячими камнями</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-display text-2xl font-semibold text-eucalyptus">103 BYN</span>
+                <button type="button" data-select-service="Стоун-терапия 90 мин (103 BYN)" class="px-4 py-1.5 rounded-full border border-ink/20 hover:bg-eucalyptus hover:text-silk text-xs font-medium transition-colors">Выбрать</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: TEAM & ATMOSPHERE (REAL SPECIALISTS FROM VVSPA.BY) -->
+    <section id="team" class="py-16 sm:py-24 px-4 sm:px-6 bg-graphite text-silk border-t hairline-gold">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Photo & Atmosphere -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="rounded-3xl overflow-hidden border hairline-gold">
+            <img
+              src="https://vvspa.by/content/thumb/001_scW_960_480.jpg"
+              alt="Интерьер СПА-комнаты со свечами и полотенцами V&amp;V"
+              class="w-full aspect-[16/10] object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="bg-anthracite/85 rounded-2xl p-5 border hairline-gold">
+            <p class="text-xs uppercase tracking-widest text-champagneLight font-semibold mb-1.5">Медицинский подход и сервис</p>
+            <p class="text-sm text-silk/80 leading-relaxed">
+              Перед косметологическими процедурами обязательна консультация специалиста для подбора препаратов и учёта индивидуальных особенностей.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Specialists List -->
+        <div class="lg:col-span-7">
+          <span class="text-[11px] uppercase tracking-[0.24em] text-champagneLight font-semibold block mb-2">Команда специалистов</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-semibold leading-tight mb-6">
+            Профессионалы эстетики, массажа и ухода
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            <div class="p-5 rounded-2xl bg-anthracite/80 border hairline-gold">
+              <p class="font-display text-2xl font-semibold text-silk">Николай Николаевич Андриец</p>
+              <p class="text-xs text-champagneLight mt-1">Заведующий отделением, косметик</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-anthracite/80 border hairline-gold">
+              <p class="font-display text-2xl font-semibold text-silk">Наталья Белоусова</p>
+              <p class="text-xs text-champagneLight mt-1">Массажист</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-anthracite/80 border hairline-gold">
+              <p class="font-display text-2xl font-semibold text-silk">Татьяна Юсипец</p>
+              <p class="text-xs text-champagneLight mt-1">Массажист</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-anthracite/80 border hairline-gold">
+              <p class="font-display text-2xl font-semibold text-silk">Игорь Черненко</p>
+              <p class="text-xs text-champagneLight mt-1">Массажист</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-anthracite/80 border hairline-gold">
+              <p class="font-display text-2xl font-semibold text-silk">Владислав Савостеев</p>
+              <p class="text-xs text-champagneLight mt-1">Массажист</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-eucalyptus/65 border border-champagne/35 flex flex-col justify-between">
+              <p class="text-sm text-silk/85">Косметики, медсёстры и администраторы центра работают для вашего комфорта ежедневно 09:00–22:00.</p>
+              <button type="button" data-open-modal="modal-wp" data-wp-section="Полный состав команды и дипломы на WordPress" class="mt-3 text-left text-xs font-semibold text-champagneLight hover:underline">
+                Весь состав команды (страница WP) →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: BOOKING FORM + CONTACTS + ERIP PAYMENT -->
+    <section id="booking" class="py-16 sm:py-24 px-4 sm:px-6 bg-eucalyptus text-silk border-t hairline-gold pb-24 md:pb-24">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Contacts & ERIP -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.24em] text-champagneLight font-semibold block mb-2">Контакты и запись</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-semibold leading-tight">
+              Ждём вас в центре Гомеля
+            </h2>
+            <p class="text-sm text-silk/80 mt-3 leading-relaxed">
+              г. Гомель, ул. Пролетарская, 6 · Ежедневно с 09:00 до 22:00 без обеда и выходных. Добраться можно автобусами № 4, 4а, 4б, 26 и 31.
+            </p>
+          </div>
+
+          <!-- Real Phone Numbers (Fixed MTS link!) -->
+          <div class="bg-anthracite/75 rounded-3xl p-6 border hairline-gold space-y-3.5 text-sm">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-silk/70 text-xs">А1</span>
+              <a href="tel:+375291252674" class="font-semibold text-silk hover:text-champagneLight transition-colors whitespace-nowrap">+375 (29) 125-26-74</a>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-silk/70 text-xs">МТС</span>
+              <a href="tel:+375336177040" class="font-semibold text-silk hover:text-champagneLight transition-colors whitespace-nowrap">+375 (33) 617-70-40</a>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-silk/70 text-xs">Городской</span>
+              <a href="tel:+375232252674" class="font-semibold text-silk hover:text-champagneLight transition-colors whitespace-nowrap">+375 (232) 25-26-74</a>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-2 border-t border-champagne/15">
+              <span class="text-silk/70 text-xs">E-mail</span>
+              <a href="mailto:vvspagomel@gmail.com" class="font-medium text-champagneLight hover:underline">vvspagomel@gmail.com</a>
+            </div>
+          </div>
+
+          <!-- ERIP Payment Card -->
+          <div class="bg-anthracite/60 rounded-3xl p-6 border hairline-gold space-y-2 text-xs text-silk/80 leading-relaxed">
+            <p class="font-semibold text-champagneLight uppercase tracking-wider">Оплата услуг через ЕРИП</p>
+            <p>
+              Путь в ЕРИП: <span class="text-silk">Прочие платежи → Красота и здоровье → Гомель → СПА Медсервис Люкс → 1) Сауны или 2) Прочие услуги</span>.
+            </p>
+            <p>
+              Копию чека отправьте на <span class="text-silk">vvspagomel@gmail.com</span> или в Viber на номер <span class="text-silk whitespace-nowrap">+375 (29) 174-70-40</span>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Booking Form (Honeypot + Law 99-Z Unchecked Checkbox) -->
+        <div class="lg:col-span-7 bg-silk text-ink rounded-3xl p-6 sm:p-9 shadow-2xl border border-champagne/35">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="font-display text-2xl sm:text-3xl font-semibold text-anthracite">Заявка на посещение или сертификат</h3>
+            <button type="button" data-open-modal="modal-wp" data-wp-section="Виджет онлайн-записи YCLIENTS в боевой версии" class="text-[11px] font-semibold px-3 py-1 rounded-full bg-sand text-eucalyptus border hairline-dark hover:border-champagneDark">
+              + виджет YCLIENTS на WP
+            </button>
+          </div>
+          <p class="text-sm text-muted mb-6">
+            Администратор перезвонит или ответит в Viber, подтвердит свободное время и при необходимости оформит подарочный сертификат.
+          </p>
+
+          <form id="booking-form" class="space-y-4" novalidate>
+            <!-- Honeypot anti-spam field -->
+            <div class="hidden" aria-hidden="true">
+              <label for="website-trap">Не заполняйте это поле</label>
+              <input id="website-trap" type="text" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Ваше имя *</label>
+                <input id="client-name" name="name" type="text" required placeholder="Например, Ольга" class="w-full px-4 py-3 rounded-xl bg-white border border-ink/15 focus:border-champagneDark focus:outline-none text-sm text-ink" />
+              </div>
+              <div>
+                <label for="client-phone" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Телефон (BY) *</label>
+                <input id="client-phone" name="phone" type="tel" required placeholder="+375 (29) ___-__-__" class="w-full px-4 py-3 rounded-xl bg-white border border-ink/15 focus:border-champagneDark focus:outline-none text-sm text-ink" />
+              </div>
+            </div>
+
+            <div>
+              <label for="client-service" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Услуга, сауна или ритуал</label>
+              <input id="client-service" name="service" type="text" placeholder="Например, Кедровая VIP-сауна или Стоун-терапия" class="w-full px-4 py-3 rounded-xl bg-white border border-ink/15 focus:border-champagneDark focus:outline-none text-sm text-ink" />
+            </div>
+
+            <div>
+              <label for="client-comment" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Желаемая дата, время и число гостей</label>
+              <textarea id="client-comment" name="comment" rows="2" placeholder="Например, суббота 18:00, компания 4 человека" class="w-full px-4 py-3 rounded-xl bg-white border border-ink/15 focus:border-champagneDark focus:outline-none text-sm text-ink resize-none"></textarea>
+            </div>
+
+            <!-- Unchecked Required Checkbox (Law 99-Z) -->
+            <div class="pt-1">
+              <label class="flex items-start gap-3 cursor-pointer text-xs text-muted leading-relaxed">
+                <input id="consent-pd" type="checkbox" required class="mt-0.5 w-4 h-4 rounded border-ink/30 accent-[#273A31]" />
+                <span>
+                  Я даю <button type="button" data-open-modal="modal-consent" class="underline text-anthracite hover:text-champagneDark font-medium">согласие на обработку и трансграничную передачу персональных данных</button> в соответствии с <button type="button" data-open-modal="modal-privacy" class="underline text-anthracite hover:text-champagneDark font-medium">Политикой обработки ПД</button> (Закон РБ № 99-З).
+                </span>
+              </label>
+            </div>
+
+            <div id="form-feedback" class="hidden rounded-xl p-3.5 text-sm"></div>
+
+            <button type="submit" class="w-full py-3.5 rounded-full bg-eucalyptus hover:bg-eucalyptusLight text-silk text-sm font-semibold tracking-wide transition-colors">
+              Отправить заявку администратору
+            </button>
+            <p class="text-[11px] text-muted text-center">
+              Отправляя заявку, вы не заключаете публичную оферту (ст. 407 ГК РБ). В боевой версии на WordPress подключим почту, Viber/Telegram и сохранённый виджет YCLIENTS.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (FULL RB COMPLIANCE) -->
+  <footer class="bg-anthracite text-silk/75 border-t hairline-gold py-10 px-4 sm:px-6 text-xs pb-24 md:pb-10">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <p class="text-silk font-semibold text-sm">© 2026 V&amp;V SPA &amp; Wellness Center (Гомель)</p>
+        <p>ООО «СПА-Медсервис Люкс» · УНП [уточнить] · г. Гомель, ул. Пролетарская, 6</p>
+        <p>Ежедневно 09:00–22:00 · +375 (29) 125-26-74 · +375 (33) 617-70-40 · +375 (232) 25-26-74</p>
+        <p class="text-silk/55">Информация на сайте носит справочный характер и не является публичной офертой (ст. 407 ГК РБ).</p>
+      </div>
+      <div class="flex flex-wrap gap-4 text-silk/85">
+        <button type="button" data-open-modal="modal-privacy" class="hover:text-champagneLight underline underline-offset-4">Политика обработки ПД</button>
+        <button type="button" data-open-modal="modal-consent" class="hover:text-champagneLight underline underline-offset-4">Согласие на передачу ПД</button>
+        <button type="button" data-open-modal="modal-cookies" class="hover:text-champagneLight underline underline-offset-4">Настройки cookie</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SIGNATURE ELEMENT 3: MOBILE GLASS STICKY DOCK (auto-hidden while cookie banner is open) -->
+  <div id="mobile-dock" class="md:hidden fixed bottom-0 inset-x-0 z-30 glass-dock px-3 py-2.5 transition-transform duration-300 translate-y-full">
+    <div class="grid grid-cols-3 gap-2 max-w-md mx-auto">
+      <a href="tel:+375291252674" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-silk/10 text-silk text-xs font-semibold">
+        <svg class="w-4 h-4 text-champagneLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.3a1 1 0 01.95.68l1.2 3.6a1 1 0 01-.23 1.05l-1.9 1.9a15.05 15.05 0 006.45 6.45l1.9-1.9a1 1 0 011.05-.23l3.6 1.2a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.7 21 3 14.3 3 6V5z" />
+        </svg>
+        <span>Позвонить</span>
+      </a>
+      <a href="viber://chat?number=375291252674" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-silk/10 text-silk text-xs font-semibold">
+        <svg class="w-4 h-4 text-champagneLight" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.5C6.8 2.5 2.8 6 2.8 10.6c0 2.6 1.3 4.8 3.3 6.3v3.2l3-1.7c.9.2 1.9.4 2.9.4 5.2 0 9.2-3.5 9.2-8.2S17.2 2.5 12 2.5z"/>
+        </svg>
+        <span>Viber</span>
+      </a>
+      <a href="#booking" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-champagne text-anthracite text-xs font-semibold">
+        <span>Записаться</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- НЦЗПД COOKIE BANNER (EQUAL-WEIGHT BUTTONS, COMPACT CORNER CARD ON DESKTOP) -->
+  <div id="cookie-banner" class="hidden fixed bottom-3 inset-x-3 md:left-auto md:right-5 z-50 md:max-w-md bg-anthracite/95 backdrop-blur-md text-silk border border-champagne/45 rounded-2xl p-3.5 sm:p-4 shadow-2xl">
+    <div class="space-y-3">
+      <div class="text-[11px] sm:text-xs text-silk/85 leading-relaxed">
+        Мы используем обязательные cookie и, с вашего согласия, аналитику (Яндекс.Метрика 47125764). Подробнее: <button type="button" data-open-modal="modal-cookies" class="underline text-champagneLight">Настройки cookie</button> и <button type="button" data-open-modal="modal-privacy" class="underline text-champagneLight">Политика ПД</button>.
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button id="cookie-reject" type="button" class="px-3.5 py-2 rounded-full border border-champagne/60 bg-champagne/15 hover:bg-champagne/30 text-silk text-[11px] font-semibold transition-colors whitespace-nowrap text-center">
+          Отклонить необязательные
+        </button>
+        <button id="cookie-accept" type="button" class="px-3.5 py-2 rounded-full border border-champagne/60 bg-champagne/15 hover:bg-champagne/30 text-silk text-[11px] font-semibold transition-colors whitespace-nowrap text-center">
+          Принять все
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="relative max-w-4xl w-full bg-anthracite rounded-2xl overflow-hidden border border-champagne/35 shadow-2xl">
+      <button id="lightbox-close" type="button" aria-label="Закрыть" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-anthracite/85 text-silk hover:text-champagneLight flex items-center justify-center text-lg">✕</button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain bg-black" />
+      <div class="flex items-center justify-between gap-4 px-5 py-3.5 text-sm text-silk">
+        <span id="lightbox-caption"></span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="lightbox-prev" type="button" class="px-3 py-1 rounded-full border border-silk/25 hover:border-champagneLight text-xs">← Назад</button>
+          <button id="lightbox-next" type="button" class="px-3 py-1 rounded-full border border-silk/25 hover:border-champagneLight text-xs">Вперёд →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: WORDPRESS MIGRATION INFO (TARIFF 2 HONEST NOTICE) -->
+  <div id="modal-wp" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-silk text-ink max-w-lg w-full rounded-3xl overflow-hidden shadow-2xl border border-champagne/40">
+      <div class="px-6 py-4 bg-sand border-b hairline-dark flex items-center justify-between">
+        <h3 class="font-display text-2xl font-semibold text-anthracite">Полная версия на WordPress</h3>
+        <button type="button" data-close-modal class="w-8 h-8 rounded-full hover:bg-ink/10 flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-6 space-y-3 text-sm text-muted leading-relaxed">
+        <p id="wp-modal-context" class="font-semibold text-eucalyptus"></p>
+        <p>
+          Перед вами интерактивный концепт главной страницы <strong class="text-anthracite">V&amp;V SPA &amp; Wellness Center</strong>.
+        </p>
+        <p>
+          В боевой версии поднимем полноценный сайт на <strong class="text-anthracite">WordPress</strong> с бережным переносом всех 74 страниц (услуги, косметология, фитнес, цены, персонал, статьи, 3D-тур), сохранением старых URL для Google и Яндекса, настройкой Yoast SEO, сохранением виджета онлайн-записи <strong class="text-anthracite">YCLIENTS</strong> и счётчика Яндекс.Метрики (<strong class="text-anthracite">47125764</strong>).
+        </p>
+        <div class="pt-3 flex gap-3">
+          <a href="#booking" data-close-modal class="flex-1 text-center py-2.5 rounded-full bg-eucalyptus hover:bg-eucalyptusLight text-silk text-xs font-semibold transition-colors">Перейти к форме записи</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ПОЛИТИКА ОБРАБОТКИ ПД (ЗАКОН РБ № 99-З) -->
+  <div id="modal-privacy" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-silk text-ink max-w-2xl w-full max-h-[85vh] rounded-3xl overflow-hidden shadow-2xl border border-champagne/40 flex flex-col">
+      <div class="px-6 py-4 bg-sand border-b hairline-dark flex items-center justify-between">
+        <h3 class="font-display text-2xl font-semibold text-anthracite">Политика обработки персональных данных</h3>
+        <button type="button" data-close-modal class="w-8 h-8 rounded-full hover:bg-ink/10 flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto text-xs sm:text-sm text-muted space-y-3 leading-relaxed">
+        <p><strong>1. Оператор:</strong> ООО «СПА-Медсервис Люкс» (УНП [уточнить], адрес: г. Гомель, ул. Пролетарская, 6, e-mail: vvspagomel@gmail.com).</p>
+        <p><strong>2. Правовое основание:</strong> Закон Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p>
+        <p><strong>3. Состав и цели обработки:</strong> Имя, номер телефона, выбранная услуга и комментарий обрабатываются исключительно для связи с клиентом, записи на посещение SPA-комплекса, саун, массажа, косметологических процедур и оформления подарочных сертификатов.</p>
+        <p><strong>4. Срок хранения:</strong> До достижения целей обработки или до отзыва согласия субъектом персональных данных.</p>
+        <p><strong>5. Права субъекта ПД (ст. 10–15 Закона № 99-З):</strong> Вы вправе отозвать согласие, запросить информацию об обработке данных, потребовать их изменения, блокирования или удаления по e-mail vvspagomel@gmail.com или по адресу центра.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: СОГЛАСИЕ НА ОБРАБОТКУ И ТРАНСГРАНИЧНУЮ ПЕРЕДАЧУ ПД (СТ. 9) -->
+  <div id="modal-consent" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-silk text-ink max-w-2xl w-full max-h-[85vh] rounded-3xl overflow-hidden shadow-2xl border border-champagne/40 flex flex-col">
+      <div class="px-6 py-4 bg-sand border-b hairline-dark flex items-center justify-between">
+        <h3 class="font-display text-2xl font-semibold text-anthracite">Согласие на обработку и трансграничную передачу ПД</h3>
+        <button type="button" data-close-modal class="w-8 h-8 rounded-full hover:bg-ink/10 flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto text-xs sm:text-sm text-muted space-y-3 leading-relaxed">
+        <p>Проставляя отметку в форме на сайте, я свободно, однозначно и информированно выражаю согласие ООО «СПА-Медсервис Люкс» (г. Гомель, ул. Пролетарская, 6) на обработку моих персональных данных (имя, телефон, выбранная услуга, комментарий) в целях консультации и записи на услуги центра.</p>
+        <p><strong>Трансграничная передача (ст. 9 Закона № 99-З):</strong> Я уведомлён(а) и согласен(на) с тем, что при отправке уведомлений администратору через мессенджер Viber / Telegram, сервис онлайн-записи YCLIENTS или электронную почту возможна трансграничная передача данных в государства, где может не обеспечиваться надлежащий уровень защиты прав субъектов персональных данных.</p>
+        <p>Срок действия согласия — 3 года либо до момента его отзыва согласно ст. 10–15 Закона РБ № 99-З.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: НАСТРОЙКИ COOKIE (НЦЗПД) -->
+  <div id="modal-cookies" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-silk text-ink max-w-lg w-full rounded-3xl overflow-hidden shadow-2xl border border-champagne/40">
+      <div class="px-6 py-4 bg-sand border-b hairline-dark flex items-center justify-between">
+        <h3 class="font-display text-2xl font-semibold text-anthracite">Настройки cookie</h3>
+        <button type="button" data-close-modal class="w-8 h-8 rounded-full hover:bg-ink/10 flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-muted">
+        <div class="flex items-center justify-between gap-4 pb-3 border-b hairline-dark">
+          <div>
+            <p class="font-semibold text-anthracite">Технические (обязательные)</p>
+            <p class="text-xs text-muted">Сохраняют ваш выбор cookie и корректную работу интерфейса.</p>
+          </div>
+          <span class="text-xs font-semibold text-eucalyptus">Всегда вкл.</span>
+        </div>
+        <label class="flex items-center justify-between gap-4 cursor-pointer">
+          <div>
+            <p class="font-semibold text-anthracite">Аналитические cookie</p>
+            <p class="text-xs text-muted">Яндекс.Метрика (47125764) — оценка посещаемости услуг.</p>
+          </div>
+          <input id="cookie-analytics-toggle" type="checkbox" class="w-5 h-5 accent-[#273A31]" />
+        </label>
+        <div class="pt-3 flex gap-3">
+          <button id="cookie-save-settings" type="button" class="flex-1 py-2.5 rounded-full bg-eucalyptus hover:bg-eucalyptusLight text-silk text-xs font-semibold transition-colors">Сохранить выбор</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Live Open/Closed Status via Europe/Minsk (Daily 09:00–22:00)
+    (function updateMinskStatus() {
+      try {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/Minsk',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(now);
+        const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+        const totalMin = parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10);
+        const isOpen = totalMin >= 9 * 60 && totalMin < 22 * 60;
+
+        const dot = document.getElementById('live-status-dot');
+        const txt = document.getElementById('live-status-text');
+        const mob = document.getElementById('live-status-mobile');
+
+        if (isOpen) {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          if (txt) txt.textContent = 'Открыто до 22:00';
+          if (mob) mob.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Открыто сейчас · до 22:00</span>';
+        } else {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          if (txt) txt.textContent = 'Ответим с 09:00';
+          if (mob) mob.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Сейчас закрыто · откроемся в 09:00</span>';
+        }
+      } catch (e) {}
+    })();
+
+    // 2. Mobile Drawer
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', () => drawer.classList.toggle('hidden'));
+      drawer.querySelectorAll('a, button').forEach(el => el.addEventListener('click', () => drawer.classList.add('hidden')));
+    }
+
+    // 3. 2-Click Visit Picker
+    const pickerMatrix = {
+      'spa:solo': {
+        title: 'Общая SPA-зона (сауны + джакузи)',
+        desc: 'Соляная сауна из гималайской соли, душ впечатлений, джакузи и зона отдыха. Можно объединить с бассейном (105 или 165 минут всего комплекса).',
+        duration: '60–165 мин',
+        price: 'от 21 BYN',
+        service: 'Общая SPA-зона (от 21 BYN)'
+      },
+      'spa:company': {
+        title: 'VIP-сауны Кедровая, Липовая и Ольховая',
+        desc: 'Приватные зоны для компаний до 4, 8 или 10 человек: джакузи, финская или хамам (в Липовой), душ впечатлений (в Ольховой), диванная зона со столом и ТВ.',
+        duration: 'от 60 мин',
+        price: 'от 76 BYN',
+        service: 'VIP-сауна для компании (Кедровая / Липовая / Ольховая)'
+      },
+      'massage:solo': {
+        title: 'СПА-ритуалы: Стоун-терапия или Императорский',
+        desc: 'Глубокое расслабление: Медовый «Сияние тела» (40 / 64 BYN), Расслабляющий (59 BYN), Антистрессовый (67 BYN), Императорский (79 BYN) или Стоун-терапия (103 BYN).',
+        duration: '60–90 мин',
+        price: '40 – 103 BYN',
+        service: 'Индивидуальный СПА-ритуал (Стоун-терапия / Расслабляющий)'
+      },
+      'massage:company': {
+        title: 'СПА-ритуалы + отдых в приватной VIP-сауне',
+        desc: 'Совместите массажные ритуалы с посещением Кедровой VIP-сауны (до 4 чел., 76 BYN/час) или общей SPA-зоны с джакузи и гималайской солью.',
+        duration: '90–150 мин',
+        price: 'от 59 BYN + сауна',
+        service: 'СПА-ритуалы для двоих / компании + VIP-сауна'
+      },
+      'pool:solo': {
+        title: 'Бассейн (45 мин) и абонементы',
+        desc: 'Разовый сеанс 45 минут (будни 19 / 24 BYN, выходные 22 / 26 BYN) или абонементы на 4 посещения (72 / 91 BYN) и 8 посещений (140 BYN).',
+        duration: '45 мин / абонемент',
+        price: 'от 19 BYN',
+        service: 'Бассейн 45 мин (или абонемент на 4 / 8 визитов)'
+      },
+      'pool:company': {
+        title: 'Комплекс саун + бассейн для двоих и друзей',
+        desc: 'Единый визит на 105 или 165 минут в будни (30,50–64 BYN с человека) и в выходные (41–62 BYN), чтобы спокойно совместить аквазону и сауны.',
+        duration: '105–165 мин',
+        price: 'от 30,50 BYN / чел.',
+        service: 'Комплекс саун + бассейн для компании'
+      }
+    };
+
+    let selectedFormat = 'spa';
+    let selectedWho = 'solo';
+
+    function renderPickerResult() {
+      const item = pickerMatrix[`${selectedFormat}:${selectedWho}`] || pickerMatrix['spa:solo'];
+      document.getElementById('picker-title').textContent = item.title;
+      document.getElementById('picker-desc').textContent = item.desc;
+      document.getElementById('picker-duration').textContent = item.duration;
+      document.getElementById('picker-price').textContent = item.price;
+      document.getElementById('picker-apply-btn').dataset.service = item.service;
+    }
+
+    document.querySelectorAll('.picker-format-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedFormat = btn.dataset.format;
+        document.querySelectorAll('.picker-format-btn').forEach(b => {
+          b.classList.remove('picker-btn-active');
+          b.classList.add('bg-silk/70');
+        });
+        btn.classList.add('picker-btn-active');
+        btn.classList.remove('bg-silk/70');
+        renderPickerResult();
+      });
+    });
+
+    document.querySelectorAll('.picker-who-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedWho = btn.dataset.who;
+        document.querySelectorAll('.picker-who-btn').forEach(b => {
+          b.classList.remove('picker-btn-active');
+          b.classList.add('bg-silk/70');
+        });
+        btn.classList.add('picker-btn-active');
+        btn.classList.remove('bg-silk/70');
+        renderPickerResult();
+      });
+    });
+
+    function fillAndScrollBooking(serviceName) {
+      const input = document.getElementById('client-service');
+      if (input && serviceName) input.value = serviceName;
+      const target = document.getElementById('booking');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.getElementById('picker-apply-btn')?.addEventListener('click', function () {
+      fillAndScrollBooking(this.dataset.service || 'Общая SPA-зона');
+    });
+
+    document.querySelectorAll('[data-select-service]').forEach(btn => {
+      btn.addEventListener('click', () => fillAndScrollBooking(btn.dataset.selectService));
+    });
+
+    // 4. Price Tabs
+    document.querySelectorAll('.price-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.price-tab').forEach(t => {
+          t.classList.remove('tab-active');
+          t.classList.add('bg-sand/70', 'text-ink');
+        });
+        tab.classList.add('tab-active');
+        tab.classList.remove('bg-sand/70', 'text-ink');
+
+        document.querySelectorAll('.price-panel').forEach(p => p.classList.add('hidden'));
+        const activePanel = document.getElementById(tab.dataset.tab);
+        if (activePanel) activePanel.classList.remove('hidden');
+      });
+    });
+
+    // 5. Lightbox Gallery
+    const lightboxTriggers = Array.from(document.querySelectorAll('.lightbox-trigger'));
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-caption');
+    let lbIndex = 0;
+
+    function openLightbox(idx) {
+      lbIndex = (idx + lightboxTriggers.length) % lightboxTriggers.length;
+      const el = lightboxTriggers[lbIndex];
+      lbImg.src = el.dataset.src;
+      lbImg.alt = el.dataset.caption || '';
+      lbCap.textContent = el.dataset.caption || '';
+      lightbox.classList.remove('hidden');
+    }
+
+    lightboxTriggers.forEach((btn, i) => btn.addEventListener('click', () => openLightbox(i)));
+    document.getElementById('lightbox-close')?.addEventListener('click', () => lightbox.classList.add('hidden'));
+    document.getElementById('lightbox-prev')?.addEventListener('click', () => openLightbox(lbIndex - 1));
+    document.getElementById('lightbox-next')?.addEventListener('click', () => openLightbox(lbIndex + 1));
+    lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.add('hidden'); });
+
+    // 6. Modals (Law 99-Z, Cookies, WP Notice)
+    document.querySelectorAll('[data-open-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.openModal;
+        if (id === 'modal-wp') {
+          const ctx = document.getElementById('wp-modal-context');
+          if (ctx) ctx.textContent = btn.dataset.wpSection || 'Раздел боевой версии WordPress';
+        }
+        document.getElementById(id)?.classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.closest('.modal-backdrop')?.classList.add('hidden');
+      });
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.add('hidden');
+      });
+    });
+
+    // 7. НЦЗПД Cookie Banner + Mobile Dock Coordination
+    const cookieBanner = document.getElementById('cookie-banner');
+    const mobileDock = document.getElementById('mobile-dock');
+    const analyticsToggle = document.getElementById('cookie-analytics-toggle');
+
+    function syncDockWithCookieBanner(bannerOpen) {
+      if (!mobileDock) return;
+      if (bannerOpen) {
+        mobileDock.classList.add('translate-y-full');
+      } else {
+        mobileDock.classList.remove('translate-y-full');
+      }
+    }
+
+    (function initCookies() {
+      let saved = null;
+      try { saved = localStorage.getItem('vvspa_cookie_consent'); } catch (e) {}
+      if (!saved) {
+        cookieBanner?.classList.remove('hidden');
+        syncDockWithCookieBanner(true);
+      } else {
+        cookieBanner?.classList.add('hidden');
+        syncDockWithCookieBanner(false);
+        if (analyticsToggle) analyticsToggle.checked = saved === 'all';
+      }
+    })();
+
+    function saveCookieChoice(val) {
+      try { localStorage.setItem('vvspa_cookie_consent', val); } catch (e) {}
+      cookieBanner?.classList.add('hidden');
+      syncDockWithCookieBanner(false);
+      if (analyticsToggle) analyticsToggle.checked = val === 'all';
+    }
+
+    document.getElementById('cookie-accept')?.addEventListener('click', () => saveCookieChoice('all'));
+    document.getElementById('cookie-reject')?.addEventListener('click', () => saveCookieChoice('essential'));
+    document.getElementById('cookie-save-settings')?.addEventListener('click', () => {
+      saveCookieChoice(analyticsToggle?.checked ? 'all' : 'essential');
+      document.getElementById('modal-cookies')?.classList.add('hidden');
+    });
+
+    // 8. Demo Form Validation + Honeypot + Law 99-Z
+    document.getElementById('booking-form')?.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const trap = document.getElementById('website-trap')?.value.trim();
+      const name = document.getElementById('client-name')?.value.trim();
+      const phone = document.getElementById('client-phone')?.value.trim();
+      const consent = document.getElementById('consent-pd')?.checked;
+      const fb = document.getElementById('form-feedback');
+
+      if (trap) return; // silent honeypot drop
+
+      fb.classList.remove('hidden', 'bg-red-50', 'text-red-800', 'border-red-200', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
+      fb.classList.add('border');
+
+      if (!name || !phone || phone.replace(/\D/g, '').length < 7) {
+        fb.classList.add('bg-red-50', 'text-red-800', 'border-red-200');
+        fb.textContent = 'Пожалуйста, укажите имя и корректный номер телефона для связи.';
+        return;
+      }
+
+      if (!consent) {
+        fb.classList.add('bg-red-50', 'text-red-800', 'border-red-200');
+        fb.textContent = 'Для отправки заявки необходимо отметить согласие на обработку персональных данных (Закон РБ № 99-З).';
+        return;
+      }
+
+      fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
+      fb.innerHTML = `<strong>Демо-режим прототипа:</strong> форма проверена корректно (${name}, ${phone}). В боевой версии на WordPress заявка уйдёт администратору на <strong>vvspagomel@gmail.com</strong>, в Viber и в виджет <strong>YCLIENTS</strong>. Для срочной записи позвоните: <a href="tel:+375291252674" class="underline font-semibold">+375 (29) 125-26-74</a>.`;
+    });
+  </script>
+</body>
+</html>

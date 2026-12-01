@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ателье штор «Ля Рюш» — Пошив штор, покрывал и текстиля под ключ в Могилёве</title>
+  <meta name="description" content="Ателье штор «Ля Рюш» в Могилёве: выезд дизайнера на объект, отрисовка эскизов, пошив штор, покрывал, декоративных подушек и столового белья под ключ, установка карнизов." />
+
+  <!-- Google Fonts: Prata + Onest -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            batiste: '#F9F7F3',
+            linen: '#F2EDE4',
+            bordeaux: '#5C2434',
+            bordeauxDark: '#441825',
+            sand: '#D8C7B4',
+            graphite: '#221E1F',
+            muted: '#6B6264',
+          },
+          fontFamily: {
+            serif: ['Prata', 'Georgia', 'serif'],
+            sans: ['Onest', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F9F7F3;
+      color: #221E1F;
+      font-family: 'Onest', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-editorial {
+      font-family: 'Prata', Georgia, serif;
+    }
+    .batiste-grain {
+      background-image:
+        radial-gradient(rgba(92, 36, 52, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(216, 199, 180, 0.25) 1px, transparent 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+    .drape-card img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drape-card:hover img {
+      transform: scale(1.04);
+    }
+    .choice-btn[aria-pressed="true"] {
+      background-color: #5C2434;
+      color: #F9F7F3;
+      border-color: #5C2434;
+      box-shadow: 0 10px 24px -10px rgba(92, 36, 52, 0.45);
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="bg-batiste text-graphite selection:bg-bordeaux selection:text-batiste overflow-x-hidden">
+
+  <!-- Централизованная конфигурация сайта -->
+  <script>
+    const SITE_CONFIG = {
+      brandName: "Ателье штор «Ля Рюш»",
+      shortName: "Ля Рюш",
+      city: "г. Могилёв",
+      address: "г. Могилёв, б-р Непокорённых, д. 65",
+      phoneMobileDisplay: "+375 (29) 694-86-19",
+      phoneMobileHref: "tel:+375296948619",
+      phoneCity1Display: "+375 (222) 65-24-55",
+      phoneCity1Href: "tel:+375222652455",
+      phoneCity2Display: "+375 (222) 71-95-55",
+      phoneCity2Href: "tel:+375222719555",
+      viberHref: "viber://chat?number=%2B375296948619",
+      email: "Larushby@yandex.by",
+      schedule: "Пн–Пт 09:00–18:00, Сб–Вс выходной",
+      legalEntity: "[ИП / ООО «Ля Рюш»]",
+      unp: "[уточнить]",
+      yandexRating: "~4.2",
+      metrikaId: "46451889"
+    };
+  </script>
+
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ (1 строка на десктопе, whitespace-nowrap) -->
+  <header class="sticky top-0 z-40 bg-batiste/95 backdrop-blur-md border-b border-sand/70">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Логотип -->
+      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group min-w-0">
+        <span class="w-9 h-9 rounded-full border border-bordeaux/30 bg-linen flex items-center justify-center text-bordeaux transition-colors group-hover:bg-bordeaux group-hover:text-batiste shrink-0">
+          <!-- Тонкий текстильный силуэт драпировки -->
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 4h16M6 4c0 6 2 10 2 16M18 4c0 6-2 10-2 16M6 4c3 4 9 4 12 0M12 7v13" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="leading-tight whitespace-nowrap">
+          <span class="block font-editorial text-lg sm:text-xl tracking-wide text-bordeaux">Ля Рюш</span>
+          <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.11em] sm:tracking-[0.16em] text-muted">Ателье штор · Могилёв</span>
+        </span>
+      </a>
+
+      <!-- Живой статус по Europe/Minsk -->
+      <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-linen border border-sand/80 text-xs text-graphite whitespace-nowrap shrink-0" id="live-status-pill" aria-live="polite">
+        <span id="live-status-dot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
+        <span id="live-status-text">Проверяем график...</span>
+      </div>
+
+      <!-- Навигация -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-graphite/85 whitespace-nowrap">
+        <a href="#services" class="hover:text-bordeaux transition-colors">Изделия</a>
+        <a href="#configurator" class="hover:text-bordeaux transition-colors">Подбор заказа</a>
+        <a href="#process" class="hover:text-bordeaux transition-colors">Как работаем</a>
+        <a href="#contacts" class="hover:text-bordeaux transition-colors">Контакты</a>
+      </nav>
+
+      <!-- Контакты в 1 строку -->
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <a href="tel:+375296948619" class="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-graphite hover:text-bordeaux transition-colors whitespace-nowrap">
+          <svg class="w-4 h-4 text-bordeaux shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+          </svg>
+          <span>+375 (29) 694-86-19</span>
+        </a>
+
+        <a href="viber://chat?number=%2B375296948619" aria-label="Написать в Viber" title="Написать в Viber" class="w-9 h-9 rounded-full border border-sand bg-linen/70 text-bordeaux hover:bg-bordeaux hover:text-batiste transition-colors inline-flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/>
+          </svg>
+        </a>
+
+        <a href="#order-form" class="inline-flex items-center justify-center px-3.5 sm:px-4 py-2 rounded-full bg-bordeaux text-batiste text-xs sm:text-sm font-medium hover:bg-bordeauxDark transition-colors whitespace-nowrap shrink-0">
+          <span class="sm:hidden">Замер</span>
+          <span class="hidden sm:inline">Вызвать дизайнера</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: Французский текстильный лукбук (вертикальная ритмика тканей и изделий) -->
+    <section class="relative batiste-grain border-b border-sand/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-14 lg:pb-20">
+        <!-- Редакционный заголовок-манифест -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 lg:mb-12">
+          <div class="lg:col-span-8">
+            <div class="inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.2em] text-bordeaux font-medium mb-4">
+              <span class="w-8 h-px bg-bordeaux/60"></span>
+              <span>Текстильный лукбук · Могилёв</span>
+            </div>
+            <h1 class="font-editorial text-3xl sm:text-5xl lg:text-[54px] leading-[1.12] text-graphite">
+              Шторы, покрывала и декор<br class="hidden sm:inline" />
+              <span class="text-bordeaux">по эскизу</span> для вашего интерьера
+            </h1>
+          </div>
+          <div class="lg:col-span-4 lg:pb-1">
+            <p class="text-sm sm:text-base text-muted leading-relaxed mb-5">
+              Мастера ателье «Ля Рюш» шьют шторы и текстиль для дома, офиса и заведений. Полный цикл «под ключ»: выезд на объект, эскизы, пошив, установка карнизов и отвеска.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#configurator" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-bordeaux text-batiste text-sm font-medium hover:bg-bordeauxDark transition-colors">
+                <span>Подобрать изделие</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#order-form" class="inline-flex items-center px-5 py-3 rounded-full border border-bordeaux/35 text-bordeaux text-sm font-medium hover:bg-linen transition-colors">
+                Заявка на замер
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Вертикальная ритмика лукбука: 3 разноуровневых колонки -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-7 items-start">
+          <!-- Колонка 1: Высокий портрет благородной бордовой драпировки -->
+          <div class="md:col-span-5">
+            <div class="drape-card group relative rounded-2xl overflow-hidden bg-linen border border-sand/80 shadow-sm cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1739395468702-87b7d6632e00?auto=format&fit=crop&w=1400&q=85', 'Плотные портьеры с глубокой мягкой складкой')">
+              <div class="aspect-[4/5] overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1739395468702-87b7d6632e00?auto=format&fit=crop&w=1000&q=85"
+                  alt="Глубокие складки бордовых портьерных штор"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-4 sm:p-5 bg-batiste/95 border-t border-sand/60 flex items-center justify-between gap-3">
+                <div>
+                  <span class="block text-[11px] uppercase tracking-[0.16em] text-bordeaux font-semibold">01 · Портьерные ткани</span>
+                  <span class="font-editorial text-lg text-graphite">Благородная драпировка и фактура</span>
+                </div>
+                <span class="text-bordeaux text-sm shrink-0">Смотреть</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Колонка 2: Карточка светлых штор + текстовая вставка-плашка эскиза -->
+          <div class="md:col-span-4 md:mt-8 flex flex-col gap-5 lg:gap-6">
+            <div class="drape-card group rounded-2xl overflow-hidden bg-linen border border-sand/80 shadow-sm cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1771039621869-1aa0536712a9?auto=format&fit=crop&w=1400&q=85', 'Светлые портьеры в пол на декоративном карнизе')">
+              <div class="aspect-[4/3] overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1771039621869-1aa0536712a9?auto=format&fit=crop&w=900&q=85"
+                  alt="Кремовые шторы в пол на карнизе"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-4 bg-batiste border-t border-sand/60">
+                <span class="block text-[11px] uppercase tracking-[0.16em] text-bordeaux font-semibold">02 · Шторы в пол</span>
+                <span class="font-editorial text-base text-graphite">С установкой карнизов и отвеской</span>
+              </div>
+            </div>
+
+            <!-- Карточка-вставка с декоративным эскизом штор -->
+            <div class="rounded-2xl bg-bordeaux text-batiste p-5 sm:p-6 border border-bordeauxDark shadow-sm">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <span class="text-[11px] uppercase tracking-[0.18em] text-sand">Принцип ателье</span>
+                <svg class="w-10 h-6 text-sand/80 shrink-0" viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M4 4h56M8 4c0 12 4 18 4 28M56 4c0 12-4 18-4 28M8 4c8 10 18 12 24 0M32 4c6 12 16 10 24 0" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <p class="font-editorial text-lg leading-snug mb-2">
+                «От эскиза на объекте до готовой складки на окне»
+              </p>
+              <p class="text-xs text-batiste/80 leading-relaxed">
+                Приезжаем с образцами тканей, снимаем точные размеры, рисуем эскиз под архитектуру комнаты и берём на себя весь монтаж.
+              </p>
+            </div>
+          </div>
+
+          <!-- Колонка 3: Гостиная + льняная фактура + срез деталей -->
+          <div class="md:col-span-3 md:mt-2 flex flex-col gap-5 lg:gap-6">
+            <div class="drape-card group rounded-2xl overflow-hidden bg-linen border border-sand/80 shadow-sm cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85', 'Комплексное текстильное оформление гостиной: шторы и подушки')">
+              <div class="aspect-[3/4] overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=85"
+                  alt="Гостиная со светлыми портьерами и подушками"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-4 bg-batiste border-t border-sand/60">
+                <span class="block text-[11px] uppercase tracking-[0.16em] text-bordeaux font-semibold">03 · Ансамбль</span>
+                <span class="font-editorial text-base text-graphite">Единый стиль комнаты</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border border-sand/80 bg-linen p-4 flex items-center gap-3.5">
+              <img
+                src="https://images.unsplash.com/photo-1528458909336-e7a0adfed0a5?auto=format&fit=crop&w=400&q=80"
+                alt="Фактура натурального батиста и льна"
+                class="w-16 h-16 rounded-xl object-cover shrink-0 border border-sand"
+              />
+              <div>
+                <div class="text-xs uppercase tracking-[0.14em] text-bordeaux font-semibold">Ткани на заказ</div>
+                <div class="text-xs text-muted mt-0.5 leading-snug">Подбор плотности, оттенка и драпировки под освещение</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ 1: Направления пошива (без выдуманных цен — честный расчёт под проект) -->
+    <section id="services" class="py-16 lg:py-22 bg-batiste">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 lg:mb-12">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">Коллекция услуг</span>
+            <h2 class="font-editorial text-3xl sm:text-4xl text-graphite mt-2">Что шьём в ателье «Ля Рюш»</h2>
+          </div>
+          <p class="text-sm text-muted max-w-md leading-relaxed">
+            Каждое изделие рассчитывается индивидуально после выбора ткани и замеров на объекте — для квартир, частных домов, офисов и общественных заведений.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Карточка 1: Шторы и занавески -->
+          <article class="drape-card flex flex-col rounded-2xl bg-linen/70 border border-sand/80 overflow-hidden">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1771039621869-1aa0536712a9?auto=format&fit=crop&w=900&q=80"
+                alt="Пошив штор и занавесок на заказ"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-5 sm:p-6 flex flex-col flex-1">
+              <span class="text-[11px] uppercase tracking-[0.16em] text-bordeaux font-semibold">01 · Окна</span>
+              <h3 class="font-editorial text-xl text-graphite mt-1.5 mb-2.5">Пошив штор и занавесок</h3>
+              <p class="text-sm text-muted leading-relaxed mb-5 flex-1">
+                Для дома, офиса и общественных заведений. Классические портьеры, лёгкий тюль, функциональные решения с установкой карнизов и отвеской.
+              </p>
+              <button type="button" onclick="selectPreset('Шторы и занавески')" class="w-full py-2.5 px-4 rounded-full border border-bordeaux/40 text-bordeaux text-sm font-medium hover:bg-bordeaux hover:text-batiste transition-colors text-center">
+                Рассчитать под проект →
+              </button>
+            </div>
+          </article>
+
+          <!-- Карточка 2: Покрывала -->
+          <article class="drape-card flex flex-col rounded-2xl bg-linen/70 border border-sand/80 overflow-hidden">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=900&q=80"
+                alt="Пошив покрывал и текстиля для спальни"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-5 sm:p-6 flex flex-col flex-1">
+              <span class="text-[11px] uppercase tracking-[0.16em] text-bordeaux font-semibold">02 · Спальня</span>
+              <h3 class="font-editorial text-xl text-graphite mt-1.5 mb-2.5">Пошив покрывал</h3>
+              <p class="text-sm text-muted leading-relaxed mb-5 flex-1">
+                Точная посадка по габаритам кровати или дивана, подбор ткани-компаньона к шторам, аккуратная строчка и отделка.
+              </p>
+              <button type="button" onclick="selectPreset('Покрывала и подушки')" class="w-full py-2.5 px-4 rounded-full border border-bordeaux/40 text-bordeaux text-sm font-medium hover:bg-bordeaux hover:text-batiste transition-colors text-center">
+                Рассчитать под проект →
+              </button>
+            </div>
+          </article>
+
+          <!-- Карточка 3: Подушки и декор -->
+          <article class="drape-card flex flex-col rounded-2xl bg-linen/70 border border-sand/80 overflow-hidden">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1571508602630-bc67c49bb026?auto=format&fit=crop&w=900&q=80"
+                alt="Декоративные подушки и текстильный декор"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-5 sm:p-6 flex flex-col flex-1">
+              <span class="text-[11px] uppercase tracking-[0.16em] text-bordeaux font-semibold">03 · Акценты</span>
+              <h3 class="font-editorial text-xl text-graphite mt-1.5 mb-2.5">Подушки и декор</h3>
+              <p class="text-sm text-muted leading-relaxed mb-5 flex-1">
+                Декоративные подушки, съёмные чехлы, подхваты и текстильные акценты, объединяющие мебель и окна в единый ансамбль.
+              </p>
+              <button type="button" onclick="selectPreset('Покрывала и подушки')" class="w-full py-2.5 px-4 rounded-full border border-bordeaux/40 text-bordeaux text-sm font-medium hover:bg-bordeaux hover:text-batiste transition-colors text-center">
+                Рассчитать под проект →
+              </button>
+            </div>
+          </article>
+
+          <!-- Карточка 4: Столовое бельё -->
+          <article class="drape-card flex flex-col rounded-2xl bg-linen/70 border border-sand/80 overflow-hidden">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=900&q=80"
+                alt="Столовое бельё и оформление обеденной зоны"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-5 sm:p-6 flex flex-col flex-1">
+              <span class="text-[11px] uppercase tracking-[0.16em] text-bordeaux font-semibold">04 · Сервировка</span>
+              <h3 class="font-editorial text-xl text-graphite mt-1.5 mb-2.5">Столовое бельё</h3>
+              <p class="text-sm text-muted leading-relaxed mb-5 flex-1">
+                Скатерти, дорожки и салфетки по индивидуальным размерам стола — для домашней столовой, кафе, ресторана или банкетного зала.
+              </p>
+              <button type="button" onclick="selectPreset('Столовое бельё')" class="w-full py-2.5 px-4 rounded-full border border-bordeaux/40 text-bordeaux text-sm font-medium hover:bg-bordeaux hover:text-batiste transition-colors text-center">
+                Рассчитать под проект →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ 2: 2-кликовый интерактив подбора заказа -->
+    <section id="configurator" class="py-14 lg:py-20 bg-linen border-y border-sand/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-batiste border border-sand p-6 sm:p-10 shadow-sm">
+          <div class="max-w-2xl mb-8">
+            <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">Быстрый подбор за 2 клика</span>
+            <h2 class="font-editorial text-2xl sm:text-4xl text-graphite mt-2">Подготовим образцы тканей под вашу задачу</h2>
+            <p class="text-sm text-muted mt-2">
+              Отметьте тип изделия и объект — дизайнер сразу возьмёт на встречу подходящие каталоги, сделает замер и рассчитает стоимость пошива.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Шаги выбора -->
+            <div class="lg:col-span-7 space-y-6">
+              <div>
+                <div class="text-xs uppercase tracking-[0.16em] text-muted font-semibold mb-3">Шаг 1. Что нужно сшить?</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="item-choices">
+                  <button type="button" class="choice-btn text-left px-4 py-3 rounded-xl border border-sand bg-linen/60 text-sm font-medium transition-all hover:border-bordeaux" data-item="Шторы и занавески" aria-pressed="true">
+                    Шторы и занавески
+                  </button>
+                  <button type="button" class="choice-btn text-left px-4 py-3 rounded-xl border border-sand bg-linen/60 text-sm font-medium transition-all hover:border-bordeaux" data-item="Покрывала и подушки" aria-pressed="false">
+                    Покрывала и подушки
+                  </button>
+                  <button type="button" class="choice-btn text-left px-4 py-3 rounded-xl border border-sand bg-linen/60 text-sm font-medium transition-all hover:border-bordeaux" data-item="Столовое бельё" aria-pressed="false">
+                    Столовое бельё
+                  </button>
+                  <button type="button" class="choice-btn text-left px-4 py-3 rounded-xl border border-sand bg-linen/60 text-sm font-medium transition-all hover:border-bordeaux" data-item="Комплекс «под ключ»" aria-pressed="false">
+                    Комплекс «под ключ»
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-xs uppercase tracking-[0.16em] text-muted font-semibold mb-3">Шаг 2. Для какого объекта?</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="space-choices">
+                  <button type="button" class="choice-btn text-left px-4 py-3 rounded-xl border border-sand bg-linen/60 text-sm font-medium transition-all hover:border-bordeaux" data-space="Квартира или дом" aria-pressed="true">
+                    Квартира или дом
+                  </button>
+                  <button type="button" class="choice-btn text-left px-4 py-3 rounded-xl border border-sand bg-linen/60 text-sm font-medium transition-all hover:border-bordeaux" data-space="Офис / кафе / отель" aria-pressed="false">
+                    Офис / кафе / отель
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Карточка результата подбора -->
+            <div class="lg:col-span-5 rounded-2xl bg-bordeaux text-batiste p-6 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] uppercase tracking-[0.18em] text-sand mb-2">Ваш ориентир заявки</div>
+                <div id="summary-title" class="font-editorial text-2xl leading-snug mb-3">
+                  Шторы и занавески · Квартира или дом
+                </div>
+                <p id="summary-desc" class="text-sm text-batiste/85 leading-relaxed mb-5">
+                  Выезд мастера в Могилёве с образцами портьерных и тюлевых тканей, замер оконных проёмов, отрисовка эскиза, пошив и установка карнизов с отвеской.
+                </p>
+              </div>
+              <button type="button" onclick="applySelectionToForm()" class="w-full py-3.5 px-5 rounded-full bg-batiste text-bordeaux text-sm font-semibold hover:bg-sand transition-colors">
+                Передать выбор в заявку →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ 3: Полный цикл ПОД КЛЮЧ -->
+    <section id="process" class="py-16 lg:py-22 bg-batiste">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">Как строится работа</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-graphite mt-2">Все заказы выполняются «ПОД КЛЮЧ»</h2>
+          <p class="text-sm text-muted mt-3">
+            Вам не придётся искать замерщика, установщика карнизов и швею отдельно — мы ведём объект от первой встречи до финальной отвески.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="rounded-2xl border border-sand/80 bg-linen/50 p-6">
+            <span class="font-editorial text-3xl text-bordeaux/80">01</span>
+            <h3 class="font-editorial text-xl text-graphite mt-3 mb-2">Выезд на объект</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Приезжаем к заказчику в Могилёве, снимаем точные замеры окон и мебели, смотрим оттенки стен и свет в помещении.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-sand/80 bg-linen/50 p-6">
+            <span class="font-editorial text-3xl text-bordeaux/80">02</span>
+            <h3 class="font-editorial text-xl text-graphite mt-3 mb-2">Отрисовка эскизов</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Рисуем эскиз будущего оформления, подбираем ткани и фурнитуру, согласовываем комплектацию и расчёт стоимости.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-sand/80 bg-linen/50 p-6">
+            <span class="font-editorial text-3xl text-bordeaux/80">03</span>
+            <h3 class="font-editorial text-xl text-graphite mt-3 mb-2">Пошив в ателье</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Аккуратно отшиваем шторы, покрывала, подушки и столовое бельё в собственном ателье с контролем каждой строчки.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-sand/80 bg-linen/50 p-6">
+            <span class="font-editorial text-3xl text-bordeaux/80">04</span>
+            <h3 class="font-editorial text-xl text-graphite mt-3 mb-2">Карнизы и отвеска</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Устанавливаем карнизы, отпариваем и развешиваем готовые изделия, выкладывая аккуратные ровные складки.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ 4: Контакты и форма обратной связи -->
+    <section id="contacts" class="py-16 lg:py-22 bg-linen border-t border-sand/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Контактная информация -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">Ателье в Могилёве</span>
+              <h2 class="font-editorial text-3xl sm:text-4xl text-graphite mt-2">Приём заказов и консультация</h2>
+              <p class="text-sm text-muted mt-3 leading-relaxed">
+                Позвоните нам, напишите в Viber или оставьте контакты в форме — перезвоним в рабочее время и договоримся о выезде дизайнера.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-batiste border border-sand p-6 space-y-4">
+              <div>
+                <div class="text-xs uppercase tracking-[0.14em] text-muted">Мобильный и Viber</div>
+                <div class="flex flex-wrap items-center gap-3 mt-1">
+                  <a href="tel:+375296948619" class="font-editorial text-2xl text-bordeaux hover:underline whitespace-nowrap">+375 (29) 694-86-19</a>
+                  <a href="viber://chat?number=%2B375296948619" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-bordeaux/30 text-xs font-medium text-bordeaux hover:bg-bordeaux hover:text-batiste transition-colors">
+                    Написать в Viber
+                  </a>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-sand/60">
+                <div>
+                  <div class="text-xs uppercase tracking-[0.14em] text-muted">Городские телефоны</div>
+                  <div class="mt-1 space-y-1 text-sm font-medium">
+                    <a href="tel:+375222652455" class="block hover:text-bordeaux whitespace-nowrap">+375 (222) 65-24-55</a>
+                    <a href="tel:+375222719555" class="block hover:text-bordeaux whitespace-nowrap">+375 (222) 71-95-55</a>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-xs uppercase tracking-[0.14em] text-muted">Электронная почта</div>
+                  <a href="mailto:Larushby@yandex.by" class="mt-1 block text-sm font-medium text-graphite hover:text-bordeaux break-all">Larushby@yandex.by</a>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-sand/60">
+                <div>
+                  <div class="text-xs uppercase tracking-[0.14em] text-muted">Адрес ателье</div>
+                  <p class="mt-1 text-sm text-graphite">Беларусь, г. Могилёв,<br />б-р Непокорённых, д. 65</p>
+                </div>
+                <div>
+                  <div class="text-xs uppercase tracking-[0.14em] text-muted">График работы</div>
+                  <p class="mt-1 text-sm text-graphite">Пн–Пт: 09:00–18:00<br />Сб, Вс: выходной</p>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-sand/60 flex items-center justify-between text-xs text-muted">
+                <span>Рейтинг на Яндекс Картах: <strong class="text-graphite">★ ~4.2</strong></span>
+                <a href="https://yandex.by/maps/?text=Могилёв%20бульвар%20Непокорённых%2065%20Ля%20Рюш" target="_blank" rel="noopener noreferrer" class="text-bordeaux font-medium hover:underline">Открыть на карте →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Форма заявки (с комплаенсом 99-З и honeypot) -->
+          <div class="lg:col-span-7">
+            <form id="order-form" class="rounded-3xl bg-batiste border border-sand p-6 sm:p-9 shadow-sm" novalidate>
+              <h3 class="font-editorial text-2xl sm:text-3xl text-graphite mb-2">Заполните форму и мы перезвоним</h3>
+              <p class="text-sm text-muted mb-6">Согласуем удобное время выезда на замер и подготовим подборку образцов тканей.</p>
+
+              <!-- Honeypot-поле от спама -->
+              <div class="hidden" aria-hidden="true">
+                <label>Ваш сайт <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <div>
+                  <label for="client-name" class="block text-xs uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Ваше имя *</label>
+                  <input id="client-name" name="name" type="text" required placeholder="Например, Ольга" class="w-full px-4 py-3 rounded-xl bg-linen/70 border border-sand focus:border-bordeaux focus:outline-none text-sm" />
+                </div>
+                <div>
+                  <label for="client-phone" class="block text-xs uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Телефон (для звонка или Viber) *</label>
+                  <input id="client-phone" name="phone" type="tel" required placeholder="+375 (29) ___-__-__" class="w-full px-4 py-3 rounded-xl bg-linen/70 border border-sand focus:border-bordeaux focus:outline-none text-sm" />
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="client-service" class="block text-xs uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Изделие и объект</label>
+                <input id="client-service" name="service" type="text" value="Шторы и занавески · Квартира или дом" class="w-full px-4 py-3 rounded-xl bg-linen/70 border border-sand focus:border-bordeaux focus:outline-none text-sm" />
+              </div>
+
+              <div class="mb-5">
+                <label for="client-comment" class="block text-xs uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Пожелания или ориентиры по окнам (необязательно)</label>
+                <textarea id="client-comment" name="comment" rows="3" placeholder="Например: гостиная и спальня, нужны плотные портьеры и установка карниза" class="w-full px-4 py-3 rounded-xl bg-linen/70 border border-sand focus:border-bordeaux focus:outline-none text-sm resize-y"></textarea>
+              </div>
+
+              <!-- Чекбокс по Закону № 99-З (строго без checked по умолчанию) -->
+              <div class="mb-6">
+                <label class="flex items-start gap-3 cursor-pointer text-xs text-muted leading-relaxed">
+                  <input id="consent-99z" type="checkbox" required class="mt-0.5 w-4 h-4 rounded border-sand text-bordeaux focus:ring-bordeaux accent-bordeaux shrink-0" />
+                  <span>
+                    Я даю <button type="button" onclick="openLegalModal('consent')" class="text-bordeaux underline hover:no-underline">согласие на обработку и трансграничную передачу персональных данных</button> в соответствии с Законом РБ № 99-З и ознакомлен(а) с <button type="button" onclick="openLegalModal('policy')" class="text-bordeaux underline hover:no-underline">Политикой обработки ПД</button>.
+                  </span>
+                </label>
+              </div>
+
+              <div id="form-feedback" class="hidden mb-4 p-4 rounded-xl text-sm"></div>
+
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-bordeaux text-batiste text-sm font-semibold hover:bg-bordeauxDark transition-colors">
+                Отправить заявку на расчёт
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ФУТЕР (Реквизиты + Ст. 407 ГК РБ + Настройки Cookie) -->
+  <footer class="bg-graphite text-batiste/80 py-10 pb-24 md:pb-10 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-batiste/15 pb-5">
+        <div>
+          <span class="font-editorial text-lg text-batiste">Ателье штор «Ля Рюш»</span>
+          <span class="block text-batiste/60 mt-1">[ИП / ООО «Ля Рюш»] · УНП [уточнить] · г. Могилёв, б-р Непокорённых, д. 65</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="button" onclick="openLegalModal('policy')" class="hover:text-batiste underline">Политика обработки ПД</button>
+          <button type="button" onclick="openLegalModal('consent')" class="hover:text-batiste underline">Согласие на обработку ПД</button>
+          <button type="button" onclick="openCookieSettings()" class="hover:text-batiste underline">Настройки cookie</button>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-batiste/60">
+        <p class="max-w-3xl leading-relaxed">
+          Информация, размещённая на сайте, носит ознакомительный характер и не является публичной офертой в соответствии со ст. 407 Гражданского кодекса Республики Беларусь. Точная стоимость пошива, тканей и карнизов определяется после замера и согласования эскиза.
+        </p>
+        <span class="whitespace-nowrap">© Ателье «Ля Рюш», Могилёв</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОБИЛЬНАЯ СТЕКЛЯННАЯ НИЖНЯЯ ПАНЕЛЬ (#mobile-dock, скрыта пока открыт #cookie-banner) -->
+  <div id="mobile-dock" class="hidden md:hidden fixed bottom-3 left-3 right-3 z-40 rounded-2xl bg-batiste/90 backdrop-blur-md border border-sand shadow-lg px-2 py-2">
+    <div class="grid grid-cols-3 gap-1.5 text-center text-xs font-medium">
+      <a href="tel:+375296948619" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-graphite hover:bg-linen transition-colors">
+        <svg class="w-4 h-4 text-bordeaux mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+        </svg>
+        <span>Позвонить</span>
+      </a>
+      <a href="viber://chat?number=%2B375296948619" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-graphite hover:bg-linen transition-colors">
+        <svg class="w-4 h-4 text-bordeaux mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/>
+        </svg>
+        <span>Viber</span>
+      </a>
+      <a href="#order-form" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-bordeaux text-batiste">
+        <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
+        </svg>
+        <span>Записаться</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- COOKIE-БАННЕР НЦЗПД (равнозначные кнопки Принять / Отклонить + Настроить) -->
+  <div id="cookie-banner" class="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-md z-50 rounded-2xl bg-batiste border border-sand shadow-xl p-5">
+    <div class="text-sm font-semibold text-graphite mb-1.5">Использование файлов cookie</div>
+    <p class="text-xs text-muted leading-relaxed mb-4">
+      Мы используем технические cookie для корректной работы сайта и аналитические cookie (Яндекс.Метрика) с вашего согласия в соответствии с требованиями НЦЗПД Республики Беларусь.
+    </p>
+    <div class="grid grid-cols-2 gap-2 mb-2">
+      <button type="button" onclick="saveCookieChoice(true)" class="py-2.5 px-2 rounded-xl bg-bordeaux text-batiste text-[11px] sm:text-xs font-medium hover:bg-bordeauxDark transition-colors leading-tight">
+        Принять все
+      </button>
+      <button type="button" onclick="saveCookieChoice(false)" class="py-2.5 px-2 rounded-xl bg-linen border border-sand text-graphite text-[11px] sm:text-xs font-medium hover:border-bordeaux transition-colors leading-tight">
+        Отклонить необязательные
+      </button>
+    </div>
+    <button type="button" onclick="openCookieSettings()" class="w-full py-1.5 text-[11px] text-bordeaux underline hover:no-underline">
+      Настроить категории cookie
+    </button>
+  </div>
+
+  <!-- ЛАЙТБОКС ДЛЯ ФОТО -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-graphite/85 modal-backdrop flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="relative max-w-3xl w-full bg-batiste rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()" aria-label="Закрыть просмотр" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-batiste/90 text-graphite flex items-center justify-center shadow hover:bg-bordeaux hover:text-batiste transition-colors">✕</button>
+      <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="w-full max-h-[75vh] object-cover" />
+      <div id="lightbox-caption" class="p-4 text-sm font-editorial text-graphite bg-batiste border-t border-sand"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ЮРИДИЧЕСКИХ ДОКУМЕНТОВ (99-З + Cookie) -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-graphite/75 modal-backdrop flex items-center justify-center p-4" onclick="closeLegalModal()">
+    <div class="relative max-w-2xl w-full max-h-[85vh] overflow-y-auto bg-batiste rounded-2xl border border-sand shadow-2xl p-6 sm:p-8" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <h3 id="legal-modal-title" class="font-editorial text-2xl text-graphite">Документ</h3>
+        <button type="button" onclick="closeLegalModal()" aria-label="Закрыть окно" class="w-8 h-8 rounded-full bg-linen text-graphite flex items-center justify-center hover:bg-bordeaux hover:text-batiste transition-colors shrink-0">✕</button>
+      </div>
+      <div id="legal-modal-body" class="text-sm text-muted space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Живой статус по времени Беларуси (Europe/Minsk)
+    function updateMinskStatus() {
+      const dot = document.getElementById('live-status-dot');
+      const textEl = document.getElementById('live-status-text');
+      if (!dot || !textEl) return;
+
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Europe/Minsk',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(now);
+
+      const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      const day = map.weekday; // Mon..Sun
+      const hour = parseInt(map.hour, 10);
+      const minute = parseInt(map.minute, 10);
+      const totalMin = hour * 60 + minute;
+
+      const isWeekend = (day === 'Sat' || day === 'Sun');
+      const isOpen = !isWeekend && totalMin >= 9 * 60 && totalMin < 18 * 60;
+
+      if (isOpen) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-600';
+        textEl.textContent = 'Открыто сейчас · до 18:00';
+      } else if (isWeekend) {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-600';
+        textEl.textContent = 'Выходной · ответим в пн с 09:00';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-600';
+        textEl.textContent = 'Сейчас нерабочее время · с 09:00';
+      }
+    }
+    updateMinskStatus();
+    setInterval(updateMinskStatus, 60000);
+
+    // 2. 2-кликовый мини-интерактив подбора заказа
+    const selectionState = {
+      item: 'Шторы и занавески',
+      space: 'Квартира или дом'
+    };
+
+    const descriptions = {
+      'Шторы и занавески': 'Выезд мастера в Могилёве с образцами портьерных и тюлевых тканей, замер проёмов, отрисовка эскиза, пошив и установка карнизов с отвеской.',
+      'Покрывала и подушки': 'Подбор фактур и цветов в тон интерьеру, точные замеры спального места или дивана, отрисовка раскладки и пошив в ателье.',
+      'Столовое бельё': 'Скатерти, дорожки и салфетки по индивидуальным размерам стола с учётом износостойкости и посадки ткани.',
+      'Комплекс «под ключ»': 'Единое текстильное решение для всех комнат или зала: шторы, покрывала, подушки и столовое бельё в общей палитре.'
+    };
+
+    function refreshSelectionUI() {
+      document.querySelectorAll('#item-choices .choice-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.item === selectionState.item ? 'true' : 'false');
+      });
+      document.querySelectorAll('#space-choices .choice-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.space === selectionState.space ? 'true' : 'false');
+      });
+      document.getElementById('summary-title').textContent = `${selectionState.item} · ${selectionState.space}`;
+      document.getElementById('summary-desc').textContent = descriptions[selectionState.item] || '';
+    }
+
+    document.querySelectorAll('#item-choices .choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectionState.item = btn.dataset.item;
+        refreshSelectionUI();
+      });
+    });
+
+    document.querySelectorAll('#space-choices .choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectionState.space = btn.dataset.space;
+        refreshSelectionUI();
+      });
+    });
+
+    function applySelectionToForm() {
+      const input = document.getElementById('client-service');
+      if (input) {
+        input.value = `${selectionState.item} · ${selectionState.space}`;
+      }
+      document.getElementById('order-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => document.getElementById('client-name')?.focus(), 450);
+    }
+
+    function selectPreset(itemName) {
+      selectionState.item = itemName;
+      refreshSelectionUI();
+      document.getElementById('configurator').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // 3. Обработка формы (демо-режим + honeypot + 99-З)
+    document.getElementById('order-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const feedback = document.getElementById('form-feedback');
+      const honeypot = this.querySelector('input[name="website"]').value.trim();
+      if (honeypot) return;
+
+      const name = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const consent = document.getElementById('consent-99z').checked;
+
+      feedback.classList.remove('hidden', 'bg-red-50', 'text-red-800', 'border-red-200', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
+
+      if (!name || phone.length < 7) {
+        feedback.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
+        feedback.textContent = 'Пожалуйста, укажите ваше имя и контактный номер телефона.';
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      if (!consent) {
+        feedback.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
+        feedback.textContent = 'Для отправки заявки необходимо отметить согласие на обработку персональных данных.';
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      const service = document.getElementById('client-service').value;
+      feedback.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+      feedback.innerHTML = `<strong>Заявка принята (демо-режим прототипа)!</strong><br>Мастер ателье «Ля Рюш» свяжется с вами по номеру ${phone} по вопросу: «${service}». В рабочей версии сайта заявка сразу уходит в Viber или на почту ${SITE_CONFIG.email}.`;
+      feedback.classList.remove('hidden');
+      this.reset();
+      document.getElementById('client-service').value = `${selectionState.item} · ${selectionState.space}`;
+    });
+
+    // 4. Лайтбокс
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+      document.getElementById('lightbox-img').src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+    }
+
+    // 5. Cookie-баннер и управление #mobile-dock
+    const COOKIE_STORAGE_KEY = 'larush_cookie_consent_v1';
+
+    function updateDockVisibility(bannerOpen) {
+      const dock = document.getElementById('mobile-dock');
+      if (!dock) return;
+      if (bannerOpen) {
+        dock.classList.add('hidden');
+      } else {
+        dock.classList.remove('hidden');
+      }
+    }
+
+    function initCookieBanner() {
+      const saved = localStorage.getItem(COOKIE_STORAGE_KEY);
+      const banner = document.getElementById('cookie-banner');
+      if (saved) {
+        banner.classList.add('hidden');
+        updateDockVisibility(false);
+      } else {
+        banner.classList.remove('hidden');
+        updateDockVisibility(true);
+      }
+    }
+
+    function saveCookieChoice(analyticsAllowed) {
+      localStorage.setItem(COOKIE_STORAGE_KEY, JSON.stringify({
+        necessary: true,
+        analytics: Boolean(analyticsAllowed),
+        ts: Date.now()
+      }));
+      document.getElementById('cookie-banner').classList.add('hidden');
+      closeLegalModal();
+      updateDockVisibility(false);
+    }
+
+    function openCookieSettings() {
+      const title = document.getElementById('legal-modal-title');
+      const body = document.getElementById('legal-modal-body');
+      title.textContent = 'Настройки файлов cookie';
+      body.innerHTML = `
+        <p>Вы можете управлять категориями файлов cookie, используемых на сайте ${SITE_CONFIG.brandName}:</p>
+        <div class="p-4 rounded-xl bg-linen border border-sand space-y-2">
+          <div class="flex items-center justify-between font-medium text-graphite">
+            <span>Технические cookie (обязательные)</span>
+            <span class="text-xs text-bordeaux">Всегда активны</span>
+          </div>
+          <p class="text-xs text-muted">Необходимы для работы формы заявки, запоминания выбранных параметров и сохранения ваших настроек конфиденциальности.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-linen border border-sand space-y-2">
+          <label class="flex items-center justify-between font-medium text-graphite cursor-pointer">
+            <span>Аналитические cookie (Яндекс.Метрика)</span>
+            <input id="analytics-toggle" type="checkbox" class="w-4 h-4 accent-bordeaux" />
+          </label>
+          <p class="text-xs text-muted">Помогают анализировать посещаемость сайта и улучшать удобство разделов.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button type="button" onclick="saveCookieChoice(document.getElementById('analytics-toggle').checked)" class="px-5 py-2.5 rounded-full bg-bordeaux text-batiste text-xs font-medium hover:bg-bordeauxDark">Сохранить настройки</button>
+          <button type="button" onclick="saveCookieChoice(false)" class="px-5 py-2.5 rounded-full border border-sand text-graphite text-xs font-medium hover:border-bordeaux">Отклонить необязательные</button>
+        </div>
+      `;
+      document.getElementById('legal-modal').classList.remove('hidden');
+    }
+
+    // 6. Модалки Закона № 99-З
+    function openLegalModal(type) {
+      const title = document.getElementById('legal-modal-title');
+      const body = document.getElementById('legal-modal-body');
+
+      if (type === 'policy') {
+        title.textContent = 'Политика обработки персональных данных';
+        body.innerHTML = `
+          <p><strong>Оператор:</strong> ${SITE_CONFIG.legalEntity}, УНП ${SITE_CONFIG.unp}, адрес: ${SITE_CONFIG.address}, e-mail: ${SITE_CONFIG.email}.</p>
+          <p>Настоящая Политика разработана во исполнение требований Закона Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p>
+          <p><strong>Цели обработки:</strong> приём и обработка заявок на выезд дизайнера, замер, расчёт стоимости пошива штор, покрывал, подушек и столового белья, обратная связь по телефону или в мессенджере Viber.</p>
+          <p><strong>Перечень данных:</strong> имя, номер телефона, сведения об интересующих изделиях и комментарии к заказу.</p>
+          <p><strong>Права субъекта ПД:</strong> вы вправе в любое время отозвать согласие, запросить информацию об обработке, требовать изменения или удаления данных, направив обращение на ${SITE_CONFIG.email}.</p>
+        `;
+      } else {
+        title.textContent = 'Согласие на обработку и трансграничную передачу ПД';
+        body.innerHTML = `
+          <p>Заполняя форму обратной связи и проставляя отметку в чекбоксе, я свободно, своей волей и в своём интересе даю согласие ${SITE_CONFIG.legalEntity} (${SITE_CONFIG.address}) на обработку моих персональных данных (имя, телефон, детали заказа) в целях консультации, расчёта стоимости и организации выезда дизайнера.</p>
+          <p>Также я уведомлён(а) и даю согласие на возможную трансграничную передачу персональных данных при использовании сервисов электронной почты и мессенджера Viber для связи со мной, включая государства, на территории которых не обеспечивается надлежащий уровень защиты прав субъектов персональных данных (в порядке ст. 9 Закона РБ № 99-З).</p>
+          <p>Срок действия согласия — до момента отзыва путём направления письменного уведомления на адрес электронной почты ${SITE_CONFIG.email}.</p>
+        `;
+      }
+      document.getElementById('legal-modal').classList.remove('hidden');
+    }
+
+    function closeLegalModal() {
+      document.getElementById('legal-modal').classList.add('hidden');
+    }
+
+    initCookieBanner();
+  </script>
+</body>
+</html>

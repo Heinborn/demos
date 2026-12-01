@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Адориа — корпусная мебель на заказ в Волковыске и Гродно | Кухни, шкафы-купе, гардеробы</title>
+  <meta name="description" content="Корпусная мебель от производителя ООО «Адориа» в Волковыске и Гродно: кухни, шкафы-купе, гардеробные. Бесплатный выезд дизайнера, 3D-проект с техническим чертежом, рассрочка до 6 месяцев, гарантия 24 месяца.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            stonewarm: '#EFECE4',
+            graphite: '#1A1D1B',
+            emerald: {
+              deep: '#1E5B45',
+              dark: '#164635'
+            },
+            brass: {
+              DEFAULT: '#B89B6A',
+              muted: '#9D8254'
+            }
+          },
+          fontFamily: {
+            display: ['"Tenor Sans"', 'serif'],
+            sans: ['"Manrope"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7F5F0;
+      color: #1A1D1B;
+      font-family: 'Manrope', sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Tenor Sans', serif;
+    }
+    .editorial-rule {
+      border-color: rgba(184, 155, 106, 0.42);
+    }
+    .picker-btn.is-active {
+      background-color: #1E5B45;
+      color: #F7F5F0;
+      border-color: #1E5B45;
+    }
+    .picker-btn.is-active .picker-sub {
+      color: rgba(247, 245, 240, 0.78);
+    }
+    .modal-backdrop {
+      background-color: rgba(26, 29, 27, 0.72);
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-graphite antialiased selection:bg-emerald-deep selection:text-alabaster">
+
+  <script>
+    const SITE_CONFIG = {
+      brandName: 'Адориа',
+      legalName: 'ООО «Адориа»',
+      unp: '590834059',
+      address: '231900, Республика Беларусь, г. Волковыск, ул. Жолудева, 1',
+      cities: ['Волковыск', 'Гродно'],
+      phoneDisplay: '+375 (33) 649-649-6',
+      phoneHref: 'tel:+375336496496',
+      landlineDisplay: '8 (01512) 2-51-94',
+      landlineHref: 'tel:+375151225194',
+      email: 'adoria_design@mail.ru',
+      telegramHandle: '@mebel_adoria',
+      telegramUrl: 'https://t.me/mebel_adoria',
+      instagramHandle: '@adoria_mebel',
+      instagramUrl: 'https://instagram.com/adoria_mebel',
+      workHours: { startHour: 9, endHour: 19, timeZone: 'Europe/Minsk' },
+      metrikaId: '45270843'
+    };
+  </script>
+
+  <!-- HEADER (Strict 1-line on desktop, clean palette icons, live status) -->
+  <header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-md border-b editorial-rule">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex items-center gap-2 sm:gap-3 shrink-0 group">
+        <span class="w-8 h-8 sm:w-9 sm:h-9 border border-brass flex items-center justify-center bg-emerald-deep text-alabaster font-display text-lg sm:text-xl tracking-wider transition-colors group-hover:bg-emerald-dark">A</span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display text-base sm:text-lg lg:text-xl tracking-[0.12em] uppercase text-graphite whitespace-nowrap">Adoria</span>
+          <span class="text-[9px] sm:text-[10px] tracking-[0.14em] uppercase text-brass-muted whitespace-nowrap">Волковыск · Гродно</span>
+        </span>
+      </a>
+
+      <!-- Navigation (Desktop 1-line) -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-graphite/80">
+        <a href="#catalog" class="whitespace-nowrap hover:text-emerald-deep transition-colors">Каталог</a>
+        <a href="#engineering" class="whitespace-nowrap hover:text-emerald-deep transition-colors">Преимущества</a>
+        <a href="#picker" class="whitespace-nowrap hover:text-emerald-deep transition-colors">Подбор проекта</a>
+        <a href="#contacts" class="whitespace-nowrap hover:text-emerald-deep transition-colors">Контакты</a>
+      </nav>
+
+      <!-- Right Controls: Live Status + Phone + Thin Icons -->
+      <div class="flex items-center gap-1.5 sm:gap-3 lg:gap-5 shrink-0">
+        <!-- Live Minsk Status -->
+        <div id="live-status" class="hidden xl:flex items-center gap-2 px-3 py-1.5 border border-brass/50 rounded-full text-xs font-medium text-graphite/85 whitespace-nowrap bg-white/60">
+          <span id="live-status-dot" class="w-2 h-2 rounded-full bg-emerald-deep"></span>
+          <span id="live-status-text">Приём заявок · 09:00–19:00</span>
+        </div>
+
+        <!-- Phone (never wraps) -->
+        <a href="tel:+375336496496" class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-graphite hover:text-emerald-deep transition-colors whitespace-nowrap">
+          <svg class="w-4 h-4 text-emerald-deep shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+          </svg>
+          <span>+375 (33) 649-649-6</span>
+        </a>
+
+        <!-- Subtle Palette Social Icons -->
+        <div class="hidden md:flex items-center gap-2">
+          <a href="https://instagram.com/adoria_mebel" target="_blank" rel="noopener noreferrer" aria-label="Instagram Адориа" class="w-9 h-9 border border-brass/50 flex items-center justify-center text-graphite/80 hover:text-emerald-deep hover:border-emerald-deep transition-colors">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle>
+            </svg>
+          </a>
+          <a href="https://t.me/mebel_adoria" target="_blank" rel="noopener noreferrer" aria-label="Telegram Адориа" class="w-9 h-9 border border-brass/50 flex items-center justify-center text-graphite/80 hover:text-emerald-deep hover:border-emerald-deep transition-colors">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 4.5L3.8 11.4c-.9.4-.8 1.6.1 1.9l4.4 1.5 1.7 5.2c.3.8 1.3.9 1.8.3l2.6-3 4.5 3.3c.7.5 1.7.1 1.9-.7L22.9 6c.2-1-.9-1.9-1.9-1.5z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.3 14.8L19.5 6.8"></path>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Mobile Quick Call + Menu Toggle -->
+        <a href="tel:+375336496496" class="sm:hidden inline-flex items-center px-2 py-1.5 border border-emerald-deep/30 text-[11px] font-semibold text-emerald-deep whitespace-nowrap">
+          <span>+375 33 649-649-6</span>
+        </a>
+        <button type="button" id="mobile-menu-btn" aria-label="Открыть меню" class="lg:hidden w-8 h-8 sm:w-9 sm:h-9 border border-brass/60 flex items-center justify-center text-graphite shrink-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t editorial-rule bg-alabaster px-4 py-4 space-y-3">
+      <div class="flex items-center gap-2 text-xs text-graphite/75 pb-2 border-b editorial-rule">
+        <span id="mobile-status-dot" class="w-2 h-2 rounded-full bg-emerald-deep"></span>
+        <span id="mobile-status-text">Приём заявок · 09:00–19:00 (Минск)</span>
+      </div>
+      <nav class="grid grid-cols-2 gap-2 text-sm font-medium">
+        <a href="#catalog" class="py-2 mobile-nav-link">Каталог</a>
+        <a href="#engineering" class="py-2 mobile-nav-link">Преимущества</a>
+        <a href="#picker" class="py-2 mobile-nav-link">Подбор проекта</a>
+        <a href="#contacts" class="py-2 mobile-nav-link">Контакты</a>
+      </nav>
+      <div class="pt-2 border-t editorial-rule flex items-center gap-3">
+        <a href="https://t.me/mebel_adoria" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-emerald-deep underline underline-offset-4">Telegram @mebel_adoria</a>
+        <a href="https://instagram.com/adoria_mebel" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-graphite/80 underline underline-offset-4">Instagram @adoria_mebel</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION 1: EDITORIAL ASYMMETRIC HERO -->
+    <section class="border-b editorial-rule">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 lg:pt-10 lg:pb-16">
+        <!-- Editorial Masthead Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-8 border-b editorial-rule text-[11px] sm:text-xs tracking-[0.16em] uppercase text-graphite/70">
+          <span>Волковыск и Гродно · Производство корпусной мебели с 2014 года</span>
+          <span class="text-emerald-deep font-semibold">Бесплатный выезд дизайнера и 3D-проект</span>
+        </div>
+
+        <!-- 12-Col Asymmetric Editorial Composition -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Left Editorial Column (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col justify-between">
+            <div>
+              <p class="text-xs tracking-[0.2em] uppercase text-brass-muted font-semibold mb-4">Мебельное ателье «Адориа»</p>
+              <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] leading-[1.08] tracking-tight text-graphite mb-6">
+                Мебель на заказ <br class="hidden sm:inline">от производителя для&nbsp;жизни без компромиссов
+              </h1>
+              <p class="text-base sm:text-lg text-graphite/80 leading-relaxed max-w-2xl mb-8">
+                Проектируем и изготавливаем кухни, шкафы-купе и гардеробные в Волковыске и Гродно. Вы увидите готовый 3D-проект с раскладкой плитки, схемой розеток и подсветки ещё до запуска мебели в цех.
+              </p>
+
+              <!-- Primary Actions -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10">
+                <a href="#picker" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-emerald-deep text-alabaster text-sm font-semibold tracking-wide hover:bg-emerald-dark transition-colors">
+                  <span>Подобрать проект</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </a>
+                <a href="#contact-form" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 border border-graphite/30 text-graphite text-sm font-semibold tracking-wide hover:border-emerald-deep hover:text-emerald-deep transition-colors">
+                  <span>Рассчитать стоимость</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 4 Honest Fact Strips (No invented prices!) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t editorial-rule">
+              <div>
+                <p class="font-display text-lg text-emerald-deep mb-1">0%</p>
+                <p class="text-xs text-graphite/75 leading-snug">Беспроцентная рассрочка до 6 месяцев</p>
+              </div>
+              <div>
+                <p class="font-display text-lg text-emerald-deep mb-1">24 месяца</p>
+                <p class="text-xs text-graphite/75 leading-snug">Официальная гарантия и бесплатное устранение недочётов</p>
+              </div>
+              <div>
+                <p class="font-display text-lg text-emerald-deep mb-1">3D + чертёж</p>
+                <p class="text-xs text-graphite/75 leading-snug">Схема розеток, проводов подсветки и плитки</p>
+              </div>
+              <div>
+                <p class="font-display text-lg text-emerald-deep mb-1">Под ключ</p>
+                <p class="text-xs text-graphite/75 leading-snug">Доставка, сборка и уборка мусора после монтажа</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Offset Architectural Frame (5 cols) -->
+          <div class="lg:col-span-5">
+            <div class="relative p-3 sm:p-4 border border-brass bg-white shadow-sm">
+              <div class="aspect-[4/5] sm:aspect-[4/4] lg:aspect-[4/5] overflow-hidden bg-stonewarm cursor-zoom-in" onclick="openLightbox('https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=1400&q=85', 'Современная кухня на заказ — Волковыск и Гродно')">
+                <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=1400&q=85" alt="Современная кухня на заказ с островом и встроенной техникой" class="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+              </div>
+              <div class="pt-4 pb-1 flex items-center justify-between gap-4 text-xs text-graphite/75">
+                <span class="font-medium text-graphite">Индивидуальная проектировка</span>
+                <span class="tracking-widest uppercase text-brass-muted">Волковыск · Гродно</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: EDITORIAL GALLERY GRID OF CATEGORIES -->
+    <section id="catalog" class="py-14 lg:py-20 border-b editorial-rule">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 mb-10 border-b editorial-rule">
+          <div>
+            <p class="text-xs tracking-[0.2em] uppercase text-brass-muted font-semibold mb-2">Каталог направлений</p>
+            <h2 class="font-display text-3xl sm:text-4xl text-graphite">Кухни, шкафы-купе и гардеробы</h2>
+          </div>
+          <p class="text-sm text-graphite/75 max-w-md">
+            Каждое изделие проектируется по точным размерам помещения с учётом вашей планировки, техники и привычек хранения.
+          </p>
+        </div>
+
+        <!-- Asymmetric Gallery Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+          <!-- Card 01: Kitchens (7 cols) -->
+          <article class="lg:col-span-7 bg-white border border-brass/50 p-4 sm:p-6 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between text-xs uppercase tracking-[0.16em] text-brass-muted mb-3">
+                <span>01 · Направление</span>
+                <span>Современные и классические</span>
+              </div>
+              <div class="aspect-[16/10] overflow-hidden bg-stonewarm mb-5 cursor-zoom-in" onclick="openLightbox('https://images.unsplash.com/photo-1565183928294-7063f23ce0f8?auto=format&fit=crop&w=1400&q=85', 'Кухни на заказ — современные и классические')">
+                <img src="https://images.unsplash.com/photo-1565183928294-7063f23ce0f8?auto=format&fit=crop&w=1400&q=85" alt="Кухни на заказ от производителя Адориа" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]">
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl text-graphite mb-2">Кухни на заказ</h3>
+              <p class="text-sm sm:text-base text-graphite/75 leading-relaxed mb-5">
+                Современные минималистичные решения и классические фасады. Перед производством готовим подробный технический чертёж с точками под розетки, выводами подсветки и раскладкой плитки.
+              </p>
+            </div>
+            <div class="pt-4 border-t editorial-rule flex items-center justify-between gap-4">
+              <span class="text-xs text-graphite/65">Расчёт стоимости — после замера и 3D-проекта</span>
+              <button type="button" onclick="quickPickProduct('Кухня на заказ')" class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-deep hover:text-emerald-dark transition-colors">
+                <span>Выбрать кухню</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 02: Sliding Wardrobes (5 cols) -->
+          <article class="lg:col-span-5 bg-white border border-brass/50 p-4 sm:p-6 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between text-xs uppercase tracking-[0.16em] text-brass-muted mb-3">
+                <span>02 · Направление</span>
+                <span>Удобные и просторные</span>
+              </div>
+              <div class="aspect-[4/3] overflow-hidden bg-stonewarm mb-5 cursor-zoom-in" onclick="openLightbox('https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=1400&q=85', 'Шкафы-купе на заказ — удобные и просторные')">
+                <img src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=1400&q=85" alt="Шкафы-купе на заказ для спальни и прихожей" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]">
+              </div>
+              <h3 class="font-display text-2xl text-graphite mb-2">Шкафы-купе</h3>
+              <p class="text-sm sm:text-base text-graphite/75 leading-relaxed mb-5">
+                Встроенные и корпусные шкафы-купе в прихожую, спальню или гостиную. Максимум полезного объёма от пола до потолка и тихая работа раздвижных систем.
+              </p>
+            </div>
+            <div class="pt-4 border-t editorial-rule flex items-center justify-between gap-4">
+              <span class="text-xs text-graphite/65">Индивидуальное наполнение</span>
+              <button type="button" onclick="quickPickProduct('Шкаф-купе')" class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-deep hover:text-emerald-dark transition-colors">
+                <span>Выбрать шкаф</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 03: Walk-in Closets (5 cols) -->
+          <article class="lg:col-span-5 bg-white border border-brass/50 p-4 sm:p-6 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between text-xs uppercase tracking-[0.16em] text-brass-muted mb-3">
+                <span>03 · Направление</span>
+                <span>На любой вкус</span>
+              </div>
+              <div class="aspect-[4/3] overflow-hidden bg-stonewarm mb-5 cursor-zoom-in" onclick="openLightbox('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85', 'Гардеробные на заказ под планировку комнаты')">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85" alt="Гардеробные системы и встроенное хранение на заказ" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]">
+              </div>
+              <h3 class="font-display text-2xl text-graphite mb-2">Гардеробные</h3>
+              <p class="text-sm sm:text-base text-graphite/75 leading-relaxed mb-5">
+                Эргономичные гардеробные комнаты и системы хранения с продуманной подсветкой, выдвижными секциями и точным зонированием под ваш гардероб.
+              </p>
+            </div>
+            <div class="pt-4 border-t editorial-rule flex items-center justify-between gap-4">
+              <span class="text-xs text-graphite/65">Под любую нишу и комнату</span>
+              <button type="button" onclick="quickPickProduct('Гардеробная')" class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-deep hover:text-emerald-dark transition-colors">
+                <span>Выбрать гардеробную</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 04: Brand Story + Real Portfolio Showcase from adoria.by (7 cols) -->
+          <article class="lg:col-span-7 bg-graphite text-alabaster p-6 sm:p-8 flex flex-col justify-between border border-graphite">
+            <div>
+              <div class="flex items-center justify-between text-xs uppercase tracking-[0.16em] text-brass mb-4">
+                <span>Подход ООО «Адориа»</span>
+                <span>Волковыск · Гродно</span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl text-alabaster mb-4">Создаём мебель для жизни с опорой на европейский опыт</h3>
+              <p class="text-sm sm:text-base text-alabaster/80 leading-relaxed mb-6">
+                Мы постоянно модернизируем производство и обновляем парк высокотехнологичного оборудования. Наши дизайнеры регулярно посещают международные мебельные выставки и обмениваются опытом с коллегами из Польши и других стран.
+              </p>
+            </div>
+
+            <!-- Real Projects Strip from adoria.by (verified HTTPS URLs, no image2.jpg!) -->
+            <div>
+              <p class="text-xs uppercase tracking-[0.16em] text-brass mb-3">Реальные проекты из архива «Адориа» (нажмите для увеличения)</p>
+              <div class="grid grid-cols-2 gap-4">
+                <button type="button" onclick="openLightbox('https://adoria.by/tl_files/img/slider-images/image1.jpg', 'Реализованная кухня ООО «Адориа»')" class="text-left group overflow-hidden border border-brass/40 bg-graphite">
+                  <div class="aspect-[16/10] overflow-hidden">
+                    <img src="https://adoria.by/tl_files/img/slider-images/image1.jpg" alt="Кухня из портфолио Адориа" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                  <span class="block px-3 py-2 text-xs text-alabaster/80">Кухня с барной стойкой</span>
+                </button>
+                <button type="button" onclick="openLightbox('https://adoria.by/tl_files/img/slider-images/image3.jpg', 'Реализованный проект ООО «Адориа»')" class="text-left group overflow-hidden border border-brass/40 bg-graphite">
+                  <div class="aspect-[16/10] overflow-hidden">
+                    <img src="https://adoria.by/tl_files/img/slider-images/image3.jpg" alt="Мебель на заказ из портфолио Адориа" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                  <span class="block px-3 py-2 text-xs text-alabaster/80">Индивидуальный проект</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ENGINEERING & 6 REAL ADVANTAGES -->
+    <section id="engineering" class="py-14 lg:py-20 bg-stonewarm/60 border-b editorial-rule">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-10">
+          <div class="lg:col-span-5">
+            <p class="text-xs tracking-[0.2em] uppercase text-brass-muted font-semibold mb-2">Инженерный стандарт</p>
+            <h2 class="font-display text-3xl sm:text-4xl text-graphite leading-tight">От первой консультации до чистой кухни после монтажа</h2>
+          </div>
+          <div class="lg:col-span-7 flex items-end">
+            <p class="text-sm sm:text-base text-graphite/75 leading-relaxed">
+              Заказная мебель начинается не с распила, а с грамотного чертежа. Мы берём на себя техническую подготовку, чтобы ремонт и установка прошли без переделок и лишних затрат.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l editorial-rule bg-alabaster">
+          <div class="p-6 sm:p-8 border-r border-b editorial-rule">
+            <span class="font-display text-2xl text-brass block mb-3">01</span>
+            <h3 class="font-display text-xl text-graphite mb-2">Гарантия 24 месяца</h3>
+            <p class="text-sm text-graphite/75 leading-relaxed">Если в течение гарантийного срока вы заметите проблемы или недостатки, мы устраним их абсолютно бесплатно.</p>
+          </div>
+          <div class="p-6 sm:p-8 border-r border-b editorial-rule">
+            <span class="font-display text-2xl text-brass block mb-3">02</span>
+            <h3 class="font-display text-xl text-graphite mb-2">Рассрочка до 6 месяцев</h3>
+            <p class="text-sm text-graphite/75 leading-relaxed">Предоставляем беспроцентную рассрочку оплаты до шести месяцев. Кредиты больше не нужны — выбирайте мебель под ваш бюджет.</p>
+          </div>
+          <div class="p-6 sm:p-8 border-r border-b editorial-rule">
+            <span class="font-display text-2xl text-brass block mb-3">03</span>
+            <h3 class="font-display text-xl text-graphite mb-2">Бесплатный 3D-проект</h3>
+            <p class="text-sm text-graphite/75 leading-relaxed">Вы увидите, как именно будет выглядеть ваша будущая мебель, ещё до того, как мы приступим к изготовлению.</p>
+          </div>
+          <div class="p-6 sm:p-8 border-r border-b editorial-rule">
+            <span class="font-display text-2xl text-brass block mb-3">04</span>
+            <h3 class="font-display text-xl text-graphite mb-2">Техническая часть на чертеже</h3>
+            <p class="text-sm text-graphite/75 leading-relaxed">Указываем точное расположение розеток и проводов под подсветку, рисуем раскладку плитки для ваших строителей.</p>
+          </div>
+          <div class="p-6 sm:p-8 border-r border-b editorial-rule">
+            <span class="font-display text-2xl text-brass block mb-3">05</span>
+            <h3 class="font-display text-xl text-graphite mb-2">Бесплатные консультации</h3>
+            <p class="text-sm text-graphite/75 leading-relaxed">Дизайнер подскажет по эргономике помещения, поможет выбрать надёжные материалы и расскажет об уходе за мебелью.</p>
+          </div>
+          <div class="p-6 sm:p-8 border-r border-b editorial-rule">
+            <span class="font-display text-2xl text-brass block mb-3">06</span>
+            <h3 class="font-display text-xl text-graphite mb-2">Доставка, сборка и чистота</h3>
+            <p class="text-sm text-graphite/75 leading-relaxed">Опытные специалисты доставят и установят мебель в удобное для вас время, а после завершения работ уберут за собой мусор.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 2-CLICK INTERACTIVE PROJECT PICKER -->
+    <section id="picker" class="py-14 lg:py-20 border-b editorial-rule">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs tracking-[0.2em] uppercase text-brass-muted font-semibold mb-2">Быстрый старт за 2 клика</p>
+          <h2 class="font-display text-3xl sm:text-4xl text-graphite mb-3">Подберите параметры вашего проекта</h2>
+          <p class="text-sm sm:text-base text-graphite/75">Выберите изделие и город — мы сразу подставим ваши параметры в заявку на бесплатный замер и 3D-проект.</p>
+        </div>
+
+        <div class="bg-white border border-brass p-6 sm:p-10 shadow-sm space-y-8">
+          <!-- Step 1 -->
+          <div>
+            <p class="text-xs uppercase tracking-[0.16em] text-graphite/60 font-semibold mb-3">Шаг 1 · Что планируете заказать?</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" data-pick-product="Кухня на заказ" class="picker-btn is-active text-left p-4 border border-brass/50 transition-all hover:border-emerald-deep">
+                <span class="block font-display text-lg">Кухня на заказ</span>
+                <span class="picker-sub block text-xs text-graphite/65 mt-1">Современная или классическая</span>
+              </button>
+              <button type="button" data-pick-product="Шкаф-купе" class="picker-btn text-left p-4 border border-brass/50 transition-all hover:border-emerald-deep">
+                <span class="block font-display text-lg">Шкаф-купе</span>
+                <span class="picker-sub block text-xs text-graphite/65 mt-1">Удобный и просторный</span>
+              </button>
+              <button type="button" data-pick-product="Гардеробная" class="picker-btn text-left p-4 border border-brass/50 transition-all hover:border-emerald-deep">
+                <span class="block font-display text-lg">Гардеробная</span>
+                <span class="picker-sub block text-xs text-graphite/65 mt-1">Индивидуальная планировка</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div>
+            <p class="text-xs uppercase tracking-[0.16em] text-graphite/60 font-semibold mb-3">Шаг 2 · Где находится объект?</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" data-pick-city="Волковыск" class="picker-btn is-active text-left p-4 border border-brass/50 transition-all hover:border-emerald-deep">
+                <span class="block font-display text-lg">Волковыск и район</span>
+                <span class="picker-sub block text-xs text-graphite/65 mt-1">Бесплатный выезд дизайнера на объект</span>
+              </button>
+              <button type="button" data-pick-city="Гродно" class="picker-btn text-left p-4 border border-brass/50 transition-all hover:border-emerald-deep">
+                <span class="block font-display text-lg">Гродно</span>
+                <span class="picker-sub block text-xs text-graphite/65 mt-1">Бесплатный выезд дизайнера на объект</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Result Strip -->
+          <div class="pt-6 border-t editorial-rule flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.16em] text-brass-muted font-semibold mb-1">Ваш выбор</p>
+              <p id="picker-summary" class="text-base font-medium text-graphite">Кухня на заказ · г. Волковыск — бесплатный замер, 3D-проект и расчёт стоимости</p>
+            </div>
+            <button type="button" id="apply-picker-btn" class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-emerald-deep text-alabaster text-sm font-semibold hover:bg-emerald-dark transition-colors">
+              <span>Записаться на замер</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: LEAD FORM (No fake prices, 99-Z checkbox unchecked, honeypot) -->
+    <section id="contact-form" class="py-14 lg:py-20 bg-stonewarm/50 border-b editorial-rule">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-5">
+            <p class="text-xs tracking-[0.2em] uppercase text-brass-muted font-semibold mb-2">Бесплатная консультация и расчёт</p>
+            <h2 class="font-display text-3xl sm:text-4xl text-graphite mb-4">Хотите удобную и стильную мебель?</h2>
+            <p class="text-sm sm:text-base text-graphite/75 leading-relaxed mb-6">
+              Оставьте заявку на бесплатную консультацию дизайнера. Мы приедем с образцами материалов, сделаем точные замеры, спроектируем несколько вариантов и рассчитаем стоимость под ваш бюджет.
+            </p>
+            <ul class="space-y-3 text-sm text-graphite/80 border-t editorial-rule pt-6">
+              <li class="flex items-start gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-deep mt-2 shrink-0"></span>
+                <span>Бесплатный выезд дизайнера в Волковыске и Гродно</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-deep mt-2 shrink-0"></span>
+                <span>Бесплатный 3D-проект и технический чертёж коммуникаций</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-deep mt-2 shrink-0"></span>
+                <span>Возможна беспроцентная рассрочка до 6 месяцев</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7 bg-white border border-brass p-6 sm:p-10 shadow-sm">
+            <form id="adoria-lead-form" class="space-y-5" novalidate>
+              <!-- Honeypot field -->
+              <div class="sr-only" aria-hidden="true">
+                <label for="website_url">Не заполняйте это поле</label>
+                <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="lead-name" class="block text-xs uppercase tracking-[0.14em] text-graphite/70 font-semibold mb-2">Ваше имя *</label>
+                  <input type="text" id="lead-name" name="name" required placeholder="Например, Александр" class="w-full px-4 py-3 bg-alabaster border border-brass/50 text-sm text-graphite focus:outline-none focus:border-emerald-deep">
+                </div>
+                <div>
+                  <label for="lead-phone" class="block text-xs uppercase tracking-[0.14em] text-graphite/70 font-semibold mb-2">Телефон для связи *</label>
+                  <input type="tel" id="lead-phone" name="phone" required placeholder="+375 (__) ___-__-__" class="w-full px-4 py-3 bg-alabaster border border-brass/50 text-sm text-graphite focus:outline-none focus:border-emerald-deep">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="lead-product" class="block text-xs uppercase tracking-[0.14em] text-graphite/70 font-semibold mb-2">Изделие</label>
+                  <select id="lead-product" name="product" class="w-full px-4 py-3 bg-alabaster border border-brass/50 text-sm text-graphite focus:outline-none focus:border-emerald-deep">
+                    <option value="Кухня на заказ">Кухня на заказ</option>
+                    <option value="Шкаф-купе">Шкаф-купе</option>
+                    <option value="Гардеробная">Гардеробная</option>
+                    <option value="Комплекс мебели">Комплекс мебели для квартиры / дома</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="lead-city" class="block text-xs uppercase tracking-[0.14em] text-graphite/70 font-semibold mb-2">Город</label>
+                  <select id="lead-city" name="city" class="w-full px-4 py-3 bg-alabaster border border-brass/50 text-sm text-graphite focus:outline-none focus:border-emerald-deep">
+                    <option value="Волковыск">Волковыск и район</option>
+                    <option value="Гродно">Гродно</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="lead-comment" class="block text-xs uppercase tracking-[0.14em] text-graphite/70 font-semibold mb-2">Пожелания к проекту (по желанию)</label>
+                <textarea id="lead-comment" name="comment" rows="3" placeholder="Размеры помещения, стиль фасадов или удобное время для звонка дизайнера" class="w-full px-4 py-3 bg-alabaster border border-brass/50 text-sm text-graphite focus:outline-none focus:border-emerald-deep"></textarea>
+              </div>
+
+              <!-- Law 99-Z Unchecked Consent Checkbox -->
+              <div class="pt-1">
+                <label class="flex items-start gap-3 cursor-pointer text-xs text-graphite/80 leading-relaxed">
+                  <input type="checkbox" id="consent-99z" required class="mt-0.5 w-4 h-4 accent-emerald-deep border-brass shrink-0">
+                  <span>
+                    Я ознакомлен(а) с
+                    <button type="button" onclick="openLegalModal('policy')" class="text-emerald-deep underline underline-offset-2 hover:text-emerald-dark">Политикой обработки персональных данных</button>
+                    и даю
+                    <button type="button" onclick="openLegalModal('consent')" class="text-emerald-deep underline underline-offset-2 hover:text-emerald-dark">Согласие на обработку персональных данных</button>
+                    в соответствии с Законом РБ № 99-З.
+                  </span>
+                </label>
+              </div>
+
+              <div id="form-error" class="hidden text-xs font-medium text-red-700 bg-red-50 border border-red-200 px-4 py-2.5"></div>
+              <div id="form-success" class="hidden text-sm text-emerald-dark bg-emerald-deep/10 border border-emerald-deep/30 px-4 py-3.5 leading-relaxed"></div>
+
+              <button type="submit" class="w-full sm:w-auto px-8 py-4 bg-emerald-deep text-alabaster text-sm font-semibold tracking-wide hover:bg-emerald-dark transition-colors">
+                Получить бесплатную консультацию и расчёт
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACTS & FOOTER (Dark Graphite + Legal Compliance) -->
+  <footer id="contacts" class="bg-graphite text-alabaster pt-14 pb-24 md:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-alabaster/15">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-9 h-9 border border-brass flex items-center justify-center bg-emerald-deep text-alabaster font-display text-xl">A</span>
+            <span class="font-display text-xl tracking-[0.14em] uppercase">Adoria</span>
+          </div>
+          <p class="text-sm text-alabaster/75 leading-relaxed max-w-sm mb-4">
+            Корпусная мебель от производителя для дома и квартиры в Волковыске и Гродно: кухни, шкафы-купе и гардеробные под ваш интерьер.
+          </p>
+          <p class="text-xs text-brass">Приём звонков и консультаций: 09:00–19:00 (Минск)</p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5 text-sm">
+          <p class="text-xs uppercase tracking-[0.16em] text-brass mb-3">Контакты</p>
+          <p>
+            <a href="tel:+375336496496" class="font-semibold text-alabaster hover:text-brass transition-colors">+375 (33) 649-649-6</a>
+          </p>
+          <p>
+            <a href="tel:+375151225194" class="text-alabaster/80 hover:text-brass transition-colors">8 (01512) 2-51-94</a>
+          </p>
+          <p>
+            <a href="mailto:adoria_design@mail.ru" class="text-alabaster/80 hover:text-brass transition-colors">adoria_design@mail.ru</a>
+          </p>
+          <div class="pt-2 flex items-center gap-4 text-xs">
+            <a href="https://t.me/mebel_adoria" target="_blank" rel="noopener noreferrer" class="text-brass hover:underline underline-offset-4">Telegram: @mebel_adoria</a>
+            <a href="https://instagram.com/adoria_mebel" target="_blank" rel="noopener noreferrer" class="text-alabaster/80 hover:text-brass hover:underline underline-offset-4">Instagram: @adoria_mebel</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 text-sm text-alabaster/80">
+          <p class="text-xs uppercase tracking-[0.16em] text-brass mb-3">Реквизиты</p>
+          <p class="font-medium text-alabaster">ООО «Адориа»</p>
+          <p>УНП 590834059</p>
+          <p>231900, Республика Беларусь, г. Волковыск, ул. Жолудева, 1</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-alabaster/60">
+        <div>
+          <p>© 2014–2026 ООО «Адориа». Все права защищены.</p>
+          <p class="mt-1">Информация на сайте носит справочный характер и не является публичной офертой (ст. 407 ГК РБ).</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="button" onclick="openLegalModal('policy')" class="hover:text-alabaster underline underline-offset-4">Политика обработки ПД</button>
+          <button type="button" onclick="openLegalModal('consent')" class="hover:text-alabaster underline underline-offset-4">Согласие на обработку ПД</button>
+          <button type="button" onclick="openCookieModal()" class="hover:text-alabaster underline underline-offset-4">Настройки cookie</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE GLASS DOCK (Hidden while #cookie-banner is open, visible on mobile after banner closed) -->
+  <div id="mobile-dock" class="md:hidden fixed bottom-3 inset-x-3 z-40 hidden">
+    <div class="bg-graphite/90 backdrop-blur-md border border-brass/50 rounded-xl px-2 py-2 grid grid-cols-3 gap-1.5 shadow-xl">
+      <a href="tel:+375336496496" class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs font-semibold text-alabaster hover:bg-white/10 transition-colors">
+        <svg class="w-4 h-4 text-brass shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+        </svg>
+        <span>Позвонить</span>
+      </a>
+      <a href="https://t.me/mebel_adoria" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs font-semibold text-alabaster hover:bg-white/10 transition-colors">
+        <svg class="w-4 h-4 text-brass shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 4.5L3.8 11.4c-.9.4-.8 1.6.1 1.9l4.4 1.5 1.7 5.2c.3.8 1.3.9 1.8.3l2.6-3 4.5 3.3c.7.5 1.7.1 1.9-.7L22.9 6c.2-1-.9-1.9-1.9-1.5z"></path>
+        </svg>
+        <span>Telegram</span>
+      </a>
+      <a href="#picker" class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-emerald-deep text-xs font-semibold text-alabaster">
+        <span>3D-проект</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- NCPDP COOKIE BANNER (Compact bottom strip, equal-weight buttons + settings) -->
+  <div id="cookie-banner" role="dialog" aria-label="Уведомление об использовании cookie" class="fixed bottom-2 inset-x-2 sm:inset-x-6 sm:bottom-3 max-w-5xl mx-auto z-50 bg-alabaster/95 backdrop-blur-md border border-brass shadow-2xl px-4 py-3 sm:px-5 sm:py-3.5">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <p class="text-[11px] sm:text-xs text-graphite/80 leading-snug">
+        <strong class="text-graphite">Файлы cookie:</strong> используем технические cookie и с вашего согласия Яндекс.Метрику (НЦЗПД и Закон РБ № 99-З).
+        <button type="button" onclick="openCookieModal()" class="text-emerald-deep hover:text-emerald-dark underline underline-offset-2 ml-1 font-medium">Настройки cookie</button>
+      </p>
+      <div class="grid grid-cols-2 md:flex items-center gap-2 shrink-0">
+        <button type="button" onclick="saveCookieChoice(true)" class="px-2.5 sm:px-3.5 py-2 border border-emerald-deep bg-emerald-deep text-alabaster text-[11px] sm:text-xs font-semibold hover:bg-emerald-dark transition-colors md:whitespace-nowrap text-center leading-tight">
+          Принять все
+        </button>
+        <button type="button" onclick="saveCookieChoice(false)" class="px-2.5 sm:px-3.5 py-2 border border-graphite text-graphite bg-white text-[11px] sm:text-xs font-semibold hover:bg-stonewarm transition-colors md:whitespace-nowrap text-center leading-tight">
+          Отклонить необязательные
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COOKIE SETTINGS MODAL -->
+  <div id="cookie-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-alabaster border border-brass max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b editorial-rule">
+        <h3 class="font-display text-2xl text-graphite">Настройки cookie</h3>
+        <button type="button" onclick="closeCookieModal()" aria-label="Закрыть" class="text-graphite/70 hover:text-graphite text-xl leading-none">×</button>
+      </div>
+      <div class="space-y-4 text-sm text-graphite/85 mb-6">
+        <div class="p-3.5 bg-white border border-brass/40">
+          <div class="flex items-center justify-between font-semibold mb-1">
+            <span>Технические cookie</span>
+            <span class="text-xs text-emerald-deep">Всегда активны</span>
+          </div>
+          <p class="text-xs text-graphite/70">Необходимы для корректного отображения интерфейса, работы форм и сохранения вашего выбора cookie.</p>
+        </div>
+        <label class="block p-3.5 bg-white border border-brass/40 cursor-pointer">
+          <div class="flex items-center justify-between font-semibold mb-1">
+            <span>Аналитические cookie (Яндекс.Метрика)</span>
+            <input type="checkbox" id="cookie-analytics-toggle" class="w-4 h-4 accent-emerald-deep">
+          </div>
+          <p class="text-xs text-graphite/70">Помогают оценивать посещаемость сайта и улучшать удобство каталога и формы подбора мебели.</p>
+        </label>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5 justify-end">
+        <button type="button" onclick="saveCookieModalSelection()" class="px-5 py-2.5 bg-emerald-deep text-alabaster text-xs font-semibold hover:bg-emerald-dark transition-colors">
+          Сохранить выбор
+        </button>
+        <button type="button" onclick="closeCookieModal()" class="px-5 py-2.5 border border-graphite/40 text-graphite text-xs font-semibold hover:bg-stonewarm transition-colors">
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGAL MODAL (Law 99-Z Policy & Consent) -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-alabaster border border-brass max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b editorial-rule shrink-0">
+        <h3 id="legal-modal-title" class="font-display text-2xl text-graphite">Документ</h3>
+        <button type="button" onclick="closeLegalModal()" aria-label="Закрыть" class="text-graphite/70 hover:text-graphite text-xl leading-none">×</button>
+      </div>
+      <div id="legal-modal-body" class="p-6 overflow-y-auto text-sm text-graphite/85 space-y-3 leading-relaxed"></div>
+      <div class="px-6 py-4 border-t editorial-rule flex justify-end shrink-0">
+        <button type="button" onclick="closeLegalModal()" class="px-5 py-2.5 bg-emerald-deep text-alabaster text-xs font-semibold hover:bg-emerald-dark transition-colors">
+          Понятно
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="relative max-w-4xl w-full bg-graphite border border-brass p-2 sm:p-3" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()" aria-label="Закрыть фото" class="absolute top-3 right-3 z-10 w-9 h-9 bg-graphite/80 text-alabaster border border-brass/60 flex items-center justify-center text-lg hover:bg-emerald-deep transition-colors">×</button>
+      <div id="lightbox-media" class="w-full flex items-center justify-center bg-graphite"></div>
+      <p id="lightbox-caption" class="text-xs text-alabaster/80 px-2 pt-2.5 pb-1"></p>
+    </div>
+  </div>
+
+  <script>
+    // 1. Live Status (Europe/Minsk, 09:00 - 19:00)
+    function updateMinskStatus() {
+      try {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: SITE_CONFIG.workHours.timeZone,
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(now);
+        const hour = parseInt(parts.find(p => p.type === 'hour').value, 10);
+        const minute = parts.find(p => p.type === 'minute').value;
+        const isOpen = hour >= SITE_CONFIG.workHours.startHour && hour < SITE_CONFIG.workHours.endHour;
+
+        const label = isOpen
+          ? `Открыто сейчас · ${hour}:${minute} (Минск)`
+          : `Ответим с 09:00 · сейчас ${hour}:${minute}`;
+        const dotClass = isOpen ? 'bg-emerald-deep' : 'bg-brass';
+
+        const dText = document.getElementById('live-status-text');
+        const dDot = document.getElementById('live-status-dot');
+        const mText = document.getElementById('mobile-status-text');
+        const mDot = document.getElementById('mobile-status-dot');
+
+        if (dText) dText.textContent = label;
+        if (dDot) dDot.className = `w-2 h-2 rounded-full ${dotClass}`;
+        if (mText) mText.textContent = label;
+        if (mDot) mDot.className = `w-2 h-2 rounded-full ${dotClass}`;
+      } catch (e) {}
+    }
+    updateMinskStatus();
+    setInterval(updateMinskStatus, 60000);
+
+    // 2. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    // 3. 2-Click Interactive Project Picker
+    let selectedProduct = 'Кухня на заказ';
+    let selectedCity = 'Волковыск';
+
+    function renderPickerSummary() {
+      const summary = document.getElementById('picker-summary');
+      const cityLabel = selectedCity === 'Волковыск' ? 'г. Волковыск и район' : 'г. Гродно';
+      if (summary) {
+        summary.textContent = `${selectedProduct} · ${cityLabel} — бесплатный замер, 3D-проект и расчёт стоимости`;
+      }
+    }
+
+    document.querySelectorAll('[data-pick-product]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedProduct = btn.getAttribute('data-pick-product');
+        document.querySelectorAll('[data-pick-product]').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        renderPickerSummary();
+      });
+    });
+
+    document.querySelectorAll('[data-pick-city]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedCity = btn.getAttribute('data-pick-city');
+        document.querySelectorAll('[data-pick-city]').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        renderPickerSummary();
+      });
+    });
+
+    function applySelectionToForm() {
+      const prodSelect = document.getElementById('lead-product');
+      const citySelect = document.getElementById('lead-city');
+      const commentBox = document.getElementById('lead-comment');
+      if (prodSelect) prodSelect.value = selectedProduct;
+      if (citySelect) citySelect.value = selectedCity;
+      if (commentBox && !commentBox.value.trim()) {
+        commentBox.value = `Интересует ${selectedProduct.toLowerCase()} (${selectedCity}). Нужен бесплатный замер и 3D-проект.`;
+      }
+      const formSec = document.getElementById('contact-form');
+      if (formSec) formSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function quickPickProduct(productName) {
+      selectedProduct = productName;
+      document.querySelectorAll('[data-pick-product]').forEach(b => {
+        b.classList.toggle('is-active', b.getAttribute('data-pick-product') === productName);
+      });
+      renderPickerSummary();
+      applySelectionToForm();
+    }
+
+    const applyBtn = document.getElementById('apply-picker-btn');
+    if (applyBtn) applyBtn.addEventListener('click', applySelectionToForm);
+
+    // 4. Demo Lead Form (Honeypot + 99-Z Checkbox Validation)
+    const leadForm = document.getElementById('adoria-lead-form');
+    if (leadForm) {
+      leadForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('form-error');
+        const okBox = document.getElementById('form-success');
+        errBox.classList.add('hidden');
+        okBox.classList.add('hidden');
+
+        // Honeypot check
+        if (document.getElementById('website_url').value.trim() !== '') {
+          return;
+        }
+
+        const name = document.getElementById('lead-name').value.trim();
+        const phone = document.getElementById('lead-phone').value.trim();
+        const product = document.getElementById('lead-product').value;
+        const city = document.getElementById('lead-city').value;
+        const consent = document.getElementById('consent-99z').checked;
+
+        if (!name || phone.replace(/\D/g, '').length < 7) {
+          errBox.textContent = 'Пожалуйста, укажите имя и корректный номер телефона для связи.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (!consent) {
+          errBox.textContent = 'Пожалуйста, отметьте согласие на обработку персональных данных по Закону РБ № 99-З.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        okBox.innerHTML = `<strong>Заявка сформирована (демо-режим прототипа):</strong> ${name}, ${phone} — ${product} (${city}).<br>В боевой версии сайта заявка сразу уходит менеджеру на почту <strong>${SITE_CONFIG.email}</strong> и в Telegram. Также вы можете написать напрямую в <a href="${SITE_CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer" class="underline font-semibold">Telegram ${SITE_CONFIG.telegramHandle}</a>.`;
+        okBox.classList.remove('hidden');
+        leadForm.reset();
+        renderPickerSummary();
+      });
+    }
+
+    // 5. Cookie Banner & Mobile Dock Synchronization
+    const COOKIE_STORAGE_KEY = 'adoria_cookie_consent_v1';
+    const cookieBanner = document.getElementById('cookie-banner');
+    const mobileDock = document.getElementById('mobile-dock');
+
+    function syncDockWithCookieBanner() {
+      const saved = localStorage.getItem(COOKIE_STORAGE_KEY);
+      if (saved) {
+        if (cookieBanner) cookieBanner.classList.add('hidden');
+        if (mobileDock) mobileDock.classList.remove('hidden');
+      } else {
+        if (cookieBanner) cookieBanner.classList.remove('hidden');
+        if (mobileDock) mobileDock.classList.add('hidden');
+      }
+    }
+
+    function saveCookieChoice(allowAnalytics) {
+      localStorage.setItem(COOKIE_STORAGE_KEY, JSON.stringify({
+        essential: true,
+        analytics: Boolean(allowAnalytics),
+        timestamp: new Date().toISOString()
+      }));
+      syncDockWithCookieBanner();
+    }
+
+    function openCookieModal() {
+      const modal = document.getElementById('cookie-modal');
+      const toggle = document.getElementById('cookie-analytics-toggle');
+      try {
+        const saved = JSON.parse(localStorage.getItem(COOKIE_STORAGE_KEY) || '{}');
+        if (toggle) toggle.checked = Boolean(saved.analytics);
+      } catch (e) {}
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeCookieModal() {
+      const modal = document.getElementById('cookie-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function saveCookieModalSelection() {
+      const toggle = document.getElementById('cookie-analytics-toggle');
+      saveCookieChoice(toggle ? toggle.checked : false);
+      closeCookieModal();
+    }
+
+    syncDockWithCookieBanner();
+
+    // 6. Legal Modals (Law 99-Z)
+    function openLegalModal(type) {
+      const modal = document.getElementById('legal-modal');
+      const title = document.getElementById('legal-modal-title');
+      const body = document.getElementById('legal-modal-body');
+
+      if (type === 'policy') {
+        title.textContent = 'Политика обработки персональных данных';
+        body.innerHTML = `
+          <p><strong>1. Оператор персональных данных:</strong> ООО «Адориа» (УНП 590834059), адрес: 231900, Республика Беларусь, г. Волковыск, ул. Жолудева, 1.</p>
+          <p><strong>2. Цели обработки:</strong> приём и обработка заявок на бесплатную консультацию, выезд дизайнера, разработку 3D-проекта и расчёт стоимости корпусной мебели.</p>
+          <p><strong>3. Состав данных:</strong> имя, номер телефона, город объекта (Волковыск / Гродно) и комментарий к заказу.</p>
+          <p><strong>4. Срок и порядок:</strong> данные обрабатываются в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных» и не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РБ.</p>
+          <p><strong>5. Права субъекта ПД:</strong> вы вправе в любой момент отозвать согласие, запросить уточнение или удаление ваших данных, направив обращение на <strong>adoria_design@mail.ru</strong> или по адресу офиса.</p>
+        `;
+      } else {
+        title.textContent = 'Согласие на обработку и трансграничную передачу ПД';
+        body.innerHTML = `
+          <p>Настоящим я свободно, своей волей и в своём интересе даю согласие <strong>ООО «Адориа»</strong> (УНП 590834059, г. Волковыск, ул. Жолудева, 1) на обработку моих персональных данных (имя, телефон, город и сведения о заказе), указанных в форме на сайте.</p>
+          <p>Обработка включает сбор, систематизацию, хранение, уточнение, использование для связи со мной и подготовки 3D-проекта, а также удаление данных по истечении срока хранения или при отзыве согласия.</p>
+          <p>При использовании для связи мессенджера Telegram я уведомлён(а) о возможной трансграничной передаче данных в рамках работы сервиса согласно Закону РБ № 99-З.</p>
+          <p>Согласие действует до достижения целей обработки либо до момента его отзыва путём направления уведомления на электронную почту <strong>adoria_design@mail.ru</strong>.</p>
+        `;
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeLegalModal() {
+      const modal = document.getElementById('legal-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // 7. Lightbox
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('lightbox-modal');
+      const media = document.getElementById('lightbox-media');
+      const cap = document.getElementById('lightbox-caption');
+      if (media) {
+        media.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = caption || '';
+        img.className = 'w-full max-h-[78vh] object-contain bg-graphite';
+        media.appendChild(img);
+      }
+      if (cap) cap.textContent = caption || '';
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      const media = document.getElementById('lightbox-media');
+      if (media) media.innerHTML = '';
+      if (modal) modal.classList.add('hidden');
+    }
+  </script>
+</body>
+</html>

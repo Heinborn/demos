@@ -71,23 +71,25 @@
   <header class="sticky top-0 z-40 bg-linen/95 backdrop-blur-md border-b border-hairline">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <!-- Brand Wordmark -->
-      <a href="#top" class="flex items-baseline gap-2.5 shrink-0 whitespace-nowrap group">
+      <a href="#/" class="flex items-baseline gap-2.5 shrink-0 whitespace-nowrap group">
         <span class="font-editorial text-xl sm:text-2xl font-semibold tracking-tight text-charcoal group-hover:text-taupe transition-colors">Арт-Декор</span>
         <span class="hidden sm:inline text-[11px] uppercase tracking-[0.16em] text-muted border-l border-hairline pl-2.5">Гомель</span>
       </a>
 
-      <!-- Desktop Navigation (single row, whitespace-nowrap) -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-charcoal/85">
-        <a href="#lookbook" class="whitespace-nowrap hover:text-taupe transition-colors">Лукбук</a>
-        <a href="#picker" class="whitespace-nowrap hover:text-taupe transition-colors">Подбор штор</a>
-        <a href="#atelier" class="whitespace-nowrap hover:text-taupe transition-colors">Как работаем</a>
-        <a href="#salons" class="whitespace-nowrap hover:text-taupe transition-colors">Салоны</a>
+      <!-- Desktop Navigation (strictly 1 row on 1440px, whitespace-nowrap, matching art-dekor.by) -->
+      <nav aria-label="Основное меню" class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] xl:text-sm font-medium text-charcoal/85">
+        <a href="#/" data-route="/" class="nav-route whitespace-nowrap hover:text-taupe transition-colors">Главная</a>
+        <a href="#/shtory" data-route="/shtory" class="nav-route whitespace-nowrap hover:text-taupe transition-colors">Шторы и карнизы</a>
+        <a href="#/portfolio" data-route="/portfolio" class="nav-route whitespace-nowrap hover:text-taupe transition-colors">Портфолио</a>
+        <a href="#/novosti" data-route="/novosti" class="nav-route whitespace-nowrap hover:text-taupe transition-colors">Новости</a>
+        <a href="#/o-kompanii" data-route="/o-kompanii" class="nav-route whitespace-nowrap hover:text-taupe transition-colors">О компании</a>
+        <a href="#/kontakty" data-route="/kontakty" class="nav-route whitespace-nowrap hover:text-taupe transition-colors">Контакты</a>
       </nav>
 
       <!-- Right Actions: Live Minsk Status + Subtle Monochrome/Taupe Icons + Unbroken Phone + CTA -->
-      <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <!-- Live Europe/Minsk Status -->
-        <div id="live-status" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-linenSoft border border-hairline text-xs font-medium text-charcoal whitespace-nowrap">
+        <div id="live-status" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-linenSoft border border-hairline text-xs font-medium text-charcoal whitespace-nowrap">
           <span id="live-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
           <span id="live-status-text">Открыто сейчас</span>
         </div>
@@ -115,14 +117,39 @@
         </a>
 
         <!-- Desktop CTA -->
-        <a href="#booking" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-full bg-charcoal text-linen text-xs font-semibold hover:bg-taupe transition-colors whitespace-nowrap">
+        <a href="#booking" onclick="goToBooking(event)" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-full bg-charcoal text-linen text-xs font-semibold hover:bg-taupe transition-colors whitespace-nowrap">
           Вызвать дизайнера
         </a>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Открыть меню разделов" aria-expanded="false" class="lg:hidden w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-charcoal hover:border-taupe transition-colors shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="lg:hidden hidden border-t border-hairline bg-linenCard px-4 py-3">
+      <nav aria-label="Мобильное меню" class="grid grid-cols-2 gap-2 text-xs font-medium">
+        <a href="#/" data-route="/" onclick="closeMobileMenu()" class="nav-route px-3 py-2 rounded-xl border border-hairline bg-linen hover:border-taupe">Главная</a>
+        <a href="#/shtory" data-route="/shtory" onclick="closeMobileMenu()" class="nav-route px-3 py-2 rounded-xl border border-hairline bg-linen hover:border-taupe">Шторы и карнизы</a>
+        <a href="#/portfolio" data-route="/portfolio" onclick="closeMobileMenu()" class="nav-route px-3 py-2 rounded-xl border border-hairline bg-linen hover:border-taupe">Портфолио</a>
+        <a href="#/novosti" data-route="/novosti" onclick="closeMobileMenu()" class="nav-route px-3 py-2 rounded-xl border border-hairline bg-linen hover:border-taupe">Новости</a>
+        <a href="#/o-kompanii" data-route="/o-kompanii" onclick="closeMobileMenu()" class="nav-route px-3 py-2 rounded-xl border border-hairline bg-linen hover:border-taupe">О компании</a>
+        <a href="#/kontakty" data-route="/kontakty" onclick="closeMobileMenu()" class="nav-route px-3 py-2 rounded-xl border border-hairline bg-linen hover:border-taupe">Контакты</a>
+      </nav>
     </div>
   </header>
 
   <main id="top">
+    <!-- Subpage Router View (#/shtory, #/portfolio, #/novosti, #/o-kompanii, #/kontakty) -->
+    <section id="subpage-view" class="hidden py-8 sm:py-12 border-b border-hairline"></section>
+
+    <div id="home-view">
     <!-- Editorial Magazine Hero + Horizontal Lookbook Filmstrip -->
     <section class="pt-7 sm:pt-10 pb-12 sm:pb-16 border-b border-hairline">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -477,40 +504,40 @@
             </div>
 
             <!-- Salon 1 -->
-            <div class="bg-linenCard border border-hairline rounded-2xl p-5 sm:p-6">
+            <div role="button" tabindex="0" onclick="selectHomeSalon(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectHomeSalon(0);}" data-home-salon="0" class="home-salon-card cursor-pointer bg-linenCard border border-taupe ring-1 ring-taupe/25 rounded-2xl p-5 sm:p-6 transition-all">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <h3 class="font-editorial text-lg font-semibold">ул. Крестьянская, 32/23</h3>
-                <span class="text-xs px-2.5 py-1 rounded-full bg-linenSoft text-muted">Центр</span>
+                <span class="text-xs px-2.5 py-1 rounded-full bg-linenSoft text-taupe font-medium">Центр · на карте</span>
               </div>
               <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium mb-2.5">
-                <a href="tel:+375293049704" class="text-charcoal hover:text-taupe whitespace-nowrap">+375 (29) 304-97-04</a>
-                <a href="tel:+375232505805" class="text-muted hover:text-taupe whitespace-nowrap">+375 (232) 50-58-05</a>
+                <a href="tel:+375293049704" onclick="event.stopPropagation()" class="text-charcoal hover:text-taupe whitespace-nowrap">+375 (29) 304-97-04</a>
+                <a href="tel:+375232505805" onclick="event.stopPropagation()" class="text-muted hover:text-taupe whitespace-nowrap">+375 (232) 50-58-05</a>
               </div>
               <p class="text-xs text-muted">вт–пт: 10:00–18:00 · сб–вс: 10:00–17:00 · пн: выходной</p>
             </div>
 
             <!-- Salon 2 -->
-            <div class="bg-linenCard border border-hairline rounded-2xl p-5 sm:p-6">
+            <div role="button" tabindex="0" onclick="selectHomeSalon(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectHomeSalon(1);}" data-home-salon="1" class="home-salon-card cursor-pointer bg-linenCard border border-hairline hover:border-taupe rounded-2xl p-5 sm:p-6 transition-all">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <h3 class="font-editorial text-lg font-semibold">ул. Мазурова, 127А</h3>
                 <span class="text-xs px-2.5 py-1 rounded-full bg-linenSoft text-muted">Мельников Луг</span>
               </div>
               <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium mb-2.5">
-                <a href="tel:+375445401561" class="text-charcoal hover:text-taupe whitespace-nowrap">+375 (44) 540-15-61</a>
-                <a href="tel:+375232540878" class="text-muted hover:text-taupe whitespace-nowrap">+375 (232) 54-08-78</a>
+                <a href="tel:+375445401561" onclick="event.stopPropagation()" class="text-charcoal hover:text-taupe whitespace-nowrap">+375 (44) 540-15-61</a>
+                <a href="tel:+375232540878" onclick="event.stopPropagation()" class="text-muted hover:text-taupe whitespace-nowrap">+375 (232) 54-08-78</a>
               </div>
               <p class="text-xs text-muted">пн–пт: 11:00–19:00 · сб–вс: 10:00–17:00 <span class="opacity-80">(01.06–31.08 вс — выходной)</span></p>
             </div>
 
             <!-- Salon 3 -->
-            <div class="bg-linenCard border border-hairline rounded-2xl p-5 sm:p-6">
+            <div role="button" tabindex="0" onclick="selectHomeSalon(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectHomeSalon(2);}" data-home-salon="2" class="home-salon-card cursor-pointer bg-linenCard border border-hairline hover:border-taupe rounded-2xl p-5 sm:p-6 transition-all">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <h3 class="font-editorial text-lg font-semibold">пр-т Речицкий, 4/7</h3>
                 <span class="text-xs px-2.5 py-1 rounded-full bg-linenSoft text-muted">Советский р-н</span>
               </div>
               <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium mb-2.5">
-                <a href="tel:+375293075308" class="text-charcoal hover:text-taupe whitespace-nowrap">+375 (29) 307-53-08</a>
-                <a href="tel:+375232346850" class="text-muted hover:text-taupe whitespace-nowrap">+375 (232) 34-68-50</a>
+                <a href="tel:+375293075308" onclick="event.stopPropagation()" class="text-charcoal hover:text-taupe whitespace-nowrap">+375 (29) 307-53-08</a>
+                <a href="tel:+375232346850" onclick="event.stopPropagation()" class="text-muted hover:text-taupe whitespace-nowrap">+375 (232) 34-68-50</a>
               </div>
               <p class="text-xs text-muted">пн–вс: 11:00–19:00 <span class="opacity-80">(01.06–31.08 сб–вс: 10:00–17:00)</span></p>
             </div>
@@ -594,17 +621,64 @@
           </div>
 
         </div>
+
+        <!-- Live Interactive Yandex Map for 3 Gomel Salons -->
+        <div class="mt-10 bg-linenCard border border-hairline rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+            <div>
+              <span class="text-xs uppercase tracking-[0.14em] text-taupe font-semibold">Карта проезда · Гомель</span>
+              <h3 id="home-map-title" class="font-editorial text-xl font-medium mt-0.5">ул. Крестьянская, 32/23 (Центр)</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="selectHomeSalon(0)" data-home-map-btn="0" class="home-map-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-linen border border-charcoal transition-colors whitespace-nowrap">ул. Крестьянская, 32/23</button>
+              <button type="button" onclick="selectHomeSalon(1)" data-home-map-btn="1" class="home-map-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-linen text-charcoal border border-hairline hover:border-taupe transition-colors whitespace-nowrap">ул. Мазурова, 127А</button>
+              <button type="button" onclick="selectHomeSalon(2)" data-home-map-btn="2" class="home-map-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-linen text-charcoal border border-hairline hover:border-taupe transition-colors whitespace-nowrap">пр-т Речицкий, 4/7</button>
+            </div>
+          </div>
+
+          <div class="w-full h-[280px] sm:h-[340px] rounded-2xl overflow-hidden border border-hairline bg-linenSoft">
+            <iframe
+              id="home-yandex-map"
+              title="Салон штор Арт-Декор на Яндекс Картах (Гомель)"
+              src="https://yandex.by/map-widget/v1/?text=%D0%B3.%20%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C%2C%20%D1%83%D0%BB.%20%D0%9A%D1%80%D0%B5%D1%81%D1%82%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%2C%2032&z=16"
+              class="w-full h-full border-0"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <p id="home-map-schedule" class="text-xs text-muted">вт–пт: 10:00–18:00 · сб–вс: 10:00–17:00 · пн: выходной</p>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a id="home-yandex-link" href="https://yandex.by/maps/?text=%D0%B3.%20%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C%2C%20%D1%83%D0%BB.%20%D0%9A%D1%80%D0%B5%D1%81%D1%82%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%2C%2032%2F23" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded-full bg-charcoal text-linen text-xs font-semibold hover:bg-taupe transition-colors whitespace-nowrap">
+                Открыть в Яндекс Картах
+              </a>
+              <a id="home-google-link" href="https://www.google.com/maps/search/?api=1&query=%D0%B3.+%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C,+%D1%83%D0%BB.+%D0%9A%D1%80%D0%B5%D1%81%D1%82%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D1%8F,+32%2F23" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded-full border border-hairline bg-linen text-charcoal text-xs font-semibold hover:border-taupe hover:text-taupe transition-colors whitespace-nowrap">
+                Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
+    </div>
   </main>
 
   <!-- Footer with Full RB Legal Compliance (Ст. 407 ГК РБ + 99-З + Requisites Placeholders) -->
   <footer class="bg-linenSoft border-t border-hairline py-10 text-xs text-muted">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pb-6 border-b border-hairline">
-        <div class="md:col-span-5 space-y-2">
+        <div class="md:col-span-5 space-y-2.5">
           <div class="font-editorial text-xl font-semibold text-charcoal">Арт-Декор</div>
           <p>Салоны штор и интерьерного текстиля в Гомеле. Пошив штор, римские системы, карнизы, аксессуары и ткани для покрывал.</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-medium text-charcoal/80 pt-1">
+            <a href="#/" class="hover:text-taupe">Главная</a>
+            <a href="#/shtory" class="hover:text-taupe">Шторы и карнизы</a>
+            <a href="#/portfolio" class="hover:text-taupe">Портфолио</a>
+            <a href="#/novosti" class="hover:text-taupe">Новости</a>
+            <a href="#/o-kompanii" class="hover:text-taupe">О компании</a>
+            <a href="#/kontakty" class="hover:text-taupe">Контакты</a>
+          </div>
           <p class="text-[11px]">Реквизиты для боевой версии: [Наименование ЮЛ / ИП], УНП [XXXXXXXXX], юр. адрес: [г. Гомель, ...]. Режим работы салонов указан на странице выше.</p>
         </div>
         <div class="md:col-span-4 space-y-1.5">
@@ -639,7 +713,7 @@
         <svg class="w-4 h-4 text-taupe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         <span>Viber</span>
       </a>
-      <a href="#booking" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-taupe text-linen hover:bg-taupeDark transition-colors">
+      <a href="#booking" onclick="goToBooking(event)" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-taupe text-linen hover:bg-taupeDark transition-colors">
         <span>Записаться</span>
       </a>
     </div>
@@ -1040,6 +1114,428 @@
       e.target.reset();
       document.getElementById('client-selection').value = `${pickerState.room} · ${pickerState.type}`;
     });
+
+    // 7. Mobile Menu Drawer
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (!drawer) return;
+      const willOpen = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !willOpen);
+      if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
+
+    function closeMobileMenu() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (drawer) drawer.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    // 8. 3 Gomel Salons & Live Yandex Map Switcher
+    const GOMEL_SALONS = [
+      {
+        address: 'ул. Крестьянская, 32/23',
+        district: 'Центр',
+        phones: [
+          { display: '+375 (29) 304-97-04', href: 'tel:+375293049704', primary: true },
+          { display: '+375 (232) 50-58-05', href: 'tel:+375232505805', primary: false }
+        ],
+        schedule: 'вт–пт: 10:00–18:00 · сб–вс: 10:00–17:00 · пн: выходной',
+        mapSrc: 'https://yandex.by/map-widget/v1/?text=%D0%B3.%20%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C%2C%20%D1%83%D0%BB.%20%D0%9A%D1%80%D0%B5%D1%81%D1%82%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%2C%2032&z=16',
+        yandexUrl: 'https://yandex.by/maps/?text=%D0%B3.%20%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C%2C%20%D1%83%D0%BB.%20%D0%9A%D1%80%D0%B5%D1%81%D1%82%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%2C%2032%2F23',
+        googleUrl: 'https://www.google.com/maps/search/?api=1&query=%D0%B3.+%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C,+%D1%83%D0%BB.+%D0%9A%D1%80%D0%B5%D1%81%D1%82%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D1%8F,+32%2F23'
+      },
+      {
+        address: 'ул. Мазурова, 127А',
+        district: 'Мельников Луг',
+        phones: [
+          { display: '+375 (44) 540-15-61', href: 'tel:+375445401561', primary: true },
+          { display: '+375 (232) 54-08-78', href: 'tel:+375232540878', primary: false }
+        ],
+        schedule: 'пн–пт: 11:00–19:00 · сб–вс: 10:00–17:00 (01.06–31.08 вс — выходной)',
+        mapSrc: 'https://yandex.by/map-widget/v1/?text=%D0%B3.%20%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C%2C%20%D1%83%D0%BB.%20%D0%9C%D0%B0%D0%B7%D1%83%D1%80%D0%BE%D0%B2%D0%B0%2C%20127%D0%90&z=16',
+        yandexUrl: 'https://yandex.by/maps/?text=%D0%B3.%20%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C%2C%20%D1%83%D0%BB.%20%D0%9C%D0%B0%D0%B7%D1%83%D1%80%D0%BE%D0%B2%D0%B0%2C%20127%D0%90',
+        googleUrl: 'https://www.google.com/maps/search/?api=1&query=%D0%B3.+%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C,+%D1%83%D0%BB.+%D0%9C%D0%B0%D0%B7%D1%83%D1%80%D0%BE%D0%B2%D0%B0,+127%D0%90'
+      },
+      {
+        address: 'пр-т Речицкий, 4/7',
+        district: 'Советский р-н',
+        phones: [
+          { display: '+375 (29) 307-53-08', href: 'tel:+375293075308', primary: true },
+          { display: '+375 (232) 34-68-50', href: 'tel:+375232346850', primary: false }
+        ],
+        schedule: 'пн–вс: 11:00–19:00 (01.06–31.08 сб–вс: 10:00–17:00)',
+        mapSrc: 'https://yandex.by/map-widget/v1/?text=%D0%B3.%20%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C%2C%20%D0%BF%D1%80-%D1%82%20%D0%A0%D0%B5%D1%87%D0%B8%D1%86%D0%BA%D0%B8%D0%B9%2C%204%2F7&z=16',
+        yandexUrl: 'https://yandex.by/maps/?text=%D0%B3.%20%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C%2C%20%D0%BF%D1%80-%D1%82%20%D0%A0%D0%B5%D1%87%D0%B8%D1%86%D0%BA%D0%B8%D0%B9%2C%204%2F7',
+        googleUrl: 'https://www.google.com/maps/search/?api=1&query=%D0%B3.+%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C,+%D0%BF%D1%80-%D1%82+%D0%A0%D0%B5%D1%87%D0%B8%D1%86%D0%BA%D0%B8%D0%B9,+4%2F7'
+      }
+    ];
+    let activeSalonIdx = 0;
+
+    function updateSalonMapUI(prefix, idx) {
+      const salon = GOMEL_SALONS[idx] || GOMEL_SALONS[0];
+      const iframe = document.getElementById(`${prefix}-yandex-map`);
+      const titleEl = document.getElementById(`${prefix}-map-title`);
+      const schedEl = document.getElementById(`${prefix}-map-schedule`);
+      const yLink = document.getElementById(`${prefix}-yandex-link`);
+      const gLink = document.getElementById(`${prefix}-google-link`);
+
+      if (iframe && iframe.src !== salon.mapSrc) iframe.src = salon.mapSrc;
+      if (titleEl) titleEl.textContent = `${salon.address} (${salon.district})`;
+      if (schedEl) schedEl.textContent = salon.schedule;
+      if (yLink) yLink.href = salon.yandexUrl;
+      if (gLink) gLink.href = salon.googleUrl;
+
+      document.querySelectorAll(`.${prefix}-salon-card`).forEach((card, i) => {
+        const isActive = i === idx;
+        card.classList.toggle('border-taupe', isActive);
+        card.classList.toggle('ring-1', isActive);
+        card.classList.toggle('ring-taupe/25', isActive);
+        card.classList.toggle('border-hairline', !isActive);
+      });
+
+      document.querySelectorAll(`.${prefix}-map-btn`).forEach((btn, i) => {
+        const isActive = i === idx;
+        btn.classList.toggle('bg-charcoal', isActive);
+        btn.classList.toggle('text-linen', isActive);
+        btn.classList.toggle('border-charcoal', isActive);
+        btn.classList.toggle('bg-linen', !isActive);
+        btn.classList.toggle('text-charcoal', !isActive);
+        btn.classList.toggle('border-hairline', !isActive);
+      });
+    }
+
+    function selectHomeSalon(idx) {
+      activeSalonIdx = idx;
+      updateSalonMapUI('home', idx);
+    }
+
+    function selectSubpageSalon(idx) {
+      activeSalonIdx = idx;
+      updateSalonMapUI('sub', idx);
+    }
+
+    function goToBooking(e, presetText) {
+      if (e) e.preventDefault();
+      closeMobileMenu();
+      if (presetText) {
+        const sel = document.getElementById('client-selection');
+        if (sel) sel.value = presetText;
+      }
+      if (window.location.hash !== '#/' && window.location.hash !== '' && window.location.hash !== '#booking') {
+        window.location.hash = '#/';
+      }
+      renderRoute();
+      setTimeout(() => {
+        document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('client-name')?.focus(), 400);
+      }, 60);
+    }
+
+    // 9. Clean JS Hash Router for WordPress Multipage Preview
+    const SUBPAGES = {
+      '/shtory': {
+        title: 'Шторы и карнизы',
+        eyebrow: 'Каталог направлений · Собственный пошив в Гомеле',
+        lead: 'На старом сайте разделы каталога вели на пустые страницы-заглушки. В обновлённой версии каждый раздел помогает сразу выбрать формат под комнату и записаться на замер с образцами.',
+        renderBody: () => `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <article class="bg-linenCard border border-hairline rounded-2xl overflow-hidden flex flex-col">
+              <div class="aspect-[16/10] bg-linenSoft overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1754613389131-ea9b5f234cda?auto=format&fit=crop&w=1000&q=80" alt="Шторы и тюль на заказ" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.14em] text-taupe font-semibold">Раздел 01 · /shtory</span>
+                  <h2 class="font-editorial text-2xl font-medium mt-1">Шторы</h2>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">Портьеры в пол, турецкий лён и рогожка, плотный блэкаут и димаут, матовый тюль и воздушная вуаль. Точный раскрой под высоту потолка и тип складки.</p>
+                </div>
+                <button type="button" onclick="goToBooking(event, 'Шторы и тюль на заказ')" class="self-start px-4 py-2 rounded-full bg-charcoal text-linen text-xs font-semibold hover:bg-taupe transition-colors">Подобрать ткани с дизайнером →</button>
+              </div>
+            </article>
+
+            <article class="bg-linenCard border border-hairline rounded-2xl overflow-hidden flex flex-col">
+              <div class="aspect-[16/10] bg-linenSoft overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1771039621869-1aa0536712a9?auto=format&fit=crop&w=1000&q=80" alt="Карнизы и крепления" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.14em] text-taupe font-semibold">Раздел 02 · /karnizy</span>
+                  <h2 class="font-editorial text-2xl font-medium mt-1">Карнизы</h2>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">Скрытые потолочные профили под натяжной потолок, металлические и декоративные трубчатые карнизы, подбор фурнитуры и креплений на месте.</p>
+                </div>
+                <button type="button" onclick="goToBooking(event, 'Подбор карнизов и замер')" class="self-start px-4 py-2 rounded-full bg-charcoal text-linen text-xs font-semibold hover:bg-taupe transition-colors">Заказать замер под карниз →</button>
+              </div>
+            </article>
+
+            <article class="bg-linenCard border border-hairline rounded-2xl overflow-hidden flex flex-col">
+              <div class="aspect-[16/10] bg-linenSoft overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1615471618985-97108e2ba478?auto=format&fit=crop&w=1000&q=80" alt="Римские шторы и панели" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.14em] text-taupe font-semibold">Раздел 03 · /rimskie-shtory</span>
+                  <h2 class="font-editorial text-2xl font-medium mt-1">Римские шторы</h2>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">Аккуратные римские системы и японские панели для кухни, детской, кабинета и эркеров. Замер глубины откоса и подъёмные механизмы.</p>
+                </div>
+                <button type="button" onclick="goToBooking(event, 'Римские шторы по размерам')" class="self-start px-4 py-2 rounded-full bg-charcoal text-linen text-xs font-semibold hover:bg-taupe transition-colors">Рассчитать римскую штору →</button>
+              </div>
+            </article>
+
+            <article class="bg-linenCard border border-hairline rounded-2xl overflow-hidden flex flex-col">
+              <div class="aspect-[16/10] bg-linenSoft overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1698239352007-d662cd302715?auto=format&fit=crop&w=1000&q=80" alt="Аксессуары и текстиль для дома" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.14em] text-taupe font-semibold">Раздел 04 · /aksessuary</span>
+                  <h2 class="font-editorial text-2xl font-medium mt-1">Аксессуары</h2>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">Люверсы, магниты, подхваты, декоративные кисти, бахрома, а также ткани и пошив покрывал и подушек в единой палитре комнаты.</p>
+                </div>
+                <button type="button" onclick="goToBooking(event, 'Аксессуары и покрывала')" class="self-start px-4 py-2 rounded-full bg-charcoal text-linen text-xs font-semibold hover:bg-taupe transition-colors">Подобрать детали в салоне →</button>
+              </div>
+            </article>
+          </div>
+        `
+      },
+      '/portfolio': {
+        title: 'Портфолио',
+        eyebrow: '340+ реализованных интерьеров в Гомеле и области',
+        lead: 'В действующей базе портфолио салона: гостиные (71), спальни (89), детские (47), кухни и столовые (39), кабинеты и административные помещения (60). Нажмите на любое фото для крупного просмотра.',
+        renderBody: () => `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${LOOKBOOK_PHOTOS.map((item, idx) => `
+              <article onclick="openLightbox(${idx})" class="cursor-pointer group bg-linenCard border border-hairline rounded-2xl overflow-hidden hover:border-taupe transition-colors">
+                <div class="aspect-[4/3] bg-linenSoft overflow-hidden">
+                  <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div class="p-5">
+                  <span class="text-[11px] uppercase tracking-[0.12em] text-taupe font-semibold block">${item.cat}</span>
+                  <h2 class="font-editorial text-lg font-medium mt-1 group-hover:text-taupe transition-colors">${item.title}</h2>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+          <div class="mt-6 p-5 rounded-2xl bg-linenCard border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p class="text-sm text-muted">Ещё больше свежих проектов и обзоров тканей публикуется в Instagram салона <strong class="text-charcoal">@art_dekor_by</strong>.</p>
+            <a href="https://www.instagram.com/art_dekor_by/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded-full border border-taupe text-taupe text-xs font-semibold hover:bg-taupe hover:text-linen transition-colors whitespace-nowrap">Смотреть в Instagram ↗</a>
+          </div>
+        `
+      },
+      '/novosti': {
+        title: 'Новости',
+        eyebrow: 'Лента обновлений и полезных материалов · WordPress-блог',
+        lead: 'Все новости и статьи со старого сайта art-dekor.by при запуске аккуратно переносятся в раздел «Новости» на WordPress с сохранением старых URL и поискового трафика.',
+        renderBody: () => `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="bg-linenCard border border-hairline rounded-2xl overflow-hidden flex flex-col">
+              <div class="aspect-[16/10] bg-linenSoft overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1754613389131-ea9b5f234cda?auto=format&fit=crop&w=1000&q=80" alt="Новые поступления турецких тканей" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.12em] text-taupe font-semibold">Коллекции</span>
+                  <h2 class="font-editorial text-xl font-medium mt-1">Прямые поставки турецкого текстиля в 3 салонах Гомеля</h2>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">Работаем напрямую с производителями тканей: льняные фактуры, рогожка, блэкаут и воздушный тюль доступны к просмотру при дневном свете.</p>
+                </div>
+                <a href="#/shtory" class="text-xs font-semibold text-taupe hover:underline">Перейти в «Шторы и карнизы» →</a>
+              </div>
+            </article>
+
+            <article class="bg-linenCard border border-hairline rounded-2xl overflow-hidden flex flex-col">
+              <div class="aspect-[16/10] bg-linenSoft overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1769107805446-a55542a7e75f?auto=format&fit=crop&w=1000&q=80" alt="Визуализация штор на планшете" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.12em] text-taupe font-semibold">Сервис</span>
+                  <h2 class="font-editorial text-xl font-medium mt-1">Визуализация штор на планшете перед раскроем</h2>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">Дизайнер делает наглядную примерку выбранных оттенков на фото вашего окна. При заказе пошива дизайн-проект выполняется бесплатно.</p>
+                </div>
+                <button type="button" onclick="goToBooking(event, 'Выезд дизайнера с визуализацией')" class="text-left text-xs font-semibold text-taupe hover:underline">Записаться на выезд →</button>
+              </div>
+            </article>
+
+            <article class="bg-linenCard border border-hairline rounded-2xl overflow-hidden flex flex-col">
+              <div class="aspect-[16/10] bg-linenSoft overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1698239352007-d662cd302715?auto=format&fit=crop&w=1000&q=80" alt="Режим работы салонов Арт-Декор в Гомеле" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.12em] text-taupe font-semibold">График салонов</span>
+                  <h2 class="font-editorial text-xl font-medium mt-1">Сезонный и круглогодичный режим работы в Гомеле</h2>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">Салоны на ул. Крестьянской 32/23, ул. Мазурова 127А и пр-те Речицком 4/7 принимают гостей по единому удобному расписанию с учётом летнего периода.</p>
+                </div>
+                <a href="#/kontakty" class="text-xs font-semibold text-taupe hover:underline">Смотреть адреса на карте →</a>
+              </div>
+            </article>
+          </div>
+        `
+      },
+      '/o-kompanii': {
+        title: 'О компании',
+        eyebrow: 'Салон штор «Арт-Декор» · Гомель',
+        lead: 'Собственное швейное производство в Гомеле, прямая работа с турецкими фабриками и три офлайн-салона, чтобы подобрать идеальный текстиль под свет вашей комнаты.',
+        renderBody: () => `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-linenCard border border-hairline rounded-2xl p-6 sm:p-8 space-y-4">
+              <h2 class="font-editorial text-2xl font-medium">От идеи и эскиза до навески готовых штор</h2>
+              <p class="text-sm text-muted leading-relaxed">
+                Опытные мастера выполняют индивидуальный пошив портьер, тюля, римских штор, японских панелей, покрывал и аксессуаров. Вы можете пригласить дизайнера с каталогами прямо домой или заглянуть в ближайший салон на Крестьянской, Мазурова или Речицком проспекте.
+              </p>
+              <p class="text-sm text-muted leading-relaxed">
+                По запросу в салонах доступна рассрочка по картам банков-партнёров. Рейтинг салонов на Яндекс Картах составляет ★ 4.3.
+              </p>
+              <div class="pt-2 flex flex-wrap gap-2.5">
+                <a href="#/shtory" class="px-4 py-2 rounded-full bg-charcoal text-linen text-xs font-semibold hover:bg-taupe transition-colors">Шторы и карнизы</a>
+                <a href="#/portfolio" class="px-4 py-2 rounded-full border border-hairline bg-linen text-charcoal text-xs font-semibold hover:border-taupe transition-colors">Портфолио (340+)</a>
+                <a href="#/novosti" class="px-4 py-2 rounded-full border border-hairline bg-linen text-charcoal text-xs font-semibold hover:border-taupe transition-colors">Новости</a>
+              </div>
+            </div>
+            <div class="lg:col-span-5 rounded-2xl overflow-hidden border border-hairline bg-linenSoft min-h-[260px]">
+              <img src="https://images.unsplash.com/photo-1666473775148-25b74263298e?auto=format&fit=crop&w=1000&q=80" alt="Интерьер с портьерами и тюлем от Арт-Декор" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        `
+      },
+      '/kontakty': {
+        title: 'Контакты',
+        eyebrow: '3 салона в Гомеле · Интерактивная карта проезда',
+        lead: 'Выберите любой адрес салона ниже — живая карта сразу покажет нужную точку в Гомеле и построит маршрут в Яндекс Картах или Google Maps.',
+        renderBody: () => {
+          const active = GOMEL_SALONS[activeSalonIdx] || GOMEL_SALONS[0];
+          return `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-5 space-y-3.5">
+                ${GOMEL_SALONS.map((s, idx) => {
+                  const isAct = idx === activeSalonIdx;
+                  return `
+                    <div role="button" tabindex="0" onclick="selectSubpageSalon(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSubpageSalon(${idx});}" class="sub-salon-card cursor-pointer bg-linenCard border ${isAct ? 'border-taupe ring-1 ring-taupe/25' : 'border-hairline hover:border-taupe'} rounded-2xl p-5 transition-all">
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <h2 class="font-editorial text-lg font-semibold">${s.address}</h2>
+                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-linenSoft text-muted">${s.district}</span>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium mb-2">
+                        ${s.phones.map(p => `<a href="${p.href}" onclick="event.stopPropagation()" class="${p.primary ? 'text-charcoal' : 'text-muted'} hover:text-taupe whitespace-nowrap">${p.display}</a>`).join('')}
+                      </div>
+                      <p class="text-xs text-muted">${s.schedule}</p>
+                    </div>
+                  `;
+                }).join('')}
+
+                <div class="pt-2 flex flex-wrap gap-2.5">
+                  <button type="button" onclick="goToBooking(event)" class="px-5 py-2.5 rounded-full bg-taupe text-linen text-xs font-semibold hover:bg-taupeDark transition-colors">Записаться к дизайнеру</button>
+                  <a href="viber://chat?number=%2B375293049704" class="px-4 py-2.5 rounded-full border border-hairline bg-linenCard text-charcoal text-xs font-semibold hover:border-taupe transition-colors">Написать в Viber</a>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 bg-linenCard border border-hairline rounded-2xl p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 id="sub-map-title" class="font-editorial text-lg font-medium">${active.address} (${active.district})</h3>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${GOMEL_SALONS.map((s, idx) => `
+                      <button type="button" onclick="selectSubpageSalon(${idx})" class="sub-map-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition-colors ${idx === activeSalonIdx ? 'bg-charcoal text-linen border-charcoal' : 'bg-linen text-charcoal border-hairline hover:border-taupe'}">${s.district}</button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="w-full h-[320px] sm:h-[360px] rounded-xl overflow-hidden border border-hairline bg-linenSoft">
+                  <iframe
+                    id="sub-yandex-map"
+                    title="Карта салонов Арт-Декор в Гомеле"
+                    src="${active.mapSrc}"
+                    class="w-full h-full border-0"
+                    loading="lazy"
+                    allowfullscreen>
+                  </iframe>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <p id="sub-map-schedule" class="text-xs text-muted">${active.schedule}</p>
+                  <div class="flex flex-wrap gap-2">
+                    <a id="sub-yandex-link" href="${active.yandexUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-charcoal text-linen text-xs font-semibold hover:bg-taupe transition-colors whitespace-nowrap">Открыть в Яндекс Картах</a>
+                    <a id="sub-google-link" href="${active.googleUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-hairline bg-linen text-charcoal text-xs font-semibold hover:border-taupe transition-colors whitespace-nowrap">Google Maps</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+    };
+
+    function renderRoute() {
+      const rawHash = window.location.hash || '#/';
+      const cleanRoute = rawHash.startsWith('#/') ? rawHash.slice(1) : '/';
+      const page = SUBPAGES[cleanRoute];
+      const homeView = document.getElementById('home-view');
+      const subView = document.getElementById('subpage-view');
+
+      document.querySelectorAll('.nav-route').forEach(link => {
+        const isCurrent = (page && link.dataset.route === cleanRoute) || (!page && link.dataset.route === '/');
+        link.classList.toggle('text-taupe', isCurrent);
+        link.classList.toggle('font-semibold', isCurrent);
+      });
+
+      if (!page) {
+        if (subView) subView.classList.add('hidden');
+        if (homeView) homeView.classList.remove('hidden');
+        if (rawHash && rawHash !== '#/' && rawHash !== '#top' && !rawHash.startsWith('#/')) {
+          const target = document.querySelector(rawHash);
+          if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 30);
+        }
+        return;
+      }
+
+      if (homeView) homeView.classList.add('hidden');
+      if (subView) {
+        subView.innerHTML = `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <nav aria-label="Хлебные крошки" class="flex items-center gap-2 text-xs text-muted">
+                <a href="#/" class="hover:text-taupe transition-colors">Главная</a>
+                <span>/</span>
+                <span class="text-charcoal font-medium">${page.title}</span>
+              </nav>
+              <a href="#/" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-hairline bg-linenCard text-xs font-semibold text-charcoal hover:border-taupe hover:text-taupe transition-colors whitespace-nowrap">
+                ← На главную
+              </a>
+            </div>
+
+            <div class="rounded-2xl bg-linenSoft border border-hairline px-4 py-3 text-xs sm:text-[13px] text-charcoal flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span>Демо внутреннего раздела: при запуске на WordPress перенесём все 10+ страниц и новости со старыми URL и Метрикой без потери SEO</span>
+              <span class="text-[11px] uppercase tracking-[0.12em] text-taupe font-semibold shrink-0">WordPress · SEO-перенос</span>
+            </div>
+
+            <div class="max-w-3xl">
+              <span class="text-xs uppercase tracking-[0.16em] text-taupe font-semibold">${page.eyebrow}</span>
+              <h1 class="font-editorial text-3xl sm:text-4xl font-medium mt-2">${page.title}</h1>
+              <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">${page.lead}</p>
+            </div>
+
+            ${page.renderBody()}
+
+            <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3 text-xs">
+              <span class="text-muted font-medium">Разделы сайта art-dekor.by:</span>
+              <div class="flex flex-wrap gap-2">
+                <a href="#/shtory" class="px-3 py-1.5 rounded-full border border-hairline bg-linenCard hover:border-taupe">Шторы</a>
+                <a href="#/shtory" class="px-3 py-1.5 rounded-full border border-hairline bg-linenCard hover:border-taupe">Карнизы</a>
+                <a href="#/shtory" class="px-3 py-1.5 rounded-full border border-hairline bg-linenCard hover:border-taupe">Римские шторы</a>
+                <a href="#/shtory" class="px-3 py-1.5 rounded-full border border-hairline bg-linenCard hover:border-taupe">Аксессуары</a>
+                <a href="#/portfolio" class="px-3 py-1.5 rounded-full border border-hairline bg-linenCard hover:border-taupe">Портфолио</a>
+                <a href="#/novosti" class="px-3 py-1.5 rounded-full border border-hairline bg-linenCard hover:border-taupe">Новости</a>
+              </div>
+            </div>
+          </div>
+        `;
+        subView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+
+    window.addEventListener('hashchange', renderRoute);
+    renderRoute();
   </script>
 </body>
 </html>

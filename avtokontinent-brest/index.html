@@ -90,8 +90,10 @@
       viberUrl: 'viber://chat?number=+375298992226',
       email: 'avtokontinent24@gmail.com',
       instagramUrl: 'https://www.instagram.com/avtokontinent.sto/',
-      yandexMapsUrl: 'https://yandex.by/maps/?text=%D0%91%D1%80%D0%B5%D1%81%D1%82%2C+%D1%83%D0%BB.+2-%D1%8F+%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F%2C+24%D0%90+%D0%90%D0%B2%D1%82%D0%BE%D0%BA%D0%BE%D0%BD%D1%82%D0%B8%D0%BD%D0%B5%D0%BD%D1%82',
-      gasEndpoint: '', // Указывается при запуске в бой (Google Apps Script -> Telegram)
+      yandexMapsUrl: 'https://yandex.by/maps/?text=%D0%B3.%20%D0%91%D1%80%D0%B5%D1%81%D1%82%2C%20%D1%83%D0%BB.%202-%D1%8F%20%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F%2C%2024%D0%90&z=16',
+      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=%D0%B3.%20%D0%91%D1%80%D0%B5%D1%81%D1%82%2C%20%D1%83%D0%BB.%202-%D1%8F%20%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F%2C%2024%D0%90',
+      yandexMapWidgetUrl: 'https://yandex.by/map-widget/v1/?text=%D0%B3.%20%D0%91%D1%80%D0%B5%D1%81%D1%82%2C%20%D1%83%D0%BB.%202-%D1%8F%20%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F%2C%2024%D0%90&z=16',
+      gasEndpoint: '', // Указывается при запуске в бой (send.php -> Telegram)
       demoMode: true,
       schedule: {
         timezone: 'Europe/Minsk',
@@ -122,7 +124,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand + Live Status -->
       <div class="flex items-center gap-3 min-w-0 shrink-0">
-        <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <a href="#/" class="flex items-center gap-2.5 group shrink-0">
           <span class="w-9 h-9 bg-safety text-asphalt flex items-center justify-center font-display font-bold text-lg tracking-tight shrink-0">АК</span>
           <span class="flex flex-col leading-none">
             <span class="font-display font-bold text-lg sm:text-xl tracking-wide uppercase text-offwhite whitespace-nowrap group-hover:text-safety transition-colors">Автоконтинент</span>
@@ -137,21 +139,30 @@
         </div>
       </div>
 
-      <!-- Navigation (Strictly 1 row on desktop) -->
-      <nav aria-label="Основная навигация" class="hidden xl:flex items-center gap-6 text-xs uppercase tracking-wider font-medium text-steel">
-        <a href="#services" class="whitespace-nowrap hover:text-safety transition-colors">Услуги</a>
-        <a href="#tow" class="whitespace-nowrap hover:text-safety transition-colors">Эвакуатор</a>
-        <a href="#warranty" class="whitespace-nowrap hover:text-safety transition-colors">Гарантия</a>
-        <a href="#selector" class="whitespace-nowrap hover:text-safety transition-colors">Подбор визита</a>
-        <a href="#contacts" class="whitespace-nowrap hover:text-safety transition-colors">Контакты</a>
+      <!-- Navigation (Strictly 1 row on desktop, matching avtokontinent.by) -->
+      <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-5 xl:gap-6 text-xs uppercase tracking-wider font-medium text-steel">
+        <a href="#/" data-nav-route="/" class="nav-route-link whitespace-nowrap text-safety hover:text-safety transition-colors">Главная</a>
+        <a href="#/uslugi" data-nav-route="/uslugi" class="nav-route-link whitespace-nowrap hover:text-safety transition-colors">Услуги</a>
+        <a href="#/evakuator" data-nav-route="/evakuator" class="nav-route-link whitespace-nowrap hover:text-safety transition-colors">Эвакуатор</a>
+        <a href="#/o-nas" data-nav-route="/o-nas" class="nav-route-link whitespace-nowrap hover:text-safety transition-colors">О нас</a>
+        <a href="#/kontakty" data-nav-route="/kontakty" class="nav-route-link whitespace-nowrap hover:text-safety transition-colors">Контакты</a>
       </nav>
 
       <!-- Right Actions (Never wraps!) -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
         <!-- Monochrome/Amber Viber Icon -->
         <a href="viber://chat?number=+375298992226" aria-label="Написать в Viber" title="Написать в Viber" class="hidden md:inline-flex items-center justify-center w-9 h-9 border border-hairline bg-gunmetal text-offwhite hover:border-safety hover:text-safety transition-colors shrink-0">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M11.4 1.5C6.1 1.5 2 5.2 2 10.1c0 2.7 1.3 5.1 3.4 6.7v3.7l3.4-1.9c.8.2 1.7.3 2.6.3 5.3 0 9.6-3.7 9.6-8.8 0-4.9-4.3-8.6-9.6-8.6zm4.7 12.1c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .2-3.2-.7-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.7.8 1.8.1.1.1.3 0 .4-.1.2-.2.3-.3.4l-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.7-.1 1.3z"/>
+          </svg>
+        </a>
+
+        <!-- Instagram Icon -->
+        <a href="https://www.instagram.com/avtokontinent.sto/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @avtokontinent.sto" title="Instagram @avtokontinent.sto" class="hidden xl:inline-flex items-center justify-center w-9 h-9 border border-hairline bg-gunmetal text-offwhite hover:border-safety hover:text-safety transition-colors shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
           </svg>
         </a>
 
@@ -166,11 +177,37 @@
         <a href="#booking" class="inline-flex items-center justify-center px-3.5 sm:px-4 h-9 bg-safety hover:bg-safetyHover text-asphalt font-display font-bold text-xs sm:text-sm uppercase tracking-wider whitespace-nowrap shrink-0 transition-colors">
           Записаться
         </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Открыть меню разделов" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-hairline bg-gunmetal text-offwhite hover:border-safety hover:text-safety transition-colors shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-hairline bg-carbon">
+      <div class="max-w-7xl mx-auto px-4 py-3 grid grid-cols-2 gap-2 text-xs uppercase tracking-wider font-medium">
+        <a href="#/" data-nav-route="/" class="nav-route-link px-3 py-2.5 border border-hairline bg-gunmetal text-safety">Главная</a>
+        <a href="#/uslugi" data-nav-route="/uslugi" class="nav-route-link px-3 py-2.5 border border-hairline bg-gunmetal text-offwhite">Услуги (11)</a>
+        <a href="#/evakuator" data-nav-route="/evakuator" class="nav-route-link px-3 py-2.5 border border-hairline bg-gunmetal text-offwhite">Эвакуатор</a>
+        <a href="#/o-nas" data-nav-route="/o-nas" class="nav-route-link px-3 py-2.5 border border-hairline bg-gunmetal text-offwhite">О нас</a>
+        <a href="#/kontakty" data-nav-route="/kontakty" class="nav-route-link col-span-2 px-3 py-2.5 border border-hairline bg-gunmetal text-offwhite flex items-center justify-between">
+          <span>Контакты и карта</span>
+          <span class="text-safety">→</span>
+        </a>
       </div>
     </div>
   </header>
 
   <main id="top">
+    <!-- INNER ROUTE VIEW (Hash Router: #/uslugi, #/evakuator, #/o-nas, #/kontakty) -->
+    <div id="router-view" class="hidden min-h-[75vh] tech-grid-bg border-b border-hairline"></div>
+
+    <!-- HOME LANDING VIEW -->
+    <div id="home-view">
     <!-- SECTION 1: FULL-BLEED DARK WORKSHOP PANORAMIC HERO -->
     <section class="relative min-h-[78vh] lg:min-h-[82vh] lg:max-h-[860px] flex flex-col justify-between border-b border-hairline overflow-hidden">
       <!-- Background Workshop Photo -->
@@ -198,7 +235,7 @@
       </div>
 
       <!-- Bottom-Aligned Massive Industrial Headline + Urgent Tow/Booking Bar -->
-      <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pb-8 sm:pb-10 pt-16 sm:pt-24">
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pb-8 sm:pb-10 pt-10 sm:pt-24">
         <div class="max-w-4xl mb-8 sm:mb-10">
           <div class="flex items-center gap-3 mb-3">
             <span class="h-1 w-10 bg-safety inline-block"></span>
@@ -424,13 +461,25 @@
                 </a>
               </div>
             </div>
-            <div class="mt-5">
-              <button type="button" data-quick-service="Нужен эвакуатор" class="text-xs uppercase tracking-wider font-bold text-offwhite hover:text-safety inline-flex items-center gap-1.5">
-                <span>Заказать эвакуатор через форму</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          </article>
+              <div class="mt-5 flex items-center justify-between gap-3">
+                <button type="button" data-quick-service="Нужен эвакуатор" class="text-xs uppercase tracking-wider font-bold text-offwhite hover:text-safety inline-flex items-center gap-1.5">
+                  <span>Заказать эвакуатор</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <a href="#/evakuator" class="text-[11px] uppercase tracking-wider text-safety hover:underline">Раздел эвакуации ↗</a>
+              </div>
+            </article>
+          </div>
+
+        <!-- Link to Full 11 Service Pages (WordPress Migration Preview) -->
+        <div class="mt-6 p-4 sm:p-5 border border-hairline bg-carbon flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm text-steel">
+            На сайте <strong class="text-offwhite">avtokontinent.by</strong> представлено 11 отдельных страниц услуг. Посмотрите, как они выглядят в новом дизайне:
+          </div>
+          <a href="#/uslugi" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-safety text-safety hover:bg-safety hover:text-asphalt font-display font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-colors shrink-0">
+            <span>Открыть все 11 услуг</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
 
         <!-- 3-Step Workflow Strip -->
@@ -719,15 +768,29 @@
               </div>
             </div>
 
-            <!-- Yandex Maps Rating & Route -->
-            <div class="mt-6 p-4 border border-hairline bg-asphalt">
-              <div class="flex items-center justify-between gap-2">
+            <!-- Live Yandex Map Widget + Map Buttons -->
+            <div class="mt-6 border border-hairline bg-asphalt">
+              <div class="px-4 py-3 border-b border-hairline flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div class="text-xs uppercase tracking-wider text-steel">Яндекс Карты</div>
-                  <div class="text-sm font-semibold text-offwhite mt-0.5"><span class="text-safety">★ 4.5</span> · 24 отзыва / 74 оценки</div>
+                  <div class="text-[11px] uppercase tracking-wider text-steel">Яндекс Карты · г. Брест, ул. 2-я Белорусская, 24А</div>
+                  <div class="text-xs sm:text-sm font-semibold text-offwhite mt-0.5"><span class="text-safety">★ 4.5</span> · 24 отзыва / 74 оценки</div>
                 </div>
-                <a href="https://yandex.by/maps/?text=%D0%91%D1%80%D0%B5%D1%81%D1%82%2C+%D1%83%D0%BB.+2-%D1%8F+%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F%2C+24%D0%90+%D0%90%D0%B2%D1%82%D0%BE%D0%BA%D0%BE%D0%BD%D1%82%D0%B8%D0%BD%D0%B5%D0%BD%D1%82" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border border-safety text-safety hover:bg-safety hover:text-asphalt font-display font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-colors">
-                  Маршрут ↗
+              </div>
+              <div class="relative w-full h-56 sm:h-64 bg-carbon overflow-hidden">
+                <iframe
+                  src="https://yandex.by/map-widget/v1/?text=%D0%B3.%20%D0%91%D1%80%D0%B5%D1%81%D1%82%2C%20%D1%83%D0%BB.%202-%D1%8F%20%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F%2C%2024%D0%90&z=16"
+                  title="Карта проезда СТО Автоконтинент в Бресте"
+                  loading="lazy"
+                  class="w-full h-full border-0"
+                  allowfullscreen="true"
+                ></iframe>
+              </div>
+              <div class="p-3 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <a href="https://yandex.by/maps/?text=%D0%B3.%20%D0%91%D1%80%D0%B5%D1%81%D1%82%2C%20%D1%83%D0%BB.%202-%D1%8F%20%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F%2C%2024%D0%90&z=16" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-safety hover:bg-safetyHover text-asphalt font-display font-bold text-xs uppercase tracking-wider text-center whitespace-nowrap transition-colors">
+                  Открыть в Яндекс Картах ↗
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=%D0%B3.%20%D0%91%D1%80%D0%B5%D1%81%D1%82%2C%20%D1%83%D0%BB.%202-%D1%8F%20%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F%2C%2024%D0%90" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 border border-hairline bg-gunmetal hover:border-safety text-offwhite hover:text-safety font-display font-bold text-xs uppercase tracking-wider text-center whitespace-nowrap transition-colors">
+                  Google Maps ↗
                 </a>
               </div>
             </div>
@@ -735,6 +798,7 @@
         </div>
       </div>
     </section>
+    </div><!-- /#home-view -->
   </main>
 
   <!-- FOOTER (Law № 99-З, Civil Code Art. 407, Decree № 60) -->
@@ -795,7 +859,7 @@
   <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="relative max-w-4xl w-full bg-carbon border border-hairline p-3 sm:p-4">
       <button id="lightbox-close" type="button" aria-label="Закрыть фото" class="absolute top-3 right-3 w-9 h-9 bg-asphalt border border-hairline text-offwhite hover:text-safety text-lg flex items-center justify-center z-10">×</button>
-      <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain bg-black" />
+      <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Увеличенное фото СТО Автоконтинент" class="w-full max-h-[75vh] object-contain bg-black" />
       <div id="lightbox-caption" class="pt-3 text-xs sm:text-sm text-steel"></div>
     </div>
   </div>
@@ -826,7 +890,7 @@
         <button type="button" data-close-modal class="w-8 h-8 bg-asphalt border border-hairline text-offwhite hover:text-safety">×</button>
       </div>
       <p>Проставляя отметку в чекбоксе под формой записи, вы свободно, однозначно и информированно даёте согласие оператору (СТО «Автоконтинент», [ИП / ООО], УНП [УНП]) на обработку ваших персональных данных (имя, телефон, комментарий по автомобилю) для связи и записи на сервис.</p>
-      <p><strong class="text-offwhite">Уведомление о трансграничной передаче (ст. 9 Закона РБ № 99-З):</strong> для оперативной доставки заявки мастеру-приёмщику в боевой версии могут использоваться технические сервисы Google (Google Apps Script) и мессенджер Telegram, серверы которых расположены за пределами Республики Беларусь, в том числе в государствах, не обеспечивающих надлежащий уровень защиты прав субъектов ПД. Риски связаны с применением законодательства иных юрисдикций к хранению данных на серверах указанных платформ.</p>
+      <p><strong class="text-offwhite">Уведомление о трансграничной передаче (ст. 9 Закона РБ № 99-З):</strong> форма в боевой версии обрабатывается на хостинге в РБ (Указ № 60), а для мгновенного уведомления мастера-приёмщика может использоваться мессенджер Telegram, серверы которого расположены за пределами Республики Беларусь, в том числе в государствах, не обеспечивающих надлежащий уровень защиты прав субъектов ПД. Риски связаны с применением законодательства иных юрисдикций к хранению сообщений на серверах указанной платформы.</p>
       <p><strong class="text-offwhite">Ваши права (ст. 10–15 Закона № 99-З):</strong> отзыв согласия в любой момент, получение сведений, требование об изменении, прекращении обработки или удалении данных, а также обжалование в НЦЗПД. Срок действия согласия — до достижения цели обработки либо до отзыва.</p>
       <div class="pt-3">
         <button type="button" data-close-modal class="px-5 py-2.5 bg-safety hover:bg-safetyHover text-asphalt font-display font-bold text-xs uppercase tracking-wider">Закрыть</button>
@@ -1097,6 +1161,439 @@
       lbModal?.addEventListener('click', (e) => {
         if (e.target === lbModal) lbModal.classList.add('hidden');
       });
+
+      // 7. Mobile Navigation Drawer
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+
+      function closeMobileDrawer() {
+        if (mobileNavDrawer) mobileNavDrawer.classList.add('hidden');
+        if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobileMenuBtn && mobileNavDrawer) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileNavDrawer.classList.contains('hidden');
+          mobileNavDrawer.classList.toggle('hidden', !isHidden);
+          mobileMenuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+        mobileNavDrawer.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', closeMobileDrawer);
+        });
+      }
+
+      // 8. Hash Router for WordPress Inner Sections (#/uslugi, #/evakuator, #/o-nas, #/kontakty)
+      const homeView = document.getElementById('home-view');
+      const routerView = document.getElementById('router-view');
+
+      const SERVICE_PAGES = [
+        {
+          num: '01',
+          tag: 'Ходовая часть',
+          title: 'Ремонт подвески',
+          desc: 'Диагностика и замена рулевых тяг, наконечников, амортизационных стоек, рычагов, сайлентблоков, втулок стабилизатора и ступичных подшипников. Утренний осмотр подвески по будням с 09:00 до 10:00.',
+          category: 'Ходовая / ТО / ремонт'
+        },
+        {
+          num: '02',
+          tag: 'Геометрия колёс',
+          title: 'Развал-схождение',
+          desc: 'Точная регулировка углов установки колёс после ремонта подвески, замены рулевых элементов, смены резины или при неравномерном износе шин.',
+          category: 'Ходовая / ТО / ремонт'
+        },
+        {
+          num: '03',
+          tag: 'Безопасность',
+          title: 'Ремонт тормозной системы',
+          desc: 'Контроль износа и замена тормозных дисков и колодок, обслуживание суппортов, проверка тормозных магистралей и прокачка системы.',
+          category: 'Ходовая / ТО / ремонт'
+        },
+        {
+          num: '04',
+          tag: 'Климат',
+          title: 'Заправка кондиционеров',
+          desc: 'Проверка герметичности контура, вакуумирование, заправка автокондиционеров хладагентом и диагностика системы климата.',
+          category: 'Ходовая / ТО / ремонт'
+        },
+        {
+          num: '05',
+          tag: 'Регламентное ТО',
+          title: 'Замена масла',
+          desc: 'Замена моторного масла и масляного фильтра с подбором смазочных материалов и расходников прямо на месте на СТО.',
+          category: 'Ходовая / ТО / ремонт'
+        },
+        {
+          num: '06',
+          tag: 'Силовой агрегат',
+          title: 'Ремонт двигателя',
+          desc: 'Диагностика, текущее обслуживание и ремонт узлов двигателя, приводных механизмов, уплотнений и систем охлаждения.',
+          category: 'Ходовая / ТО / ремонт'
+        },
+        {
+          num: '07',
+          tag: 'Трансмиссия',
+          title: 'Ремонт трансмиссий',
+          desc: 'Диагностика и ремонт узлов КПП, сцепления, приводов и элементов передачи крутящего момента с согласованием сметы до старта работ.',
+          category: 'Ходовая / ТО / ремонт'
+        },
+        {
+          num: '08',
+          tag: 'Выхлоп и ЭБУ',
+          title: 'Удаление FAP/DPF',
+          desc: 'Решение проблем сажевых фильтров (DPF, FAP, SCR, CAT) при потере тяги и ошибках на панели: программная перепрошивка ЭБУ и работы по выхлопу.',
+          category: 'Диагностика / автоэлектрика'
+        },
+        {
+          num: '09',
+          tag: 'Автоэлектрика',
+          title: 'Диагностика электроники',
+          desc: 'Компьютерное сканирование блоков управления, поиск причин Check Engine, сбоев датчиков, проводки, стартера и предохранителей.',
+          category: 'Диагностика / автоэлектрика'
+        },
+        {
+          num: '10',
+          tag: 'Топливная система',
+          title: 'Диагностика топливной аппаратуры',
+          desc: 'Проверка работы инжектора, топливной подачи, датчиков давления и смесеобразования при затруднённом запуске или плавающих оборотах.',
+          category: 'Диагностика / автоэлектрика'
+        },
+        {
+          num: '11',
+          tag: 'Технический сервис',
+          title: 'Замена техжидкостей',
+          desc: 'Регламентная замена охлаждающей и тормозной жидкостей, жидкости ГУР, масла в коробке передач и редукторах.',
+          category: 'Ходовая / ТО / ремонт'
+        }
+      ];
+
+      function renderShell(sectionTitle, bodyHtml) {
+        return `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+            <!-- Breadcrumbs + Back Button -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-hairline">
+              <nav aria-label="Хлебные крошки" class="flex items-center gap-2 text-xs uppercase tracking-wider text-steel">
+                <a href="#/" class="hover:text-safety transition-colors">Главная</a>
+                <span aria-hidden="true">/</span>
+                <span class="text-offwhite font-semibold">${sectionTitle}</span>
+              </nav>
+              <a href="#/" class="inline-flex items-center gap-2 px-3.5 py-2 border border-hairline bg-gunmetal hover:border-safety text-xs uppercase tracking-wider font-semibold text-offwhite hover:text-safety transition-colors">
+                <span>← На главную</span>
+              </a>
+            </div>
+
+            <!-- WordPress SEO Migration Notice -->
+            <div class="mt-6 p-4 sm:p-5 border border-safety/60 bg-gunmetal flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start sm:items-center gap-3">
+                <span class="w-2.5 h-2.5 bg-safety shrink-0 mt-1 sm:mt-0"></span>
+                <p class="text-xs sm:text-sm text-offwhite leading-relaxed">
+                  Демо внутреннего раздела: при запуске на WordPress перенесём все 16 страниц со старыми URL без потери SEO
+                </p>
+              </div>
+              <span class="px-2.5 py-1 bg-asphalt border border-hairline font-mono text-[11px] text-safety uppercase whitespace-nowrap self-start sm:self-auto">WordPress · 16 стр.</span>
+            </div>
+
+            ${bodyHtml}
+          </div>
+        `;
+      }
+
+      const ROUTE_BUILDERS = {
+        '/uslugi': () => {
+          const cards = SERVICE_PAGES.map(item => `
+            <article class="border-r border-b border-hairline bg-gunmetal p-5 sm:p-6 flex flex-col justify-between hover:bg-[#202429] transition-colors">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-display text-xs text-safety tracking-widest uppercase">${item.num} / ${item.tag}</span>
+                  <span class="text-[10px] font-mono uppercase px-2 py-0.5 border border-hairline bg-asphalt text-steel">Стр. услуг</span>
+                </div>
+                <h2 class="font-display font-bold uppercase text-xl text-offwhite tracking-wide">${item.title}</h2>
+                <p class="text-sm text-steel mt-2.5 leading-relaxed">${item.desc}</p>
+              </div>
+              <div class="mt-5 pt-3 border-t border-hairline/80 flex items-center justify-between gap-2">
+                <button type="button" data-route-book="${item.category}" data-route-note="Интересует: ${item.title}" class="text-xs uppercase tracking-wider font-bold text-safety hover:text-safetyHover inline-flex items-center gap-1.5">
+                  <span>Записаться на услугу</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+          `).join('');
+
+          return renderShell('Услуги', `
+            <div class="mt-8 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <span class="text-xs uppercase tracking-[0.2em] text-safety font-semibold">Каталог работ СТО</span>
+                <h1 class="font-display font-bold uppercase text-3xl sm:text-5xl text-offwhite mt-1">
+                  Все 11 направлений услуг
+                </h1>
+              </div>
+              <p class="text-sm text-steel max-w-md">
+                Полный перечень разделов с avtokontinent.by. Стоимость и сроки мастер согласует с вами после диагностики до начала ремонта.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-hairline">
+              ${cards}
+            </div>
+          `);
+        },
+
+        '/evakuator': () => renderShell('Эвакуатор', `
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-gunmetal relative">
+            <div class="lg:col-span-7 p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-hairline relative">
+              <div class="h-1 hazard-stripe -mx-6 sm:-mx-10 -mt-6 sm:-mt-10 mb-6"></div>
+              <span class="text-xs uppercase tracking-[0.2em] text-safety font-semibold">Срочная доставка на СТО</span>
+              <h1 class="font-display font-bold uppercase text-3xl sm:text-5xl text-offwhite mt-1">
+                Эвакуатор при СТО «Автоконтинент»
+              </h1>
+              <p class="text-sm sm:text-base text-steel mt-4 leading-relaxed">
+                Если автомобиль попал в ДТП, заклинило узел подвески или КПП, пропала зарядка или машина не заводится, доставим её прямо на нашу площадку в Бресте по адресу ул. 2-я Белорусская, 24А.
+              </p>
+              <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-4 border border-hairline bg-asphalt">
+                  <div class="font-display font-bold text-sm uppercase text-safety">ДТП и поломки</div>
+                  <p class="text-xs text-steel mt-1">Аккуратная погрузка и доставка без лишнего ожидания.</p>
+                </div>
+                <div class="p-4 border border-hairline bg-asphalt">
+                  <div class="font-display font-bold text-sm uppercase text-safety">Сразу в бокс</div>
+                  <p class="text-xs text-steel mt-1">Не нужно искать, куда везти авто на диагностику и ремонт.</p>
+                </div>
+                <div class="p-4 border border-hairline bg-asphalt">
+                  <div class="font-display font-bold text-sm uppercase text-safety">Запчасти на месте</div>
+                  <p class="text-xs text-steel mt-1">Подбор комплектующих на СТО с гарантией 2 года.</p>
+                </div>
+              </div>
+              <div class="mt-7 flex flex-wrap items-center gap-3">
+                <a href="tel:+375333977776" class="px-5 py-3.5 bg-safety hover:bg-safetyHover text-asphalt font-display font-bold text-sm uppercase tracking-wider whitespace-nowrap transition-colors">
+                  Позвонить: +375 (33) 397-77-76
+                </a>
+                <button type="button" data-route-book="Нужен эвакуатор" data-route-note="Вызов эвакуатора на СТО" class="px-5 py-3.5 border border-hairline bg-asphalt hover:border-safety text-offwhite hover:text-safety font-display font-bold text-sm uppercase tracking-wider transition-colors">
+                  Заказать через форму →
+                </button>
+              </div>
+            </div>
+            <div class="lg:col-span-5 p-6 sm:p-10 bg-carbon flex flex-col justify-between">
+              <div>
+                <div class="text-xs uppercase tracking-wider text-steel">Прямой телефон эвакуации</div>
+                <a href="tel:+375333977776" class="font-display font-bold text-3xl text-safety hover:text-safetyHover mt-1 inline-block">+375 (33) 397-77-76</a>
+                <div class="mt-6 space-y-3 text-sm">
+                  <div class="flex items-center justify-between gap-2 border-b border-hairline pb-2.5">
+                    <span class="text-steel">Приёмка СТО:</span>
+                    <a href="tel:+375298992226" class="font-display font-bold text-offwhite hover:text-safety">+375 (29) 899-22-26</a>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 border-b border-hairline pb-2.5">
+                    <span class="text-steel">Доп. номер:</span>
+                    <a href="tel:+375295200608" class="font-display font-bold text-offwhite hover:text-safety">+375 (29) 520-06-08</a>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-steel">Мессенджер:</span>
+                    <a href="viber://chat?number=+375298992226" class="text-safety hover:underline">Написать в Viber</a>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-6 p-4 border border-hairline bg-asphalt text-xs text-steel">
+                Площадка приёма: <strong class="text-offwhite">г. Брест, ул. 2-я Белорусская, 24А</strong>. График работы СТО: Пн–Пт 09:00–18:00.
+              </div>
+            </div>
+          </div>
+        `),
+
+        '/o-nas': () => renderShell('О нас', `
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-gunmetal">
+            <div class="lg:col-span-7 p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-hairline">
+              <span class="text-xs uppercase tracking-[0.2em] text-safety font-semibold">Профиль автосервиса</span>
+              <h1 class="font-display font-bold uppercase text-3xl sm:text-5xl text-offwhite mt-1">
+                СТО «Автоконтинент» в Бресте
+              </h1>
+              <p class="text-sm sm:text-base text-steel mt-4 leading-relaxed">
+                Выполняем полный цикл обслуживания и ремонта автомобилей: от компьютерной диагностики электроники и топливной аппаратуры до развал-схождения, ремонта подвески, двигателя и трансмиссии.
+              </p>
+              <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 border border-hairline bg-asphalt">
+                  <div class="font-display font-bold text-2xl text-safety">2 ГОДА</div>
+                  <div class="text-xs text-steel mt-1">или до 20 000 км гарантии на установленные у нас запчасти</div>
+                </div>
+                <div class="p-4 border border-hairline bg-asphalt">
+                  <div class="font-display font-bold text-2xl text-offwhite">09:00 – 10:00</div>
+                  <div class="text-xs text-steel mt-1">ежедневный утренний осмотр подвески в будние дни</div>
+                </div>
+              </div>
+              <div class="mt-6 p-4 border border-hairline bg-carbon text-sm text-steel leading-relaxed">
+                Запчасти подбираем и заказываем прямо на СТО — проверяем узел у подъёмника, согласуем смету и сроки до начала работ.
+              </div>
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <button type="button" data-route-book="Диагностика / автоэлектрика" data-route-note="Консультация и запись на СТО" class="px-5 py-3 bg-safety hover:bg-safetyHover text-asphalt font-display font-bold text-xs uppercase tracking-wider transition-colors">
+                  Записаться на визит →
+                </button>
+                <a href="${cfg.instagramUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 border border-hairline bg-asphalt hover:border-safety text-offwhite hover:text-safety font-display font-bold text-xs uppercase tracking-wider transition-colors">
+                  Instagram @avtokontinent.sto ↗
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-5 p-6 sm:p-10 bg-carbon flex flex-col justify-between gap-6">
+              <div class="p-5 border border-hairline bg-asphalt">
+                <div class="text-xs uppercase tracking-wider text-steel">Оценка клиентов на Яндекс Картах</div>
+                <div class="font-display font-bold text-3xl text-offwhite mt-1"><span class="text-safety">★ 4.5</span> / 5.0</div>
+                <div class="text-xs text-steel mt-1">24 отзыва · 74 оценки</div>
+                <a href="${cfg.yandexMapsUrl}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex text-xs uppercase tracking-wider font-bold text-safety hover:underline">
+                  Читать отзывы на Яндекс Картах ↗
+                </a>
+              </div>
+              <div class="p-5 border border-hairline bg-asphalt">
+                <div class="text-xs uppercase tracking-wider text-steel">Реквизиты и комплаенс</div>
+                <p class="text-xs text-steel mt-2 leading-relaxed">
+                  г. Брест, ул. 2-я Белорусская, 24А (224025)<br />
+                  [ИП / ООО] · УНП [УНП]<br />
+                  Пн–Пт 09:00–18:00; Сб, Вс — выходной
+                </p>
+              </div>
+            </div>
+          </div>
+        `),
+
+        '/kontakty': () => renderShell('Контакты', `
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-gunmetal">
+            <div class="lg:col-span-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-hairline space-y-5">
+              <div>
+                <span class="text-xs uppercase tracking-[0.2em] text-safety font-semibold">Адрес СТО</span>
+                <h1 class="font-display font-bold uppercase text-2xl sm:text-4xl text-offwhite mt-1">
+                  г. Брест, ул. 2-я Белорусская, 24А
+                </h1>
+                <p class="text-xs text-steel mt-1">Индекс 224025 · Заезд на территорию сервиса</p>
+              </div>
+
+              <div class="border border-hairline bg-asphalt">
+                <div class="px-4 py-2.5 border-b border-hairline flex items-center justify-between text-xs">
+                  <span class="uppercase tracking-wider text-steel">Пн – Пт</span>
+                  <span class="font-mono font-semibold text-offwhite">09:00 – 18:00</span>
+                </div>
+                <div class="px-4 py-2.5 border-b border-hairline flex items-center justify-between text-xs">
+                  <span class="uppercase tracking-wider text-steel">Сб, Вс</span>
+                  <span class="font-mono text-steel">Выходной</span>
+                </div>
+                <div class="px-4 py-2.5 flex items-center justify-between text-xs">
+                  <span class="uppercase tracking-wider text-steel">Осмотр подвески</span>
+                  <span class="font-mono text-safety">Будни 09:00–10:00</span>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 text-sm">
+                <div class="flex items-center justify-between gap-2 border-b border-hairline pb-2">
+                  <span class="text-steel">СТО (МТС):</span>
+                  <a href="tel:+375298992226" class="font-display font-bold text-offwhite hover:text-safety">+375 (29) 899-22-26</a>
+                </div>
+                <div class="flex items-center justify-between gap-2 border-b border-hairline pb-2">
+                  <span class="text-steel">СТО (МТС доп.):</span>
+                  <a href="tel:+375295200608" class="font-display font-bold text-offwhite hover:text-safety">+375 (29) 520-06-08</a>
+                </div>
+                <div class="flex items-center justify-between gap-2 border-b border-hairline pb-2">
+                  <span class="text-steel">Эвакуатор:</span>
+                  <a href="tel:+375333977776" class="font-display font-bold text-safety hover:text-safetyHover">+375 (33) 397-77-76</a>
+                </div>
+                <div class="flex items-center justify-between gap-2 border-b border-hairline pb-2">
+                  <span class="text-steel">Email:</span>
+                  <a href="mailto:avtokontinent24@gmail.com" class="text-offwhite hover:text-safety">avtokontinent24@gmail.com</a>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-steel">Viber / Instagram:</span>
+                  <div class="flex items-center gap-3">
+                    <a href="${cfg.viberUrl}" class="text-safety hover:underline">Viber</a>
+                    <span class="text-hairline">|</span>
+                    <a href="${cfg.instagramUrl}" target="_blank" rel="noopener noreferrer" class="text-offwhite hover:text-safety">@avtokontinent.sto</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 p-6 sm:p-8 bg-carbon flex flex-col justify-between gap-4">
+              <div class="relative w-full h-72 sm:h-80 border border-hairline bg-asphalt overflow-hidden">
+                <iframe
+                  src="${cfg.yandexMapWidgetUrl}"
+                  title="Яндекс Карта: г. Брест, ул. 2-я Белорусская, 24А"
+                  loading="lazy"
+                  class="w-full h-full border-0"
+                  allowfullscreen="true"
+                ></iframe>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a href="${cfg.yandexMapsUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-3 bg-safety hover:bg-safetyHover text-asphalt font-display font-bold text-xs uppercase tracking-wider text-center transition-colors">
+                  Открыть в Яндекс Картах ↗
+                </a>
+                <a href="${cfg.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-3 border border-hairline bg-asphalt hover:border-safety text-offwhite hover:text-safety font-display font-bold text-xs uppercase tracking-wider text-center transition-colors">
+                  Google Maps ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        `)
+      };
+
+      function updateActiveNav(routeKey) {
+        document.querySelectorAll('[data-nav-route]').forEach(el => {
+          const target = el.getAttribute('data-nav-route');
+          const isActive = target === routeKey;
+          el.classList.toggle('text-safety', isActive);
+          el.classList.toggle('text-steel', !isActive && !el.closest('#mobile-nav-drawer'));
+          if (el.closest('#mobile-nav-drawer')) {
+            el.classList.toggle('text-offwhite', !isActive);
+          }
+        });
+      }
+
+      function handleRoute() {
+        const hash = window.location.hash || '';
+        const routeMatch = hash.match(/^#(\/(?:uslugi|evakuator|o-nas|kontakty))\/?$/);
+
+        if (routeMatch && ROUTE_BUILDERS[routeMatch[1]]) {
+          const routeKey = routeMatch[1];
+          if (homeView) homeView.classList.add('hidden');
+          if (routerView) {
+            routerView.innerHTML = ROUTE_BUILDERS[routeKey]();
+            routerView.classList.remove('hidden');
+          }
+          updateActiveNav(routeKey);
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          return;
+        }
+
+        // Home view (or anchor on home view)
+        if (routerView) routerView.classList.add('hidden');
+        if (homeView) homeView.classList.remove('hidden');
+        updateActiveNav('/');
+
+        if (hash === '#/' || hash === '#top' || hash === '') {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        } else if (hash.startsWith('#') && !hash.startsWith('#/')) {
+          const targetEl = document.querySelector(hash);
+          if (targetEl) {
+            setTimeout(() => targetEl.scrollIntoView({ behavior: 'smooth' }), 30);
+          }
+        }
+      }
+
+      if (routerView) {
+        routerView.addEventListener('click', (e) => {
+          const bookBtn = e.target.closest('[data-route-book]');
+          if (!bookBtn) return;
+          const serviceVal = bookBtn.getAttribute('data-route-book');
+          const noteVal = bookBtn.getAttribute('data-route-note');
+          window.location.hash = '#booking';
+          setTimeout(() => {
+            const sSelect = document.getElementById('f-service');
+            const carInput = document.getElementById('f-car');
+            if (sSelect && serviceVal) sSelect.value = serviceVal;
+            if (carInput && noteVal && !carInput.value.trim()) carInput.value = noteVal;
+            selectedService = serviceVal || selectedService;
+            document.querySelectorAll('#step1-group .selector-btn').forEach(b => {
+              b.classList.toggle('active', b.getAttribute('data-step1') === selectedService);
+            });
+            updateSelectorSummary();
+            const phoneInput = document.getElementById('f-phone');
+            if (phoneInput) phoneInput.focus();
+          }, 80);
+        });
+      }
+
+      window.addEventListener('hashchange', handleRoute);
+      handleRoute();
     })();
   </script>
 </body>

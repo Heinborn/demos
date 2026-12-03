@@ -108,15 +108,16 @@
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 whitespace-nowrap">
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-slate-600 whitespace-nowrap">
         <a href="#selector" class="hover:text-sapphire transition-colors">Подбор</a>
-        <a href="#services" class="hover:text-sapphire transition-colors">Услуги (12)</a>
-        <a href="#about" class="hover:text-sapphire transition-colors">О центре</a>
+        <a href="#/uslugi" data-route="/uslugi" class="hover:text-sapphire transition-colors">Услуги (12)</a>
+        <a href="#/gruzovye" data-route="/gruzovye" class="hover:text-sapphire transition-colors">Грузовым</a>
+        <a href="#/o-nas" data-route="/o-nas" class="hover:text-sapphire transition-colors">О центре</a>
         <a href="#contacts" class="hover:text-sapphire transition-colors">Контакты</a>
       </nav>
 
       <!-- Right Controls: Live Status + Phone + Minimal Icon + CTA -->
-      <div class="flex items-center gap-3 shrink-0 whitespace-nowrap">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0 whitespace-nowrap">
         <div id="live-status" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">
           <span id="live-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span id="live-text">Открыто сейчас</span>
@@ -135,14 +136,32 @@
           </svg>
         </a>
 
-        <a href="#booking" class="inline-flex items-center justify-center px-3.5 sm:px-4 py-2 rounded-lg bg-sapphire hover:bg-sapphireDark text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shadow-sm">
+        <a href="#booking" class="inline-flex items-center justify-center px-3 sm:px-4 py-2 rounded-lg bg-sapphire hover:bg-sapphireDark text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shadow-sm">
           Записаться
         </a>
+
+        <button type="button" id="mobile-menu-btn" aria-label="Открыть разделы сайта" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 bg-white text-slateDeep hover:border-sapphire transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t border-slate-200 bg-white/95 px-4 py-3">
+      <div class="flex flex-wrap gap-2 text-xs font-semibold">
+        <a href="#selector" class="mobile-nav-link px-3 py-1.5 rounded-lg bg-slate-100 text-slateDeep">Подбор</a>
+        <a href="#/uslugi" class="mobile-nav-link px-3 py-1.5 rounded-lg bg-slate-100 text-slateDeep">Услуги (12)</a>
+        <a href="#/gruzovye" class="mobile-nav-link px-3 py-1.5 rounded-lg bg-slate-100 text-slateDeep">Грузовым авто</a>
+        <a href="#/o-nas" class="mobile-nav-link px-3 py-1.5 rounded-lg bg-slate-100 text-slateDeep">О центре</a>
+        <a href="#contacts" class="mobile-nav-link px-3 py-1.5 rounded-lg bg-slate-100 text-slateDeep">Контакты</a>
       </div>
     </div>
   </header>
 
   <main id="top">
+    <div id="home-view">
     <!-- Hero: Crisp Optical Blueprint Stacked Architecture -->
     <section class="relative optical-grid pt-6 sm:pt-9 pb-10 sm:pb-14 border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
@@ -312,8 +331,14 @@
             <span class="inline-block text-xs font-bold uppercase tracking-widest text-sapphire mb-1.5">Полный каталог направлений</span>
             <h2 class="font-display font-bold text-2xl sm:text-4xl text-slateDeep">12 профильных услуг центра</h2>
             <p class="mt-2 text-slate-600 text-sm sm:text-base max-w-2xl">
-              Все 12 действующих разделов сайта <span class="font-medium text-slateDeep">autostekla1.by</span> в удобной фильтрации. Нажмите на любую карточку, чтобы посмотреть детали и план переноса на современный WordPress.
+              Все 12 действующих разделов сайта <span class="font-medium text-slateDeep">autostekla1.by</span> в удобной фильтрации. Нажмите на любую карточку, чтобы открыть демо внутреннего раздела с планом переноса на современный WordPress.
             </p>
+            <div class="mt-3">
+              <a href="#/uslugi" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-sapphire hover:text-sapphireDark transition-colors">
+                <span>Открыть карту всех 13 страниц сайта</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+            </div>
           </div>
 
           <!-- Filter Tabs -->
@@ -527,8 +552,51 @@
             </div>
           </div>
         </div>
+
+        <!-- Live Yandex Map Widget (г. Гродно, ул. Пучкова, 28) -->
+        <div class="mt-8 rounded-2xl border border-slate-200 bg-crystal overflow-hidden shadow-sm">
+          <div class="p-4 sm:px-6 sm:py-4 border-b border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-widest text-sapphire">Схема проезда</div>
+              <div class="font-display font-bold text-base sm:text-lg text-slateDeep">г. Гродно, ул. Пучкова, 28 (ГАП 2)</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a
+                href="https://yandex.by/maps/?text=%D0%B3.%20%D0%93%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%2C%20%D1%83%D0%BB.%20%D0%9F%D1%83%D1%87%D0%BA%D0%BE%D0%B2%D0%B0%2C%2028"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sapphire hover:bg-sapphireDark text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+              >
+                <span>Открыть в Яндекс Картах</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+              </a>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=%D0%B3.%20%D0%93%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%2C%20%D1%83%D0%BB.%20%D0%9F%D1%83%D1%87%D0%BA%D0%BE%D0%B2%D0%B0%2C%2028"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slateDeep text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+              >
+                <span>Google Maps</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="w-full h-[280px] sm:h-[340px] bg-slate-100">
+            <iframe
+              src="https://yandex.by/map-widget/v1/?text=%D0%B3.%20%D0%93%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%2C%20%D1%83%D0%BB.%20%D0%9F%D1%83%D1%87%D0%BA%D0%BE%D0%B2%D0%B0%2C%2028&z=16"
+              class="w-full h-full border-0"
+              loading="lazy"
+              allowfullscreen
+              title="Интерактивная карта: г. Гродно, ул. Пучкова, 28"
+            ></iframe>
+          </div>
+        </div>
       </div>
     </section>
+    </div>
+
+    <!-- Multipage Subpage Router View -->
+    <section id="router-view" class="hidden min-h-[70vh] py-8 sm:py-12 optical-grid"></section>
   </main>
 
   <!-- Footer with RB Legal & St. 407 GK RB -->
@@ -634,7 +702,7 @@
       <button type="button" class="modal-close absolute top-4 right-4 w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500" aria-label="Закрыть">✕</button>
       <h3 class="font-display font-bold text-xl text-slateDeep pr-8">Согласие на обработку и трансграничную передачу персональных данных</h3>
       <p>Проставляя отметку в чекбоксе под формой заявки и нажимая кнопку «Отправить заявку», я свободно, однозначно и информированно даю согласие оператору [ООО / ИП] (УНП [УНП], г. Гродно, ул. Пучкова, 28) на обработку моих персональных данных (имя, телефон, данные об автомобиле) для связи и подбора автостекла.</p>
-      <p><strong>Трансграничная передача (ст. 9 Закона № 99-З):</strong> я уведомлён(а) и согласен(на) с тем, что для оперативного получения заявок мастером данные могут передаваться с использованием сервисов <strong>Telegram</strong> и <strong>Google (Google Apps Script)</strong>, серверы которых расположены за пределами Республики Беларусь, в том числе в государствах с возможным отсутствием надлежащего уровня защиты прав субъектов персональных данных.</p>
+      <p><strong>Трансграничная передача (ст. 9 Закона № 99-З):</strong> я уведомлён(а) и согласен(на) с тем, что для оперативного получения заявок мастером данные могут передаваться с использованием сервиса <strong>Telegram</strong>, серверы которого расположены за пределами Республики Беларусь, в том числе в государствах с возможным отсутствием надлежащего уровня защиты прав субъектов персональных данных.</p>
       <p><strong>Права субъекта (ст. 10–15 Закона № 99-З):</strong> я проинформирован(а) о праве в любой момент отозвать согласие, запросить информацию о своих данных, потребовать их изменения или удаления, направив письмо на 5906283@mail.ru.</p>
     </div>
   </div>
@@ -680,8 +748,6 @@
         openHour: 9,
         closeHour: 17
       },
-      // Leave empty in demo mode; in production set GAS WebApp URL
-      gasEndpoint: '',
       demoMode: true
     };
 
@@ -823,17 +889,18 @@
             <p class="mt-2 text-sm text-slate-600 leading-relaxed">${s.desc}</p>
           </div>
           <div class="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between">
-            <button type="button" data-service-open="${s.num}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-sapphire hover:text-sapphireDark transition-colors">
-              <span>Подробнее о направлении</span>
+            <a href="#/usluga/${s.num}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-sapphire hover:text-sapphireDark transition-colors">
+              <span>Открыть раздел</span>
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </button>
+            </a>
+            <button type="button" data-service-modal="${s.num}" class="text-xs font-medium text-slate-400 hover:text-slateDeep transition-colors">Быстрый просмотр</button>
           </div>
         </article>
       `).join('');
 
-      gridEl.querySelectorAll('[data-service-open]').forEach(btn => {
+      gridEl.querySelectorAll('[data-service-modal]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const item = SERVICES.find(x => x.num === btn.dataset.serviceOpen);
+          const item = SERVICES.find(x => x.num === btn.dataset.serviceModal);
           if (item) openServiceModal(item);
         });
       });
@@ -852,6 +919,288 @@
         renderServices();
       });
     });
+
+    // 2b. Multipage JS Router (#/uslugi, #/gruzovye, #/o-nas, #/usluga/01..12)
+    const homeView = document.getElementById('home-view');
+    const routerView = document.getElementById('router-view');
+
+    function wpMigrationBanner(legacyUrl) {
+      return `
+        <div class="mb-6 rounded-2xl border border-cyanOptic/40 bg-white p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 w-2.5 h-2.5 rounded-full bg-cyanOptic shrink-0"></span>
+            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong class="text-slateDeep">Демо внутреннего раздела:</strong> при запуске на WordPress перенесём все ваши <strong class="text-slateDeep">13 страниц</strong> со старыми URL без потери SEO.
+              ${legacyUrl ? `<span class="block mt-1 text-xs text-slate-500">Сохраняемый URL: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-sapphire font-mono">${legacyUrl}</code></span>` : ''}
+            </div>
+          </div>
+          <span class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-lg bg-slateDeep text-white text-[11px] font-semibold">WordPress + Yoast SEO</span>
+        </div>
+      `;
+    }
+
+    function subpageChrome(breadcrumbLabel, legacyUrl, contentHtml) {
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <nav class="flex items-center gap-2 text-xs sm:text-sm text-slate-500" aria-label="Хлебные крошки">
+              <a href="#top" data-go-home class="hover:text-sapphire font-medium transition-colors">Главная</a>
+              <span>/</span>
+              <span class="text-slateDeep font-semibold">${breadcrumbLabel}</span>
+            </nav>
+            <a href="#top" data-go-home class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:border-sapphire text-xs sm:text-sm font-semibold text-slateDeep transition-colors">
+              <span>← На главную</span>
+            </a>
+          </div>
+          ${wpMigrationBanner(legacyUrl)}
+          ${contentHtml}
+        </div>
+      `;
+    }
+
+    function goToBookingWithService(serviceTitle) {
+      if (serviceTitle) {
+        const fService = document.getElementById('booking-service');
+        if (fService) fService.value = serviceTitle;
+      }
+      homeView.classList.remove('hidden');
+      routerView.classList.add('hidden');
+      history.replaceState(null, '', '#booking');
+      const target = document.getElementById('booking');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderSubpage(route) {
+      let html = '';
+
+      if (route === '/uslugi') {
+        const cards = SERVICES.map(s => `
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="font-display font-bold text-xs px-2.5 py-1 rounded-md bg-crystal border border-slate-200 text-sapphire">${s.num}</span>
+                <span class="text-[11px] font-mono text-slate-400 truncate max-w-[180px]">${s.url}</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slateDeep">${s.title}</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">${s.desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="#/usluga/${s.num}" class="text-sm font-semibold text-sapphire hover:text-sapphireDark">Страница услуги →</a>
+              <button type="button" data-book-service="${s.title}" class="text-xs font-semibold text-slateDeep hover:text-sapphire">Записаться</button>
+            </div>
+          </article>
+        `).join('');
+
+        html = subpageChrome('Услуги (12)', 'https://autostekla1.by/ (главная + 12 разделов)', `
+          <div class="mb-8">
+            <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-slateDeep">Карта всех 13 страниц сайта Гродно Стеклосервис</h1>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">Ниже показана структура действующих URL сайта autostekla1.by. При обновлении до современного WordPress каждая страница сохранит свой адрес и позиции в поиске.</p>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">${cards}</div>
+        `);
+      } else if (route === '/gruzovye') {
+        const truckItems = SERVICES.filter(s => s.cat === 'truck');
+        html = subpageChrome('Грузовым авто', 'https://autostekla1.by/автостекла-для-грузовых-автомобилей/', `
+          <div class="grid lg:grid-cols-12 gap-8 items-center bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-8">
+            <div class="lg:col-span-6 space-y-4">
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-sapphire">Выездной и боксовый сервис</span>
+              <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-slateDeep leading-tight">Автостёкла, кузовные работы и запчасти для грузовых авто</h1>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Ежедневная замена лобовых и боковых стёкол на грузовиках, микроавтобусах и автобусах любых марок. Возможен выезд мастера прямо на вашу стоянку по Гродно и области.</p>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <button type="button" data-book-service="Автостёкла для грузовых авто" class="px-5 py-3 rounded-xl bg-sapphire hover:bg-sapphireDark text-white text-sm font-semibold transition-colors">Вызвать мастера / записаться</button>
+                <a href="tel:+375295906283" class="px-5 py-3 rounded-xl border border-slate-300 text-slateDeep text-sm font-semibold hover:bg-slate-50 transition-colors">+375 (29) 590-62-83</a>
+              </div>
+            </div>
+            <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-slate-200 h-60 sm:h-72">
+              <img src="https://images.unsplash.com/photo-1591419478162-a4dd21b7ec0a?auto=format&fit=crop&w=1200&q=85" alt="Автостёкла для грузовых автомобилей и автобусов" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-5">
+            ${truckItems.map(s => `
+              <article class="rounded-2xl border border-slate-200 bg-white p-5 flex flex-col justify-between shadow-sm">
+                <div>
+                  <span class="inline-block font-mono text-[11px] text-slate-400 mb-2">${s.url}</span>
+                  <h3 class="font-display font-bold text-lg text-slateDeep">${s.title}</h3>
+                  <p class="mt-2 text-sm text-slate-600 leading-relaxed">${s.desc}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                  <a href="#/usluga/${s.num}" class="text-sm font-semibold text-sapphire hover:text-sapphireDark">Открыть →</a>
+                  <button type="button" data-book-service="${s.title}" class="text-xs font-semibold text-slateDeep hover:text-sapphire">Заявка</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `);
+      } else if (route === '/o-nas') {
+        html = subpageChrome('О центре', 'https://autostekla1.by/', `
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-sapphire">О компании</span>
+              <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-slateDeep">Гродно Стеклосервис на ул. Пучкова, 28 (ГАП 2)</h1>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Прямые поставки сертифицированных автостёкол с завода-изготовителя. В одном месте собраны продажа, профессиональная вклейка, ремонт сколов и трещин полимером, а также замена стёкол фар, растонировка и выездной грузовой сервис.</p>
+              <div class="grid sm:grid-cols-3 gap-3 pt-2">
+                <div class="rounded-xl bg-crystal border border-slate-200 p-4">
+                  <div class="text-xs text-slate-500">Рейтинг Яндекса</div>
+                  <div class="mt-1 font-display font-bold text-lg text-slateDeep">★ 4.9 (13 оц.)</div>
+                </div>
+                <div class="rounded-xl bg-crystal border border-slate-200 p-4">
+                  <div class="text-xs text-slate-500">Режим работы</div>
+                  <div class="mt-1 font-display font-bold text-lg text-slateDeep">Пн–Пт 09–17</div>
+                </div>
+                <div class="rounded-xl bg-crystal border border-slate-200 p-4">
+                  <div class="text-xs text-slate-500">Разделов на WP</div>
+                  <div class="mt-1 font-display font-bold text-lg text-slateDeep">13 страниц</div>
+                </div>
+              </div>
+              <div class="pt-2">
+                <button type="button" data-book-service="Замена лобового стекла" class="px-5 py-3 rounded-xl bg-sapphire hover:bg-sapphireDark text-white text-sm font-semibold transition-colors">Записаться в сервис</button>
+              </div>
+            </div>
+            <div class="lg:col-span-5 space-y-4">
+              <div class="rounded-2xl overflow-hidden border border-slate-200 h-56 shadow-sm">
+                <img src="https://images.pexels.com/photos/33814734/pexels-photo-33814734.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Бокс автосервиса Гродно Стеклосервис" class="w-full h-full object-cover" />
+              </div>
+              <div class="rounded-2xl overflow-hidden border border-slate-200 h-52 shadow-sm">
+                <img src="https://images.pexels.com/photos/8478242/pexels-photo-8478242.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Установка автостекла" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+        `);
+      } else if (route.startsWith('/usluga/')) {
+        const num = route.replace('/usluga/', '').trim();
+        const item = SERVICES.find(s => s.num === num) || SERVICES[0];
+        const related = SERVICES.filter(s => s.num !== item.num).slice(0, 3);
+        const photoUrl = item.cat === 'truck'
+          ? 'https://images.unsplash.com/photo-1591419478162-a4dd21b7ec0a?auto=format&fit=crop&w=1200&q=85'
+          : item.cat === 'elements'
+            ? 'https://images.unsplash.com/photo-1776963638296-0f11fbbd81a4?auto=format&fit=crop&w=1200&q=85'
+            : 'https://images.pexels.com/photos/8478242/pexels-photo-8478242.jpeg?auto=compress&cs=tinysrgb&w=1200';
+
+        html = subpageChrome(`Услуги / ${item.title}`, `https://autostekla1.by${item.url}`, `
+          <div class="grid lg:grid-cols-12 gap-8 items-center bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-8">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crystal border border-slate-200 text-xs font-semibold text-sapphire">
+                <span>Услуга ${item.num} из 12</span>
+                <span>·</span>
+                <span class="font-mono text-slate-500">${item.url}</span>
+              </div>
+              <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-slateDeep leading-tight">${item.title}</h1>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${item.desc}</p>
+              <div class="grid sm:grid-cols-2 gap-3 pt-1 text-xs sm:text-sm text-slate-700">
+                <div class="p-3 rounded-xl bg-crystal border border-slate-200">
+                  <strong class="block text-slateDeep">Локация работ</strong>
+                  Бокс на ул. Пучкова, 28 (ГАП 2) или выезд по согласованию
+                </div>
+                <div class="p-3 rounded-xl bg-crystal border border-slate-200">
+                  <strong class="block text-slateDeep">Гарантия и подбор</strong>
+                  Оригинал и сертифицированный аналог под марку и год авто
+                </div>
+              </div>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <button type="button" data-book-service="${item.title}" class="px-5 py-3 rounded-xl bg-sapphire hover:bg-sapphireDark text-white text-sm font-semibold transition-colors">
+                  Записаться на услугу
+                </button>
+                <a href="#/uslugi" class="px-5 py-3 rounded-xl border border-slate-300 text-slateDeep text-sm font-semibold hover:bg-slate-50 transition-colors">
+                  Все 12 услуг
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-5 rounded-2xl overflow-hidden border border-slate-200 h-60 sm:h-72">
+              <img src="${photoUrl}" alt="${item.title}" class="w-full h-full object-cover" />
+            </div>
+          </div>
+
+          <div>
+            <h2 class="font-display font-bold text-lg sm:text-xl text-slateDeep mb-4">Другие разделы каталога</h2>
+            <div class="grid sm:grid-cols-3 gap-4">
+              ${related.map(r => `
+                <a href="#/usluga/${r.num}" class="rounded-2xl border border-slate-200 bg-white p-4 hover:border-sapphire transition-colors block">
+                  <div class="text-[11px] font-mono text-slate-400 mb-1">${r.url}</div>
+                  <div class="font-display font-bold text-base text-slateDeep">${r.title}</div>
+                  <div class="mt-2 text-xs font-semibold text-sapphire">Открыть раздел →</div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        `);
+      } else {
+        location.hash = '#/uslugi';
+        return;
+      }
+
+      routerView.innerHTML = html;
+      homeView.classList.add('hidden');
+      routerView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      routerView.querySelectorAll('[data-book-service]').forEach(btn => {
+        btn.addEventListener('click', () => goToBookingWithService(btn.dataset.bookService));
+      });
+      routerView.querySelectorAll('[data-go-home]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          showHomeAndScroll('top');
+        });
+      });
+    }
+
+    function showHomeAndScroll(anchorId) {
+      routerView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+      if (anchorId && anchorId !== 'top') {
+        history.replaceState(null, '', '#' + anchorId);
+        const el = document.getElementById(anchorId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        history.replaceState(null, '', '#top');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function handleHashRoute() {
+      const h = window.location.hash || '';
+      if (h.startsWith('#/')) {
+        renderSubpage(h.slice(1));
+      } else {
+        routerView.classList.add('hidden');
+        homeView.classList.remove('hidden');
+        if (h && h.length > 1) {
+          const target = document.getElementById(h.slice(1));
+          if (target) {
+            setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 30);
+          }
+        }
+      }
+    }
+
+    window.addEventListener('hashchange', handleHashRoute);
+    document.querySelectorAll('a[href^="#"]:not([href^="#/"])').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href && href.length > 1 && !routerView.classList.contains('hidden')) {
+          e.preventDefault();
+          showHomeAndScroll(href.slice(1));
+        }
+      });
+    });
+
+    // Mobile Menu Drawer Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (mobileMenuBtn && mobileNav) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileNav.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileNav.querySelectorAll('.mobile-nav-link').forEach(a => {
+        a.addEventListener('click', () => {
+          mobileNav.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    handleHashRoute();
 
     // 3. 2-Click Interactive Selector -> Booking Form Sync
     let selectedService = 'Замена лобового стекла';
@@ -1009,20 +1358,12 @@
         return;
       }
 
-      const payload = { company: SITE_CONFIG.companyName, name, phone, service, urgency, comment };
-
-      if (!SITE_CONFIG.demoMode && SITE_CONFIG.gasEndpoint) {
-        try {
-          await fetch(SITE_CONFIG.gasEndpoint, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-        } catch (_) {}
-      }
-
-      feedback.innerHTML = `<strong>Заявка сформирована (демо-режим).</strong><br>Услуга: ${service} (${urgency}). В боевой версии заявка мгновенно уйдёт вам в Telegram / Viber и на ${SITE_CONFIG.email}.`;
+      feedback.innerHTML = '';
+      const strong = document.createElement('strong');
+      strong.textContent = 'Заявка сформирована (демо-режим).';
+      feedback.appendChild(strong);
+      feedback.appendChild(document.createElement('br'));
+      feedback.appendChild(document.createTextNode(`Услуга: ${service} (${urgency}). В боевой версии заявка мгновенно уйдёт вам через send.php в Telegram и на ${SITE_CONFIG.email}.`));
       feedback.className = 'rounded-xl p-3.5 text-sm bg-emerald-50 text-emerald-800 border border-emerald-200';
       form.reset();
       syncSelectorToForm();

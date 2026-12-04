@@ -151,6 +151,7 @@
       yandexVotes: '~25 оценок',
       yandexReviews: '~18 отзывов',
       yandexMapsUrl: 'https://yandex.by/maps/?text=%D0%A0%D1%83%D0%B4%D0%B1%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%BE%D0%B9%20%D0%9C%D0%BE%D0%BB%D0%BE%D0%B4%D0%B5%D1%87%D0%BD%D0%BE',
+      yandexMapWidgetUrl: 'https://yandex.by/map-widget/v1/?text=%D0%A0%D1%83%D0%B4%D0%B1%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%BE%D0%B9%20%D0%9C%D0%BE%D0%BB%D0%BE%D0%B4%D0%B5%D1%87%D0%BD%D0%BE%20%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9%20%D0%93%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B5%D1%86%20143%D0%91&z=16',
       installment: 'Рассрочка 3–6 месяцев',
       timezone: 'Europe/Minsk'
     };
@@ -566,88 +567,48 @@
       <div class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
 
-          <!-- Stylized Regional Route Schematic -->
-          <div class="lg:col-span-7 border border-hairline bg-linen p-6 sm:p-8 flex flex-col justify-between">
-            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <!-- Regional Coverage + Live Yandex Maps Widget -->
+          <div class="lg:col-span-7 border border-hairline bg-linen p-6 sm:p-8 flex flex-col gap-5">
+            <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
-                <div class="text-xs font-medium tracking-[0.16em] uppercase text-brass">География выезда замерщика</div>
+                <div class="text-xs font-medium tracking-[0.16em] uppercase text-brass">География выезда и шоурум</div>
                 <h2 class="mt-2 font-display text-2xl text-charcoal sm:text-3xl">Молодечно и 3 соседних района</h2>
               </div>
-              <div class="text-xs text-stone">Нажмите на город для деталей выезда</div>
+              <div class="text-xs text-stone">Выберите город для деталей выезда</div>
             </div>
 
-            <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center">
-              <div class="md:col-span-7 border border-hairline bg-travertine/65 p-4">
-                <svg viewBox="0 0 420 260" class="h-auto w-full" role="img" aria-label="Схема выезда: Молодечно, Вилейка, Сморгонь, Воложин">
-                  <!-- Subtle grid lines -->
-                  <g stroke="#D8D3C8" stroke-width="0.7" stroke-dasharray="3 4">
-                    <line x1="0" y1="65" x2="420" y2="65" />
-                    <line x1="0" y1="130" x2="420" y2="130" />
-                    <line x1="0" y1="195" x2="420" y2="195" />
-                    <line x1="105" y1="0" x2="105" y2="260" />
-                    <line x1="210" y1="0" x2="210" y2="260" />
-                    <line x1="315" y1="0" x2="315" y2="260" />
-                  </g>
-
-                  <!-- Route lines from Molodechno hub (245, 132) -->
-                  <g stroke="#A67C52" stroke-width="1.5" stroke-dasharray="5 4" fill="none">
-                    <path d="M245,132 L262,56" />
-                    <path d="M245,132 L86,88" />
-                    <path d="M245,132 L188,214" />
-                  </g>
-
-                  <!-- City Node: Vileyka -->
-                  <g class="map-node cursor-pointer" data-city="vileyka">
-                    <circle cx="262" cy="56" r="16" fill="transparent" />
-                    <circle cx="262" cy="56" r="6" fill="#F7F6F2" stroke="#1A1A18" stroke-width="2" />
-                    <text x="276" y="60" fill="#1A1A18" font-size="13" font-family="Golos Text, sans-serif" font-weight="500">Вилейка</text>
-                    <text x="276" y="75" fill="#52504A" font-size="10" font-family="Golos Text, sans-serif">~25 км · выезд с каталогами</text>
-                  </g>
-
-                  <!-- City Node: Smorgon -->
-                  <g class="map-node cursor-pointer" data-city="smorgon">
-                    <circle cx="86" cy="88" r="18" fill="transparent" />
-                    <circle cx="86" cy="88" r="6" fill="#F7F6F2" stroke="#1A1A18" stroke-width="2" />
-                    <text x="86" y="68" text-anchor="middle" fill="#1A1A18" font-size="13" font-family="Golos Text, sans-serif" font-weight="500">Сморгонь</text>
-                    <text x="86" y="110" text-anchor="middle" fill="#52504A" font-size="10" font-family="Golos Text, sans-serif">~40 км · замер и монтаж</text>
-                  </g>
-
-                  <!-- City Node: Volozhin -->
-                  <g class="map-node cursor-pointer" data-city="volozhin">
-                    <circle cx="188" cy="214" r="18" fill="transparent" />
-                    <circle cx="188" cy="214" r="6" fill="#F7F6F2" stroke="#1A1A18" stroke-width="2" />
-                    <text x="204" y="218" fill="#1A1A18" font-size="13" font-family="Golos Text, sans-serif" font-weight="500">Воложин</text>
-                    <text x="204" y="233" fill="#52504A" font-size="10" font-family="Golos Text, sans-serif">~38 км · выезд на дом</text>
-                  </g>
-
-                  <!-- Hub: Molodechno -->
-                  <g class="map-node cursor-pointer" data-city="molodechno">
-                    <circle cx="245" cy="132" r="18" fill="#A67C52" class="map-pulse" />
-                    <circle cx="245" cy="132" r="9" fill="#1A1A18" stroke="#F7F6F2" stroke-width="2.5" />
-                    <text x="262" y="128" fill="#1A1A18" font-size="14" font-family="Tenor Sans, serif" font-weight="600">МОЛОДЕЧНО</text>
-                    <text x="262" y="144" fill="#A67C52" font-size="10.5" font-family="Golos Text, sans-serif" font-weight="500">ТАЦ «Модуль», пав. №1</text>
-                  </g>
-                </svg>
+            <div class="space-y-3">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-city="molodechno" class="city-btn border border-charcoal bg-charcoal px-3 py-1.5 text-xs font-medium text-linen">Молодечно</button>
+                <button type="button" data-city="vileyka" class="city-btn border border-hairline bg-travertine px-3 py-1.5 text-xs font-medium text-charcoal hover:border-brass">Вилейка</button>
+                <button type="button" data-city="smorgon" class="city-btn border border-hairline bg-travertine px-3 py-1.5 text-xs font-medium text-charcoal hover:border-brass">Сморгонь</button>
+                <button type="button" data-city="volozhin" class="city-btn border border-hairline bg-travertine px-3 py-1.5 text-xs font-medium text-charcoal hover:border-brass">Воложин</button>
               </div>
 
-              <div class="md:col-span-5 flex flex-col justify-between gap-4">
-                <div class="flex flex-wrap gap-1.5">
-                  <button type="button" data-city="molodechno" class="city-btn border border-charcoal bg-charcoal px-3 py-1.5 text-xs font-medium text-linen">Молодечно</button>
-                  <button type="button" data-city="vileyka" class="city-btn border border-hairline bg-travertine px-3 py-1.5 text-xs font-medium text-charcoal hover:border-brass">Вилейка</button>
-                  <button type="button" data-city="smorgon" class="city-btn border border-hairline bg-travertine px-3 py-1.5 text-xs font-medium text-charcoal hover:border-brass">Сморгонь</button>
-                  <button type="button" data-city="volozhin" class="city-btn border border-hairline bg-travertine px-3 py-1.5 text-xs font-medium text-charcoal hover:border-brass">Воложин</button>
-                </div>
+              <div id="city-info-box" class="border-l-2 border-brass bg-travertine/70 p-4">
+                <div id="city-info-title" class="font-display text-lg text-charcoal">Молодечно · Шоурум и выезд</div>
+                <p id="city-info-desc" class="mt-1.5 text-xs leading-relaxed text-stone">
+                  Павильон №1 на 2 этаже ТАЦ «Модуль» (ул. В. Гостинец, 143б). Можно посмотреть образцы вживую или вызвать мастера с каталогами на дом.
+                </p>
+              </div>
+            </div>
 
-                <div id="city-info-box" class="border-l-2 border-brass bg-travertine/70 p-4">
-                  <div id="city-info-title" class="font-display text-lg text-charcoal">Молодечно · Шоурум и выезд</div>
-                  <p id="city-info-desc" class="mt-1.5 text-xs leading-relaxed text-stone">
-                    Павильон №1 на 2 этаже ТАЦ «Модуль» (ул. В. Гостинец, 143б). Можно посмотреть образцы вживую или вызвать мастера с каталогами на дом.
-                  </p>
-                </div>
-
-                <div class="text-xs text-stone">
-                  На замере мастер привозит реальные каталоги тканей, ламелей и профилей — сразу подбираете оттенок при вашем освещении.
-                </div>
+            <!-- Live Yandex Maps Widget -->
+            <div class="flex flex-1 flex-col border border-hairline bg-travertine">
+              <div class="relative w-full flex-1 min-h-[360px] sm:min-h-[400px] overflow-hidden bg-travertine">
+                <iframe
+                  src="https://yandex.by/map-widget/v1/?text=%D0%A0%D1%83%D0%B4%D0%B1%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%BE%D0%B9%20%D0%9C%D0%BE%D0%BB%D0%BE%D0%B4%D0%B5%D1%87%D0%BD%D0%BE%20%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9%20%D0%93%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B5%D1%86%20143%D0%91&z=16"
+                  title="Яндекс Карта: шоурум ООО «Рудбонстрой», г. Молодечно, ул. Великий Гостинец, 143Б, ТАЦ Модуль"
+                  loading="lazy"
+                  class="absolute inset-0 h-full w-full border-0"
+                  allowfullscreen="true"
+                ></iframe>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 border-t border-hairline bg-linen/90 px-4 py-2.5 text-xs">
+                <span class="text-stone">Яндекс.Карты · ТАЦ «Модуль», ул. В. Гостинец, 143б (2 этаж, пав. №1)</span>
+                <a href="https://yandex.by/maps/?text=%D0%A0%D1%83%D0%B4%D0%B1%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%BE%D0%B9%20%D0%9C%D0%BE%D0%BB%D0%BE%D0%B4%D0%B5%D1%87%D0%BD%D0%BE%20%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9%20%D0%93%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B5%D1%86%20143%D0%91" target="_blank" rel="noopener noreferrer" class="font-medium text-charcoal underline decoration-brass underline-offset-4 transition-colors hover:text-brass whitespace-nowrap">
+                  Построить маршрут ↗
+                </a>
               </div>
             </div>
           </div>

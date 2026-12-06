@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krivko Service - Выездная химчистка мебели и ковров в Бресте</title>
+  <meta name="description" content="Профессиональная выездная химчистка диванов, матрасов и ковров в Бресте, Кобрине, Жабинке и Каменце. Безопасная ЭКО-химия, чистка до 10 см в глубину. Оценка по фото в Viber.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FFFFFF',
+            ice: '#F3F7FA',
+            navy: '#0F2537',
+            cobalt: '#0077C8',
+            cobaltDark: '#005FA3',
+            inkMuted: '#465B6E',
+            line: '#DCE7F0'
+          },
+          fontFamily: {
+            display: ['Unbounded', 'sans-serif'],
+            sans: ['Onest', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #FFFFFF;
+      --bg-ice: #F3F7FA;
+      --ink-navy: #0F2537;
+      --ink-muted: #465B6E;
+      --accent-cobalt: #0077C8;
+      --accent-cobalt-hover: #005FA3;
+      --border-line: #DCE7F0;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Strict 3-step body scale below hero */
+      --text-heading: clamp(1.625rem, 2.7vw, 2.375rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-navy);
+      background-color: var(--bg-canvas);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      font-size: var(--text-body);
+      line-height: 1.6;
+    }
+
+    .font-display-title {
+      font-family: 'Unbounded', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .text-step-heading {
+      font-family: 'Unbounded', sans-serif;
+      font-size: var(--text-heading);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+    }
+
+    .text-step-body {
+      font-size: var(--text-body);
+      line-height: 1.6;
+    }
+
+    .text-step-sm {
+      font-size: var(--text-sm);
+      line-height: 1.5;
+    }
+
+    /* Header scroll separation */
+    .site-header {
+      background-color: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), backdrop-filter 200ms var(--ease-out);
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--border-line);
+    }
+
+    /* Explicit interactive transitions (no transition: all) */
+    .btn-primary {
+      background-color: var(--accent-cobalt);
+      color: #FFFFFF;
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-cobalt-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: var(--ink-navy);
+      border: 1px solid var(--border-line);
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-ice);
+      border-color: var(--accent-cobalt);
+    }
+
+    .seg-btn {
+      color: var(--ink-muted);
+      background-color: transparent;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background-color: var(--ink-navy);
+      color: #FFFFFF;
+    }
+
+    .seg-btn:hover:not([aria-pressed="true"]) {
+      color: var(--ink-navy);
+      background-color: rgba(15, 37, 55, 0.05);
+    }
+
+    .work-card-img {
+      transition: transform 240ms var(--ease-out);
+    }
+
+    .work-card:hover .work-card-img {
+      transform: scale(1.025);
+    }
+
+    .city-node {
+      cursor: pointer;
+      transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+
+    .city-node:hover {
+      transform: scale(1.06);
+    }
+
+    .mobile-dock {
+      transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out);
+    }
+
+    .mobile-dock.is-hidden-for-cookie {
+      transform: translateY(110%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal-backdrop {
+      transition: opacity 180ms var(--ease-out);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-navy antialiased pb-20 md:pb-0">
+  <script>
+    const SITE_CONFIG = {
+      brand: 'Krivko Service',
+      legalName: 'ИП Кривко Дмитрий Васильевич',
+      unp: '291088203',
+      bankDetails: 'р/с BY55PJCB30135047541000000933, ОАО «Приорбанк», BIC: PJCBBY2X, ОКПО: 05832739',
+      phoneDisplay: '+375 (29) 227-99-36',
+      phoneHref: 'tel:+375292279936',
+      viberHref: 'viber://chat?number=%2B375292279936',
+      telegramHref: 'https://t.me/himchistkabrest',
+      instagramHref: 'https://www.instagram.com/himchistka_mebeli_brest/',
+      yandexMapsHref: 'https://yandex.by/maps/org/khimchistka/203098005528/',
+      email: 'krivkoby@gmail.com',
+      schedule: 'Ежедневно 09:00-20:00',
+      cities: ['Брест', 'Кобрин', 'Жабинка', 'Каменец'],
+      ymId: '109155953',
+      gaId: 'G-2ZNDYWL9MP'
+    };
+  </script>
+
+  <!-- Fixed Single-Line Header -->
+  <header id="site-header" class="site-header fixed top-0 left-0 right-0 z-40">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 whitespace-nowrap group">
+        <span class="w-8 h-8 rounded-lg bg-navy text-white flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+        </span>
+        <span class="font-display-title text-[17px] sm:text-[19px] font-bold tracking-tight text-navy">Krivko Service</span>
+      </a>
+
+      <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-7 whitespace-nowrap">
+        <a href="#matcher" class="text-step-sm font-medium text-inkMuted hover:text-navy transition-colors duration-150">Подбор</a>
+        <a href="#works" class="text-step-sm font-medium text-inkMuted hover:text-navy transition-colors duration-150">Фото работ</a>
+        <a href="#services" class="text-step-sm font-medium text-inkMuted hover:text-navy transition-colors duration-150">Услуги</a>
+        <a href="#geography" class="text-step-sm font-medium text-inkMuted hover:text-navy transition-colors duration-150">География</a>
+        <a href="#contacts" class="text-step-sm font-medium text-inkMuted hover:text-navy transition-colors duration-150">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-3 sm:gap-4 shrink-0 whitespace-nowrap">
+        <div id="live-status" class="hidden xl:flex items-center text-step-sm text-inkMuted pr-3 border-r border-line">
+          <span id="live-status-text">Заявки с 09:00 до 20:00</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2">
+          <a href="viber://chat?number=%2B375292279936" aria-label="Написать в Viber" title="Viber" class="w-9 h-9 rounded-lg border border-line bg-white hover:border-cobalt flex items-center justify-center text-navy transition-colors duration-150">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.8 4.2C18 2.4 15.3 1.5 12 1.5c-3.3 0-6 .9-7.8 2.7C2.4 6 1.5 8.6 1.5 11.7c0 2.7.7 4.9 2.2 6.6v3.4c0 .5.6.8 1 .5l2.7-2c1.4.4 2.9.6 4.6.6 3.3 0 6-.9 7.8-2.7 1.8-1.8 2.7-4.4 2.7-7.4 0-3.1-.9-5.7-2.7-7.5zm-4.1 11.1c-.4.4-1.3.9-2.2.8-1.5-.1-3.3-1-4.8-2.5-1.5-1.5-2.4-3.3-2.5-4.8-.1-.9.4-1.8.8-2.2.3-.3.7-.4 1-.2l1.4 1.1c.3.2.4.7.2 1l-.5.9c-.1.2-.1.5.1.7.6.8 1.4 1.6 2.2 2.2.2.2.5.2.7.1l.9-.5c.3-.2.8-.1 1 .2l1.1 1.4c.2.3.1.7-.2 1z"/>
+            </svg>
+          </a>
+          <a href="https://t.me/himchistkabrest" aria-label="Написать в Telegram" title="Telegram" class="w-9 h-9 rounded-lg border border-line bg-white hover:border-cobalt flex items-center justify-center text-navy transition-colors duration-150">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.9 4.6L18.6 20c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.4 3c.9-.3 1.7.2 1.5 1.6z"/>
+            </svg>
+          </a>
+        </div>
+
+        <a href="tel:+375292279936" class="text-step-sm sm:text-base font-semibold text-navy hover:text-cobalt whitespace-nowrap transition-colors duration-150">
+          +375 (29) 227-99-36
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Scene from y=0 (No split template, no eyebrows, no pills, no bottom KPI bar) -->
+    <section class="pt-[88px] sm:pt-[100px] pb-12 sm:pb-14" style="background: linear-gradient(180deg, #EBF4FB 0%, #F3F7FA 58%, #FFFFFF 100%);">
+      <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-[1180px]">
+          <h1 class="font-display-title text-[1.95rem] sm:text-[2.95rem] lg:text-[3.65rem] font-bold leading-[1.04] text-navy">
+            Выездная химчистка мебели и ковров в Бресте
+          </h1>
+          <div class="mt-4 sm:mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p class="text-[1rem] sm:text-[1.0625rem] text-inkMuted max-w-[60ch]">
+              ИП Кривко Д.В. · выезд на дом по Бресту, Кобрину, Жабинке и Каменцу
+            </p>
+            <a href="viber://chat?number=%2B375292279936" class="btn-primary inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-base font-semibold shrink-0 self-start sm:self-auto">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.8 4.2C18 2.4 15.3 1.5 12 1.5c-3.3 0-6 .9-7.8 2.7C2.4 6 1.5 8.6 1.5 11.7c0 2.7.7 4.9 2.2 6.6v3.4c0 .5.6.8 1 .5l2.7-2c1.4.4 2.9.6 4.6.6 3.3 0 6-.9 7.8-2.7 1.8-1.8 2.7-4.4 2.7-7.4 0-3.1-.9-5.7-2.7-7.5zm-4.1 11.1c-.4.4-1.3.9-2.2.8-1.5-.1-3.3-1-4.8-2.5-1.5-1.5-2.4-3.3-2.5-4.8-.1-.9.4-1.8.8-2.2.3-.3.7-.4 1-.2l1.4 1.1c.3.2.4.7.2 1l-.5.9c-.1.2-.1.5.1.7.6.8 1.4 1.6 2.2 2.2.2.2.5.2.7.1l.9-.5c.3-.2.8-.1 1 .2l1.1 1.4c.2.3.1.7-.2 1z"/>
+              </svg>
+              <span>Оценка по фото в Viber</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Wide Real Showcase of Krivko.by Work Visible Above the Fold -->
+        <div class="mt-7 sm:mt-9 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+          <div class="lg:col-span-7 bg-white rounded-2xl overflow-hidden border border-line">
+            <div class="aspect-[16/9] overflow-hidden bg-ice">
+              <img
+                src="https://krivko.by/wp-content/webp-express/webp-images/uploads/2022/09/0-27.jpg.webp"
+                alt="Глубокая экстракторная химчистка ковра на дому в Бресте"
+                class="w-full h-full object-cover"
+              >
+            </div>
+            <div class="px-5 py-3.5 flex items-center justify-between gap-4 border-t border-line">
+              <p class="text-step-sm font-medium text-navy">Экстракционная чистка ковров и покрытий на дому</p>
+              <a href="#works" class="text-step-sm font-semibold text-cobalt hover:text-cobaltDark whitespace-nowrap">Работы до/после</a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white rounded-2xl overflow-hidden border border-line flex flex-col justify-between">
+            <div class="aspect-[16/9] lg:aspect-auto lg:flex-1 overflow-hidden bg-ice">
+              <img
+                src="https://krivko.by/wp-content/webp-express/webp-images/uploads/2022/09/himchistka-divana.jpg.webp"
+                alt="Выездная чистка мягкой мебели и диванов в Бресте"
+                class="w-full h-full object-cover"
+              >
+            </div>
+            <div class="px-5 py-3.5 flex items-center justify-between gap-4 border-t border-line">
+              <p class="text-step-sm font-medium text-navy">Глубокая чистка обивки до 10 см ЭКО-составами</p>
+              <a href="#matcher" class="text-step-sm font-semibold text-cobalt hover:text-cobaltDark whitespace-nowrap">Подобрать метод</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Configurator: Item x Stain Type -->
+    <section id="matcher" class="py-16 sm:py-20 bg-white border-t border-line">
+      <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-[780px]">
+          <h2 class="text-step-heading font-bold text-navy">Подбор технологии чистки по изделию и пятнам</h2>
+          <p class="mt-3 text-step-body text-inkMuted max-w-[62ch]">
+            Выберите предмет и характер загрязнений, чтобы увидеть этапы обработки и время высыхания перед оценкой по фото.
+          </p>
+        </div>
+
+        <div class="mt-8 bg-ice rounded-2xl border border-line p-5 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Controls -->
+            <div class="lg:col-span-6 space-y-6">
+              <div>
+                <p class="text-step-sm font-semibold text-navy mb-2.5">Что нужно почистить</p>
+                <div role="group" aria-label="Выбор изделия" class="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 bg-white rounded-xl border border-line">
+                  <button type="button" class="seg-btn px-3 py-2.5 rounded-lg text-step-sm font-medium text-center" data-item="sofa" aria-pressed="true">Диван</button>
+                  <button type="button" class="seg-btn px-3 py-2.5 rounded-lg text-step-sm font-medium text-center" data-item="mattress" aria-pressed="false">Матрас</button>
+                  <button type="button" class="seg-btn px-3 py-2.5 rounded-lg text-step-sm font-medium text-center" data-item="carpet" aria-pressed="false">Ковёр</button>
+                  <button type="button" class="seg-btn px-3 py-2.5 rounded-lg text-step-sm font-medium text-center" data-item="armchair" aria-pressed="false">Кресла и стулья</button>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-step-sm font-semibold text-navy mb-2.5">Основная задача</p>
+                <div role="group" aria-label="Выбор типа загрязнений" class="grid grid-cols-1 sm:grid-cols-2 gap-1 p-1 bg-white rounded-xl border border-line">
+                  <button type="button" class="seg-btn px-3 py-2.5 rounded-lg text-step-sm font-medium text-left" data-stain="food" aria-pressed="true">Пятна еды и напитков</button>
+                  <button type="button" class="seg-btn px-3 py-2.5 rounded-lg text-step-sm font-medium text-left" data-stain="pets" aria-pressed="false">Шерсть и запах</button>
+                  <button type="button" class="seg-btn px-3 py-2.5 rounded-lg text-step-sm font-medium text-left" data-stain="kids" aria-pressed="false">Детские следы</button>
+                  <button type="button" class="seg-btn px-3 py-2.5 rounded-lg text-step-sm font-medium text-left" data-stain="refresh" aria-pressed="false">Плановое освежение</button>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p class="text-step-sm font-medium text-inkMuted">Стоимость услуги</p>
+                  <p class="text-step-body font-semibold text-navy">Рассчитывается индивидуально по фото</p>
+                </div>
+                <a id="matcher-viber-btn" href="viber://chat?number=%2B375292279936" class="btn-primary inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl text-step-sm font-semibold">
+                  <span>Отправить фото на оценку</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Live Protocol Output -->
+            <div class="lg:col-span-6 bg-white rounded-xl border border-line p-5 sm:p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-line">
+                  <h3 id="matcher-title" class="text-step-body font-bold text-navy">Диван · пятна еды и напитков</h3>
+                  <span id="matcher-dry" class="text-step-sm font-semibold text-cobalt">Высыхание ~8 часов</span>
+                </div>
+
+                <ol id="matcher-steps" class="mt-4 space-y-3 text-step-body text-navy">
+                  <li class="flex gap-3"><span class="font-semibold text-cobalt">1.</span><span>Сухая чистка мощным пылесосом от пыли, крошек и песка.</span></li>
+                  <li class="flex gap-3"><span class="font-semibold text-cobalt">2.</span><span>Нанесение безопасных ЭКО-составов на всю поверхность обивки.</span></li>
+                  <li class="flex gap-3"><span class="font-semibold text-cobalt">3.</span><span>Точечная обработка пятен от кофе, сока и жира специальным пятновыводителем.</span></li>
+                  <li class="flex gap-3"><span class="font-semibold text-cobalt">4.</span><span>Глубокая экстракторная промывка до 10 см с полным удалением остатков химии.</span></li>
+                </ol>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+                <p id="matcher-note" class="text-step-sm text-inkMuted">При комнатной температуре диван высыхает за несколько часов без разводов.</p>
+                <a href="#request" id="matcher-fill-form" class="text-step-sm font-semibold text-navy hover:text-cobalt underline underline-offset-4 whitespace-nowrap">
+                  Перенести в форму заявки
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Before & After Works Gallery (Zero watermarks, real krivko.by photos) -->
+    <section id="works" class="py-16 sm:py-20 bg-ice border-t border-line">
+      <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="max-w-[680px]">
+            <h2 class="text-step-heading font-bold text-navy">Реальные результаты до и после</h2>
+            <p class="mt-3 text-step-body text-inkMuted">
+              Честные фото выполненных заказов в Бресте без ретуши. Нажмите на снимок, чтобы рассмотреть детали в крупном формате.
+            </p>
+          </div>
+
+          <div role="group" aria-label="Фильтр выполненных работ" class="inline-flex flex-wrap gap-1 p-1 bg-white rounded-xl border border-line self-start">
+            <button type="button" class="seg-btn work-filter px-3.5 py-2 rounded-lg text-step-sm font-medium" data-filter="all" aria-pressed="true">Все работы</button>
+            <button type="button" class="seg-btn work-filter px-3.5 py-2 rounded-lg text-step-sm font-medium" data-filter="sofa" aria-pressed="false">Прямые диваны</button>
+            <button type="button" class="seg-btn work-filter px-3.5 py-2 rounded-lg text-step-sm font-medium" data-filter="corner" aria-pressed="false">Угловые</button>
+            <button type="button" class="seg-btn work-filter px-3.5 py-2 rounded-lg text-step-sm font-medium" data-filter="carpet" aria-pressed="false">Ковры</button>
+          </div>
+        </div>
+
+        <div id="works-grid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated cleanly via JS from verified krivko.by image list -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Company Depth -->
+    <section id="services" class="py-16 sm:py-20 bg-white border-t border-line">
+      <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-5">
+            <h2 class="text-step-heading font-bold text-navy">Что чистим на дому и в коммерческих помещениях</h2>
+            <p class="mt-4 text-step-body text-inkMuted max-w-[54ch]">
+              Вам не нужно везти диван или ковер в цех. Мастер приезжает со всем профессиональным оборудованием в течение 24 часов и бережно работает прямо у вас дома.
+            </p>
+            <div class="mt-8 border-t border-line divide-y divide-line">
+              <div class="py-4 flex items-baseline justify-between gap-4">
+                <span class="text-step-body text-inkMuted">Опыт работы в Бресте</span>
+                <span class="text-step-body font-bold text-navy">13 лет</span>
+              </div>
+              <div class="py-4 flex items-baseline justify-between gap-4">
+                <span class="text-step-body text-inkMuted">Выполнено заказов</span>
+                <span class="text-step-body font-bold text-navy">Более 20 000</span>
+              </div>
+              <div class="py-4 flex items-baseline justify-between gap-4">
+                <span class="text-step-body text-inkMuted">Клиенты по рекомендациям</span>
+                <span class="text-step-body font-bold text-navy">80% обращений</span>
+              </div>
+              <div class="py-4 flex items-baseline justify-between gap-4">
+                <span class="text-step-body text-inkMuted">Глубина экстракции</span>
+                <span class="text-step-body font-bold text-navy">До 10 см</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-ice rounded-2xl border border-line p-6 sm:p-8">
+              <h3 class="text-step-body font-bold text-navy">Химчистка мягкой мебели: диваны, кресла, стулья, матрасы</h3>
+              <p class="mt-3 text-step-body text-inkMuted max-w-[62ch]">
+                Глубокая очистка не только от видимых пятен и запахов, но и от пылевых клещей-сапрофитов. Особенно важно для семей с детьми, аллергиков и владельцев домашних животных.
+              </p>
+              <div class="mt-5 pt-4 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-3 text-step-sm text-navy">
+                <div>Сухая чистка + ЭКО-обработка</div>
+                <div>Точечное выведение сложных пятен</div>
+                <div>Вымывание остатков химии экстрактором</div>
+                <div>Среднее время высыхания: ~8 часов</div>
+              </div>
+            </div>
+
+            <div class="bg-ice rounded-2xl border border-line p-6 sm:p-8">
+              <h3 class="text-step-body font-bold text-navy">Химчистка ковров и ковровых покрытий на дому</h3>
+              <p class="mt-3 text-step-body text-inkMuted max-w-[62ch]">
+                Бытовой пылесос не поднимает глубоко въевшийся песок и уличную грязь из основания ворса. Профессиональная система бережно вытягивает загрязнения без деформации основы ковра.
+              </p>
+              <div class="mt-5 pt-4 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-3 text-step-sm text-navy">
+                <div>Механическое вытягивание песка и шерсти</div>
+                <div>Мойка безопасным шампунем</div>
+                <div>Удаление грязи и влаги на месте</div>
+                <div>Сушка при комнатной температуре: 6-8 часов</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Geography Scheme + Live Yandex Map + Honest Trust Card -->
+    <section id="geography" class="py-16 sm:py-20 bg-ice border-t border-line">
+      <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-[780px]">
+          <h2 class="text-step-heading font-bold text-navy">География выезда по Брестскому региону</h2>
+          <p class="mt-3 text-step-body text-inkMuted">
+            Бесплатный выезд по Бресту и оперативные выезды в Жабинку, Кобрин, Каменец и ближайшие населённые пункты без выходных.
+          </p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Interactive SVG Geography Map of Brest Region -->
+          <div class="lg:col-span-6 bg-white rounded-2xl border border-line p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-line">
+                <h3 id="geo-city-title" class="text-step-body font-bold text-navy">Брест (базовый город)</h3>
+                <span id="geo-city-time" class="text-step-sm font-semibold text-cobalt">Выезд бесплатный · в день обращения или за 24 ч</span>
+              </div>
+              <p id="geo-city-desc" class="mt-3 text-step-body text-inkMuted">
+                Обслуживаем все районы города: Центр, Восток, Ковалёво, Южный, Вулька, Речица, Дубровка, Берёзовка и пригород.
+              </p>
+            </div>
+
+            <div class="mt-5 bg-ice rounded-xl border border-line p-4 overflow-hidden">
+              <svg viewBox="0 0 600 280" class="w-full h-auto" role="img" aria-label="Схема выезда Krivko Service: Брест, Жабинка, Кобрин, Каменец">
+                <!-- Subtle topographic grid lines -->
+                <path d="M0 70 H600 M0 140 H600 M0 210 H600 M150 0 V280 M300 0 V280 M450 0 V280" stroke="#DCE7F0" stroke-width="1"/>
+                <!-- Highway routes from Brest -->
+                <path d="M135 190 Q210 175 295 150 T495 145" fill="none" stroke="#0077C8" stroke-width="2.5" stroke-dasharray="6 5"/>
+                <path d="M135 190 Q175 110 235 60" fill="none" stroke="#0077C8" stroke-width="2.5" stroke-dasharray="6 5"/>
+
+                <!-- Distance labels -->
+                <text x="172" y="114" fill="#465B6E" font-size="13" font-family="Onest, sans-serif">~38 км</text>
+                <text x="205" y="160" fill="#465B6E" font-size="13" font-family="Onest, sans-serif">~30 км</text>
+                <text x="392" y="138" fill="#465B6E" font-size="13" font-family="Onest, sans-serif">~48 км</text>
+
+                <!-- City nodes -->
+                <g class="city-node" data-city="kamenets" tabindex="0" role="button" aria-label="Выбрать Каменец">
+                  <circle cx="235" cy="60" r="11" fill="#FFFFFF" stroke="#0077C8" stroke-width="3"/>
+                  <text x="255" y="65" fill="#0F2537" font-size="16" font-weight="600" font-family="Onest, sans-serif">Каменец</text>
+                </g>
+
+                <g class="city-node" data-city="zhabinka" tabindex="0" role="button" aria-label="Выбрать Жабинку">
+                  <circle cx="295" cy="150" r="11" fill="#FFFFFF" stroke="#0077C8" stroke-width="3"/>
+                  <text x="295" y="182" text-anchor="middle" fill="#0F2537" font-size="16" font-weight="600" font-family="Onest, sans-serif">Жабинка</text>
+                </g>
+
+                <g class="city-node" data-city="kobrin" tabindex="0" role="button" aria-label="Выбрать Кобрин">
+                  <circle cx="495" cy="145" r="11" fill="#FFFFFF" stroke="#0077C8" stroke-width="3"/>
+                  <text x="495" y="177" text-anchor="middle" fill="#0F2537" font-size="16" font-weight="600" font-family="Onest, sans-serif">Кобрин</text>
+                </g>
+
+                <g class="city-node" data-city="brest" tabindex="0" role="button" aria-label="Выбрать Брест">
+                  <circle cx="135" cy="190" r="16" fill="#0077C8"/>
+                  <circle cx="135" cy="190" r="6" fill="#FFFFFF"/>
+                  <text x="135" y="228" text-anchor="middle" fill="#0F2537" font-size="18" font-weight="700" font-family="Unbounded, sans-serif">Брест</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-1 p-1 bg-ice rounded-xl border border-line" role="group" aria-label="Города выезда">
+              <button type="button" class="seg-btn geo-btn flex-1 px-3 py-2 rounded-lg text-step-sm font-medium" data-city="brest" aria-pressed="true">Брест</button>
+              <button type="button" class="seg-btn geo-btn flex-1 px-3 py-2 rounded-lg text-step-sm font-medium" data-city="zhabinka" aria-pressed="false">Жабинка</button>
+              <button type="button" class="seg-btn geo-btn flex-1 px-3 py-2 rounded-lg text-step-sm font-medium" data-city="kobrin" aria-pressed="false">Кобрин</button>
+              <button type="button" class="seg-btn geo-btn flex-1 px-3 py-2 rounded-lg text-step-sm font-medium" data-city="kamenets" aria-pressed="false">Каменец</button>
+            </div>
+          </div>
+
+          <!-- Live Yandex Map Widget + Honest Trust Card (no maps-reviews-widget) -->
+          <div class="lg:col-span-6 flex flex-col gap-5">
+            <div class="bg-white rounded-2xl border border-line overflow-hidden flex-1 flex flex-col">
+              <div class="h-[280px] sm:h-[310px] w-full bg-ice">
+                <iframe
+                  src="https://yandex.by/map-widget/v1/?text=%D0%B3.%20%D0%91%D1%80%D0%B5%D1%81%D1%82%2C%20%D1%83%D0%BB.%20%D0%9A%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%2C%2013&z=13"
+                  class="w-full h-full border-0"
+                  loading="lazy"
+                  title="Карта работы Krivko Service в Бресте"
+                ></iframe>
+              </div>
+              <div class="px-5 py-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+                <span class="text-step-sm font-medium text-navy">Выездной сервис по Бресту и области</span>
+                <div class="flex items-center gap-3">
+                  <a href="https://yandex.by/maps/org/khimchistka/203098005528/" target="_blank" rel="noopener noreferrer" class="text-step-sm font-semibold text-cobalt hover:text-cobaltDark">Яндекс Карты ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=%D0%91%D1%80%D0%B5%D1%81%D1%82+%D1%85%D0%B8%D0%BC%D1%87%D0%B8%D1%81%D1%82%D0%BA%D0%B0" target="_blank" rel="noopener noreferrer" class="text-step-sm font-semibold text-navy hover:text-cobalt">Google Maps ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Honest Trust Card (Instagram & Yandex Maps Org link) -->
+            <div class="bg-white rounded-2xl border border-line p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 class="text-step-body font-bold text-navy">Живое портфолио и профиль на картах</h3>
+                <p class="mt-1 text-step-sm text-inkMuted">
+                  Свежие заказы, видео чистки и отзывы клиентов в Instagram @himchistka_mebeli_brest и на Яндекс Картах.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a href="https://www.instagram.com/himchistka_mebeli_brest/" target="_blank" rel="noopener noreferrer" class="btn-secondary px-4 py-2.5 rounded-xl text-step-sm font-semibold whitespace-nowrap">
+                  Instagram ↗
+                </a>
+                <a href="https://yandex.by/maps/org/khimchistka/203098005528/" target="_blank" rel="noopener noreferrer" class="btn-secondary px-4 py-2.5 rounded-xl text-step-sm font-semibold whitespace-nowrap">
+                  Яндекс Карты ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Request Form & Direct Channels + Contacts -->
+    <section id="contacts" class="py-16 sm:py-20 bg-white border-t border-line">
+      <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <!-- Contacts Column -->
+          <div class="lg:col-span-5">
+            <h2 class="text-step-heading font-bold text-navy">Свяжитесь удобным способом</h2>
+            <p class="mt-3 text-step-body text-inkMuted max-w-[50ch]">
+              Чтобы узнать точную стоимость за 5 минут, пришлите фото дивана, матраса или ковра в Viber или Telegram. Работаем ежедневно с 9:00 до 20:00.
+            </p>
+
+            <div class="mt-7 space-y-4">
+              <div class="p-4 rounded-xl bg-ice border border-line flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-step-sm text-inkMuted">Единый номер (МТС)</p>
+                  <a href="tel:+375292279936" class="text-step-body font-bold text-navy hover:text-cobalt">+375 (29) 227-99-36</a>
+                </div>
+                <a href="tel:+375292279936" class="btn-secondary px-4 py-2 rounded-lg text-step-sm font-semibold whitespace-nowrap">Позвонить</a>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <a href="viber://chat?number=%2B375292279936" class="btn-secondary px-4 py-3 rounded-xl text-step-sm font-semibold text-center">Viber</a>
+                <a href="https://t.me/himchistkabrest" class="btn-secondary px-4 py-3 rounded-xl text-step-sm font-semibold text-center">Telegram</a>
+                <a href="https://www.instagram.com/himchistka_mebeli_brest/" target="_blank" rel="noopener noreferrer" class="btn-secondary px-4 py-3 rounded-xl text-step-sm font-semibold text-center">Instagram ↗</a>
+              </div>
+
+              <div class="pt-4 border-t border-line text-step-sm text-inkMuted space-y-1">
+                <p><strong class="text-navy">ИП Кривко Дмитрий Васильевич</strong></p>
+                <p>УНП 291088203 · ОКПО 05832739</p>
+                <p>р/с BY55PJCB30135047541000000933 в ОАО «Приорбанк» (BIC: PJCBBY2X)</p>
+                <p>Email: <a href="mailto:krivkoby@gmail.com" class="text-navy hover:text-cobalt underline underline-offset-2">krivkoby@gmail.com</a></p>
+                <p>График приема заказов: ежедневно 09:00-20:00</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessible Lead Form with Law 99-З Compliance & Honeypot -->
+          <div id="request" class="lg:col-span-7 bg-ice rounded-2xl border border-line p-6 sm:p-8">
+            <h3 class="text-step-body font-bold text-navy">Заказать обратный звонок или расчёт по адресу</h3>
+            <p class="mt-1.5 text-step-sm text-inkMuted">Оставьте контакт, и мастер свяжется с вами в рабочее время с 9:00 до 20:00.</p>
+
+            <form id="lead-form" class="mt-6 space-y-4" novalidate>
+              <!-- Honeypot field -->
+              <div class="hidden" aria-hidden="true">
+                <label for="hp-website">Ваш сайт</label>
+                <input type="text" id="hp-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="lead-name" class="block text-step-sm font-medium text-navy mb-1.5">Ваше имя</label>
+                  <input type="text" id="lead-name" name="name" required placeholder="Например, Анна" class="w-full px-4 py-3 rounded-xl bg-white border border-line text-step-body text-navy focus:outline-none focus:border-cobalt">
+                </div>
+                <div>
+                  <label for="lead-phone" class="block text-step-sm font-medium text-navy mb-1.5">Телефон (Viber / МТС / А1)</label>
+                  <input type="tel" id="lead-phone" name="phone" required placeholder="+375 (29) ..." class="w-full px-4 py-3 rounded-xl bg-white border border-line text-step-body text-navy focus:outline-none focus:border-cobalt">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="lead-city" class="block text-step-sm font-medium text-navy mb-1.5">Населённый пункт</label>
+                  <select id="lead-city" name="city" class="w-full px-4 py-3 rounded-xl bg-white border border-line text-step-body text-navy focus:outline-none focus:border-cobalt">
+                    <option value="Брест">Брест</option>
+                    <option value="Жабинка">Жабинка</option>
+                    <option value="Кобрин">Кобрин</option>
+                    <option value="Каменец">Каменец</option>
+                    <option value="Брестский район">Ближайший пригород</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="lead-item" class="block text-step-sm font-medium text-navy mb-1.5">Что нужно почистить</label>
+                  <input type="text" id="lead-item" name="item" placeholder="Угловой диван, ковёр 2x3..." class="w-full px-4 py-3 rounded-xl bg-white border border-line text-step-body text-navy focus:outline-none focus:border-cobalt">
+                </div>
+              </div>
+
+              <div>
+                <label for="lead-comment" class="block text-step-sm font-medium text-navy mb-1.5">Комментарий (ткань, пятна, удобное время)</label>
+                <textarea id="lead-comment" name="comment" rows="3" placeholder="Расскажите о типе пятен или желаемом времени выезда" class="w-full px-4 py-3 rounded-xl bg-white border border-line text-step-body text-navy focus:outline-none focus:border-cobalt"></textarea>
+              </div>
+
+              <!-- Law 99-З Required Unchecked Checkbox -->
+              <div class="pt-1">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" id="lead-consent" name="consent" required class="mt-1 w-4 h-4 rounded border-line text-cobalt focus:ring-cobalt shrink-0">
+                  <span class="text-step-sm text-inkMuted">
+                    Я ознакомлен с <button type="button" data-open-modal="policy" class="text-navy underline underline-offset-2 hover:text-cobalt">Политикой обработки персональных данных</button> и даю <button type="button" data-open-modal="consent" class="text-navy underline underline-offset-2 hover:text-cobalt">Согласие на обработку ПД</button> (Закон РБ № 99-З).
+                  </span>
+                </label>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center gap-4">
+                <button type="submit" class="btn-primary px-6 py-3.5 rounded-xl text-step-body font-semibold">
+                  Отправить заявку на расчёт
+                </button>
+                <p id="lead-status" role="status" class="text-step-sm font-medium text-navy hidden"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy text-white py-10">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/15">
+        <div>
+          <p class="font-display-title text-lg font-bold">Krivko Service</p>
+          <p class="mt-1 text-step-sm text-white/75">ИП Кривко Дмитрий Васильевич · УНП 291088203</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 text-step-sm">
+          <a href="tel:+375292279936" class="hover:text-white text-white/90 font-semibold">+375 (29) 227-99-36</a>
+          <a href="viber://chat?number=%2B375292279936" class="hover:text-white text-white/80">Viber</a>
+          <a href="https://t.me/himchistkabrest" class="hover:text-white text-white/80">Telegram</a>
+          <a href="https://www.instagram.com/himchistka_mebeli_brest/" target="_blank" rel="noopener noreferrer" class="hover:text-white text-white/80">Instagram ↗</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col md:flex-row md:items-center justify-between gap-4 text-step-sm text-white/70">
+        <p>Информация на сайте носит справочный характер и не является публичной офертой (ст. 407 ГК РБ).</p>
+        <div class="flex flex-wrap items-center gap-4 shrink-0">
+          <button type="button" data-open-modal="policy" class="hover:text-white underline underline-offset-2">Политика ПД</button>
+          <button type="button" data-open-modal="consent" class="hover:text-white underline underline-offset-2">Согласие 99-З</button>
+          <button type="button" id="open-cookie-settings-footer" class="hover:text-white underline underline-offset-2">Настройки cookies</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Dock (<768px, hidden while cookie banner is visible) -->
+  <div id="mobile-dock" class="mobile-dock md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-line px-3 py-2.5">
+    <div class="grid grid-cols-4 gap-2 text-center">
+      <a href="tel:+375292279936" class="py-2 px-1 rounded-lg bg-ice text-navy text-step-sm font-semibold">Позвонить</a>
+      <a href="viber://chat?number=%2B375292279936" class="py-2 px-1 rounded-lg bg-cobalt text-white text-step-sm font-semibold">Viber</a>
+      <a href="https://t.me/himchistkabrest" class="py-2 px-1 rounded-lg bg-ice text-navy text-step-sm font-semibold">TG</a>
+      <a href="#request" class="py-2 px-1 rounded-lg bg-navy text-white text-step-sm font-semibold">Заявка</a>
+    </div>
+  </div>
+
+  <!-- Balanced Cookie Banner (НЦЗПД РБ) -->
+  <aside id="cookie-banner" role="region" aria-label="Уведомление об использовании файлов cookie" class="fixed bottom-3 left-3 right-3 md:left-auto md:bottom-5 md:right-6 md:max-w-[540px] z-50 bg-white rounded-2xl border border-line shadow-xl p-3.5 sm:p-5 hidden">
+    <div class="flex items-center justify-between gap-3">
+      <p class="text-step-sm font-semibold text-navy">Файлы cookie</p>
+      <button type="button" id="cookie-open-prefs" class="text-step-sm font-medium text-inkMuted hover:text-navy underline underline-offset-2">
+        Настройки
+      </button>
+    </div>
+    <p class="mt-1 text-step-sm text-inkMuted">
+      Используем технические cookie для работы сайта и аналитику (Яндекс.Метрика, GA4).
+    </p>
+    <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <button type="button" id="cookie-accept-all" class="btn-primary px-4 py-2.5 rounded-xl text-step-sm font-semibold whitespace-nowrap">
+        Принять все
+      </button>
+      <button type="button" id="cookie-reject-optional" class="btn-secondary px-4 py-2.5 rounded-xl text-step-sm font-semibold whitespace-nowrap">
+        Отклонить необязательные
+      </button>
+    </div>
+  </aside>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии работы" class="fixed inset-0 z-50 bg-navy/90 hidden items-center justify-center p-4">
+    <div class="relative max-w-[920px] w-full bg-white rounded-2xl overflow-hidden border border-line">
+      <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-line">
+        <p id="lightbox-caption" class="text-step-sm font-semibold text-navy"></p>
+        <button type="button" id="lightbox-close" aria-label="Закрыть просмотр" class="w-9 h-9 rounded-lg border border-line hover:bg-ice flex items-center justify-center text-navy font-bold">✕</button>
+      </div>
+      <div class="bg-ice flex items-center justify-center max-h-[76vh] overflow-hidden">
+        <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="max-h-[76vh] w-auto object-contain">
+      </div>
+      <div class="flex items-center justify-between px-5 py-3 border-t border-line bg-white">
+        <button type="button" id="lightbox-prev" class="btn-secondary px-4 py-2 rounded-lg text-step-sm font-semibold">← Предыдущая</button>
+        <button type="button" id="lightbox-next" class="btn-secondary px-4 py-2 rounded-lg text-step-sm font-semibold">Следующая →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal & Cookie Preferences Modals -->
+  <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="fixed inset-0 z-50 bg-navy/70 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-line max-w-[680px] w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between gap-4">
+        <h3 id="legal-modal-title" class="text-step-body font-bold text-navy"></h3>
+        <button type="button" id="legal-modal-close" aria-label="Закрыть окно" class="w-9 h-9 rounded-lg border border-line hover:bg-ice flex items-center justify-center text-navy font-bold">✕</button>
+      </div>
+      <div id="legal-modal-body" class="p-6 overflow-y-auto text-step-sm text-inkMuted space-y-3"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Header scroll state
+      const header = document.getElementById('site-header');
+      const onScroll = () => {
+        if (window.scrollY > 18) {
+          header.classList.add('is-scrolled');
+        } else {
+          header.classList.remove('is-scrolled');
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // 2. Live working hours status (Europe/Minsk, 09:00-20:00 daily)
+      try {
+        const now = new Date();
+        const minskHour = Number(new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/Minsk',
+          hour: 'numeric',
+          hour12: false
+        }).format(now));
+        const statusEl = document.getElementById('live-status-text');
+        if (statusEl) {
+          if (minskHour >= 9 && minskHour < 20) {
+            statusEl.textContent = 'На связи до 20:00 (Брест)';
+          } else {
+            statusEl.textContent = 'Заявки на выезд с 09:00';
+          }
+        }
+      } catch (_) {}
+
+      // 3. Interactive Configurator Data (strictly grounded in krivko.by/uslugi/)
+      const ITEM_META = {
+        sofa: {
+          label: 'Диван',
+          dry: 'Высыхание ~8 часов',
+          dryNote: 'При комнатной температуре мягкая мебель высыхает за несколько часов (в среднем до 8 часов).',
+          baseStep: 'Глубокая экстракторная чистка обивки и наполнителя до 10 см в глубину.'
+        },
+        mattress: {
+          label: 'Матрас',
+          dry: 'Высыхание ~8 часов',
+          dryNote: 'Чистка выполняется на месте без перевоза. Среднее время высыхания при комнатной температуре ~8 часов.',
+          baseStep: 'Глубокая обработка от пылевых клещей-сапрофитов и вымывание остатков состава.'
+        },
+        carpet: {
+          label: 'Ковёр',
+          dry: 'Высыхание 6-8 часов',
+          dryNote: 'Ковер и ковровое покрытие чистятся на месте без вывоза и высыхают за 6-8 часов.',
+          baseStep: 'Механическое вытягивание глубокого песка, пыли и шерсти из основания ворса.'
+        },
+        armchair: {
+          label: 'Кресла и стулья',
+          dry: 'Высыхание ~8 часов',
+          dryNote: 'Удобно чистить за один выезд вместе с основным диваном или группой кухонных стульев.',
+          baseStep: 'Бережная экстракция спинок, сидений и подлокотников с полным удалением моющего.'
+        }
+      };
+
+      const STAIN_META = {
+        food: {
+          label: 'пятна еды и напитков',
+          steps: [
+            'Сухая чистка профессиональным пылесосом от крошек, пыли и абразивных частиц.',
+            'Нанесение сертифицированной ЭКО-химии по всей площади ткани для расщепления жира и органики.',
+            'Точечная обработка пятен от кофе, чая, вина или соусов специальными пятновыводителями.',
+            'Полная экстракция загрязнений и промывка водой до нейтрального остатка.'
+          ]
+        },
+        pets: {
+          label: 'шерсть и запах',
+          steps: [
+            'Механический сбор въевшейся шерсти животных и глубокая сухая уборка.',
+            'Нанесение безопасного ЭКО-состава для расщепления источников запаха в глубине наполнителя.',
+            'Точечная нейтрализация следов домашних животных на сиденьях и подлокотниках.',
+            'Глубокая промывка экстрактором (до 10 см) с удалением аллергенов и остатков химии.'
+          ]
+        },
+        kids: {
+          label: 'детские следы',
+          steps: [
+            'Предварительная сухая очистка поверхности от пыли и мелких частиц.',
+            'Обработка гипоаллергенными ЭКО-средствами без резкого запаха, безопасными для детей.',
+            'Локальное выведение сложных пятен (фломастеры, напитки, органика).',
+            'Тщательное ополаскивание экстрактором до полной чистоты волокон и нейтрального pH.'
+          ]
+        },
+        refresh: {
+          label: 'плановое освежение',
+          steps: [
+            'Удаление бытовой пыли, песка и сапрофитов по всей поверхности изделия.',
+            'Равномерное нанесение деликатного моющего ЭКО-состава без риска для цвета.',
+            'Освежение засаленных зон на подлокотниках, спинке и подголовниках.',
+            'Глубокое вытягивание влаги и загрязнений, возвращение свежего вида.'
+          ]
+        }
+      };
+
+      let selectedItem = 'sofa';
+      let selectedStain = 'food';
+
+      const updateMatcher = () => {
+        const item = ITEM_META[selectedItem];
+        const stain = STAIN_META[selectedStain];
+        document.getElementById('matcher-title').textContent = `${item.label} · ${stain.label}`;
+        document.getElementById('matcher-dry').textContent = item.dry;
+        document.getElementById('matcher-note').textContent = item.dryNote;
+
+        const stepsList = document.getElementById('matcher-steps');
+        const combined = [stain.steps[0], stain.steps[1], stain.steps[2], item.baseStep];
+        stepsList.innerHTML = combined
+          .map((txt, idx) => `<li class="flex gap-3"><span class="font-semibold text-cobalt">${idx + 1}.</span><span>${txt}</span></li>`)
+          .join('');
+      };
+
+      document.querySelectorAll('[data-item]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedItem = btn.dataset.item;
+          document.querySelectorAll('[data-item]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          updateMatcher();
+        });
+      });
+
+      document.querySelectorAll('[data-stain]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedStain = btn.dataset.stain;
+          document.querySelectorAll('[data-stain]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          updateMatcher();
+        });
+      });
+
+      document.getElementById('matcher-fill-form').addEventListener('click', () => {
+        const itemInput = document.getElementById('lead-item');
+        const commentInput = document.getElementById('lead-comment');
+        if (itemInput) itemInput.value = ITEM_META[selectedItem].label;
+        if (commentInput && !commentInput.value) {
+          commentInput.value = `Задача: ${STAIN_META[selectedStain].label}`;
+        }
+      });
+
+      updateMatcher();
+
+      // 4. Verified Watermark-Free Works Gallery from krivko.by
+      const WORKS = [
+        {
+          id: 1,
+          category: 'corner',
+          title: 'Светло-серый угловой диван',
+          desc: 'Выведение крупных разводов от пролитой жидкости и выравнивание тона ткани.',
+          src: 'https://krivko.by/wp-content/webp-express/webp-images/uploads/2022/09/img-ae73f88dc53b375c3821b6225f824037-v-1024x1024.jpg.webp'
+        },
+        {
+          id: 2,
+          category: 'carpet',
+          title: 'Ковёр с орнаментом',
+          desc: 'Глубокая мойка на дому с восстановлением светлого рисунка и чистоты ворса.',
+          src: 'https://krivko.by/wp-content/uploads/2022/09/image-26-04-20-06-46-1024x1024.jpeg'
+        },
+        {
+          id: 3,
+          category: 'sofa',
+          title: 'Тканевый диван с застарелыми пятнами',
+          desc: 'Точечная обработка сложных загрязнений и экстракция по всей длине посадки.',
+          src: 'https://krivko.by/wp-content/webp-express/webp-images/uploads/2022/09/image-14-06-20-08-00-6-768x768.jpeg.webp'
+        },
+        {
+          id: 4,
+          category: 'corner',
+          title: 'Белый угловой диван',
+          desc: 'Удаление тёмных пятен и общего потемнения светлой обивки.',
+          src: 'https://krivko.by/wp-content/webp-express/webp-images/uploads/2022/09/image-0-02-05-9c6598a9becb55beed5d2ba069c63b024d830bb19a5b107dfa62c7b43df263dc-v.jpg.webp'
+        },
+        {
+          id: 5,
+          category: 'sofa',
+          title: 'Двухцветный диван (до и после)',
+          desc: 'Глубокая чистка сиденья, подушек и подлокотников от стойких загрязнений.',
+          src: 'https://krivko.by/wp-content/webp-express/webp-images/uploads/2022/09/image-19-03-20-04-08-1-1024x1024.jpeg.webp'
+        },
+        {
+          id: 6,
+          category: 'corner',
+          title: 'Угловой диван светлой кожи/экокожи',
+          desc: 'Деликатная чистка швов, валиков и посадочных подушек без пересушивания.',
+          src: 'https://krivko.by/wp-content/webp-express/webp-images/uploads/2022/09/img-fe575d0333c5d2bd6ada28a4975977ae-v-1024x1024.jpg.webp'
+        },
+        {
+          id: 7,
+          category: 'sofa',
+          title: 'Велюровый диван',
+          desc: 'Удаление пятен на центральной части и восстановление мягкости ворса.',
+          src: 'https://krivko.by/wp-content/webp-express/webp-images/uploads/2022/09/img-7e2e59f5cb773ae8ecc6e849c6f33277-v-1024x1024.jpg.webp'
+        },
+        {
+          id: 8,
+          category: 'corner',
+          title: 'Большой модульный диван',
+          desc: 'Комплексная чистка всех секций и спального места за один выезд.',
+          src: 'https://krivko.by/wp-content/webp-express/webp-images/uploads/2022/09/img-9cb55e4f0da0e08bfc28e2a875e818b4-v-1024x1024.jpg.webp'
+        },
+        {
+          id: 9,
+          category: 'sofa',
+          title: 'Светлое спальное место дивана',
+          desc: 'Выведение пятен и глубокая экстракция матрасной части.',
+          src: 'https://krivko.by/wp-content/webp-express/webp-images/uploads/2022/09/img-64cce1542f927a1613364f4471b97ea1-v-1024x1024.jpg.webp'
+        }
+      ];
+
+      let currentFilter = 'all';
+      let visibleWorks = WORKS;
+      let lightboxIndex = 0;
+
+      const worksGrid = document.getElementById('works-grid');
+      const renderWorks = () => {
+        visibleWorks = currentFilter === 'all' ? WORKS : WORKS.filter((w) => w.category === currentFilter);
+        worksGrid.innerHTML = visibleWorks.map((work, idx) => `
+          <article class="work-card bg-white rounded-2xl border border-line overflow-hidden flex flex-col">
+            <button type="button" data-work-idx="${idx}" class="block w-full text-left overflow-hidden bg-ice aspect-square focus:outline-none">
+              <img src="${work.src}" alt="${work.title} до и после" loading="lazy" class="work-card-img w-full h-full object-cover">
+            </button>
+            <div class="p-4 sm:p-5 border-t border-line flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-step-body font-bold text-navy">${work.title}</h3>
+                <p class="mt-1 text-step-sm text-inkMuted">${work.desc}</p>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        worksGrid.querySelectorAll('[data-work-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => openLightbox(Number(btn.dataset.workIdx)));
+        });
+      };
+
+      document.querySelectorAll('.work-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll('.work-filter').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderWorks();
+        });
+      });
+
+      renderWorks();
+
+      // Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCaption = document.getElementById('lightbox-caption');
+
+      const updateLightbox = () => {
+        const w = visibleWorks[lightboxIndex];
+        if (!w) return;
+        lbImg.src = w.src;
+        lbImg.alt = `${w.title} до и после`;
+        lbCaption.textContent = `${w.title} - ${w.desc}`;
+      };
+
+      const openLightbox = (idx) => {
+        lightboxIndex = idx;
+        updateLightbox();
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      };
+
+      const closeLightbox = () => {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      };
+
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-prev').addEventListener('click', () => {
+        lightboxIndex = (lightboxIndex - 1 + visibleWorks.length) % visibleWorks.length;
+        updateLightbox();
+      });
+      document.getElementById('lightbox-next').addEventListener('click', () => {
+        lightboxIndex = (lightboxIndex + 1) % visibleWorks.length;
+        updateLightbox();
+      });
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') document.getElementById('lightbox-prev').click();
+        if (e.key === 'ArrowRight') document.getElementById('lightbox-next').click();
+      });
+
+      // 5. Interactive Geography Switcher
+      const CITIES = {
+        brest: {
+          title: 'Брест (базовый город)',
+          time: 'Выезд бесплатный · в день обращения или за 24 ч',
+          desc: 'Обслуживаем все районы города: Центр, Восток, Ковалёво, Южный, Вулька, Речица, Дубровка, Берёзовка и пригород.'
+        },
+        zhabinka: {
+          title: 'Жабинка и Жабинковский район',
+          time: 'Оперативный выезд в течение 24 часов',
+          desc: 'Регулярные выезды по трассе М1 на дом к клиентам. Привозим профессиональное оборудование и ЭКО-средства с собой.'
+        },
+        kobrin: {
+          title: 'Кобрин и Кобринский район',
+          time: 'Выезд по согласованному времени без выходных',
+          desc: 'Выполняем заказы по чистке диванов, матрасов и ковров на дому, а также коммерческих помещений по предварительной записи.'
+        },
+        kamenets: {
+          title: 'Каменец и Каменецкий район',
+          time: 'Выезд на дом в течение 24 часов',
+          desc: 'Выезжаем по северному направлению из Бреста в удобное окно с 09:00 до 20:00 ежедневно.'
+        }
+      };
+
+      const selectCity = (cityKey) => {
+        const info = CITIES[cityKey];
+        if (!info) return;
+        document.getElementById('geo-city-title').textContent = info.title;
+        document.getElementById('geo-city-time').textContent = info.time;
+        document.getElementById('geo-city-desc').textContent = info.desc;
+        document.querySelectorAll('.geo-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.city === cityKey));
+        });
+      };
+
+      document.querySelectorAll('[data-city]').forEach((el) => {
+        el.addEventListener('click', () => selectCity(el.dataset.city));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectCity(el.dataset.city);
+          }
+        });
+      });
+
+      // 6. Demo Lead Form Validation + Honeypot
+      const leadForm = document.getElementById('lead-form');
+      const leadStatus = document.getElementById('lead-status');
+      leadForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const hp = document.getElementById('hp-website').value.trim();
+        if (hp) return; // Honeypot caught
+
+        const name = document.getElementById('lead-name').value.trim();
+        const phone = document.getElementById('lead-phone').value.trim();
+        const consent = document.getElementById('lead-consent').checked;
+
+        leadStatus.classList.remove('hidden', 'text-red-700', 'text-cobalt');
+
+        if (!name || phone.length < 7) {
+          leadStatus.textContent = 'Пожалуйста, укажите имя и корректный номер телефона.';
+          leadStatus.classList.add('text-red-700');
+          return;
+        }
+        if (!consent) {
+          leadStatus.textContent = 'Необходимо подтвердить согласие на обработку персональных данных.';
+          leadStatus.classList.add('text-red-700');
+          return;
+        }
+
+        leadStatus.textContent = 'Заявка принята (демо-режим). Для моментальной оценки фото можно сразу отправить в Viber.';
+        leadStatus.classList.add('text-cobalt');
+        leadForm.reset();
+      });
+
+      // 7. Cookie Banner (НЦЗПД РБ) + Mobile Dock visibility sync
+      const cookieBanner = document.getElementById('cookie-banner');
+      const mobileDock = document.getElementById('mobile-dock');
+      const COOKIE_KEY = 'krivko_cookie_consent_v1';
+
+      const showBanner = () => {
+        cookieBanner.classList.remove('hidden');
+        if (mobileDock) mobileDock.classList.add('is-hidden-for-cookie');
+      };
+
+      const hideBanner = () => {
+        cookieBanner.classList.add('hidden');
+        if (mobileDock) mobileDock.classList.remove('is-hidden-for-cookie');
+      };
+
+      const saveCookieConsent = (analyticsAllowed) => {
+        try {
+          localStorage.setItem(COOKIE_KEY, JSON.stringify({
+            essential: true,
+            analytics: analyticsAllowed,
+            ts: Date.now()
+          }));
+        } catch (_) {}
+        hideBanner();
+      };
+
+      let savedConsent = null;
+      try {
+        savedConsent = localStorage.getItem(COOKIE_KEY);
+      } catch (_) {}
+
+      if (!savedConsent) {
+        showBanner();
+      }
+
+      document.getElementById('cookie-accept-all').addEventListener('click', () => saveCookieConsent(true));
+      document.getElementById('cookie-reject-optional').addEventListener('click', () => saveCookieConsent(false));
+
+      // 8. Legal & Cookie Settings Modals
+      const legalModal = document.getElementById('legal-modal');
+      const legalTitle = document.getElementById('legal-modal-title');
+      const legalBody = document.getElementById('legal-modal-body');
+
+      const MODAL_CONTENT = {
+        policy: {
+          title: 'Политика обработки персональных данных',
+          html: `
+            <p>Настоящая Политика определяет порядок обработки и защиты персональных данных, предоставляемых пользователями сайта Оператору: <strong>ИП Кривко Дмитрий Васильевич (УНП 291088203)</strong>.</p>
+            <p><strong>1. Цели обработки:</strong> расчёт стоимости выездной химчистки, обратный звонок, согласование времени выезда мастера и исполнение договора оказания услуг.</p>
+            <p><strong>2. Перечень данных:</strong> имя, контактный телефон, населённый пункт, комментарий по заказу.</p>
+            <p><strong>3. Правовое основание:</strong> Закон Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p>
+            <p><strong>4. Права субъекта ПД:</strong> пользователь вправе в любой момент отозвать согласие, запросить изменение или удаление данных, обратившись на email krivkoby@gmail.com или по телефону +375 (29) 227-99-36.</p>
+          `
+        },
+        consent: {
+          title: 'Согласие на обработку персональных данных (Закон РБ № 99-З)',
+          html: `
+            <p>Заполняя форму обратной связи на сайте и проставляя отметку в чекбоксе, я свободно, своей волей и в своем интересе даю согласие <strong>ИП Кривко Дмитрию Васильевичу (УНП 291088203)</strong> на обработку моих персональных данных (имя, номер телефона, населённый пункт, сведения о заказе).</p>
+            <p>Обработка включает сбор, систематизацию, хранение и использование с целью связи по заявке и расчёта стоимости химчистки мебели или ковров. Срок действия согласия: до достижения целей обработки либо до момента его отзыва по обращению на krivkoby@gmail.com.</p>
+          `
+        },
+        cookies: {
+          title: 'Настройки файлов cookie',
+          html: `
+            <p>Вы можете управлять категориями файлов cookie в соответствии с требованиями НЦЗПД Республики Беларусь.</p>
+            <div class="mt-3 p-3.5 rounded-xl bg-ice border border-line flex items-center justify-between gap-4">
+              <div>
+                <p class="font-semibold text-navy">Технические cookie (обязательные)</p>
+                <p>Необходимы для работы форм и сохранения вашего выбора настроек.</p>
+              </div>
+              <span class="font-semibold text-cobalt shrink-0">Всегда активны</span>
+            </div>
+            <label class="mt-3 p-3.5 rounded-xl bg-ice border border-line flex items-center justify-between gap-4 cursor-pointer">
+              <div>
+                <p class="font-semibold text-navy">Аналитические cookie (Яндекс.Метрика, GA4)</p>
+                <p>Помогают оценивать посещаемость сайта (ID: 109155953 / G-2ZNDYWL9MP).</p>
+              </div>
+              <input type="checkbox" id="pref-analytics" class="w-4 h-4 rounded border-line text-cobalt">
+            </label>
+            <div class="mt-4 flex gap-3">
+              <button type="button" id="save-cookie-prefs" class="btn-primary px-5 py-2.5 rounded-xl font-semibold">Сохранить выбор</button>
+            </div>
+          `
+        }
+      };
+
+      const openModal = (key) => {
+        const data = MODAL_CONTENT[key];
+        if (!data) return;
+        legalTitle.textContent = data.title;
+        legalBody.innerHTML = data.html;
+        legalModal.classList.remove('hidden');
+        legalModal.classList.add('flex');
+
+        if (key === 'cookies') {
+          const chk = document.getElementById('pref-analytics');
+          try {
+            const parsed = JSON.parse(localStorage.getItem(COOKIE_KEY) || '{}');
+            chk.checked = Boolean(parsed.analytics);
+          } catch (_) {
+            chk.checked = false;
+          }
+          document.getElementById('save-cookie-prefs').addEventListener('click', () => {
+            saveCookieConsent(chk.checked);
+            closeModal();
+          });
+        }
+      };
+
+      const closeModal = () => {
+        legalModal.classList.add('hidden');
+        legalModal.classList.remove('flex');
+      };
+
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openModal(btn.dataset.openModal));
+      });
+      document.getElementById('cookie-open-prefs').addEventListener('click', () => openModal('cookies'));
+      document.getElementById('open-cookie-settings-footer').addEventListener('click', () => openModal('cookies'));
+      document.getElementById('legal-modal-close').addEventListener('click', closeModal);
+      legalModal.addEventListener('click', (e) => {
+        if (e.target === legalModal) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>

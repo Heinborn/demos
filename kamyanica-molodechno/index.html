@@ -14,13 +14,16 @@
       theme: {
         extend: {
           colors: {
-            parchment: '#F8F5EF',
-            parchmentSoft: '#EFEAE0',
-            wine: '#4A1F24',
-            wineHover: '#381519',
-            moss: '#244D36',
-            espresso: '#1F1918',
-            espressoMuted: '#574E4B'
+            parchment: '#FAF9F5',
+            surface: '#EFEFE9',
+            graphite: '#1E211F',
+            graphiteDark: '#141815',
+            graphiteMuted: '#525A55',
+            forest: '#1E7E3C',
+            forestHover: '#16622E',
+            forestTint: '#EAF4ED',
+            forestGlow: '#6EE79A',
+            forestBright: '#2ECC71'
           },
           fontFamily: {
             display: ['Cormorant', 'Georgia', 'serif'],
@@ -32,28 +35,34 @@
   </script>
   <style>
     :root {
-      --bg-page: #F8F5EF;
-      --bg-surface: #EFEAE0;
+      --bg-page: #FAF9F5;
+      --bg-surface: #EFEFE9;
       --bg-card: #FFFFFF;
-      --text-primary: #1F1918;
-      --text-muted: #574E4B;
-      --accent-wine: #4A1F24;
-      --accent-moss: #244D36;
-      --border-hairline: rgba(31, 25, 24, 0.14);
+      --bg-green-tint: #EAF4ED;
+      --text-primary: #1E211F;
+      --text-muted: #525A55;
+      --accent-primary: #1E7E3C;
+      --accent-hover: #16622E;
+      --accent-soft: #2ECC71;
+      --accent-glow: #6EE79A;
+      --border-hairline: rgba(30, 33, 31, 0.14);
       --text-heading: clamp(1.85rem, 3.1vw, 2.65rem);
       --text-body: 1rem;
       --text-sm: 0.875rem;
     }
 
     body[data-atmosphere="evening"] {
-      --bg-page: #1A1412;
-      --bg-surface: #241C19;
-      --bg-card: #2B211E;
-      --text-primary: #F5EFE6;
-      --text-muted: #D2C7BC;
-      --accent-wine: #8C3B44;
-      --accent-moss: #3B7A57;
-      --border-hairline: rgba(245, 239, 230, 0.16);
+      --bg-page: #141815;
+      --bg-surface: #1B201C;
+      --bg-card: #222824;
+      --bg-green-tint: #1A2B20;
+      --text-primary: #FAF9F5;
+      --text-muted: #C4CBC6;
+      --accent-primary: #2ECC71;
+      --accent-hover: #6EE79A;
+      --accent-soft: #6EE79A;
+      --accent-glow: #6EE79A;
+      --border-hairline: rgba(250, 249, 245, 0.15);
     }
 
     html {
@@ -71,6 +80,11 @@
       transition-property: background-color, color;
       transition-duration: 240ms;
       transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    select option {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
     }
 
     h1, h2, h3, .font-display {
@@ -116,25 +130,37 @@
       transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .surface-green-tint {
+      background-color: var(--bg-green-tint);
+      border: 1px solid rgba(30, 126, 60, 0.22);
+      transition-property: background-color, border-color;
+      transition-duration: 220ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body[data-atmosphere="evening"] .surface-green-tint {
+      border-color: rgba(110, 231, 154, 0.24);
+    }
+
     .btn-primary {
-      background-color: #4A1F24;
-      color: #F8F5EF;
-      transition-property: background-color, transform, opacity;
+      background-color: #1E7E3C;
+      color: #FAF9F5;
+      transition-property: background-color, color, transform, opacity;
       transition-duration: 180ms;
       transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .btn-primary:hover {
-      background-color: #381519;
+      background-color: #16622E;
     }
 
     body[data-atmosphere="evening"] .btn-primary {
-      background-color: #8C3B44;
-      color: #F8F5EF;
+      background-color: #2ECC71;
+      color: #141815;
     }
 
     body[data-atmosphere="evening"] .btn-primary:hover {
-      background-color: #742E36;
+      background-color: #6EE79A;
     }
 
     .site-header {
@@ -144,27 +170,33 @@
     }
 
     .site-header.scrolled {
-      background-color: rgba(248, 245, 239, 0.96);
+      background-color: rgba(250, 249, 245, 0.96);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(31, 25, 24, 0.12);
-      color: #1F1918;
+      border-bottom: 1px solid rgba(30, 33, 31, 0.12);
+      color: #1E211F;
     }
 
     body[data-atmosphere="evening"] .site-header.scrolled {
-      background-color: rgba(26, 20, 18, 0.96);
-      border-bottom: 1px solid rgba(245, 239, 230, 0.14);
-      color: #F5EFE6;
+      background-color: rgba(20, 24, 21, 0.96);
+      border-bottom: 1px solid rgba(250, 249, 245, 0.14);
+      color: #FAF9F5;
     }
 
     .site-header.at-top:not(.force-solid) {
-      background: linear-gradient(180deg, rgba(20, 16, 14, 0.68) 0%, rgba(20, 16, 14, 0) 100%);
-      color: #F8F5EF;
+      background: linear-gradient(180deg, rgba(20, 24, 21, 0.78) 0%, rgba(20, 24, 21, 0) 100%);
+      color: #FAF9F5;
     }
 
     .site-header.force-solid {
       background-color: var(--bg-page);
       border-bottom: 1px solid var(--border-hairline);
       color: var(--text-primary);
+    }
+
+    .mobile-drawer {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .nav-link {
@@ -180,8 +212,36 @@
       left: 0;
       right: 0;
       bottom: -4px;
-      height: 1.5px;
-      background-color: currentColor;
+      height: 2px;
+      background-color: var(--accent-primary);
+    }
+
+    .site-header.at-top:not(.force-solid) .nav-link.active::after {
+      background-color: #6EE79A;
+    }
+
+    .text-accent {
+      color: #16622E;
+    }
+
+    body[data-atmosphere="evening"] .text-accent {
+      color: #6EE79A;
+    }
+
+    .text-status-ok {
+      color: #16622E;
+    }
+
+    body[data-atmosphere="evening"] .text-status-ok {
+      color: #6EE79A;
+    }
+
+    .text-status-err {
+      color: #B91C1C;
+    }
+
+    body[data-atmosphere="evening"] .text-status-err {
+      color: #FCA5A5;
     }
 
     .map-hotspot {
@@ -223,7 +283,7 @@
     }
   </style>
 </head>
-<body data-atmosphere="day" class="antialiased selection:bg-[#4A1F24] selection:text-[#F8F5EF]">
+<body data-atmosphere="day" class="antialiased selection:bg-[#1E7E3C] selection:text-[#FAF9F5]">
 
   <script>
     const SITE_CONFIG = {
@@ -235,6 +295,10 @@
       email: '6307996@gmail.com',
       instagramHref: 'https://www.instagram.com/usadba_kamyanica/',
       instagramHandle: '@usadba_kamyanica',
+      vkHref: 'https://vk.com/kamyanica',
+      facebookHref: 'https://web.facebook.com/usadbaKamyanica/',
+      youtubeHref: 'https://www.youtube.com/channel/UCj9zDDQHEwF-p9Ue9hVcqcw',
+      okHref: 'https://ok.ru/usadbakamyanica',
       address: 'Минская обл., Молодечненский р-н, аг. Лебедево, ул. Криничная, 67',
       gps: '54.29945, 26.70825',
       scheduleText: 'Ежедневно по бронированию, до 23:00',
@@ -253,43 +317,58 @@
 
   <!-- Single-line Header -->
   <header id="site-header" class="site-header at-top fixed top-0 left-0 right-0 z-40">
-    <div class="max-w-[1440px] mx-auto px-4 lg:px-7 h-[70px] flex items-center justify-between gap-3">
-      <a href="#/" data-route="/" class="font-display text-[23px] xl:text-[26px] font-semibold tracking-tight whitespace-nowrap shrink-0">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-6 h-[70px] flex items-center justify-between gap-2.5">
+      <a href="#/" data-route="/" class="font-display text-[22px] xl:text-[24px] font-semibold tracking-tight whitespace-nowrap shrink-0">
         Хутор Камяніца
       </a>
 
-      <nav aria-label="Основное меню" class="hidden xl:flex items-center gap-4 2xl:gap-5 whitespace-nowrap text-[14px] font-medium">
-        <a href="#/about" data-route="/about" class="nav-link whitespace-nowrap py-1">Об усадьбе</a>
-        <a href="#/services" data-route="/services" class="nav-link whitespace-nowrap py-1">Услуги</a>
-        <a href="#/apartments" data-route="/apartments" class="nav-link whitespace-nowrap py-1">Проживание</a>
-        <a href="#/photo" data-route="/photo" class="nav-link whitespace-nowrap py-1">Фотогалерея</a>
-        <a href="#/wedding" data-route="/wedding" class="nav-link whitespace-nowrap py-1">Свадьба</a>
-        <a href="#/prazdniki" data-route="/prazdniki" class="nav-link whitespace-nowrap py-1">Праздники</a>
-        <a href="#/reviews" data-route="/reviews" class="nav-link whitespace-nowrap py-1">Отзывы</a>
+      <nav aria-label="Основное меню" class="hidden xl:flex items-center gap-3 2xl:gap-4 whitespace-nowrap text-[13px] font-medium">
+        <a href="#/about" data-route="/about" class="nav-link whitespace-nowrap py-1 hover:opacity-80">Об усадьбе</a>
+        <a href="#/services" data-route="/services" class="nav-link whitespace-nowrap py-1 hover:opacity-80">Услуги</a>
+        <a href="#/apartments" data-route="/apartments" class="nav-link whitespace-nowrap py-1 hover:opacity-80">Проживание</a>
+        <a href="#/photo" data-route="/photo" class="nav-link whitespace-nowrap py-1 hover:opacity-80">Фотогалерея</a>
+        <a href="#/wedding" data-route="/wedding" class="nav-link whitespace-nowrap py-1 hover:opacity-80">Свадьба</a>
+        <a href="#/prazdniki" data-route="/prazdniki" class="nav-link whitespace-nowrap py-1 hover:opacity-80">Праздники</a>
+        <a href="#/reviews" data-route="/reviews" class="nav-link whitespace-nowrap py-1 hover:opacity-80">Отзывы</a>
+        <a href="#/contacts" data-route="/contacts" class="nav-link whitespace-nowrap py-1 hover:opacity-80">Контакты</a>
       </nav>
 
-      <div class="flex items-center gap-3 shrink-0 whitespace-nowrap">
-        <div id="minsk-status" class="hidden md:flex items-center gap-1.5 text-[13px] opacity-90 whitespace-nowrap tabular-nums">
-          <span class="w-2 h-2 rounded-full bg-[#2E8B57] inline-block" aria-hidden="true"></span>
+      <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+        <div id="minsk-status" class="hidden 2xl:flex items-center gap-1.5 text-[12px] opacity-90 whitespace-nowrap tabular-nums">
+          <span class="w-2 h-2 rounded-full bg-[#2ECC71] inline-block" aria-hidden="true"></span>
           <span id="minsk-status-label">По записи до 23:00</span>
         </div>
 
-        <a href="tel:+375296307996" class="hidden sm:inline-flex items-center text-[14px] font-medium whitespace-nowrap tabular-nums hover:opacity-80">
+        <a href="tel:+375296307996" class="hidden sm:inline-flex items-center text-[13px] font-medium whitespace-nowrap tabular-nums hover:opacity-80">
           +375 29 630-79-96
         </a>
 
-        <a href="viber://chat?number=%2B375296307996" aria-label="Написать в Viber" title="Viber" class="w-9 h-9 rounded-full border border-current/25 flex items-center justify-center hover:opacity-80 shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M11.4 2C6.5 2 3 5.2 3 9.9c0 2.5 1 4.6 2.8 6.1v3.7l3.4-1.9c.7.2 1.5.3 2.2.3 4.9 0 8.6-3.2 8.6-8.2S16.3 2 11.4 2zm3.8 11.2c-.3.8-1.5 1.5-2.1 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.2-.4-2-.8-3.4-1.5-5.6-4.9-5.8-5.2-.2-.2-1.4-1.9-1.4-3.6 0-1.7.9-2.5 1.2-2.9.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6.3.7 1 2.4 1.1 2.6.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.4-.5.6-.2.2-.4.4-.2.7.2.4.9 1.4 1.9 2.3 1.3 1.2 2.4 1.5 2.8 1.7.3.1.6.1.8-.1.2-.2.9-1 1.1-1.4.2-.3.5-.3.8-.2.3.1 2 .9 2.3 1.1.3.2.6.2.6.4.1.2.1.9-.2 1.7z"/>
-          </svg>
+        <a href="viber://chat?number=%2B375296307996" aria-label="Написать в Viber" title="Viber" class="w-8 h-8 rounded-full border border-current/25 flex items-center justify-center hover:opacity-80 shrink-0">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
         </a>
 
-        <a href="https://www.instagram.com/usadba_kamyanica/" target="_blank" rel="noopener noreferrer" aria-label="Instagram усадьбы" title="Instagram @usadba_kamyanica" class="hidden sm:flex w-9 h-9 rounded-full border border-current/25 items-center justify-center hover:opacity-80 shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <a href="https://www.instagram.com/usadba_kamyanica/" target="_blank" rel="noopener noreferrer" aria-label="Instagram усадьбы" title="Instagram @usadba_kamyanica" class="hidden sm:flex w-8 h-8 rounded-full border border-current/25 items-center justify-center hover:opacity-80 shrink-0">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="5"></rect>
             <circle cx="12" cy="12" r="4"></circle>
             <circle cx="17.4" cy="6.6" r="1"></circle>
           </svg>
+        </a>
+
+        <a href="https://vk.com/kamyanica" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте" title="ВКонтакте" class="hidden md:flex w-8 h-8 rounded-full border border-current/25 items-center justify-center hover:opacity-80 shrink-0">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.19 1.366 1.259 2.181 1.816.616.422 1.084.33 1.084.33l2.177-.03s1.139-.07.599-.964c-.044-.073-.314-.661-1.618-1.869-1.365-1.265-1.182-1.06.462-3.248.999-1.331 1.398-2.144 1.273-2.492-.119-.332-.855-.244-.855-.244l-2.451.015s-.182-.025-.317.056c-.132.079-.217.263-.217.263s-.388 1.032-.905 1.911c-1.091 1.855-1.528 1.953-1.707 1.838-.415-.268-.311-1.077-.311-1.652 0-1.796.272-2.544-.53-2.737-.266-.064-.462-.106-1.143-.113-.874-.009-1.613.003-2.032.208-.278.136-.493.44-.362.458.161.021.527.098.721.361.251.341.242 1.107.242 1.107s.144 2.108-.336 2.369c-.33.179-.782-.186-1.753-1.855-.497-.856-.872-1.802-.872-1.802s-.072-.177-.201-.272c-.156-.115-.375-.152-.375-.152l-2.33.015s-.35.01-.478.162c-.114.135-.009.413-.009.413s1.825 4.269 3.892 6.422c1.894 1.973 4.045 1.842 4.045 1.842h.974z"/></svg>
+        </a>
+
+        <a href="https://web.facebook.com/usadbaKamyanica/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="hidden md:flex w-8 h-8 rounded-full border border-current/25 items-center justify-center hover:opacity-80 shrink-0">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.2h2.75l.41-3.2H13.5V7.56c0-.93.26-1.56 1.59-1.56h1.7V3.14c-.29-.04-1.3-.14-2.47-.14-2.45 0-4.12 1.49-4.12 4.23V9.6H7.4v3.2h2.8V21h3.3z"/></svg>
+        </a>
+
+        <a href="https://www.youtube.com/channel/UCj9zDDQHEwF-p9Ue9hVcqcw" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" class="hidden md:flex w-8 h-8 rounded-full border border-current/25 items-center justify-center hover:opacity-80 shrink-0">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.19C1.96 8.9 1.96 12 1.96 12s0 3.1.46 4.81a2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95c.46-1.71.46-4.81.46-4.81s0-3.1-.46-4.81zM9.98 15.02V8.98L15.2 12l-5.22 3.02z"/></svg>
+        </a>
+
+        <a href="https://ok.ru/usadbakamyanica" target="_blank" rel="noopener noreferrer" aria-label="Одноклассники" title="Одноклассники" class="hidden md:flex w-8 h-8 rounded-full border border-current/25 items-center justify-center hover:opacity-80 shrink-0">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zm0 6.1a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8zm4.83 4.23a1.15 1.15 0 0 0-1.57-.42 6.84 6.84 0 0 1-6.52 0 1.15 1.15 0 1 0-1.15 1.99c1.08.62 2.26.97 3.44 1.07l-3.04 3.05a1.15 1.15 0 0 0 1.63 1.63L12 17.77l2.38 2.38a1.15 1.15 0 1 0 1.63-1.63l-3.04-3.05c1.18-.1 2.36-.45 3.44-1.07a1.15 1.15 0 0 0 .42-1.57z"/></svg>
         </a>
 
         <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false" class="xl:hidden w-9 h-9 rounded-full border border-current/25 flex items-center justify-center">
@@ -301,7 +380,7 @@
     </div>
 
     <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="hidden xl:hidden bg-[#F8F5EF] text-[#1F1918] border-b border-black/10 px-5 py-4 space-y-2">
+    <div id="mobile-menu" class="hidden xl:hidden mobile-drawer px-5 py-4 space-y-3">
       <div class="grid grid-cols-2 gap-2 text-[15px] font-medium">
         <a href="#/" data-route="/" class="py-2 px-3 rounded-lg hover:bg-black/5">Главная</a>
         <a href="#/about" data-route="/about" class="py-2 px-3 rounded-lg hover:bg-black/5">Об усадьбе</a>
@@ -311,10 +390,18 @@
         <a href="#/wedding" data-route="/wedding" class="py-2 px-3 rounded-lg hover:bg-black/5">Свадьба</a>
         <a href="#/prazdniki" data-route="/prazdniki" class="py-2 px-3 rounded-lg hover:bg-black/5">Праздники</a>
         <a href="#/reviews" data-route="/reviews" class="py-2 px-3 rounded-lg hover:bg-black/5">Отзывы</a>
+        <a href="#/contacts" data-route="/contacts" class="py-2 px-3 rounded-lg hover:bg-black/5">Контакты</a>
       </div>
-      <div class="pt-2 border-t border-black/10 flex items-center justify-between text-[14px]">
+      <div class="pt-3 border-t border-current/10 flex flex-wrap items-center justify-between gap-2 text-[14px]">
         <a href="tel:+375296307996" class="font-medium tabular-nums">+375 29 630-79-96</a>
-        <a href="https://www.instagram.com/usadba_kamyanica/" target="_blank" rel="noopener noreferrer" class="underline">Instagram</a>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="viber://chat?number=%2B375296307996" class="inline-flex items-center gap-1.5 underline">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+            <span>Viber</span>
+          </a>
+          <a href="https://www.instagram.com/usadba_kamyanica/" target="_blank" rel="noopener noreferrer" class="underline">Instagram</a>
+          <a href="https://vk.com/kamyanica" target="_blank" rel="noopener noreferrer" class="underline">VK</a>
+        </div>
       </div>
     </div>
   </header>
@@ -324,18 +411,18 @@
     <!-- HOME VIEW -->
     <div id="home-view">
       <!-- Full-bleed Hero from y=0 -->
-      <section class="relative min-h-[100dvh] w-full flex items-center justify-center overflow-hidden">
+      <section class="relative min-h-[100dvh] w-full flex items-center justify-center overflow-hidden bg-[#141815]">
         <img id="hero-bg-img"
              src="https://kamyanica.by/upload/iblock/8f2/8f2113a3b5f69e428bb68f78fce8a490.jpg"
              alt="Агроусадьба Хутор Камяница в агрогородке Лебедево"
              class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500">
-        <div id="hero-scrim" class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/48 to-black/70"></div>
+        <div id="hero-scrim" class="absolute inset-0" style="background: linear-gradient(180deg, rgba(20, 24, 21, 0.72) 0%, rgba(20, 24, 21, 0.56) 50%, rgba(20, 24, 21, 0.80) 100%);"></div>
 
-        <div class="relative z-10 max-w-4xl mx-auto px-5 pt-14 pb-36 sm:pt-16 sm:pb-14 text-center text-[#F8F5EF]">
-          <h1 id="hero-title" class="font-display text-[42px] sm:text-[62px] lg:text-[78px] leading-[0.95] font-semibold tracking-tight mb-5 drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)]">
+        <div class="relative z-10 max-w-4xl mx-auto px-5 pt-14 pb-36 sm:pt-16 sm:pb-14 text-center text-[#FAF9F5]">
+          <h1 id="hero-title" class="font-display text-[42px] sm:text-[62px] lg:text-[78px] leading-[0.95] font-semibold tracking-tight mb-5 drop-shadow-[0_2px_14px_rgba(20,24,21,0.55)]">
             Хутор у елового леса для свадеб и душевного отдыха
           </h1>
-          <p id="hero-subtitle" class="text-[16px] sm:text-[19px] text-[#F8F5EF]/95 max-w-[46ch] mx-auto mb-7 sm:mb-8 leading-relaxed drop-shadow-[0_1px_10px_rgba(0,0,0,0.55)]">
+          <p id="hero-subtitle" class="text-[16px] sm:text-[19px] text-[#FAF9F5]/95 max-w-[46ch] mx-auto mb-7 sm:mb-8 leading-relaxed drop-shadow-[0_1px_10px_rgba(20,24,21,0.65)]">
             Полтора гектара тишины в Лебедево под Молодечно: банкетный зал на сто гостей, гостевые дома и единственная в стране Баня Хоббита.
           </p>
           <a href="#booking" class="btn-primary inline-flex items-center justify-center px-8 py-4 rounded-full text-[15px] font-medium tracking-wide shadow-lg">
@@ -357,22 +444,22 @@
           <!-- Connected Segmented Control -->
           <div role="tablist" aria-label="Выбор атмосферы усадьбы" class="inline-flex p-1 rounded-full border border-current/20 bg-black/[0.04] self-start lg:self-auto">
             <button type="button" role="tab" aria-selected="true" id="mode-day-btn" onclick="setAtmosphere('day')"
-                    class="px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-medium transition-colors duration-200 bg-[#4A1F24] text-[#F8F5EF]">
+                    class="px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-medium transition-colors duration-200 bg-[#1E7E3C] text-[#FAF9F5]">
               Дневной хутор и свадьбы
             </button>
             <button type="button" role="tab" aria-selected="false" id="mode-evening-btn" onclick="setAtmosphere('evening')"
-                    class="px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-medium transition-colors duration-200 opacity-80 hover:opacity-100">
+                    class="px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-medium transition-colors duration-200 opacity-85 hover:opacity-100">
               Вечерняя Баня Хоббита
             </button>
           </div>
         </div>
 
         <!-- Evening Spotlight Strip (changes cleanly with switcher) -->
-        <div id="atmosphere-note" class="surface-tint rounded-2xl p-5 sm:p-6 mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div id="atmosphere-note" class="surface-green-tint rounded-2xl p-5 sm:p-6 mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <p id="atmosphere-copy" class="body-text max-w-[65ch]">
             Днём на хуторе проходят выездные регистрации у леса, фотосессии в цветущем саду, игры на травяном футбольном поле и застолья в светлом банкетном зале.
           </p>
-          <span class="small-text font-medium tabular-nums shrink-0 opacity-85">
+          <span class="small-text font-medium text-accent tabular-nums shrink-0">
             аг. Лебедево · 1,5 га без соседей
           </span>
         </div>
@@ -382,67 +469,67 @@
           <div class="lg:col-span-7 surface-card rounded-2xl p-4 sm:p-6">
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-display text-[26px] font-semibold">План локаций хутора</h3>
-              <span class="small-text opacity-75">Нажмите на точку</span>
+              <span class="small-text opacity-80">Нажмите на точку</span>
             </div>
 
-            <svg viewBox="0 0 720 440" class="w-full h-auto rounded-xl overflow-hidden border border-black/10" role="img" aria-label="Интерактивная схема локаций усадьбы Хутор Камяница">
+            <svg viewBox="0 0 720 440" class="w-full h-auto rounded-xl overflow-hidden border border-[#1E211F]/15" role="img" aria-label="Интерактивная схема локаций усадьбы Хутор Камяница">
               <!-- Landscape Background -->
-              <rect width="720" height="440" fill="#E8E4D8"/>
+              <rect width="720" height="440" fill="#EFEFE9"/>
               <!-- Forest Edge Top & Left -->
-              <path d="M0,0 L720,0 L720,86 C580,104 420,66 260,88 C140,104 70,130 0,115 Z" fill="#244D36" opacity="0.22"/>
-              <path d="M0,90 C48,135 55,260 18,380 L0,440 Z" fill="#244D36" opacity="0.18"/>
+              <path d="M0,0 L720,0 L720,86 C580,104 420,66 260,88 C140,104 70,130 0,115 Z" fill="#1E7E3C" opacity="0.22"/>
+              <path d="M0,90 C48,135 55,260 18,380 L0,440 Z" fill="#1E7E3C" opacity="0.18"/>
               <!-- Pond -->
-              <ellipse cx="425" cy="285" rx="76" ry="44" fill="#6F949B" opacity="0.38" stroke="#4D7078" stroke-width="1.5"/>
-              <text x="425" y="290" text-anchor="middle" font-family="Golos Text, sans-serif" font-size="13" fill="#294348">Пруд у бани</text>
+              <ellipse cx="425" cy="285" rx="76" ry="44" fill="#5D8B94" opacity="0.35" stroke="#3F6B73" stroke-width="1.5"/>
+              <text x="425" y="290" text-anchor="middle" font-family="Golos Text, sans-serif" font-size="13" fill="#1E211F">Пруд у бани</text>
               <!-- Stone Paths -->
-              <path d="M125,380 Q210,305 270,260 T445,215 T580,165" fill="none" stroke="#B6AB99" stroke-width="7" stroke-linecap="round" stroke-dasharray="10 8"/>
-              <path d="M270,260 Q290,175 170,145" fill="none" stroke="#B6AB99" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 8"/>
+              <path d="M125,380 Q210,305 270,260 T445,215 T580,165" fill="none" stroke="#B7BDB8" stroke-width="7" stroke-linecap="round" stroke-dasharray="10 8"/>
+              <path d="M270,260 Q290,175 170,145" fill="none" stroke="#B7BDB8" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 8"/>
               <!-- Football Pitch outline -->
-              <rect x="520" y="290" width="145" height="92" rx="6" fill="#244D36" fill-opacity="0.14" stroke="#244D36" stroke-opacity="0.45" stroke-width="1.5"/>
-              <line x1="592" y1="290" x2="592" y2="382" stroke="#244D36" stroke-opacity="0.35" stroke-width="1.2"/>
-              <circle cx="592" cy="336" r="14" fill="none" stroke="#244D36" stroke-opacity="0.35" stroke-width="1.2"/>
+              <rect x="520" y="290" width="145" height="92" rx="6" fill="#1E7E3C" fill-opacity="0.14" stroke="#1E7E3C" stroke-opacity="0.5" stroke-width="1.5"/>
+              <line x1="592" y1="290" x2="592" y2="382" stroke="#1E7E3C" stroke-opacity="0.4" stroke-width="1.2"/>
+              <circle cx="592" cy="336" r="14" fill="none" stroke="#1E7E3C" stroke-opacity="0.4" stroke-width="1.2"/>
               <!-- Asphalt Drive -->
-              <path d="M0,412 L720,412" stroke="#9B9284" stroke-width="14" opacity="0.45"/>
-              <text x="115" y="400" font-family="Golos Text, sans-serif" font-size="12" fill="#574E4B">Асфальтовый подъезд и парковка</text>
+              <path d="M0,412 L720,412" stroke="#9AA19C" stroke-width="14" opacity="0.45"/>
+              <text x="115" y="400" font-family="Golos Text, sans-serif" font-size="12" fill="#1E211F">Асфальтовый подъезд и парковка</text>
 
               <!-- Hotspot 1: Баня Хоббита -->
               <g class="map-hotspot" tabindex="0" role="button" aria-pressed="true" data-loc="banya" onclick="selectLocation('banya')">
-                <circle class="hotspot-ring" cx="350" cy="215" r="24" fill="#4A1F24" stroke="#F8F5EF" stroke-width="3"/>
-                <text x="350" y="220" text-anchor="middle" font-family="Cormorant, serif" font-weight="700" font-size="16" fill="#F8F5EF">Б</text>
-                <rect x="275" y="162" width="150" height="24" rx="12" fill="#1F1918" fill-opacity="0.86"/>
-                <text x="350" y="178" text-anchor="middle" font-family="Golos Text, sans-serif" font-size="12" fill="#F8F5EF">Баня Хоббита</text>
+                <circle class="hotspot-ring" cx="350" cy="215" r="24" fill="#1E7E3C" stroke="#FAF9F5" stroke-width="3"/>
+                <text x="350" y="220" text-anchor="middle" font-family="Cormorant, serif" font-weight="700" font-size="16" fill="#FAF9F5">Б</text>
+                <rect x="275" y="162" width="150" height="24" rx="12" fill="#141815" fill-opacity="0.9"/>
+                <text x="350" y="178" text-anchor="middle" font-family="Golos Text, sans-serif" font-size="12" fill="#FAF9F5">Баня Хоббита</text>
               </g>
 
               <!-- Hotspot 2: Свадебный зал -->
               <g class="map-hotspot" tabindex="0" role="button" aria-pressed="false" data-loc="banquet" onclick="selectLocation('banquet')">
-                <circle class="hotspot-ring" cx="565" cy="145" r="22" fill="#244D36" stroke="#F8F5EF" stroke-width="3"/>
-                <text x="565" y="150" text-anchor="middle" font-family="Cormorant, serif" font-weight="700" font-size="16" fill="#F8F5EF">З</text>
-                <rect x="492" y="94" width="146" height="24" rx="12" fill="#1F1918" fill-opacity="0.82"/>
-                <text x="565" y="110" text-anchor="middle" font-family="Golos Text, sans-serif" font-size="12" fill="#F8F5EF">Свадебный зал</text>
+                <circle class="hotspot-ring" cx="565" cy="145" r="22" fill="#2F3B34" stroke="#FAF9F5" stroke-width="3"/>
+                <text x="565" y="150" text-anchor="middle" font-family="Cormorant, serif" font-weight="700" font-size="16" fill="#FAF9F5">З</text>
+                <rect x="492" y="94" width="146" height="24" rx="12" fill="#141815" fill-opacity="0.86"/>
+                <text x="565" y="110" text-anchor="middle" font-family="Golos Text, sans-serif" font-size="12" fill="#FAF9F5">Свадебный зал</text>
               </g>
 
               <!-- Hotspot 3: Основной дом -->
               <g class="map-hotspot" tabindex="0" role="button" aria-pressed="false" data-loc="main" onclick="selectLocation('main')">
-                <circle class="hotspot-ring" cx="165" cy="145" r="22" fill="#244D36" stroke="#F8F5EF" stroke-width="3"/>
-                <text x="165" y="150" text-anchor="middle" font-family="Cormorant, serif" font-weight="700" font-size="16" fill="#F8F5EF">Д</text>
-                <rect x="96" y="94" width="138" height="24" rx="12" fill="#1F1918" fill-opacity="0.82"/>
-                <text x="165" y="110" text-anchor="middle" font-family="Golos Text, sans-serif" font-size="12" fill="#F8F5EF">Основной дом</text>
+                <circle class="hotspot-ring" cx="165" cy="145" r="22" fill="#2F3B34" stroke="#FAF9F5" stroke-width="3"/>
+                <text x="165" y="150" text-anchor="middle" font-family="Cormorant, serif" font-weight="700" font-size="16" fill="#FAF9F5">Д</text>
+                <rect x="96" y="94" width="138" height="24" rx="12" fill="#141815" fill-opacity="0.86"/>
+                <text x="165" y="110" text-anchor="middle" font-family="Golos Text, sans-serif" font-size="12" fill="#FAF9F5">Основной дом</text>
               </g>
 
               <!-- Hotspot 4: Крытые террасы и гостевой домик -->
               <g class="map-hotspot" tabindex="0" role="button" aria-pressed="false" data-loc="guest" onclick="selectLocation('guest')">
-                <circle class="hotspot-ring" cx="215" cy="295" r="21" fill="#244D36" stroke="#F8F5EF" stroke-width="3"/>
-                <text x="215" y="300" text-anchor="middle" font-family="Cormorant, serif" font-weight="700" font-size="16" fill="#F8F5EF">Т</text>
-                <rect x="115" y="324" width="200" height="24" rx="12" fill="#1F1918" fill-opacity="0.82"/>
-                <text x="215" y="340" text-anchor="middle" font-family="Golos Text, sans-serif" font-size="12" fill="#F8F5EF">Террасы и гостевой домик</text>
+                <circle class="hotspot-ring" cx="215" cy="295" r="21" fill="#2F3B34" stroke="#FAF9F5" stroke-width="3"/>
+                <text x="215" y="300" text-anchor="middle" font-family="Cormorant, serif" font-weight="700" font-size="16" fill="#FAF9F5">Т</text>
+                <rect x="115" y="324" width="200" height="24" rx="12" fill="#141815" fill-opacity="0.86"/>
+                <text x="215" y="340" text-anchor="middle" font-family="Golos Text, sans-serif" font-size="12" fill="#FAF9F5">Террасы и гостевой домик</text>
               </g>
 
               <!-- Hotspot 5: Территория у леса и поле -->
               <g class="map-hotspot" tabindex="0" role="button" aria-pressed="false" data-loc="territory" onclick="selectLocation('territory')">
-                <circle class="hotspot-ring" cx="592" cy="336" r="21" fill="#244D36" stroke="#F8F5EF" stroke-width="3"/>
-                <text x="592" y="341" text-anchor="middle" font-family="Cormorant, serif" font-weight="700" font-size="16" fill="#F8F5EF">П</text>
-                <rect x="498" y="254" width="188" height="24" rx="12" fill="#1F1918" fill-opacity="0.82"/>
-                <text x="592" y="270" text-anchor="middle" font-family="Golos Text, sans-serif" font-size="12" fill="#F8F5EF">У леса и поле 35×15 м</text>
+                <circle class="hotspot-ring" cx="592" cy="336" r="21" fill="#2F3B34" stroke="#FAF9F5" stroke-width="3"/>
+                <text x="592" y="341" text-anchor="middle" font-family="Cormorant, serif" font-weight="700" font-size="16" fill="#FAF9F5">П</text>
+                <rect x="498" y="254" width="188" height="24" rx="12" fill="#141815" fill-opacity="0.86"/>
+                <text x="592" y="270" text-anchor="middle" font-family="Golos Text, sans-serif" font-size="12" fill="#FAF9F5">У леса и поле 35×15 м</text>
               </g>
             </svg>
           </div>
@@ -648,20 +735,20 @@
               <div>
                 <label for="f-name" class="block small-text font-medium mb-1.5">Ваше имя</label>
                 <input id="f-name" name="name" type="text" required placeholder="Например, Анна"
-                       class="w-full px-4 py-3 rounded-xl border border-current/20 bg-transparent focus:outline-none focus:border-[#4A1F24]">
+                       class="w-full px-4 py-3 rounded-xl border border-current/20 bg-transparent focus:outline-none focus:border-[#1E7E3C]">
               </div>
 
               <div>
                 <label for="f-phone" class="block small-text font-medium mb-1.5">Телефон или Viber</label>
                 <input id="f-phone" name="phone" type="tel" required placeholder="+375 (29) 000-00-00"
-                       class="w-full px-4 py-3 rounded-xl border border-current/20 bg-transparent tabular-nums focus:outline-none focus:border-[#4A1F24]">
+                       class="w-full px-4 py-3 rounded-xl border border-current/20 bg-transparent tabular-nums focus:outline-none focus:border-[#1E7E3C]">
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="f-format" class="block small-text font-medium mb-1.5">Формат отдыха</label>
                   <select id="f-format" name="format"
-                          class="w-full px-4 py-3 rounded-xl border border-current/20 bg-transparent focus:outline-none focus:border-[#4A1F24]">
+                          class="w-full px-4 py-3 rounded-xl border border-current/20 bg-transparent focus:outline-none focus:border-[#1E7E3C]">
                     <option value="Баня Хоббита">Баня Хоббита</option>
                     <option value="Свадьба / банкет">Свадьба или банкет</option>
                     <option value="Основной дом">Проживание в доме</option>
@@ -671,18 +758,18 @@
                 <div>
                   <label for="f-date" class="block small-text font-medium mb-1.5">Желаемая дата</label>
                   <input id="f-date" name="date" type="date"
-                         class="w-full px-4 py-3 rounded-xl border border-current/20 bg-transparent tabular-nums focus:outline-none focus:border-[#4A1F24]">
+                         class="w-full px-4 py-3 rounded-xl border border-current/20 bg-transparent tabular-nums focus:outline-none focus:border-[#1E7E3C]">
                 </div>
               </div>
 
               <div>
                 <label for="f-comment" class="block small-text font-medium mb-1.5">Количество гостей и пожелания</label>
                 <textarea id="f-comment" name="comment" rows="3" placeholder="Например: 12 человек, баня и уличный джакузи на субботу"
-                          class="w-full px-4 py-3 rounded-xl border border-current/20 bg-transparent focus:outline-none focus:border-[#4A1F24]"></textarea>
+                          class="w-full px-4 py-3 rounded-xl border border-current/20 bg-transparent focus:outline-none focus:border-[#1E7E3C]"></textarea>
               </div>
 
               <label class="flex items-start gap-2.5 small-text cursor-pointer select-none">
-                <input id="f-consent" type="checkbox" required class="mt-1 w-4 h-4 accent-[#4A1F24] shrink-0">
+                <input id="f-consent" type="checkbox" required class="mt-1 w-4 h-4 accent-[#1E7E3C] shrink-0">
                 <span class="opacity-85">
                   Я даю <button type="button" onclick="openModal('modal-consent')" class="underline underline-offset-2 font-medium">согласие на обработку персональных данных</button> согласно <button type="button" onclick="openModal('modal-privacy')" class="underline underline-offset-2 font-medium">Политике</button> (Закон РБ № 99-З).
                 </span>
@@ -692,13 +779,13 @@
                 Отправить заявку
               </button>
 
-              <p id="form-feedback" class="hidden small-text font-medium text-[#244D36] pt-1"></p>
+              <p id="form-feedback" class="hidden small-text font-medium text-status-ok pt-1"></p>
             </form>
           </div>
 
           <!-- Map + Contacts -->
           <div class="lg:col-span-7 space-y-6">
-            <div class="w-full h-[380px] sm:h-[430px] rounded-2xl overflow-hidden border border-black/15 bg-white shadow-sm">
+            <div class="w-full h-[380px] sm:h-[430px] rounded-2xl overflow-hidden border border-[#1E211F]/15 bg-white shadow-sm">
               <iframe src="https://yandex.by/map-widget/v1/?text=%D0%B0%D0%B3.%20%D0%9B%D0%B5%D0%B1%D0%B5%D0%B4%D0%B5%D0%B2%D0%BE%2C%20%D1%83%D0%BB.%20%D0%9A%D1%80%D0%B8%D0%BD%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%2C%2067&z=15"
                       class="w-full h-full border-0"
                       loading="lazy"
@@ -711,10 +798,10 @@
                 <p class="small-text opacity-85">
                   Минская обл., Молодечненский р-н, аг. Лебедево, ул. Криничная, 67
                 </p>
-                <p class="small-text tabular-nums opacity-75">
+                <p class="small-text tabular-nums opacity-80">
                   GPS: 54.29945, 26.70825 · 10 мин от усадьбы Огинского
                 </p>
-                <div class="flex flex-wrap gap-3 pt-2 small-text font-medium">
+                <div class="flex flex-wrap gap-2.5 pt-2 small-text font-medium">
                   <a href="https://yandex.by/maps/org/usadba_kamyanitsa/239445470108/" target="_blank" rel="noopener noreferrer"
                      class="px-4 py-2 rounded-full border border-current/25 hover:opacity-75">
                     Яндекс Карты ↗
@@ -727,20 +814,33 @@
               </div>
 
               <div class="space-y-2">
-                <h3 class="font-display text-[24px] font-semibold">Прямая связь</h3>
+                <h3 class="font-display text-[24px] font-semibold">Прямая связь и соцсети</h3>
                 <p class="body-text font-medium tabular-nums">
                   <a href="tel:+375296307996" class="hover:underline">+375 (29) 630-79-96</a>
                 </p>
                 <p class="small-text opacity-85">
                   <a href="mailto:6307996@gmail.com" class="hover:underline">6307996@gmail.com</a>
                 </p>
-                <p class="small-text opacity-75">Ежедневно по бронированию, до 23:00</p>
-                <div class="flex flex-wrap gap-3 pt-2 small-text font-medium">
-                  <a href="viber://chat?number=%2B375296307996" class="px-4 py-2 rounded-full border border-current/25 hover:opacity-75">
-                    Написать в Viber
+                <p class="small-text opacity-80">Ежедневно по бронированию, до 23:00</p>
+                <div class="flex flex-wrap gap-2 pt-2 small-text font-medium">
+                  <a href="viber://chat?number=%2B375296307996" class="surface-green-tint text-accent inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full hover:opacity-85">
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+                    <span>Viber</span>
                   </a>
-                  <a href="https://www.instagram.com/usadba_kamyanica/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-current/25 hover:opacity-75">
-                    Instagram ↗
+                  <a href="https://www.instagram.com/usadba_kamyanica/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-current/25 hover:opacity-75">
+                    @usadba_kamyanica
+                  </a>
+                  <a href="https://vk.com/kamyanica" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-current/25 hover:opacity-75">
+                    VK ↗
+                  </a>
+                  <a href="https://web.facebook.com/usadbaKamyanica/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-current/25 hover:opacity-75">
+                    Facebook ↗
+                  </a>
+                  <a href="https://www.youtube.com/channel/UCj9zDDQHEwF-p9Ue9hVcqcw" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-current/25 hover:opacity-75">
+                    YouTube ↗
+                  </a>
+                  <a href="https://ok.ru/usadbakamyanica" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-current/25 hover:opacity-75">
+                    OK ↗
                   </a>
                 </div>
               </div>
@@ -750,7 +850,7 @@
       </section>
     </div>
 
-    <!-- MULTIPAGE SUBROUTE VIEW (#/about, #/services, #/apartments, #/photo, #/wedding, #/prazdniki, #/reviews) -->
+    <!-- MULTIPAGE SUBROUTE VIEW (#/about, #/services, #/apartments, #/photo, #/wedding, #/prazdniki, #/reviews, #/contacts) -->
     <div id="subpage-view" class="hidden pt-[94px] pb-20 px-5 max-w-[1320px] mx-auto fade-view">
       <!-- Breadcrumbs + Back -->
       <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-current/15">
@@ -768,7 +868,7 @@
       <div id="subpage-content"></div>
 
       <!-- WordPress 21-page Migration Note -->
-      <div class="mt-14 surface-tint rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="mt-14 surface-green-tint rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <p class="body-text max-w-[65ch]">
           Демо внутреннего раздела: при запуске на WordPress перенесём все 21 страницу сайта kamyanica.by со старыми URL без потери позиций в поиске и рекламы.
         </p>
@@ -779,40 +879,52 @@
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-current/15 py-12 px-5 pb-28 md:pb-12">
+  <!-- Footer (#141815 Dark Charcoal) -->
+  <footer class="bg-[#141815] text-[#FAF9F5] border-t border-white/10 py-14 px-5 pb-28 md:pb-14">
     <div class="max-w-[1320px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-8">
       <div class="md:col-span-5 space-y-3">
-        <a href="#/" data-route="/" class="font-display text-[28px] font-semibold">Хутор Камяніца</a>
-        <p class="small-text opacity-80 max-w-[44ch]">
+        <a href="#/" data-route="/" class="font-display text-[28px] font-semibold text-[#FAF9F5] hover:text-[#6EE79A] transition-colors">Хутор Камяніца</a>
+        <p class="small-text text-[#C7CEC9] max-w-[44ch]">
           Агроусадьба «Хутор Камяніца» [ФИО владельца / УНП уточнить]. Минская обл., Молодечненский р-н, аг. Лебедево, ул. Криничная, 67.
         </p>
-        <p class="small-text opacity-70">
+        <p class="small-text text-[#AEB7B1]">
           Информация на сайте носит справочный характер и не является публичной офертой (ст. 407 ГК РБ).
         </p>
       </div>
 
-      <div class="md:col-span-4 space-y-2 small-text">
-        <p class="font-medium">Разделы усадьбы</p>
-        <div class="grid grid-cols-2 gap-1.5 opacity-85">
-          <a href="#/about" data-route="/about" class="hover:underline">Об усадьбе</a>
-          <a href="#/services" data-route="/services" class="hover:underline">Услуги</a>
-          <a href="#/apartments" data-route="/apartments" class="hover:underline">Проживание</a>
-          <a href="#/photo" data-route="/photo" class="hover:underline">Фотогалерея</a>
-          <a href="#/wedding" data-route="/wedding" class="hover:underline">Свадьба</a>
-          <a href="#/prazdniki" data-route="/prazdniki" class="hover:underline">Праздники</a>
-          <a href="#/reviews" data-route="/reviews" class="hover:underline">Отзывы</a>
+      <div class="md:col-span-3 space-y-2.5 small-text">
+        <p class="font-medium text-[#FAF9F5]">Разделы усадьбы</p>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-[#C7CEC9]">
+          <a href="#/about" data-route="/about" class="hover:text-[#6EE79A] hover:underline">Об усадьбе</a>
+          <a href="#/services" data-route="/services" class="hover:text-[#6EE79A] hover:underline">Услуги</a>
+          <a href="#/apartments" data-route="/apartments" class="hover:text-[#6EE79A] hover:underline">Проживание</a>
+          <a href="#/photo" data-route="/photo" class="hover:text-[#6EE79A] hover:underline">Фотогалерея</a>
+          <a href="#/wedding" data-route="/wedding" class="hover:text-[#6EE79A] hover:underline">Свадьба</a>
+          <a href="#/prazdniki" data-route="/prazdniki" class="hover:text-[#6EE79A] hover:underline">Праздники</a>
+          <a href="#/reviews" data-route="/reviews" class="hover:text-[#6EE79A] hover:underline">Отзывы</a>
+          <a href="#/contacts" data-route="/contacts" class="hover:text-[#6EE79A] hover:underline">Контакты</a>
         </div>
       </div>
 
-      <div class="md:col-span-3 space-y-2 small-text">
-        <p class="font-medium">Документы и контакты</p>
-        <p class="tabular-nums"><a href="tel:+375296307996" class="hover:underline">+375 (29) 630-79-96</a></p>
-        <p><a href="mailto:6307996@gmail.com" class="hover:underline">6307996@gmail.com</a></p>
-        <div class="pt-1 space-y-1 opacity-80">
-          <button type="button" onclick="openModal('modal-privacy')" class="block underline underline-offset-2 text-left">Политика обработки данных</button>
-          <button type="button" onclick="openModal('modal-consent')" class="block underline underline-offset-2 text-left">Согласие на обработку ПД</button>
-          <button type="button" onclick="showCookieBanner()" class="block underline underline-offset-2 text-left">Настройки cookie</button>
+      <div class="md:col-span-4 space-y-2.5 small-text">
+        <p class="font-medium text-[#FAF9F5]">Контакты, соцсети и документы</p>
+        <p class="tabular-nums text-[#FAF9F5]"><a href="tel:+375296307996" class="hover:text-[#6EE79A] hover:underline">+375 (29) 630-79-96</a></p>
+        <p class="text-[#C7CEC9]"><a href="mailto:6307996@gmail.com" class="hover:text-[#6EE79A] hover:underline">6307996@gmail.com</a></p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href="viber://chat?number=%2B375296307996" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1E7E3C] text-[#FAF9F5] hover:bg-[#16622E] text-[12px] font-medium">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+            <span>Viber</span>
+          </a>
+          <a href="https://www.instagram.com/usadba_kamyanica/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-white/20 text-[#FAF9F5] hover:border-[#6EE79A] hover:text-[#6EE79A] text-[12px]">Instagram</a>
+          <a href="https://vk.com/kamyanica" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-white/20 text-[#FAF9F5] hover:border-[#6EE79A] hover:text-[#6EE79A] text-[12px]">VK</a>
+          <a href="https://web.facebook.com/usadbaKamyanica/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-white/20 text-[#FAF9F5] hover:border-[#6EE79A] hover:text-[#6EE79A] text-[12px]">Facebook</a>
+          <a href="https://www.youtube.com/channel/UCj9zDDQHEwF-p9Ue9hVcqcw" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-white/20 text-[#FAF9F5] hover:border-[#6EE79A] hover:text-[#6EE79A] text-[12px]">YouTube</a>
+          <a href="https://ok.ru/usadbakamyanica" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-white/20 text-[#FAF9F5] hover:border-[#6EE79A] hover:text-[#6EE79A] text-[12px]">OK</a>
+        </div>
+        <div class="pt-2 space-y-1 text-[#C7CEC9]">
+          <button type="button" onclick="openModal('modal-privacy')" class="block underline underline-offset-2 text-left hover:text-[#6EE79A]">Политика обработки данных</button>
+          <button type="button" onclick="openModal('modal-consent')" class="block underline underline-offset-2 text-left hover:text-[#6EE79A]">Согласие на обработку ПД</button>
+          <button type="button" onclick="showCookieBanner()" class="block underline underline-offset-2 text-left hover:text-[#6EE79A]">Настройки cookie</button>
         </div>
       </div>
     </div>
@@ -820,23 +932,26 @@
 
   <!-- Mobile Sticky Dock (<768px, auto-hidden while cookie banner is open) -->
   <div id="mobile-dock" class="md:hidden fixed bottom-3 left-3 right-3 z-30 hidden">
-    <div class="rounded-full bg-[#1F1918]/92 backdrop-blur-md text-[#F8F5EF] px-2 py-2 shadow-xl border border-white/15 grid grid-cols-3 gap-1.5 text-[13px] font-medium text-center">
-      <a href="tel:+375296307996" class="py-2.5 rounded-full hover:bg-white/10">Позвонить</a>
-      <a href="viber://chat?number=%2B375296307996" class="py-2.5 rounded-full bg-[#244D36] text-[#F8F5EF]">Viber</a>
-      <a href="#booking" onclick="goBooking()" class="py-2.5 rounded-full bg-[#4A1F24] text-[#F8F5EF]">Заявка</a>
+    <div class="rounded-full bg-[#141815]/95 backdrop-blur-md text-[#FAF9F5] px-2 py-2 shadow-xl border border-white/15 grid grid-cols-3 gap-1.5 text-[13px] font-medium text-center">
+      <a href="tel:+375296307996" class="py-2.5 rounded-full hover:bg-white/10 inline-flex items-center justify-center">Позвонить</a>
+      <a href="viber://chat?number=%2B375296307996" class="py-2.5 rounded-full bg-[#1E7E3C] text-[#FAF9F5] hover:bg-[#16622E] inline-flex items-center justify-center gap-1.5">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+        <span>Viber</span>
+      </a>
+      <a href="#booking" onclick="goBooking()" class="py-2.5 rounded-full bg-[#2ECC71] text-[#141815] font-semibold inline-flex items-center justify-center">Заявка</a>
     </div>
   </div>
 
   <!-- NCZPD Cookie Banner (Equal-weight buttons) -->
-  <div id="cookie-banner" role="dialog" aria-label="Уведомление об использовании cookie" class="fixed bottom-3 left-3 right-3 md:bottom-5 md:left-auto md:right-6 md:max-w-[500px] z-50 rounded-2xl bg-[#F8F5EF] text-[#1F1918] border border-black/20 shadow-2xl p-4 sm:p-5">
+  <div id="cookie-banner" role="dialog" aria-label="Уведомление об использовании cookie" class="fixed bottom-3 left-3 right-3 md:bottom-5 md:left-auto md:right-6 md:max-w-[500px] z-50 rounded-2xl bg-[#FAF9F5] text-[#1E211F] border border-[#1E211F]/20 shadow-2xl p-4 sm:p-5">
     <p class="small-text mb-3 leading-snug">
       Мы используем cookie для работы сайта и аналитики (Google Analytics). Вы можете принять все cookie или отклонить необязательные.
     </p>
     <div class="grid grid-cols-2 gap-2.5">
-      <button type="button" onclick="saveCookieChoice('all')" class="min-h-[42px] px-3 py-2 rounded-full bg-[#4A1F24] text-[#F8F5EF] text-[13px] font-medium hover:bg-[#381519] flex items-center justify-center text-center">
+      <button type="button" onclick="saveCookieChoice('all')" class="min-h-[42px] px-3 py-2 rounded-full bg-[#1E7E3C] text-[#FAF9F5] text-[13px] font-medium hover:bg-[#16622E] flex items-center justify-center text-center">
         Принять все
       </button>
-      <button type="button" onclick="saveCookieChoice('essential')" class="min-h-[42px] px-3 py-2 rounded-full border border-[#1F1918]/40 text-[#1F1918] text-[13px] font-medium hover:bg-black/5 flex items-center justify-center text-center leading-tight">
+      <button type="button" onclick="saveCookieChoice('essential')" class="min-h-[42px] px-3 py-2 rounded-full border border-[#1E211F]/40 text-[#1E211F] text-[13px] font-medium hover:bg-black/5 flex items-center justify-center text-center leading-tight">
         Отклонить необязательные
       </button>
     </div>
@@ -846,20 +961,20 @@
   </div>
 
   <!-- Lightbox Modal -->
-  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-[#141815]/95 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
     <button type="button" onclick="closeLightbox()" aria-label="Закрыть фото" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 text-white text-2xl flex items-center justify-center hover:bg-white/25">×</button>
     <button type="button" onclick="stepLightbox(-1)" aria-label="Предыдущее фото" class="absolute left-4 sm:left-8 w-11 h-11 rounded-full bg-white/15 text-white text-xl flex items-center justify-center hover:bg-white/25">‹</button>
     <figure class="max-w-5xl max-h-[85vh] flex flex-col items-center">
       <img id="lightbox-img" src="https://kamyanica.by/upload/iblock/8f2/8f2113a3b5f69e428bb68f78fce8a490.jpg" alt="Фото усадьбы Хутор Камяница" class="max-h-[76vh] w-auto rounded-xl object-contain">
-      <figcaption id="lightbox-caption" class="text-[#F8F5EF] small-text mt-3 text-center"></figcaption>
+      <figcaption id="lightbox-caption" class="text-[#FAF9F5] small-text mt-3 text-center"></figcaption>
     </figure>
     <button type="button" onclick="stepLightbox(1)" aria-label="Следующее фото" class="absolute right-4 sm:right-8 w-11 h-11 rounded-full bg-white/15 text-white text-xl flex items-center justify-center hover:bg-white/25">›</button>
   </div>
 
   <!-- Privacy Policy Modal (99-З) -->
-  <div id="modal-privacy" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="bg-[#F8F5EF] text-[#1F1918] rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-black/10 pb-3">
+  <div id="modal-privacy" class="hidden fixed inset-0 z-50 bg-[#141815]/70 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-[#FAF9F5] text-[#1E211F] rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-[#1E211F]/15 pb-3">
         <h3 class="font-display text-[28px] font-semibold">Политика обработки персональных данных</h3>
         <button type="button" onclick="closeModal('modal-privacy')" class="w-9 h-9 rounded-full hover:bg-black/5 text-xl">×</button>
       </div>
@@ -872,9 +987,9 @@
   </div>
 
   <!-- Consent Modal (ст. 9-15 Закона 99-З) -->
-  <div id="modal-consent" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="bg-[#F8F5EF] text-[#1F1918] rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-black/10 pb-3">
+  <div id="modal-consent" class="hidden fixed inset-0 z-50 bg-[#141815]/70 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-[#FAF9F5] text-[#1E211F] rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-[#1E211F]/15 pb-3">
         <h3 class="font-display text-[28px] font-semibold">Согласие на обработку персональных данных</h3>
         <button type="button" onclick="closeModal('modal-consent')" class="w-9 h-9 rounded-full hover:bg-black/5 text-xl">×</button>
       </div>
@@ -886,20 +1001,20 @@
   </div>
 
   <!-- Cookie Settings Modal -->
-  <div id="modal-cookie-settings" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="bg-[#F8F5EF] text-[#1F1918] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-black/10 pb-3">
+  <div id="modal-cookie-settings" class="hidden fixed inset-0 z-50 bg-[#141815]/70 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-[#FAF9F5] text-[#1E211F] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-[#1E211F]/15 pb-3">
         <h3 class="font-display text-[28px] font-semibold">Настройки cookie</h3>
         <button type="button" onclick="closeModal('modal-cookie-settings')" class="w-9 h-9 rounded-full hover:bg-black/5 text-xl">×</button>
       </div>
       <div class="space-y-3 small-text">
-        <label class="flex items-center justify-between gap-3 py-2 border-b border-black/10">
+        <label class="flex items-center justify-between gap-3 py-2 border-b border-[#1E211F]/15">
           <span>Технические cookie (хранение выбора режима и корзины)</span>
-          <input type="checkbox" checked disabled class="w-4 h-4 accent-[#4A1F24]">
+          <input type="checkbox" checked disabled class="w-4 h-4 accent-[#1E7E3C]">
         </label>
         <label class="flex items-center justify-between gap-3 py-2">
           <span>Аналитические cookie (Google Analytics G-N9K0R3YT75)</span>
-          <input id="cookie-analytics-toggle" type="checkbox" checked class="w-4 h-4 accent-[#4A1F24]">
+          <input id="cookie-analytics-toggle" type="checkbox" checked class="w-4 h-4 accent-[#1E7E3C]">
         </label>
       </div>
       <div class="flex gap-3 pt-2">
@@ -1141,8 +1256,18 @@
           { title: 'Николай · Корпоратив', text: 'Успели и в футбол сыграть, и попариться в Бане Хоббита всей командой.' },
           { title: 'Андрей · Отдых', text: 'Атмосферное место вдали от шума, особенно запомнилась русская печь и тёплый джакузи.' }
         ]
+      },
+      '/contacts': {
+        crumb: 'Контакты',
+        title: 'Контакты и схема проезда',
+        lead: 'Агроусадьба «Хутор Камяніца» в аг. Лебедево (Молодечненский район, 10 минут от усадьбы Огинского). Отвечаем ежедневно по бронированию до 23:00.',
+        heroImg: 'https://kamyanica.by/upload/iblock/39f/39f7ad15617e05445020f2be50394758.jpg',
+        isContacts: true,
+        cards: []
       }
     };
+
+    const VIBER_ICON_SVG = '<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>';
 
     function setAtmosphere(mode) {
       document.body.setAttribute('data-atmosphere', mode);
@@ -1154,8 +1279,8 @@
       const note = document.getElementById('atmosphere-copy');
 
       if (mode === 'evening') {
-        dayBtn.className = 'px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-medium transition-colors duration-200 opacity-80 hover:opacity-100';
-        eveBtn.className = 'px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-medium transition-colors duration-200 bg-[#8C3B44] text-[#F8F5EF]';
+        dayBtn.className = 'px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-medium transition-colors duration-200 opacity-85 hover:opacity-100';
+        eveBtn.className = 'px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-medium transition-colors duration-200 bg-[#2ECC71] text-[#141815] font-semibold';
         dayBtn.setAttribute('aria-selected', 'false');
         eveBtn.setAttribute('aria-selected', 'true');
         heroImg.src = 'https://kamyanica.by/upload/iblock/8b9/8b99245dcc3e66c9e8615c7667b071ff.JPG';
@@ -1165,8 +1290,8 @@
         note.textContent = 'Вечером топится дровяная парная Бани Хоббита, нагревается уличный джакузи, а в комнате отдыха за длинным деревянным столом заваривают травяной чай.';
         selectLocation('banya');
       } else {
-        dayBtn.className = 'px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-medium transition-colors duration-200 bg-[#4A1F24] text-[#F8F5EF]';
-        eveBtn.className = 'px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-medium transition-colors duration-200 opacity-80 hover:opacity-100';
+        dayBtn.className = 'px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-medium transition-colors duration-200 bg-[#1E7E3C] text-[#FAF9F5]';
+        eveBtn.className = 'px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-medium transition-colors duration-200 opacity-85 hover:opacity-100';
         dayBtn.setAttribute('aria-selected', 'true');
         eveBtn.setAttribute('aria-selected', 'false');
         heroImg.src = 'https://kamyanica.by/upload/iblock/8f2/8f2113a3b5f69e428bb68f78fce8a490.jpg';
@@ -1185,7 +1310,7 @@
         el.setAttribute('aria-pressed', active ? 'true' : 'false');
         const ring = el.querySelector('.hotspot-ring');
         if (ring) {
-          ring.setAttribute('fill', active ? '#4A1F24' : '#244D36');
+          ring.setAttribute('fill', active ? '#1E7E3C' : '#2F3B34');
         }
       });
       document.getElementById('loc-img').src = data.img;
@@ -1218,7 +1343,7 @@
       const grid = document.getElementById('home-gallery-grid');
       if (!grid) return;
       grid.innerHTML = GALLERY_PHOTOS.map((item, idx) => `
-        <button type="button" onclick="openLightbox(${idx})" class="group text-left surface-card rounded-2xl overflow-hidden focus:outline-none focus:ring-2 focus:ring-[#4A1F24]">
+        <button type="button" onclick="openLightbox(${idx})" class="group text-left surface-card rounded-2xl overflow-hidden focus:outline-none focus:ring-2 focus:ring-[#1E7E3C]">
           <div class="aspect-[3/2] overflow-hidden">
             <img src="${item.src}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
           </div>
@@ -1324,8 +1449,66 @@
               </a>
             </div>
             <div class="lg:col-span-7 flex justify-center lg:justify-end">
-              <div class="w-full max-w-[560px] h-[600px] rounded-2xl overflow-hidden border border-black/15 bg-white">
+              <div class="w-full max-w-[560px] h-[600px] rounded-2xl overflow-hidden border border-[#1E211F]/15 bg-white">
                 <iframe src="${SITE_CONFIG.yandexReviewsWidget}" class="w-full h-full border-0" loading="lazy" title="Отзывы на Яндекс Картах"></iframe>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (page.isContacts) {
+        extraHtml = `
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-5">
+              <div class="surface-card rounded-2xl p-6 space-y-3">
+                <h2 class="font-display text-[28px] font-semibold">Связаться с усадьбой</h2>
+                <p class="body-text font-medium tabular-nums">
+                  <a href="${SITE_CONFIG.phoneHref}" class="hover:underline">${SITE_CONFIG.phoneDisplay}</a>
+                </p>
+                <p class="small-text opacity-85">
+                  <a href="mailto:${SITE_CONFIG.email}" class="hover:underline">${SITE_CONFIG.email}</a>
+                </p>
+                <p class="small-text opacity-85">${SITE_CONFIG.scheduleText}</p>
+                <div class="pt-2 flex flex-wrap gap-2 small-text font-medium">
+                  <a href="${SITE_CONFIG.viberHref}" class="surface-green-tint text-accent inline-flex items-center gap-1.5 px-4 py-2 rounded-full hover:opacity-85">
+                    ${VIBER_ICON_SVG}
+                    <span>Viber</span>
+                  </a>
+                  <a href="${SITE_CONFIG.instagramHref}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-current/25 hover:opacity-75">
+                    Instagram ${SITE_CONFIG.instagramHandle} ↗
+                  </a>
+                  <a href="${SITE_CONFIG.vkHref}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-current/25 hover:opacity-75">
+                    ВКонтакте ↗
+                  </a>
+                  <a href="${SITE_CONFIG.facebookHref}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-current/25 hover:opacity-75">
+                    Facebook ↗
+                  </a>
+                  <a href="${SITE_CONFIG.youtubeHref}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-current/25 hover:opacity-75">
+                    YouTube ↗
+                  </a>
+                  <a href="${SITE_CONFIG.okHref}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-current/25 hover:opacity-75">
+                    Одноклассники ↗
+                  </a>
+                </div>
+              </div>
+
+              <div class="surface-card rounded-2xl p-6 space-y-3">
+                <h2 class="font-display text-[28px] font-semibold">Адрес и координаты</h2>
+                <p class="body-text opacity-85">${SITE_CONFIG.address}</p>
+                <p class="small-text tabular-nums opacity-80">GPS: ${SITE_CONFIG.gps} · 10 мин от усадьбы Огинского</p>
+                <div class="pt-2 flex flex-wrap gap-2.5 small-text font-medium">
+                  <a href="${SITE_CONFIG.yandexOrgUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-current/25 hover:opacity-75">
+                    Яндекс Карты ↗
+                  </a>
+                  <a href="${SITE_CONFIG.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-current/25 hover:opacity-75">
+                    Google Maps ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="w-full h-[460px] rounded-2xl overflow-hidden border border-[#1E211F]/15 bg-white shadow-sm">
+                <iframe src="${SITE_CONFIG.yandexMapWidget}" class="w-full h-full border-0" loading="lazy" title="Карта проезда к усадьбе Хутор Камяница"></iframe>
               </div>
             </div>
           </div>
@@ -1448,19 +1631,19 @@
 
       if (!name || !phone) {
         feedback.textContent = 'Пожалуйста, укажите имя и номер телефона.';
-        feedback.className = 'small-text font-medium text-[#8C3B44] pt-1';
+        feedback.className = 'small-text font-medium text-status-err pt-1';
         feedback.classList.remove('hidden');
         return;
       }
       if (!consent) {
         feedback.textContent = 'Отметьте согласие на обработку персональных данных.';
-        feedback.className = 'small-text font-medium text-[#8C3B44] pt-1';
+        feedback.className = 'small-text font-medium text-status-err pt-1';
         feedback.classList.remove('hidden');
         return;
       }
 
       feedback.textContent = `Спасибо, ${name}! Заявка принята в демо-режиме. В рабочей версии она сразу уйдёт на почту и в мессенджер усадьбы.`;
-      feedback.className = 'small-text font-medium text-[#244D36] pt-1';
+      feedback.className = 'small-text font-medium text-status-ok pt-1';
       feedback.classList.remove('hidden');
       form.reset();
     });

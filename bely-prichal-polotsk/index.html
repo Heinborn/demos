@@ -18,6 +18,9 @@
             mistDeep: '#E4ECF2',
             pine: '#10232B',
             pineSoft: '#415963',
+            lake: '#0E7C90',
+            lakeHover: '#0A6172',
+            lakeLight: '#4DC4D9',
             ember: '#C86D3B',
             emberHover: '#B35B2B'
           },
@@ -36,6 +39,8 @@
       --bg-subtle: #E4ECF2;
       --ink-pine: #10232B;
       --ink-muted: #415963;
+      --accent-lake: #0E7C90;
+      --accent-lake-hover: #0A6172;
       --accent-ember: #C86D3B;
       --accent-ember-hover: #B35B2B;
       --text-heading: clamp(1.875rem, 2.9vw, 2.625rem);
@@ -119,6 +124,26 @@
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
+    }
+
+    .site-header.at-top .header-nav-link:hover,
+    .site-header.at-top .header-phone-link:hover {
+      color: #5BD0E3;
+    }
+
+    .site-header.at-top .header-viber-link:hover {
+      border-color: #5BD0E3;
+      color: #5BD0E3;
+    }
+
+    .site-header.scrolled .header-nav-link:hover,
+    .site-header.scrolled .header-phone-link:hover {
+      color: var(--accent-lake);
+    }
+
+    .site-header.scrolled .header-viber-link:hover {
+      border-color: var(--accent-lake);
+      color: var(--accent-lake);
     }
 
     .hotspot-node {
@@ -261,26 +286,24 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-baseline gap-2 whitespace-nowrap shrink-0 focus:outline-none">
         <span class="font-display text-xl sm:text-2xl tracking-tight font-normal">Белый причал</span>
-        <span class="type-sm opacity-75 hidden sm:inline">/ Экимань</span>
+        <span class="type-sm opacity-75 hidden xl:inline">/ Экимань</span>
       </a>
 
-      <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-7 type-sm font-medium whitespace-nowrap">
-        <a href="#locations" class="hover:text-ember ui-trans">Локации</a>
-        <a href="#formats" class="hover:text-ember ui-trans">Форматы отдыха</a>
-        <a href="#gallery" class="hover:text-ember ui-trans">Галерея</a>
-        <a href="#reviews" class="hover:text-ember ui-trans">Отзывы</a>
-        <a href="#contacts" class="hover:text-ember ui-trans">Контакты</a>
+      <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-5 xl:gap-7 type-sm font-medium whitespace-nowrap">
+        <a href="#locations" data-nav-loc="gendiki" class="header-nav-link hover:text-lake ui-trans">Белый причал</a>
+        <a href="#locations" data-nav-loc="ekiman" class="header-nav-link hover:text-lake ui-trans">Баня в Экимани</a>
+        <a href="#about" class="header-nav-link hover:text-lake ui-trans">О нас</a>
+        <a href="#reviews" class="header-nav-link hover:text-lake ui-trans">Отзывы</a>
+        <a href="#contacts" class="header-nav-link hover:text-lake ui-trans">Контакты</a>
       </nav>
 
       <div class="flex items-center gap-3 sm:gap-4 whitespace-nowrap shrink-0">
         <span id="live-status" class="hidden xl:inline type-sm opacity-80">По записи 24/7</span>
-        <a href="tel:+375298149602" class="type-sm font-semibold tabular-nums hover:text-ember ui-trans">+375 (29) 814-96-02</a>
-        <a href="viber://chat?number=%2B375296446082" aria-label="Написать в Viber" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-current/25 hover:border-ember hover:text-ember ui-trans">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M11.4 2C6.2 2 2.4 5.5 2.4 10.4c0 2.6 1 4.9 2.7 6.5v3.4c0 .5.6.8 1 .5l2.8-2c.8.2 1.6.3 2.5.3 5.2 0 9-3.5 9-8.4C20.4 5.5 16.6 2 11.4 2zm4.8 12c-.3.8-1.5 1.5-2.1 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.2-.4-2-.8-3.4-1.5-5.6-4.9-5.8-5.2-.2-.3-1.4-1.8-1.4-3.4s.9-2.4 1.2-2.7c.3-.3.7-.4.9-.4h.7c.2 0 .5 0 .7.5l.9 2.2c.1.2.1.4 0 .6-.1.2-.2.4-.4.5l-.4.5c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.2.5.1.7-.1l.8-1c.2-.2.4-.2.7-.1l2.1 1c.3.1.5.2.5.4.1.2.1.7-.2 1.5z"/>
-          </svg>
+        <a href="tel:+375298149602" class="header-phone-link type-sm font-semibold tabular-nums hover:text-lake ui-trans">+375 (29) 814-96-02</a>
+        <a href="viber://chat?number=%2B375296446082" aria-label="Написать в Viber" class="header-viber-link hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-current/25 hover:border-lake hover:text-lake ui-trans">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
         </a>
-        <a href="#booking" class="hidden md:inline-flex items-center px-4 py-2 rounded-full bg-ember text-white type-sm font-semibold hover:bg-emberHover ui-trans">Бронь</a>
+        <a href="#booking" class="hidden md:inline-flex items-center px-4 py-2 rounded-full bg-lake text-white type-sm font-semibold hover:bg-lakeHover ui-trans">Бронь</a>
         <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-current/25">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
@@ -292,12 +315,12 @@
     <!-- Mobile dropdown nav -->
     <div id="mobile-nav" class="hidden lg:hidden bg-mist text-pine border-t border-pine/10 px-4 py-4">
       <div class="flex flex-col gap-3 type-body font-medium">
-        <a href="#locations" class="mobile-nav-link py-1">Локации и схема</a>
-        <a href="#formats" class="mobile-nav-link py-1">Форматы отдыха</a>
-        <a href="#gallery" class="mobile-nav-link py-1">Галерея</a>
+        <a href="#locations" data-nav-loc="gendiki" class="mobile-nav-link py-1">Белый причал</a>
+        <a href="#locations" data-nav-loc="ekiman" class="mobile-nav-link py-1">Баня в Экимани</a>
+        <a href="#about" class="mobile-nav-link py-1">О нас</a>
         <a href="#reviews" class="mobile-nav-link py-1">Отзывы</a>
-        <a href="#contacts" class="mobile-nav-link py-1">Контакты и карты</a>
-        <a href="#booking" class="mobile-nav-link inline-flex justify-center py-2.5 rounded-full bg-ember text-white font-semibold mt-1">Забронировать дату</a>
+        <a href="#contacts" class="mobile-nav-link py-1">Контакты</a>
+        <a href="#booking" class="mobile-nav-link inline-flex justify-center py-2.5 rounded-full bg-lake hover:bg-lakeHover text-white font-semibold mt-1">Бронь</a>
       </div>
     </div>
   </header>
@@ -324,7 +347,7 @@
         <!-- Interactive Atmosphere Switcher directly on first screen -->
         <div role="tablist" aria-label="Атмосфера отдыха" class="inline-flex flex-wrap items-center p-1 rounded-full bg-pine/70 backdrop-blur-md border border-white/20 mb-5">
           <button id="mode-day-btn" type="button" role="tab" aria-selected="true"
-            class="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full type-sm font-semibold bg-mist text-pine ui-trans">
+            class="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full type-sm font-semibold bg-lake text-white ui-trans">
             Дневной отдых на озере
           </button>
           <button id="mode-evening-btn" type="button" role="tab" aria-selected="false"
@@ -342,7 +365,7 @@
         </p>
 
         <div class="flex items-center">
-          <a href="#booking" class="inline-flex items-center gap-3 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-ember hover:bg-emberHover text-white type-body font-semibold ui-trans">
+          <a id="hero-cta" href="#booking" class="inline-flex items-center gap-3 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-lake hover:bg-lakeHover text-white type-body font-semibold ui-trans">
             <span>Забронировать дату</span>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -363,11 +386,11 @@
           <!-- Connected segmented location control -->
           <div role="tablist" aria-label="Выбор локации" class="inline-flex p-1 rounded-full bg-mistDeep border border-pine/10 self-start">
             <button id="loc-tab-gendiki" type="button" role="tab" aria-selected="true"
-              class="px-5 py-2.5 rounded-full type-sm font-semibold bg-pine text-white ui-trans">
+              class="px-5 py-2.5 rounded-full type-sm font-semibold bg-lake text-white ui-trans">
               Усадьба «Белый причал», Гендики
             </button>
             <button id="loc-tab-ekiman" type="button" role="tab" aria-selected="false"
-              class="px-5 py-2.5 rounded-full type-sm font-semibold text-pine hover:text-ember ui-trans">
+              class="px-5 py-2.5 rounded-full type-sm font-semibold text-pine hover:text-lake ui-trans">
               Баня «Экимань»
             </button>
           </div>
@@ -382,16 +405,16 @@
                   <h3 id="loc-title" class="font-display text-2xl text-pine">Усадьба «Белый причал»</h3>
                   <p id="loc-address" class="type-sm text-pineSoft">д. Гендики, 1, Полоцкий район</p>
                 </div>
-                <span id="loc-distance" class="type-sm font-medium text-ember">11 км от Полоцка, 15 км от Новополоцка</span>
+                <span id="loc-distance" class="type-sm font-medium text-lake">11 км от Полоцка, 15 км от Новополоцка</span>
               </div>
 
               <!-- Interactive SVG Territory Plan -->
               <div class="relative rounded-2xl overflow-hidden bg-mist border border-pine/10">
                 <svg id="territory-svg" viewBox="0 0 640 380" class="w-full h-auto block select-none" role="img" aria-label="Интерактивная схема объектов на территории">
                   <!-- Soft lake / water shape -->
-                  <path id="svg-water" d="M 0 265 Q 150 235 280 275 T 640 250 L 640 380 L 0 380 Z" fill="#D5E4EE" />
-                  <path id="svg-water-wave" d="M 30 315 Q 110 303 190 316 T 350 310 T 520 318" fill="none" stroke="#8FB2C9" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
-                  <text id="svg-water-label" x="455" y="348" fill="#415963" font-size="13" font-family="Manrope, sans-serif" font-weight="600">Озёра Белое и Чёрное</text>
+                  <path id="svg-water" d="M 0 265 Q 150 235 280 275 T 640 250 L 640 380 L 0 380 Z" fill="#D5EAF2" />
+                  <path id="svg-water-wave" d="M 30 315 Q 110 303 190 316 T 350 310 T 520 318" fill="none" stroke="#0E7C90" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+                  <text id="svg-water-label" x="455" y="348" fill="#0A6172" font-size="13" font-family="Manrope, sans-serif" font-weight="600">Озёра Белое и Чёрное</text>
 
                   <!-- Garden paths -->
                   <path d="M 110 155 Q 250 140 330 165 T 500 135" fill="none" stroke="#CBD7E0" stroke-width="10" stroke-linecap="round"/>
@@ -403,8 +426,8 @@
 
                   <!-- Zone 1: Guest House -->
                   <g class="hotspot-node" data-zone="house" tabindex="0" role="button" aria-label="Выбрать объект: Гостевой дом">
-                    <rect x="65" y="95" width="142" height="78" rx="14" fill="#FFFFFF" stroke="#10232B" stroke-width="2" class="zone-box" data-box="house"/>
-                    <path d="M 78 120 L 106 104 L 134 120" fill="none" stroke="#C86D3B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="65" y="95" width="142" height="78" rx="14" fill="#FFFFFF" stroke="#0E7C90" stroke-width="3" class="zone-box" data-box="house"/>
+                    <path d="M 78 120 L 106 104 L 134 120" fill="none" stroke="#0E7C90" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                     <text x="80" y="144" fill="#10232B" font-size="13" font-weight="700" font-family="Manrope, sans-serif">Гостевой дом</text>
                     <text x="80" y="160" fill="#415963" font-size="11" font-family="Manrope, sans-serif">камин и кухня</text>
                   </g>
@@ -420,32 +443,32 @@
                   <!-- Zone 3: Gazebo & BBQ -->
                   <g class="hotspot-node" data-zone="gazebo" tabindex="0" role="button" aria-label="Выбрать объект: Беседка с мангалом">
                     <rect x="435" y="96" width="150" height="78" rx="14" fill="#FFFFFF" stroke="#10232B" stroke-width="1.5" class="zone-box" data-box="gazebo"/>
-                    <circle cx="456" cy="116" r="6" fill="#C86D3B"/>
+                    <circle cx="456" cy="116" r="6" fill="#0E7C90"/>
                     <text x="450" y="144" fill="#10232B" font-size="13" font-weight="700" font-family="Manrope, sans-serif">Беседка и мангал</text>
                     <text x="450" y="160" fill="#415963" font-size="11" font-family="Manrope, sans-serif">печь, дрова, казан</text>
                   </g>
 
                   <!-- Zone 4: Lake / Pier / Pond -->
                   <g class="hotspot-node" data-zone="lake" tabindex="0" role="button" aria-label="Выбрать объект: Озеро и причал">
-                    <rect x="135" y="255" width="184" height="68" rx="14" fill="#10232B" stroke="#10232B" stroke-width="1.5" class="zone-box" data-box="lake"/>
+                    <rect x="135" y="255" width="184" height="68" rx="14" fill="#0E7C90" stroke="#0E7C90" stroke-width="1.5" class="zone-box" data-box="lake"/>
                     <text id="svg-zone4-title" x="152" y="285" fill="#FFFFFF" font-size="13" font-weight="700" font-family="Manrope, sans-serif">Причал, озеро и лодка</text>
-                    <text id="svg-zone4-sub" x="152" y="303" fill="#CBD7E0" font-size="11" font-family="Manrope, sans-serif">пляж, канал, рыбалка</text>
+                    <text id="svg-zone4-sub" x="152" y="303" fill="#DDF2F7" font-size="11" font-family="Manrope, sans-serif">пляж, канал, рыбалка</text>
                   </g>
                 </svg>
               </div>
 
               <!-- Connected segmented selector matching the 4 map zones -->
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-2xl bg-mistDeep border border-pine/10 mt-4" role="tablist" aria-label="Объекты локации">
-                <button type="button" data-zone-btn="house" class="zone-tab px-3 py-2 rounded-xl type-sm font-semibold text-center ui-trans bg-pine text-white">
+                <button type="button" data-zone-btn="house" class="zone-tab px-3 py-2 rounded-xl type-sm font-semibold text-center ui-trans bg-lake text-white">
                   Гостевой дом
                 </button>
                 <button type="button" data-zone-btn="sauna" class="zone-tab px-3 py-2 rounded-xl type-sm font-semibold text-center ui-trans text-pine hover:text-ember">
                   Русская парная
                 </button>
-                <button type="button" data-zone-btn="gazebo" class="zone-tab px-3 py-2 rounded-xl type-sm font-semibold text-center ui-trans text-pine hover:text-ember">
+                <button type="button" data-zone-btn="gazebo" class="zone-tab px-3 py-2 rounded-xl type-sm font-semibold text-center ui-trans text-pine hover:text-lake">
                   Беседка и мангал
                 </button>
-                <button type="button" data-zone-btn="lake" class="zone-tab px-3 py-2 rounded-xl type-sm font-semibold text-center ui-trans text-pine hover:text-ember">
+                <button type="button" data-zone-btn="lake" class="zone-tab px-3 py-2 rounded-xl type-sm font-semibold text-center ui-trans text-pine hover:text-lake">
                   Озеро / пруд
                 </button>
               </div>
@@ -472,7 +495,7 @@
               <p id="zone-facts" class="type-sm font-medium text-pine border-t border-pine/10 pt-4 mb-6">
                 Круглый год · расчётные сутки до 12:00 · стоимость по запросу
               </p>
-              <a id="zone-cta" href="#booking" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-ember hover:bg-emberHover text-white type-sm font-semibold ui-trans">
+              <a id="zone-cta" href="#booking" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-lake hover:bg-lakeHover text-white type-sm font-semibold ui-trans">
                 <span>Уточнить свободную дату</span>
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -484,8 +507,8 @@
       </div>
     </section>
 
-    <!-- FORMATS & TRANSPARENT CONDITIONS (1px editorial divisions, zero card-in-card cages) -->
-    <section id="formats" class="py-16 sm:py-24 bg-white border-b border-pine/10">
+    <!-- ABOUT & TRANSPARENT CONDITIONS (1px editorial divisions, zero card-in-card cages) -->
+    <section id="about" class="py-16 sm:py-24 bg-white border-b border-pine/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           <div class="lg:col-span-5">
@@ -528,10 +551,10 @@
           <h2 class="type-heading text-pine">Живые фотографии усадьбы и бани</h2>
 
           <div role="tablist" aria-label="Фильтр галереи" class="inline-flex flex-wrap p-1 rounded-full bg-mistDeep border border-pine/10 self-start">
-            <button type="button" data-gallery-filter="all" class="gallery-filter-btn px-4 py-2 rounded-full type-sm font-semibold bg-pine text-white ui-trans">Все фото</button>
-            <button type="button" data-gallery-filter="gendiki" class="gallery-filter-btn px-4 py-2 rounded-full type-sm font-semibold text-pine hover:text-ember ui-trans">Гендики</button>
-            <button type="button" data-gallery-filter="ekiman" class="gallery-filter-btn px-4 py-2 rounded-full type-sm font-semibold text-pine hover:text-ember ui-trans">Экимань</button>
-            <button type="button" data-gallery-filter="lake" class="gallery-filter-btn px-4 py-2 rounded-full type-sm font-semibold text-pine hover:text-ember ui-trans">Озёра и лодка</button>
+            <button type="button" data-gallery-filter="all" class="gallery-filter-btn px-4 py-2 rounded-full type-sm font-semibold bg-lake text-white ui-trans">Все фото</button>
+            <button type="button" data-gallery-filter="gendiki" class="gallery-filter-btn px-4 py-2 rounded-full type-sm font-semibold text-pine hover:text-lake ui-trans">Гендики</button>
+            <button type="button" data-gallery-filter="ekiman" class="gallery-filter-btn px-4 py-2 rounded-full type-sm font-semibold text-pine hover:text-lake ui-trans">Экимань</button>
+            <button type="button" data-gallery-filter="lake" class="gallery-filter-btn px-4 py-2 rounded-full type-sm font-semibold text-pine hover:text-lake ui-trans">Озёра и лодка</button>
           </div>
         </div>
 
@@ -557,11 +580,11 @@
               </div>
               <div class="flex flex-col sm:flex-row lg:flex-col items-start gap-3">
                 <a href="https://yandex.by/maps/org/ekiman/1678620947/" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-pine hover:bg-pine/90 text-white type-sm font-semibold ui-trans">
+                  class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-lake hover:bg-lakeHover text-white type-sm font-semibold ui-trans">
                   <span>Читать все отзывы на Яндекс Картах ↗</span>
                 </a>
                 <a href="https://www.instagram.com/dombaniapolotsk/" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 type-sm font-semibold text-pine hover:text-ember ui-trans py-1">
+                  class="inline-flex items-center gap-2 type-sm font-semibold text-pine hover:text-lake ui-trans py-1">
                   <span>Свежие фото в Instagram @dombaniapolotsk ↗</span>
                 </a>
               </div>
@@ -601,19 +624,19 @@
                 <div>
                   <label for="f-name" class="block type-sm font-semibold text-pine mb-1.5">Ваше имя</label>
                   <input id="f-name" name="name" type="text" required placeholder="Например, Александр"
-                    class="w-full px-4 py-3 rounded-xl bg-mist border border-pine/15 text-pine type-body focus:outline-none focus:border-ember ui-trans" />
+                    class="w-full px-4 py-3 rounded-xl bg-mist border border-pine/15 text-pine type-body focus:outline-none focus:border-lake ui-trans" />
                 </div>
                 <div>
                   <label for="f-phone" class="block type-sm font-semibold text-pine mb-1.5">Телефон или Viber</label>
                   <input id="f-phone" name="phone" type="tel" required placeholder="+375 (29) 000-00-00"
-                    class="w-full px-4 py-3 rounded-xl bg-mist border border-pine/15 text-pine type-body tabular-nums focus:outline-none focus:border-ember ui-trans" />
+                    class="w-full px-4 py-3 rounded-xl bg-mist border border-pine/15 text-pine type-body tabular-nums focus:outline-none focus:border-lake ui-trans" />
                 </div>
               </div>
 
               <div>
                 <label for="f-location" class="block type-sm font-semibold text-pine mb-1.5">Локация</label>
                 <select id="f-location" name="location"
-                  class="w-full px-4 py-3 rounded-xl bg-mist border border-pine/15 text-pine type-body focus:outline-none focus:border-ember ui-trans">
+                  class="w-full px-4 py-3 rounded-xl bg-mist border border-pine/15 text-pine type-body focus:outline-none focus:border-lake ui-trans">
                   <option value="Усадьба «Белый причал», д. Гендики, 1">Усадьба «Белый причал» (д. Гендики, 1)</option>
                   <option value="Баня «Экимань», д. Экимань-1, ул. Центральная, 49А">Баня «Экимань» (д. Экимань-1, ул. Центральная, 49А)</option>
                   <option value="Оба варианта, посоветуйте">Посоветуйте подходящий вариант</option>
@@ -624,30 +647,30 @@
                 <div>
                   <label for="f-date" class="block type-sm font-semibold text-pine mb-1.5">Желаемая дата</label>
                   <input id="f-date" name="date" type="date"
-                    class="w-full px-4 py-3 rounded-xl bg-mist border border-pine/15 text-pine type-body tabular-nums focus:outline-none focus:border-ember ui-trans" />
+                    class="w-full px-4 py-3 rounded-xl bg-mist border border-pine/15 text-pine type-body tabular-nums focus:outline-none focus:border-lake ui-trans" />
                 </div>
                 <div>
                   <label for="f-guests" class="block type-sm font-semibold text-pine mb-1.5">Количество гостей</label>
                   <input id="f-guests" name="guests" type="number" min="1" max="60" placeholder="Например, 8"
-                    class="w-full px-4 py-3 rounded-xl bg-mist border border-pine/15 text-pine type-body tabular-nums focus:outline-none focus:border-ember ui-trans" />
+                    class="w-full px-4 py-3 rounded-xl bg-mist border border-pine/15 text-pine type-body tabular-nums focus:outline-none focus:border-lake ui-trans" />
                 </div>
               </div>
 
               <div>
                 <label for="f-comment" class="block type-sm font-semibold text-pine mb-1.5">Пожелания по отдыху</label>
                 <textarea id="f-comment" name="comment" rows="3" placeholder="На сутки или на вечер, нужна ли баня, беседка, лодка"
-                  class="w-full px-4 py-3 rounded-xl bg-mist border border-pine/15 text-pine type-body focus:outline-none focus:border-ember ui-trans"></textarea>
+                  class="w-full px-4 py-3 rounded-xl bg-mist border border-pine/15 text-pine type-body focus:outline-none focus:border-lake ui-trans"></textarea>
               </div>
 
               <!-- Law 99-Z unchecked required checkbox -->
               <div class="pt-1">
                 <label class="flex items-start gap-3 cursor-pointer">
-                  <input id="f-consent" name="consent" type="checkbox" required class="mt-1 w-4 h-4 rounded border-pine/30 text-ember focus:ring-ember shrink-0" />
+                  <input id="f-consent" name="consent" type="checkbox" required class="mt-1 w-4 h-4 rounded border-pine/30 text-lake focus:ring-lake accent-lake shrink-0" />
                   <span class="type-sm text-pineSoft">
                     Я даю
-                    <button type="button" data-open-modal="consent-modal" class="underline text-pine hover:text-ember">согласие на обработку персональных данных</button>
+                    <button type="button" data-open-modal="consent-modal" class="underline text-pine hover:text-lake">согласие на обработку персональных данных</button>
                     в соответствии с
-                    <button type="button" data-open-modal="policy-modal" class="underline text-pine hover:text-ember">Политикой конфиденциальности</button>
+                    <button type="button" data-open-modal="policy-modal" class="underline text-pine hover:text-lake">Политикой конфиденциальности</button>
                     (Закон РБ № 99-З).
                   </span>
                 </label>
@@ -655,7 +678,7 @@
 
               <div id="form-feedback" class="hidden rounded-2xl p-4 type-sm font-medium"></div>
 
-              <button type="submit" class="w-full py-4 px-6 rounded-full bg-ember hover:bg-emberHover text-white type-body font-semibold ui-trans">
+              <button type="submit" class="w-full py-4 px-6 rounded-full bg-lake hover:bg-lakeHover text-white type-body font-semibold ui-trans">
                 Отправить заявку на дату
               </button>
             </form>
@@ -669,19 +692,20 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 type-body">
                 <div>
                   <p class="type-sm text-pineSoft">МТС (бронь и вопросы)</p>
-                  <a href="tel:+375298149602" class="font-semibold text-pine hover:text-ember tabular-nums ui-trans">+375 (29) 814-96-02</a>
+                  <a href="tel:+375298149602" class="font-semibold text-pine hover:text-lake tabular-nums ui-trans">+375 (29) 814-96-02</a>
                 </div>
                 <div>
                   <p class="type-sm text-pineSoft">А1 и Viber</p>
-                  <a href="tel:+375296446082" class="font-semibold text-pine hover:text-ember tabular-nums ui-trans">+375 (29) 644-60-82</a>
+                  <a href="tel:+375296446082" class="font-semibold text-pine hover:text-lake tabular-nums ui-trans">+375 (29) 644-60-82</a>
                 </div>
               </div>
 
               <div class="flex flex-wrap items-center gap-4 pt-1 border-t border-pine/10">
-                <a href="viber://chat?number=%2B375296446082" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-mist hover:bg-mistDeep text-pine type-sm font-semibold ui-trans">
+                <a href="viber://chat?number=%2B375296446082" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-mist hover:bg-mistDeep text-pine hover:text-lake type-sm font-semibold ui-trans">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
                   <span>Написать в Viber</span>
                 </a>
-                <a href="https://www.instagram.com/dombaniapolotsk/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-mist hover:bg-mistDeep text-pine type-sm font-semibold ui-trans">
+                <a href="https://www.instagram.com/dombaniapolotsk/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-mist hover:bg-mistDeep text-pine hover:text-lake type-sm font-semibold ui-trans">
                   <span>Instagram @dombaniapolotsk ↗</span>
                 </a>
                 <span class="type-sm text-pineSoft">Круглосуточно по записи</span>
@@ -693,11 +717,11 @@
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div role="tablist" aria-label="Точка на карте" class="inline-flex p-1 rounded-full bg-mistDeep border border-pine/10 self-start">
                   <button id="map-btn-ekiman" type="button" role="tab" aria-selected="true"
-                    class="px-4 py-1.5 rounded-full type-sm font-semibold bg-pine text-white ui-trans">
+                    class="px-4 py-1.5 rounded-full type-sm font-semibold bg-lake text-white ui-trans">
                     Баня «Экимань»
                   </button>
                   <button id="map-btn-gendiki" type="button" role="tab" aria-selected="false"
-                    class="px-4 py-1.5 rounded-full type-sm font-semibold text-pine hover:text-ember ui-trans">
+                    class="px-4 py-1.5 rounded-full type-sm font-semibold text-pine hover:text-lake ui-trans">
                     Усадьба в Гендиках
                   </button>
                 </div>
@@ -714,11 +738,11 @@
 
               <div class="flex flex-wrap items-center gap-3 mt-4">
                 <a id="ext-yandex-map" href="https://yandex.by/maps/org/ekiman/1678620947/" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-pine/20 hover:border-ember text-pine type-sm font-semibold ui-trans">
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-pine/20 hover:border-lake hover:text-lake text-pine type-sm font-semibold ui-trans">
                   <span>Яндекс Карты ↗</span>
                 </a>
                 <a id="ext-google-map" href="https://www.google.com/maps/search/?api=1&query=%D0%B4.+%D0%AD%D0%BA%D0%B8%D0%BC%D0%B0%D0%BD%D1%8C-1,+%D1%83%D0%BB.+%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F,+49%D0%90" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-pine/20 hover:border-ember text-pine type-sm font-semibold ui-trans">
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-pine/20 hover:border-lake hover:text-lake text-pine type-sm font-semibold ui-trans">
                   <span>Google Maps ↗</span>
                 </a>
               </div>
@@ -741,16 +765,16 @@
 
         <div class="md:col-span-4 space-y-2 type-sm">
           <p class="text-white/65">Бронирование</p>
-          <p><a href="tel:+375298149602" class="hover:text-ember tabular-nums ui-trans">+375 (29) 814-96-02 (МТС)</a></p>
-          <p><a href="tel:+375296446082" class="hover:text-ember tabular-nums ui-trans">+375 (29) 644-60-82 (А1 / Viber)</a></p>
-          <p><a href="viber://chat?number=%2B375296446082" class="underline hover:text-ember ui-trans">Написать в Viber</a> · <a href="https://www.instagram.com/dombaniapolotsk/" target="_blank" rel="noopener noreferrer" class="underline hover:text-ember ui-trans">Instagram ↗</a></p>
+          <p><a href="tel:+375298149602" class="hover:text-lakeLight tabular-nums ui-trans">+375 (29) 814-96-02 (МТС)</a></p>
+          <p><a href="tel:+375296446082" class="hover:text-lakeLight tabular-nums ui-trans">+375 (29) 644-60-82 (А1 / Viber)</a></p>
+          <p class="flex flex-wrap items-center gap-2"><a href="viber://chat?number=%2B375296446082" class="inline-flex items-center gap-1.5 underline hover:text-lakeLight ui-trans"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg><span>Написать в Viber</span></a><span>·</span><a href="https://www.instagram.com/dombaniapolotsk/" target="_blank" rel="noopener noreferrer" class="underline hover:text-lakeLight ui-trans">Instagram ↗</a></p>
         </div>
 
         <div class="md:col-span-3 space-y-2 type-sm">
           <p class="text-white/65">Документы</p>
-          <p><button type="button" data-open-modal="policy-modal" class="underline text-left hover:text-ember ui-trans">Политика конфиденциальности</button></p>
-          <p><button type="button" data-open-modal="consent-modal" class="underline text-left hover:text-ember ui-trans">Согласие на обработку ПД (99-З)</button></p>
-          <p><button type="button" id="reopen-cookie-btn" class="underline text-left hover:text-ember ui-trans">Настройки cookie</button></p>
+          <p><button type="button" data-open-modal="policy-modal" class="underline text-left hover:text-lakeLight ui-trans">Политика конфиденциальности</button></p>
+          <p><button type="button" data-open-modal="consent-modal" class="underline text-left hover:text-lakeLight ui-trans">Согласие на обработку ПД (99-З)</button></p>
+          <p><button type="button" id="reopen-cookie-btn" class="underline text-left hover:text-lakeLight ui-trans">Настройки cookie</button></p>
         </div>
       </div>
 
@@ -764,28 +788,31 @@
   <!-- MOBILE STICKY DOCK (<768px, automatically hidden while cookie banner is open) -->
   <div id="mobile-dock" class="md:hidden fixed bottom-3 left-3 right-3 z-30 rounded-full bg-pine/92 backdrop-blur-md text-white border border-white/15 shadow-lg px-2 py-2 flex items-center justify-between gap-1.5 ui-trans hidden">
     <a href="tel:+375298149602" class="flex-1 text-center py-2.5 rounded-full hover:bg-white/10 type-sm font-semibold ui-trans">Позвонить</a>
-    <a href="viber://chat?number=%2B375296446082" class="flex-1 text-center py-2.5 rounded-full hover:bg-white/10 type-sm font-semibold ui-trans">Viber</a>
-    <a href="#booking" class="flex-1 text-center py-2.5 rounded-full bg-ember hover:bg-emberHover text-white type-sm font-semibold ui-trans">Бронь</a>
+    <a href="viber://chat?number=%2B375296446082" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full hover:bg-white/10 type-sm font-semibold ui-trans">
+      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+      <span>Viber</span>
+    </a>
+    <a href="#booking" class="flex-1 text-center py-2.5 rounded-full bg-lake hover:bg-lakeHover text-white type-sm font-semibold ui-trans">Бронь</a>
   </div>
 
   <!-- NCPDP COOKIE BANNER (equal buttons: Принять все / Отклонить необязательные + Настроить) -->
   <div id="cookie-banner" role="dialog" aria-label="Настройки файлов cookie" class="fixed bottom-3 left-3 right-3 md:left-auto md:right-6 md:max-w-md z-50 bg-white text-pine rounded-2xl shadow-2xl border border-pine/15 p-3.5 sm:p-5 hidden">
     <p class="type-sm text-pine mb-2.5 sm:mb-3">
       Используем технические cookie и, с вашего согласия, аналитику.
-      <button type="button" data-open-modal="policy-modal" class="underline hover:text-ember">Политика cookie</button>.
+      <button type="button" data-open-modal="policy-modal" class="underline hover:text-lake">Политика cookie</button>.
     </p>
     <div id="cookie-settings-panel" class="hidden mb-3 pt-2.5 border-t border-pine/10 space-y-2 type-sm">
       <label class="flex items-center justify-between gap-3">
         <span>Технические (обязательные)</span>
-        <input type="checkbox" checked disabled class="w-4 h-4 accent-pine" />
+        <input type="checkbox" checked disabled class="w-4 h-4 accent-lake" />
       </label>
       <label class="flex items-center justify-between gap-3 cursor-pointer">
         <span>Аналитика посещаемости</span>
-        <input id="cookie-analytics-toggle" type="checkbox" class="w-4 h-4 accent-ember" />
+        <input id="cookie-analytics-toggle" type="checkbox" class="w-4 h-4 accent-lake" />
       </label>
     </div>
     <div class="flex flex-wrap items-center gap-2">
-      <button id="cookie-accept-all" type="button" class="flex-1 sm:flex-none px-3.5 py-2 rounded-full bg-pine hover:bg-pine/90 text-white type-sm font-semibold ui-trans">
+      <button id="cookie-accept-all" type="button" class="flex-1 sm:flex-none px-3.5 py-2 rounded-full bg-lake hover:bg-lakeHover text-white type-sm font-semibold ui-trans">
         Принять все
       </button>
       <button id="cookie-reject-opt" type="button" class="flex-1 sm:flex-none px-3.5 py-2 rounded-full bg-mistDeep hover:bg-pine/15 text-pine type-sm font-semibold ui-trans">
@@ -880,6 +907,7 @@
       const imgEvening = document.getElementById('hero-img-evening');
       const heroSub = document.getElementById('hero-subtitle');
       const heroScrim = document.getElementById('hero-scrim');
+      const heroCta = document.getElementById('hero-cta');
 
       function setHeroMode(mode) {
         if (mode === 'day') {
@@ -889,8 +917,9 @@
           imgEvening.style.transform = 'scale(1.02)';
           heroScrim.style.background = 'linear-gradient(180deg, rgba(16,35,43,0.48) 0%, rgba(16,35,43,0.18) 42%, rgba(16,35,43,0.88) 100%)';
           heroSub.textContent = 'Гостевой дом с камином, парная на дровах, беседки у воды и прогулки на лодке в Гендиках и Экимани для вашей компании.';
-          modeDayBtn.className = 'px-4 py-2 rounded-full type-sm font-semibold bg-mist text-pine ui-trans';
-          modeEveningBtn.className = 'px-4 py-2 rounded-full type-sm font-semibold text-white/90 hover:text-white ui-trans';
+          modeDayBtn.className = 'px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full type-sm font-semibold bg-lake text-white ui-trans';
+          modeEveningBtn.className = 'px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full type-sm font-semibold text-white/90 hover:text-white ui-trans';
+          heroCta.className = 'inline-flex items-center gap-3 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-lake hover:bg-lakeHover text-white type-body font-semibold ui-trans';
           modeDayBtn.setAttribute('aria-selected', 'true');
           modeEveningBtn.setAttribute('aria-selected', 'false');
         } else {
@@ -900,8 +929,9 @@
           imgEvening.style.transform = 'scale(1)';
           heroScrim.style.background = 'linear-gradient(180deg, rgba(16,35,43,0.52) 0%, rgba(28,22,18,0.28) 42%, rgba(16,35,43,0.92) 100%)';
           heroSub.textContent = 'Жаркая парная на дровах, живой огонь в камине, казан и тёплый сруб для душевных встреч в кругу близких.';
-          modeEveningBtn.className = 'px-4 py-2 rounded-full type-sm font-semibold bg-ember text-white ui-trans';
-          modeDayBtn.className = 'px-4 py-2 rounded-full type-sm font-semibold text-white/90 hover:text-white ui-trans';
+          modeEveningBtn.className = 'px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full type-sm font-semibold bg-ember text-white ui-trans';
+          modeDayBtn.className = 'px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full type-sm font-semibold text-white/90 hover:text-white ui-trans';
+          heroCta.className = 'inline-flex items-center gap-3 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-ember hover:bg-emberHover text-white type-body font-semibold ui-trans';
           modeDayBtn.setAttribute('aria-selected', 'false');
           modeEveningBtn.setAttribute('aria-selected', 'true');
         }
@@ -940,16 +970,16 @@
         locSummary.textContent = loc.summary;
 
         if (currentLoc === 'gendiki') {
-          locTabGendiki.className = 'px-5 py-2.5 rounded-full type-sm font-semibold bg-pine text-white ui-trans';
-          locTabEkiman.className = 'px-5 py-2.5 rounded-full type-sm font-semibold text-pine hover:text-ember ui-trans';
+          locTabGendiki.className = 'px-5 py-2.5 rounded-full type-sm font-semibold bg-lake text-white ui-trans';
+          locTabEkiman.className = 'px-5 py-2.5 rounded-full type-sm font-semibold text-pine hover:text-lake ui-trans';
           locTabGendiki.setAttribute('aria-selected', 'true');
           locTabEkiman.setAttribute('aria-selected', 'false');
           svgWaterLabel.textContent = 'Озёра Белое и Чёрное';
           svgZone4Title.textContent = 'Причал, озеро и лодка';
           svgZone4Sub.textContent = 'пляж, канал, рыбалка';
         } else {
-          locTabEkiman.className = 'px-5 py-2.5 rounded-full type-sm font-semibold bg-pine text-white ui-trans';
-          locTabGendiki.className = 'px-5 py-2.5 rounded-full type-sm font-semibold text-pine hover:text-ember ui-trans';
+          locTabEkiman.className = 'px-5 py-2.5 rounded-full type-sm font-semibold bg-lake text-white ui-trans';
+          locTabGendiki.className = 'px-5 py-2.5 rounded-full type-sm font-semibold text-pine hover:text-lake ui-trans';
           locTabEkiman.setAttribute('aria-selected', 'true');
           locTabGendiki.setAttribute('aria-selected', 'false');
           svgWaterLabel.textContent = 'Пруд на территории';
@@ -957,14 +987,20 @@
           svgZone4Sub.textContent = 'навес, стоянка, отдых';
         }
 
-        // Update SVG boxes highlight
+        // Update SVG boxes highlight (lake teal for daytime/location scheme, ember for sauna accent)
         document.querySelectorAll('.zone-box').forEach((box) => {
           const zKey = box.getAttribute('data-box');
           if (zKey === currentZone) {
-            box.setAttribute('stroke', '#C86D3B');
+            if (zKey === 'sauna') {
+              box.setAttribute('stroke', '#C86D3B');
+            } else if (zKey === 'lake') {
+              box.setAttribute('stroke', '#10232B');
+            } else {
+              box.setAttribute('stroke', '#0E7C90');
+            }
             box.setAttribute('stroke-width', '3');
           } else {
-            box.setAttribute('stroke', '#10232B');
+            box.setAttribute('stroke', zKey === 'lake' ? '#0E7C90' : '#10232B');
             box.setAttribute('stroke-width', '1.5');
           }
         });
@@ -973,9 +1009,11 @@
         document.querySelectorAll('[data-zone-btn]').forEach((btn) => {
           const zKey = btn.getAttribute('data-zone-btn');
           if (zKey === currentZone) {
-            btn.className = 'zone-tab px-3 py-2 rounded-xl type-sm font-semibold text-center ui-trans bg-pine text-white';
+            const activeBg = zKey === 'sauna' ? 'bg-ember text-white' : 'bg-lake text-white';
+            btn.className = 'zone-tab px-3 py-2 rounded-xl type-sm font-semibold text-center ui-trans ' + activeBg;
           } else {
-            btn.className = 'zone-tab px-3 py-2 rounded-xl type-sm font-semibold text-center ui-trans text-pine hover:text-ember';
+            const hoverTxt = zKey === 'sauna' ? 'hover:text-ember' : 'hover:text-lake';
+            btn.className = 'zone-tab px-3 py-2 rounded-xl type-sm font-semibold text-center ui-trans text-pine ' + hoverTxt;
           }
         });
 
@@ -985,6 +1023,17 @@
         zoneDesc.textContent = z.desc;
         zoneFacts.textContent = z.facts;
       }
+
+      document.querySelectorAll('[data-nav-loc]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const targetLoc = link.getAttribute('data-nav-loc');
+          if (SITE_CONFIG.locations[targetLoc]) {
+            currentLoc = targetLoc;
+            currentZone = targetLoc === 'ekiman' ? 'sauna' : 'house';
+            renderExplorer();
+          }
+        });
+      });
 
       locTabGendiki.addEventListener('click', () => {
         currentLoc = 'gendiki';
@@ -1103,7 +1152,7 @@
         filteredGallery.forEach((item, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'gallery-card group text-left rounded-2xl overflow-hidden bg-white border border-pine/10 focus:outline-none focus:ring-2 focus:ring-ember';
+          btn.className = 'gallery-card group text-left rounded-2xl overflow-hidden bg-white border border-pine/10 focus:outline-none focus:ring-2 focus:ring-lake';
           btn.innerHTML = `
             <div class="aspect-[4/3] w-full overflow-hidden bg-mistDeep">
               <img src="${item.src}" alt="${item.caption}" loading="lazy" class="w-full h-full object-cover" />
@@ -1122,9 +1171,9 @@
           activeGalleryFilter = btn.getAttribute('data-gallery-filter');
           document.querySelectorAll('.gallery-filter-btn').forEach((b) => {
             if (b === btn) {
-              b.className = 'gallery-filter-btn px-4 py-2 rounded-full type-sm font-semibold bg-pine text-white ui-trans';
+              b.className = 'gallery-filter-btn px-4 py-2 rounded-full type-sm font-semibold bg-lake text-white ui-trans';
             } else {
-              b.className = 'gallery-filter-btn px-4 py-2 rounded-full type-sm font-semibold text-pine hover:text-ember ui-trans';
+              b.className = 'gallery-filter-btn px-4 py-2 rounded-full type-sm font-semibold text-pine hover:text-lake ui-trans';
             }
           });
           renderGallery();
@@ -1168,13 +1217,13 @@
         extGoogle.href = loc.googleExternalUrl;
 
         if (key === 'ekiman') {
-          mapBtnEkiman.className = 'px-4 py-1.5 rounded-full type-sm font-semibold bg-pine text-white ui-trans';
-          mapBtnGendiki.className = 'px-4 py-1.5 rounded-full type-sm font-semibold text-pine hover:text-ember ui-trans';
+          mapBtnEkiman.className = 'px-4 py-1.5 rounded-full type-sm font-semibold bg-lake text-white ui-trans';
+          mapBtnGendiki.className = 'px-4 py-1.5 rounded-full type-sm font-semibold text-pine hover:text-lake ui-trans';
           mapBtnEkiman.setAttribute('aria-selected', 'true');
           mapBtnGendiki.setAttribute('aria-selected', 'false');
         } else {
-          mapBtnGendiki.className = 'px-4 py-1.5 rounded-full type-sm font-semibold bg-pine text-white ui-trans';
-          mapBtnEkiman.className = 'px-4 py-1.5 rounded-full type-sm font-semibold text-pine hover:text-ember ui-trans';
+          mapBtnGendiki.className = 'px-4 py-1.5 rounded-full type-sm font-semibold bg-lake text-white ui-trans';
+          mapBtnEkiman.className = 'px-4 py-1.5 rounded-full type-sm font-semibold text-pine hover:text-lake ui-trans';
           mapBtnGendiki.setAttribute('aria-selected', 'true');
           mapBtnEkiman.setAttribute('aria-selected', 'false');
         }
@@ -1195,15 +1244,15 @@
         const phone = document.getElementById('f-phone').value.trim();
         const consent = document.getElementById('f-consent').checked;
 
-        formFeedback.classList.remove('hidden', 'bg-mistDeep', 'text-pine', 'bg-ember/15', 'text-emberHover');
+        formFeedback.classList.remove('hidden', 'bg-mistDeep', 'text-pine', 'bg-lake/15', 'text-lakeHover');
 
         if (!name || phone.length < 7) {
-          formFeedback.classList.add('bg-ember/15', 'text-emberHover');
+          formFeedback.classList.add('bg-lake/15', 'text-lakeHover');
           formFeedback.textContent = 'Пожалуйста, укажите ваше имя и контактный телефон для связи.';
           return;
         }
         if (!consent) {
-          formFeedback.classList.add('bg-ember/15', 'text-emberHover');
+          formFeedback.classList.add('bg-lake/15', 'text-lakeHover');
           formFeedback.textContent = 'Отметьте согласие на обработку персональных данных согласно Закону РБ № 99-З.';
           return;
         }

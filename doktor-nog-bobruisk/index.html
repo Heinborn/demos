@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Доктор Ног — Центр подологии и аппаратного педикюра в Бобруйске</title>
+  <meta name="description" content="Центр подологии «Доктор Ног» в Бобруйске (ул. Минская, 102): безболезненное решение проблем вросших ногтей, мозолей, трещин, грибка и ортониксия. Запись по телефону и онлайн.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif'],
+          },
+          colors: {
+            ink: '#0F1F35',
+            muted: '#4B5E78',
+            accent: '#1D63B8',
+            accentDark: '#144B8F',
+            ice: '#F2F7FC',
+            line: '#DCE7F5',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-surface: #F2F7FC;
+      --text-primary: #0F1F35;
+      --text-muted: #4B5E78;
+      --accent: #1D63B8;
+      --accent-hover: #144B8F;
+      --border-subtle: #DCE7F5;
+      --text-heading: clamp(1.75rem, 2.8vw, 2.45rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+    }
+
+    body {
+      font-family: 'Manrope', system-ui, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+      overflow-x: clip;
+    }
+
+    .font-serif-display {
+      font-family: 'Source Serif 4', Georgia, serif;
+    }
+
+    .section-heading {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: var(--text-heading);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .body-text {
+      font-size: var(--text-body);
+      line-height: 1.6;
+    }
+
+    .meta-text {
+      font-size: var(--text-sm);
+      line-height: 1.5;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-scrolled {
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .btn-transition {
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .panel-fade {
+      transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .img-zoom {
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .group:hover .img-zoom {
+      transform: scale(1.025);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .btn-transition,
+      .panel-fade,
+      .img-zoom {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <script>
+    const SITE_CONFIG = {
+      brand: 'Доктор Ног',
+      city: 'Бобруйск',
+      address: 'г. Бобруйск, ул. Минская, 102',
+      schedule: {
+        weekdays: 'Пн-Пт 10:00-20:00',
+        saturday: 'Сб 10:00-16:00',
+        sunday: 'Вс выходной'
+      },
+      phones: [
+        { raw: '+375447767767', display: '+375 (44) 776-77-67', owner: 'Денис Шиперов' },
+        { raw: '+375291133483', display: '+375 (29) 113-34-83', owner: 'Оксана Шиперова' }
+      ],
+      viberUrl: 'viber://chat?number=%2B375447767767',
+      telegramUrl: 'https://t.me/shiperov_denis',
+      instagramDenis: 'https://www.instagram.com/shiperov_denis/',
+      instagramCenter: 'https://www.instagram.com/podolog_bobruisk/',
+      yandexOrgUrl: 'https://yandex.by/maps/org/doktor_nog/161736139641/',
+      yandexReviewsUrl: 'https://yandex.by/maps/org/doktor_nog/161736139641/reviews/',
+      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=53.164818,29.211199'
+    };
+  </script>
+
+  <!-- Header -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 transition-[background-color,border-color] duration-200 border-b border-transparent">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-[72px] flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 focus:outline-none">
+        <span class="w-9 h-9 rounded-lg bg-[#1D63B8] text-white flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v16M4 12h16" />
+          </svg>
+        </span>
+        <span class="font-serif-display font-bold text-xl tracking-tight text-[#0F1F35] whitespace-nowrap">Доктор Ног</span>
+      </a>
+
+      <!-- Desktop Nav (1 line on 1440px, whitespace-nowrap) -->
+      <nav class="hidden xl:flex items-center gap-6 body-text font-medium text-[#0F1F35]" aria-label="Основная навигация">
+        <a href="#services" class="whitespace-nowrap hover:text-[#1D63B8] btn-transition">Услуги</a>
+        <a href="#problems" class="whitespace-nowrap hover:text-[#1D63B8] btn-transition">Проблемы стопы</a>
+        <a href="#before-after" class="whitespace-nowrap hover:text-[#1D63B8] btn-transition">До и После</a>
+        <a href="#specialists" class="whitespace-nowrap hover:text-[#1D63B8] btn-transition">Специалисты</a>
+        <a href="#reviews" class="whitespace-nowrap hover:text-[#1D63B8] btn-transition">Отзывы</a>
+        <a href="#contacts" class="whitespace-nowrap hover:text-[#1D63B8] btn-transition">Контакты</a>
+      </nav>
+
+      <!-- Desktop Right Controls -->
+      <div class="hidden md:flex items-center gap-4 shrink-0">
+        <span id="live-status" class="hidden 2xl:inline-block meta-text text-[#4B5E78] whitespace-nowrap">Пн-Пт 10:00-20:00</span>
+        <a href="tel:+375447767767" class="meta-text font-semibold text-[#0F1F35] hover:text-[#1D63B8] whitespace-nowrap tabular btn-transition">+375 (44) 776-77-67</a>
+        <a href="viber://chat?number=%2B375447767767" aria-label="Написать в Viber" class="w-9 h-9 rounded-lg border border-[#DCE7F5] bg-white text-[#1D63B8] hover:bg-[#F2F7FC] flex items-center justify-center shrink-0 btn-transition">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+        </a>
+        <a href="#booking-form" class="meta-text font-semibold bg-[#1D63B8] hover:bg-[#144B8F] text-white px-4 py-2.5 rounded-lg whitespace-nowrap btn-transition">Записаться на приём</a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" class="xl:hidden w-10 h-10 rounded-lg border border-[#DCE7F5] bg-white text-[#0F1F35] flex items-center justify-center shrink-0" aria-label="Открыть меню" aria-expanded="false">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-[#DCE7F5] px-4 py-5 space-y-4">
+      <nav class="flex flex-col gap-3 body-text font-medium text-[#0F1F35]">
+        <a href="#services" class="mobile-nav-link py-1.5 hover:text-[#1D63B8]">Услуги</a>
+        <a href="#problems" class="mobile-nav-link py-1.5 hover:text-[#1D63B8]">Проблемы стопы</a>
+        <a href="#before-after" class="mobile-nav-link py-1.5 hover:text-[#1D63B8]">До и После</a>
+        <a href="#specialists" class="mobile-nav-link py-1.5 hover:text-[#1D63B8]">Специалисты</a>
+        <a href="#reviews" class="mobile-nav-link py-1.5 hover:text-[#1D63B8]">Отзывы</a>
+        <a href="#contacts" class="mobile-nav-link py-1.5 hover:text-[#1D63B8]">Контакты</a>
+      </nav>
+      <div class="pt-3 border-t border-[#DCE7F5] flex flex-col gap-2 meta-text">
+        <a href="tel:+375447767767" class="font-semibold text-[#0F1F35] tabular">+375 (44) 776-77-67</a>
+        <a href="tel:+375291133483" class="font-semibold text-[#0F1F35] tabular">+375 (29) 113-34-83</a>
+        <p class="text-[#4B5E78]">г. Бобруйск, ул. Минская, 102</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero: Full-bleed architectural takeover from y = 0, no 50/50 split, no eyebrows, no pills, no bottom KPI strip -->
+    <section class="relative bg-[#F2F7FC] pt-20 md:pt-0 overflow-hidden">
+      <!-- Desktop full-bleed background image -->
+      <div class="hidden md:block absolute inset-0">
+        <img src="img/hero-podolog.jpg" alt="Специалист центра подологии Доктор Ног готовится к приёму в стерильных перчатках" class="w-full h-full object-cover object-[76%_16%]">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#F2F7FC] from-32% via-[#F2F7FC]/82 via-48% to-transparent to-70%"></div>
+        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white to-transparent"></div>
+      </div>
+
+      <div class="relative max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 md:min-h-[680px] lg:min-h-[750px] flex flex-col justify-center py-8 md:py-24">
+        <div class="max-w-[560px]">
+          <h1 class="font-serif-display font-semibold text-[clamp(2.25rem,4.4vw,3.9rem)] leading-[1.05] tracking-[-0.025em] text-[#0F1F35]">
+            Подология без боли и лишних вмешательств
+          </h1>
+          <p class="mt-4 md:mt-5 text-[16px] md:text-[18px] leading-[1.55] text-[#4B5E78] max-w-[48ch]">
+            Помогаем при вросших ногтях, стержневых мозолях, трещинах и грибке в Бобруйске на европейском оборудовании со стерильным инструментом.
+          </p>
+          <div class="mt-6 md:mt-8">
+            <a href="#booking-form" class="inline-flex items-center justify-center bg-[#1D63B8] hover:bg-[#144B8F] text-white font-semibold px-7 py-3.5 md:py-4 rounded-lg btn-transition">
+              Записаться на приём
+            </a>
+          </div>
+        </div>
+
+        <!-- Mobile visual -->
+        <div class="mt-6 md:hidden rounded-2xl overflow-hidden border border-[#DCE7F5]">
+          <img src="img/hero-podolog.jpg" alt="Специалист центра подологии Доктор Ног в Бобруйске" class="w-full aspect-[3/2] object-cover object-top">
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Foot & Nail Problem Selector (Main WOW Feature) -->
+    <section id="problems" class="py-16 md:py-24 bg-white border-b border-[#DCE7F5]">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-[680px]">
+          <h2 class="section-heading">Подбор решения по проблеме стопы и ногтей</h2>
+          <p class="mt-3 body-text text-[#4B5E78]">
+            Выберите, что вас беспокоит сейчас, чтобы узнать, как проходит приём у подолога и чего важно не делать дома до визита.
+          </p>
+        </div>
+
+        <!-- Connected Segmented Control -->
+        <div class="mt-8 bg-[#F2F7FC] border border-[#DCE7F5] rounded-xl p-1.5 inline-flex flex-wrap gap-1.5 max-w-full" role="tablist" aria-label="Выбор проблемы стопы и ногтей">
+          <button type="button" role="tab" aria-selected="true" data-problem="ingrown" class="problem-tab px-4 py-2.5 rounded-lg meta-text font-semibold bg-[#1D63B8] text-white btn-transition">Вросший ноготь</button>
+          <button type="button" role="tab" aria-selected="false" data-problem="corns" class="problem-tab px-4 py-2.5 rounded-lg meta-text font-medium text-[#0F1F35] hover:bg-white btn-transition">Мозоли и бородавки</button>
+          <button type="button" role="tab" aria-selected="false" data-problem="cracks" class="problem-tab px-4 py-2.5 rounded-lg meta-text font-medium text-[#0F1F35] hover:bg-white btn-transition">Трещины и сухость</button>
+          <button type="button" role="tab" aria-selected="false" data-problem="fungus" class="problem-tab px-4 py-2.5 rounded-lg meta-text font-medium text-[#0F1F35] hover:bg-white btn-transition">Грибок ногтей</button>
+          <button type="button" role="tab" aria-selected="false" data-problem="onycholysis" class="problem-tab px-4 py-2.5 rounded-lg meta-text font-medium text-[#0F1F35] hover:bg-white btn-transition">Отслоение и травмы</button>
+          <button type="button" role="tab" aria-selected="false" data-problem="orthonyxia" class="problem-tab px-4 py-2.5 rounded-lg meta-text font-medium text-[#0F1F35] hover:bg-white btn-transition">Коррекционные системы</button>
+        </div>
+
+        <!-- Interactive Stage -->
+        <div id="problem-panel" class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start panel-fade">
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <h3 id="prob-title" class="font-serif-display font-semibold text-2xl text-[#0F1F35]">Вросший ноготь (онихокриптоз)</h3>
+              <p id="prob-desc" class="mt-2.5 body-text text-[#4B5E78] max-w-[62ch]">
+                Край ногтевой пластины давит на боковой валик или врастает в кожу, вызывая острую боль при ходьбе, покраснение и отёк.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-5 border-t border-[#DCE7F5]">
+              <div>
+                <h4 class="body-text font-semibold text-[#0F1F35]">Как помогаем на приёме</h4>
+                <ul id="prob-steps" class="mt-3 space-y-2.5 body-text text-[#4B5E78] list-disc pl-5">
+                  <li>Бережно освобождаем травмированный край без хирургического срывания ногтя</li>
+                  <li>Снимаем давление с валика, ставим мягкую тампонаду и антисептическую защиту</li>
+                  <li>При склонности к скручиванию рекомендуем коррекционную систему</li>
+                </ul>
+              </div>
+              <div class="bg-[#F2F7FC] rounded-xl p-5">
+                <h4 class="body-text font-semibold text-[#0F1F35]">Чего не делать дома</h4>
+                <p id="prob-avoid" class="mt-2.5 body-text text-[#4B5E78]">
+                  Не вырезайте угол ногтя глубоко ножницами и не закладывайте под валик жёсткую вату. Оставшийся острый шип только усилит воспаление.
+                </p>
+                <p class="mt-4 meta-text font-medium text-[#1D63B8]" id="prob-care">Домашний уход: подбирается индивидуально на приёме</p>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button type="button" id="prob-cta" class="inline-flex items-center justify-center bg-[#1D63B8] hover:bg-[#144B8F] text-white font-semibold px-6 py-3.5 rounded-lg btn-transition">
+                Записаться по этой проблеме
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden bg-[#F2F7FC]">
+              <img id="prob-img" src="img/case-nail.jpg" alt="Работа подолога с ногтевой пластиной в стерильных перчатках" class="w-full aspect-[3/2] object-cover">
+            </div>
+            <p id="prob-caption" class="mt-3 meta-text text-[#4B5E78]">Бережная работа с ногтевой пластиной на приёме в центре «Доктор Ног».</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Training -->
+    <section id="services" class="py-16 md:py-24 bg-[#F2F7FC]">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-[660px]">
+            <h2 class="section-heading">Услуги центра и обучение подологии</h2>
+            <p class="mt-3 body-text text-[#4B5E78]">
+              Работаем с ногтями, кожей стоп и сложными случаями на европейском оборудовании с применением профессиональной космецевтики.
+            </p>
+          </div>
+          <p class="meta-text text-[#4B5E78] max-w-[38ch]">
+            Стоимость процедур зависит от сложности случая и уточняется на консультации или по телефону.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#DCE7F5] bg-white rounded-2xl overflow-hidden">
+          <article class="p-7 border-b border-r border-[#DCE7F5]">
+            <h3 class="font-serif-display font-semibold text-xl text-[#0F1F35]">Комплексная обработка ногтей и стоп</h3>
+            <p class="mt-2.5 body-text text-[#4B5E78]">
+              Медицинский аппаратный педикюр без распаривания в воде: аккуратная обработка ороговений, кутикулы, утолщённых и проблемных ногтей.
+            </p>
+          </article>
+
+          <article class="p-7 border-b border-r border-[#DCE7F5]">
+            <h3 class="font-serif-display font-semibold text-xl text-[#0F1F35]">Вросший ноготь и ортониксия</h3>
+            <p class="mt-2.5 body-text text-[#4B5E78]">
+              Быстрое снятие острой боли при онихокриптозе и установка коррекционных систем, которые постепенно возвращают ногтю правильную форму.
+            </p>
+          </article>
+
+          <article class="p-7 border-b border-r border-[#DCE7F5]">
+            <h3 class="font-serif-display font-semibold text-xl text-[#0F1F35]">Удаление мозолей и бородавок</h3>
+            <p class="mt-2.5 body-text text-[#4B5E78]">
+              Безболезненная аппаратная обработка стержневых мозолей и работа с подошвенными бородавками без ожогов и грубых рубцов.
+            </p>
+          </article>
+
+          <article class="p-7 border-b border-r border-[#DCE7F5]">
+            <h3 class="font-serif-display font-semibold text-xl text-[#0F1F35]">Грибок, онихолизис и травмы</h3>
+            <p class="mt-2.5 body-text text-[#4B5E78]">
+              Деликатная зачистка поражённой или отслоившейся ногтевой пластины, снятие нагрузки и сопровождение до отрастания здорового ногтя.
+            </p>
+          </article>
+
+          <article class="p-7 border-b border-r border-[#DCE7F5]">
+            <h3 class="font-serif-display font-semibold text-xl text-[#0F1F35]">Подбор домашней космецевтики</h3>
+            <p class="mt-2.5 body-text text-[#4B5E78]">
+              Регулярные средства от ведущих производителей: от потливости и запаха, сухости и трещин, гиперкератоза и для восстановления ногтей.
+            </p>
+          </article>
+
+          <article class="p-7 border-b border-r border-[#DCE7F5]">
+            <h3 class="font-serif-display font-semibold text-xl text-[#0F1F35]">Курсы подологии (обучение)</h3>
+            <p class="mt-2.5 body-text text-[#4B5E78]">
+              Практическое обучение мастеров по 4 направлениям: введение в подологию, онихомикозы, онихокриптоз и ортониксия, мозоли и бородавки.
+            </p>
+          </article>
+        </div>
+
+        <!-- Expandable Courses Curriculum -->
+        <div class="mt-8 bg-white rounded-2xl border border-[#DCE7F5] overflow-hidden">
+          <button type="button" id="courses-toggle" aria-expanded="false" class="w-full px-7 py-5 flex items-center justify-between gap-4 text-left hover:bg-[#F2F7FC]/60 btn-transition">
+            <div>
+              <span class="body-text font-semibold text-[#0F1F35] block">Программа курсов обучения подологии (4 модуля)</span>
+              <span class="meta-text text-[#4B5E78]">Нажмите, чтобы посмотреть темы занятий</span>
+            </div>
+            <svg id="courses-chevron" class="w-5 h-5 text-[#1D63B8] shrink-0 btn-transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div id="courses-body" class="hidden px-7 pb-7 pt-2 border-t border-[#DCE7F5]">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
+              <ol class="lg:col-span-7 space-y-3 body-text text-[#0F1F35] list-decimal pl-5">
+                <li><strong>Введение в подологию:</strong> комплексная обработка ногтей и стоп на аппарате.</li>
+                <li><strong>Онихомикозы и основные заболевания ногтей и стоп:</strong> диагностика, правила работы и зачистки.</li>
+                <li><strong>Онихокриптоз (вросший ноготь):</strong> раневой процесс и ортониксия (коррекционные системы).</li>
+                <li><strong>Работа с мозолями и бородавками:</strong> техники безопасного удаления и разгрузки стопы.</li>
+              </ol>
+              <div class="lg:col-span-5 rounded-xl overflow-hidden">
+                <img src="img/courses-atlas.jpg" alt="Учебный атлас подолога и профессиональные щипцы для обучения" class="w-full aspect-[3/2] object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before & After / Clinical Practice & Sterilization -->
+    <section id="before-after" class="py-16 md:py-24 bg-white border-b border-[#DCE7F5]">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-[660px]">
+            <h2 class="section-heading">До и После: как устроен приём и результат</h2>
+            <p class="mt-3 body-text text-[#4B5E78]">
+              Показываем реальные этапы работы без шокирующих фото: с чем приходят пациенты, как идёт обработка в кабинете и какой результат закрепляем уходом.
+            </p>
+          </div>
+        </div>
+
+        <!-- Case switcher -->
+        <div class="mt-8 bg-[#F2F7FC] border border-[#DCE7F5] rounded-xl p-1.5 inline-flex flex-wrap gap-1.5 max-w-full" role="tablist" aria-label="Сценарии работы и стандарты стерильности">
+          <button type="button" role="tab" aria-selected="true" data-case="nail" class="case-tab px-4 py-2.5 rounded-lg meta-text font-semibold bg-[#1D63B8] text-white btn-transition">Вросший ноготь</button>
+          <button type="button" role="tab" aria-selected="false" data-case="skin" class="case-tab px-4 py-2.5 rounded-lg meta-text font-medium text-[#0F1F35] hover:bg-white btn-transition">Трещины и мозоли</button>
+          <button type="button" role="tab" aria-selected="false" data-case="sterile" class="case-tab px-4 py-2.5 rounded-lg meta-text font-medium text-[#0F1F35] hover:bg-white btn-transition">Стерильность 100%</button>
+          <button type="button" role="tab" aria-selected="false" data-case="care" class="case-tab px-4 py-2.5 rounded-lg meta-text font-medium text-[#0F1F35] hover:bg-white btn-transition">Аппарат и уход</button>
+        </div>
+
+        <div id="case-panel" class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start panel-fade">
+          <div class="lg:col-span-5 space-y-5">
+            <h3 id="case-title" class="font-serif-display font-semibold text-2xl text-[#0F1F35]">Снятие острой боли при вросшем ногте</h3>
+            <div class="space-y-4">
+              <div class="p-5 rounded-xl bg-[#F2F7FC]">
+                <p class="meta-text font-semibold text-[#1D63B8]">До обращения</p>
+                <p id="case-before" class="mt-1 body-text text-[#0F1F35]">
+                  Боль при каждом шаге, воспаление бокового валика, страх перед хирургическим удалением пластины.
+                </p>
+              </div>
+              <div class="p-5 rounded-xl border border-[#DCE7F5]">
+                <p class="meta-text font-semibold text-[#4B5E78]">Работа в кабинете</p>
+                <p id="case-during" class="mt-1 body-text text-[#0F1F35]">
+                  Точечное освобождение вросшего угла прецизионным инструментом, антисептическая обработка и установка мягкой разгрузки.
+                </p>
+              </div>
+              <div class="p-5 rounded-xl bg-[#F2F7FC]">
+                <p class="meta-text font-semibold text-[#1D63B8]">После визита</p>
+                <p id="case-after" class="mt-1 body-text text-[#0F1F35]">
+                  Острая боль уходит в день приёма, а при необходимости ставится корректирующая система, чтобы ноготь больше не врастал.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button type="button" class="lightbox-trigger group relative rounded-2xl overflow-hidden text-left bg-[#F2F7FC]" data-src="img/case-nail.jpg" data-caption="Деликатная работа с боковым краем ногтя">
+              <img id="case-img-1" src="img/case-nail.jpg" alt="Обработка ногтя специалистом" class="w-full aspect-[4/3] object-cover img-zoom">
+              <span id="case-cap-1" class="block p-3.5 meta-text text-[#4B5E78]">Деликатная работа с краем ногтя</span>
+            </button>
+            <button type="button" class="lightbox-trigger group relative rounded-2xl overflow-hidden text-left bg-[#F2F7FC]" data-src="img/bur-tool.jpg" data-caption="Прецизионный наконечник для аппаратной обработки">
+              <img id="case-img-2" src="img/bur-tool.jpg" alt="Профессиональный наконечник аппарата для медицинского педикюра" class="w-full aspect-[4/3] object-cover img-zoom">
+              <span id="case-cap-2" class="block p-3.5 meta-text text-[#4B5E78]">Точный инструмент для бережного снятия давления</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Real Cabinet Photo Strip -->
+        <div class="mt-12 pt-10 border-t border-[#DCE7F5]">
+          <p class="meta-text font-semibold text-[#4B5E78]">Кабинет, оборудование и приём в Бобруйске (нажмите на фото для увеличения)</p>
+          <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+            <button type="button" class="lightbox-trigger group rounded-xl overflow-hidden bg-[#F2F7FC]" data-src="img/case-session.jpg" data-caption="Приём в оборудованном кабинете «Доктор Ног»">
+              <img src="img/case-session.jpg" alt="Процедура медицинского педикюра в кабинете" class="w-full aspect-[3/2] object-cover img-zoom">
+            </button>
+            <button type="button" class="lightbox-trigger group rounded-xl overflow-hidden bg-[#F2F7FC]" data-src="img/equipment.jpg" data-caption="Профессиональное европейское оборудование для аппаратного педикюра">
+              <img src="img/equipment.jpg" alt="Аппарат для медицинского педикюра" class="w-full aspect-[3/2] object-cover img-zoom">
+            </button>
+            <button type="button" class="lightbox-trigger group rounded-xl overflow-hidden bg-[#F2F7FC]" data-src="img/sterile-tools.jpg" data-caption="Стерильные инструменты в запечатанных крафт-пакетах">
+              <img src="img/sterile-tools.jpg" alt="Стерильный инструмент в крафт-пакете" class="w-full aspect-[3/2] object-cover img-zoom">
+            </button>
+            <button type="button" class="lightbox-trigger group rounded-xl overflow-hidden bg-[#F2F7FC]" data-src="img/cosmeceuticals.jpg" data-caption="Профессиональная космецевтика для домашнего ухода">
+              <img src="img/cosmeceuticals.jpg" alt="Профессиональная космецевтика для стоп и ногтей" class="w-full aspect-[3/2] object-cover img-zoom">
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specialists -->
+    <section id="specialists" class="py-16 md:py-24 bg-[#F2F7FC]">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-[660px]">
+            <h2 class="section-heading">Специалисты с дипломом и опытом более 8 лет</h2>
+            <p class="mt-3 body-text text-[#4B5E78]">
+              Более 10 000 проведённых процедур, постоянная практика и внимательное отношение к каждому пациенту.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Denis -->
+          <article class="bg-white rounded-2xl overflow-hidden border border-[#DCE7F5] flex flex-col sm:flex-row">
+            <div class="sm:w-[44%] shrink-0 bg-[#E3EEF9]">
+              <img src="img/denis-care.jpg" alt="Денис Шиперов, специалист-подолог в Бобруйске" class="w-full h-64 sm:h-full object-cover object-top">
+            </div>
+            <div class="p-7 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif-display font-semibold text-2xl text-[#0F1F35]">Денис Шиперов</h3>
+                <p class="mt-1 meta-text font-medium text-[#1D63B8]">Подолог, преподаватель курсов подологии</p>
+                <p class="mt-3 body-text text-[#4B5E78]">
+                  Специализируется на сложных случаях вросшего ногтя, установке коррекционных систем (ортониксия), работе с травмами ногтей и обучении мастеров.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-[#DCE7F5] flex flex-wrap items-center gap-4 meta-text">
+                <a href="tel:+375447767767" class="font-semibold text-[#0F1F35] hover:text-[#1D63B8] tabular">+375 (44) 776-77-67</a>
+                <a href="https://www.instagram.com/shiperov_denis/" target="_blank" rel="noopener noreferrer" class="text-[#1D63B8] hover:underline">Instagram @shiperov_denis</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Oksana -->
+          <article class="bg-white rounded-2xl overflow-hidden border border-[#DCE7F5] flex flex-col sm:flex-row">
+            <div class="sm:w-[44%] shrink-0 bg-[#E3EEF9]">
+              <img src="img/oksana.jpg" alt="Оксана Шиперова, специалист подолог в Бобруйске" class="w-full h-64 sm:h-full object-cover object-[50%_15%]">
+            </div>
+            <div class="p-7 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif-display font-semibold text-2xl text-[#0F1F35]">Оксана Шиперова</h3>
+                <p class="mt-1 meta-text font-medium text-[#1D63B8]">Подолог, мастер медицинского педикюра</p>
+                <p class="mt-3 body-text text-[#4B5E78]">
+                  Проводит комплексный аппаратный педикюр, деликатную обработку глубоких трещин, гиперкератоза и помогает подобрать домашний уход с космецевтикой.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-[#DCE7F5] flex flex-wrap items-center gap-4 meta-text">
+                <a href="tel:+375291133483" class="font-semibold text-[#0F1F35] hover:text-[#1D63B8] tabular">+375 (29) 113-34-83</a>
+                <a href="https://www.instagram.com/podolog_bobruisk/" target="_blank" rel="noopener noreferrer" class="text-[#1D63B8] hover:underline">Instagram @podolog_bobruisk</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Team panorama -->
+        <div class="mt-8 bg-white rounded-2xl border border-[#DCE7F5] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-7">
+            <img src="img/team-center.jpg" alt="Денис и Оксана Шиперовы в кабинете центра подологии Доктор Ног" class="w-full aspect-[16/10] object-cover object-top">
+          </div>
+          <div class="lg:col-span-5 p-7 md:p-9 space-y-4">
+            <h3 class="font-serif-display font-semibold text-2xl text-[#0F1F35]">Единые стандарты в одном центре</h3>
+            <p class="body-text text-[#4B5E78]">
+              Чёткая запись без очередей, чистое комфортное кресло, европейская космецевтика и понятные рекомендации для домашнего ухода, чтобы проблема не возвращалась.
+            </p>
+            <div>
+              <a href="#booking-form" class="inline-flex items-center justify-center bg-[#1D63B8] hover:bg-[#144B8F] text-white font-semibold px-6 py-3 rounded-lg btn-transition">
+                Выбрать удобное время
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews (Live Yandex Widget, verified 5.0 / 131+ reviews) -->
+    <section id="reviews" class="py-16 md:py-24 bg-white border-b border-[#DCE7F5]">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-5 space-y-6">
+            <h2 class="section-heading">Отзывы пациентов на Яндекс Картах</h2>
+            <p class="body-text text-[#4B5E78]">
+              Рейтинг центра «Доктор Ног» в Бобруйске — 5.0 из 5 на основании более 130 реальных отзывов пациентов. Вы можете прочитать свежие комментарии прямо здесь или перейти в карточку организации.
+            </p>
+
+            <div class="p-6 rounded-2xl bg-[#F2F7FC] space-y-4">
+              <div class="flex items-baseline gap-3">
+                <span class="font-serif-display font-bold text-4xl text-[#0F1F35] tabular">5,0</span>
+                <span class="body-text font-medium text-[#4B5E78]">из 5 на Яндекс Картах (131+ отзыв)</span>
+              </div>
+              <p class="meta-text text-[#4B5E78]">
+                Пациенты отмечают отсутствие боли на приёме, стерильность, подробные рекомендации и внимательное отношение.
+              </p>
+              <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                <a href="https://yandex.by/maps/org/doktor_nog/161736139641/reviews/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#1D63B8] hover:bg-[#144B8F] text-white font-semibold px-5 py-3 rounded-lg meta-text btn-transition">
+                  Читать все отзывы на Яндекс Картах
+                </a>
+              </div>
+            </div>
+
+            <div class="pt-2 space-y-2 meta-text text-[#4B5E78]">
+              <p class="font-semibold text-[#0F1F35]">Примеры работ и заметки специалистов в Instagram:</p>
+              <div class="flex flex-wrap gap-4">
+                <a href="https://www.instagram.com/podolog_bobruisk/" target="_blank" rel="noopener noreferrer" class="text-[#1D63B8] hover:underline font-medium">@podolog_bobruisk</a>
+                <a href="https://www.instagram.com/shiperov_denis/" target="_blank" rel="noopener noreferrer" class="text-[#1D63B8] hover:underline font-medium">@shiperov_denis</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl overflow-hidden border border-[#DCE7F5] bg-[#F2F7FC]">
+              <iframe src="https://yandex.by/maps-reviews-widget/161736139641?comments" loading="lazy" title="Отзывы о центре подологии Доктор Ног на Яндекс Картах" class="w-full h-[620px] border-0 bg-white"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking & Contacts -->
+    <section id="contacts" class="py-16 md:py-24 bg-[#F2F7FC]">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Booking Form -->
+          <div id="booking-form" class="lg:col-span-6 bg-white rounded-2xl border border-[#DCE7F5] p-7 md:p-9">
+            <h2 class="section-heading">Записаться на приём</h2>
+            <p class="mt-2.5 body-text text-[#4B5E78]">
+              Оставьте контакты или напишите напрямую в мессенджер, подберём удобное время визита.
+            </p>
+
+            <form id="lead-form" class="mt-6 space-y-4" novalidate>
+              <!-- Honeypot -->
+              <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+              <div>
+                <label for="f-name" class="block meta-text font-medium text-[#0F1F35] mb-1.5">Ваше имя</label>
+                <input id="f-name" name="name" type="text" required placeholder="Например, Анна" class="w-full px-4 py-3 rounded-lg border border-[#DCE7F5] bg-[#F2F7FC]/40 text-[#0F1F35] focus:outline-none focus:border-[#1D63B8] focus:bg-white btn-transition">
+              </div>
+
+              <div>
+                <label for="f-phone" class="block meta-text font-medium text-[#0F1F35] mb-1.5">Телефон или мессенджер</label>
+                <input id="f-phone" name="phone" type="tel" required placeholder="+375 (__) ___-__-__" class="w-full px-4 py-3 rounded-lg border border-[#DCE7F5] bg-[#F2F7FC]/40 text-[#0F1F35] tabular focus:outline-none focus:border-[#1D63B8] focus:bg-white btn-transition">
+              </div>
+
+              <div>
+                <label for="f-problem" class="block meta-text font-medium text-[#0F1F35] mb-1.5">Что беспокоит (необязательно)</label>
+                <select id="f-problem" name="problem" class="w-full px-4 py-3 rounded-lg border border-[#DCE7F5] bg-[#F2F7FC]/40 text-[#0F1F35] focus:outline-none focus:border-[#1D63B8] focus:bg-white btn-transition">
+                  <option value="">Выберите или уточните по телефону</option>
+                  <option value="Вросший ноготь">Вросший ноготь</option>
+                  <option value="Мозоли и бородавки">Мозоли и бородавки</option>
+                  <option value="Трещины и сухость">Трещины и сухость</option>
+                  <option value="Грибок ногтей">Грибок ногтей</option>
+                  <option value="Отслоение и травмы">Отслоение и травмы ногтей</option>
+                  <option value="Коррекционные системы">Коррекционные системы (ортониксия)</option>
+                  <option value="Комплексный аппаратный педикюр">Комплексный аппаратный педикюр</option>
+                  <option value="Курсы подологии">Курсы подологии (обучение)</option>
+                </select>
+              </div>
+
+              <!-- 99-Z Checkbox (strictly unchecked by default!) -->
+              <div class="pt-1">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input id="f-consent" name="consent" type="checkbox" required class="mt-1 w-4 h-4 rounded border-[#DCE7F5] text-[#1D63B8] focus:ring-[#1D63B8] shrink-0">
+                  <span class="meta-text text-[#4B5E78]">
+                    Я даю <button type="button" data-modal="modal-consent" class="text-[#1D63B8] underline hover:no-underline">согласие на обработку персональных данных</button> в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З и ознакомлен с <button type="button" data-modal="modal-policy" class="text-[#1D63B8] underline hover:no-underline">Политикой обработки данных</button>.
+                  </span>
+                </label>
+              </div>
+
+              <p id="form-error" class="hidden meta-text text-red-700 font-medium"></p>
+              <div id="form-success" class="hidden p-4 rounded-xl bg-[#F2F7FC] border border-[#1D63B8]/30 text-[#0F1F35] body-text">
+                Заявка принята (демо-режим макета). Для быстрой записи позвоните по телефону или напишите в Viber или Telegram.
+              </div>
+
+              <button type="submit" class="w-full bg-[#1D63B8] hover:bg-[#144B8F] text-white font-semibold py-3.5 px-6 rounded-lg btn-transition">
+                Отправить заявку
+              </button>
+            </form>
+
+            <!-- Direct Messenger Links (NO personal names in CTA buttons!) -->
+            <div class="mt-6 pt-6 border-t border-[#DCE7F5] grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="viber://chat?number=%2B375447767767" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-[#DCE7F5] bg-[#F2F7FC] hover:bg-[#E3EEF9] text-[#0F1F35] font-semibold meta-text btn-transition">
+                <svg class="h-4 w-4 shrink-0 text-[#1D63B8]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+                <span>Написать в Viber</span>
+              </a>
+              <a href="https://t.me/shiperov_denis" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-[#DCE7F5] bg-[#F2F7FC] hover:bg-[#E3EEF9] text-[#0F1F35] font-semibold meta-text btn-transition">
+                <svg class="h-4 w-4 shrink-0 text-[#1D63B8]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                <span>Написать в Telegram</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Address, Schedule & Live Map -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="bg-white rounded-2xl border border-[#DCE7F5] p-7">
+              <h3 class="font-serif-display font-semibold text-2xl text-[#0F1F35]">Адрес и время приёма</h3>
+              <dl class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <dt class="meta-text text-[#4B5E78]">Адрес центра</dt>
+                  <dd class="mt-1 body-text font-semibold text-[#0F1F35]">г. Бобруйск, ул. Минская, 102</dd>
+                </div>
+                <div>
+                  <dt class="meta-text text-[#4B5E78]">График работы (по записи)</dt>
+                  <dd class="mt-1 body-text font-semibold text-[#0F1F35] tabular">Пн-Пт: 10:00-20:00<br>Сб: 10:00-16:00, Вс: выходной</dd>
+                </div>
+                <div>
+                  <dt class="meta-text text-[#4B5E78]">Телефоны для записи</dt>
+                  <dd class="mt-1 space-y-1 body-text font-semibold text-[#0F1F35] tabular">
+                    <a href="tel:+375447767767" class="block hover:text-[#1D63B8]">+375 (44) 776-77-67</a>
+                    <a href="tel:+375291133483" class="block hover:text-[#1D63B8]">+375 (29) 113-34-83</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="meta-text text-[#4B5E78]">Мессенджеры и соцсети</dt>
+                  <dd class="mt-1 flex flex-wrap gap-3 meta-text font-medium text-[#1D63B8]">
+                    <a href="viber://chat?number=%2B375447767767" class="hover:underline">Viber</a>
+                    <a href="https://t.me/shiperov_denis" class="hover:underline">Telegram</a>
+                    <a href="https://www.instagram.com/podolog_bobruisk/" target="_blank" rel="noopener noreferrer" class="hover:underline">Instagram</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Live Yandex Map -->
+            <div class="bg-white rounded-2xl border border-[#DCE7F5] overflow-hidden">
+              <iframe src="https://yandex.by/map-widget/v1/?ll=29.211199%2C53.164818&z=16&pt=29.211199,53.164818,pm2blm" loading="lazy" title="Центр подологии Доктор Ног на карте Бобруйска" class="w-full h-[340px] border-0"></iframe>
+              <div class="px-6 py-4 border-t border-[#DCE7F5] flex flex-wrap items-center justify-between gap-3 meta-text">
+                <span class="text-[#4B5E78]">Построить маршрут до ул. Минская, 102:</span>
+                <div class="flex flex-wrap gap-3">
+                  <a href="https://yandex.by/maps/org/doktor_nog/161736139641/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#1D63B8] hover:underline">Яндекс Карты ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=53.164818,29.211199" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#1D63B8] hover:underline">Google Maps ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#0F1F35] text-white/90 py-12 pb-28 md:pb-12">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/15">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-[#1D63B8] text-white flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16" /></svg>
+            </span>
+            <span class="font-serif-display font-bold text-xl text-white">Доктор Ног</span>
+          </div>
+          <p class="meta-text text-white/75 max-w-[44ch]">
+            Центр подологии и аппаратного педикюра в Бобруйске. Специалисты: Денис Шиперов, Оксана Шиперова.
+          </p>
+          <p class="meta-text text-white/60">УНП: [указать при запуске] | г. Бобруйск, ул. Минская, 102</p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 meta-text">
+          <p class="font-semibold text-white">Связь</p>
+          <p><a href="tel:+375447767767" class="hover:text-white tabular">+375 (44) 776-77-67</a></p>
+          <p><a href="tel:+375291133483" class="hover:text-white tabular">+375 (29) 113-34-83</a></p>
+          <div class="pt-1 flex items-center gap-4">
+            <a href="viber://chat?number=%2B375447767767" class="inline-flex items-center gap-1.5 text-white/90 hover:text-white">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+              <span>Viber</span>
+            </a>
+            <a href="https://t.me/shiperov_denis" class="text-white/90 hover:text-white">Telegram</a>
+            <a href="https://www.instagram.com/podolog_bobruisk/" target="_blank" rel="noopener noreferrer" class="text-white/90 hover:text-white">Instagram</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 meta-text">
+          <p class="font-semibold text-white">Документы</p>
+          <p><button type="button" data-modal="modal-policy" class="text-white/80 hover:text-white underline">Политика обработки данных</button></p>
+          <p><button type="button" data-modal="modal-consent" class="text-white/80 hover:text-white underline">Согласие по Закону № 99-З</button></p>
+          <p><button type="button" id="open-cookie-settings" class="text-white/80 hover:text-white underline">Настройки cookie</button></p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between gap-3 meta-text text-white/60">
+        <p>Информация на сайте носит ознакомительный характер и не является публичной офертой (ст. 407 ГК РБ).</p>
+        <p>© 2026 Доктор Ног, Бобруйск</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile App-like Sticky Dock (Hidden while Cookie Banner is visible) -->
+  <div id="mobile-sticky-dock" class="hidden md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#DCE7F5] px-3 py-2.5 grid grid-cols-3 gap-2">
+    <a href="tel:+375447767767" class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-[#F2F7FC] text-[#0F1F35] meta-text font-semibold">
+      <svg class="w-4 h-4 text-[#1D63B8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Позвонить</span>
+    </a>
+    <a href="viber://chat?number=%2B375447767767" class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-[#F2F7FC] text-[#0F1F35] meta-text font-semibold">
+      <svg class="h-4 w-4 shrink-0 text-[#1D63B8]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+      <span>Viber</span>
+    </a>
+    <a href="#booking-form" class="flex items-center justify-center py-2.5 rounded-lg bg-[#1D63B8] text-white meta-text font-semibold">
+      Запись
+    </a>
+  </div>
+
+  <!-- NCPDP Cookie Banner (equal-weight buttons, hides mobile sticky dock while open) -->
+  <div id="cookie-banner" class="fixed bottom-2.5 left-2.5 right-2.5 md:left-auto md:right-6 md:bottom-6 md:max-w-[490px] z-50 bg-white rounded-2xl border border-[#DCE7F5] shadow-xl p-4 sm:p-5 space-y-3 sm:space-y-4" role="dialog" aria-label="Настройки использования файлов cookie">
+    <div class="space-y-1">
+      <p class="meta-text sm:body-text font-semibold text-[#0F1F35]">Файлы cookie на сайте</p>
+      <p class="text-[13px] sm:text-[14px] leading-snug text-[#4B5E78]">
+        Используем технические cookie для работы сайта и карты. Аналитика включается только с вашего согласия (НЦЗПД РБ).
+      </p>
+    </div>
+    <div class="grid grid-cols-2 gap-2 sm:gap-2.5">
+      <button type="button" id="cookie-accept-all" class="px-3 py-2 sm:px-4 sm:py-2.5 rounded-lg bg-[#1D63B8] hover:bg-[#144B8F] text-white text-[13px] sm:text-[14px] leading-tight font-semibold btn-transition">
+        Принять все
+      </button>
+      <button type="button" id="cookie-reject-opt" class="px-3 py-2 sm:px-4 sm:py-2.5 rounded-lg border border-[#DCE7F5] bg-[#F2F7FC] hover:bg-[#E3EEF9] text-[#0F1F35] text-[13px] sm:text-[14px] leading-tight font-semibold btn-transition">
+        Отклонить необязательные
+      </button>
+    </div>
+    <div class="flex justify-end">
+      <button type="button" id="cookie-customize-btn" class="text-[13px] text-[#4B5E78] hover:text-[#1D63B8] underline">Настроить категории</button>
+    </div>
+  </div>
+
+  <!-- Modal: Cookie Settings -->
+  <div id="modal-cookie" class="hidden fixed inset-0 z-50 bg-[#0F1F35]/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-cookie-title">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 md:p-8 space-y-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <h3 id="modal-cookie-title" class="font-serif-display font-semibold text-2xl text-[#0F1F35]">Настройки файлов cookie</h3>
+        <button type="button" class="close-modal w-8 h-8 rounded-lg hover:bg-[#F2F7FC] text-[#4B5E78]" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="space-y-4 body-text">
+        <label class="flex items-start justify-between gap-4 p-4 rounded-xl bg-[#F2F7FC]">
+          <div>
+            <span class="font-semibold text-[#0F1F35] block">Технические (обязательные)</span>
+            <span class="meta-text text-[#4B5E78]">Необходимы для работы форм и запоминания вашего выбора.</span>
+          </div>
+          <input type="checkbox" checked disabled class="mt-1 w-4 h-4 accent-[#1D63B8]">
+        </label>
+        <label class="flex items-start justify-between gap-4 p-4 rounded-xl border border-[#DCE7F5] cursor-pointer">
+          <div>
+            <span class="font-semibold text-[#0F1F35] block">Аналитические cookie</span>
+            <span class="meta-text text-[#4B5E78]">Помогают оценивать посещаемость без передачи данных третьим лицам.</span>
+          </div>
+          <input id="cookie-analytics-toggle" type="checkbox" class="mt-1 w-4 h-4 accent-[#1D63B8]">
+        </label>
+      </div>
+      <div class="flex justify-end gap-3 pt-2">
+        <button type="button" id="cookie-save-prefs" class="px-5 py-2.5 rounded-lg bg-[#1D63B8] hover:bg-[#144B8F] text-white meta-text font-semibold btn-transition">Сохранить выбор</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Privacy Policy (99-Z) -->
+  <div id="modal-policy" class="hidden fixed inset-0 z-50 bg-[#0F1F35]/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 md:p-8 max-h-[85vh] overflow-y-auto space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <h3 class="font-serif-display font-semibold text-2xl text-[#0F1F35]">Политика обработки персональных данных</h3>
+        <button type="button" class="close-modal w-8 h-8 rounded-lg hover:bg-[#F2F7FC] text-[#4B5E78]" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="space-y-3 meta-text text-[#4B5E78]">
+        <p>Настоящая Политика разработана в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p>
+        <p>Оператор: Центр подологии «Доктор Ног» (г. Бобруйск, ул. Минская, 102; УНП: [указать при запуске]).</p>
+        <p>Персональные данные (имя, номер телефона, информация о выбранной услуге) обрабатываются исключительно для связи с пациентом и записи на приём, не передаются третьим лицам и хранятся до отзыва согласия либо завершения консультации.</p>
+        <p>Субъект персональных данных имеет права, предусмотренные ст. 10-15 Закона № 99-З, включая право на получение информации, изменение, удаление данных и отзыв согласия по телефону +375 (44) 776-77-67.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Consent (99-Z) -->
+  <div id="modal-consent" class="hidden fixed inset-0 z-50 bg-[#0F1F35]/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 md:p-8 max-h-[85vh] overflow-y-auto space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <h3 class="font-serif-display font-semibold text-2xl text-[#0F1F35]">Согласие на обработку персональных данных</h3>
+        <button type="button" class="close-modal w-8 h-8 rounded-lg hover:bg-[#F2F7FC] text-[#4B5E78]" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="space-y-3 meta-text text-[#4B5E78]">
+        <p>Заполняя форму записи на сайте и проставляя отметку в поле согласия, я добровольно выражаю согласие Центру подологии «Доктор Ног» на обработку указанных персональных данных (имя, телефон, причина обращения).</p>
+        <p>Цель обработки: обратный звонок, согласование даты и времени приёма у подолога.</p>
+        <p>Срок действия согласия: до момента достижения цели обработки или до его отзыва в порядке ст. 10 Закона РБ от 07.05.2021 № 99-З. Способ отзыва: обращение по телефону +375 (44) 776-77-67.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-[#0F1F35]/85 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl">
+      <button type="button" id="lightbox-close" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/90 text-[#0F1F35] hover:bg-white font-semibold flex items-center justify-center" aria-label="Закрыть фото">✕</button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain bg-[#F2F7FC]">
+      <p id="lightbox-caption" class="px-6 py-4 body-text text-[#0F1F35] font-medium"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Header scroll surface separation
+      const header = document.getElementById('site-header');
+      function updateHeader() {
+        if (window.scrollY > 24) {
+          header.classList.add('nav-scrolled');
+        } else {
+          header.classList.remove('nav-scrolled');
+        }
+      }
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+
+      // 2. Live work status (Europe/Minsk: Mon-Fri 10-20, Sat 10-16, Sun closed)
+      const statusEl = document.getElementById('live-status');
+      if (statusEl) {
+        try {
+          const nowMinsk = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Minsk' }));
+          const day = nowMinsk.getDay();
+          const hour = nowMinsk.getHours();
+          if (day >= 1 && day <= 5) {
+            statusEl.textContent = (hour >= 10 && hour < 20) ? 'Сейчас открыто до 20:00' : 'Пн-Пт 10:00-20:00';
+          } else if (day === 6) {
+            statusEl.textContent = (hour >= 10 && hour < 16) ? 'Сегодня открыто до 16:00' : 'Сб 10:00-16:00';
+          } else {
+            statusEl.textContent = 'Запись на понедельник с 10:00';
+          }
+        } catch (_) {}
+      }
+
+      // 3. Mobile menu toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const open = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', open);
+          mobileBtn.setAttribute('aria-expanded', String(!open));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 4. Interactive Foot & Nail Problem Selector
+      const PROBLEMS = {
+        ingrown: {
+          title: 'Вросший ноготь (онихокриптоз)',
+          option: 'Вросший ноготь',
+          desc: 'Край ногтевой пластины давит на боковой валик или врастает в кожу, вызывая острую боль при ходьбе, покраснение и отёк.',
+          steps: [
+            'Бережно освобождаем травмированный край без хирургического срывания ногтя',
+            'Снимаем давление с валика, ставим мягкую тампонаду и антисептическую защиту',
+            'При склонности к скручиванию рекомендуем коррекционную систему'
+          ],
+          avoid: 'Не вырезайте угол ногтя глубоко ножницами и не закладывайте под валик жёсткую вату. Оставшийся острый шип только усилит воспаление.',
+          care: 'Домашний уход: подбирается индивидуально на приёме',
+          img: 'img/case-nail.jpg',
+          caption: 'Бережная работа с ногтевой пластиной на приёме в центре «Доктор Ног».'
+        },
+        corns: {
+          title: 'Стержневые мозоли и бородавки',
+          option: 'Мозоли и бородавки',
+          desc: 'Локальная острая боль при наступании на стопу или между пальцами. Подолог отличает стержневую мозоль от подошвенной бородавки и выбирает точную тактику.',
+          steps: [
+            'Осматриваем образование и определяем глубину стержня или природу уплотнения',
+            'Безболезненно высверливаем стержень точечной фрезой без травмирования здоровой кожи',
+            'Ставим разгрузочную повязку, чтобы в обуви не возвращалось давление'
+          ],
+          avoid: 'Не клейте агрессивные кислотные пластыри: они сжигают здоровую кожу вокруг мозоли, а сам стержень часто остаётся внутри.',
+          care: 'Домашний уход: разгрузка и средства от гиперкератоза',
+          img: 'img/case-pedicure.jpg',
+          caption: 'Аппаратная обработка стопы в стерильных условиях кабинета.'
+        },
+        cracks: {
+          title: 'Глубокие трещины на пятках и гиперкератоз',
+          option: 'Трещины и сухость',
+          desc: 'Огрубение кожи пяток, болезненные разрывы при ходьбе и ощущение стянутости. Трещины требуют мягкой шлифовки и восстановления эластичности кожи.',
+          steps: [
+            'Снимаем ороговевший слой деликатным аппаратом без распаривания и лезвий',
+            'Аккуратно сглаживаем края каждой трещины, чтобы она быстрее заживала',
+            'Подбираем профессиональный крем для домашнего ухода'
+          ],
+          avoid: 'Не срезайте сухую кожу станками или бритвами и не трите пятки жёсткой пемзой на сухую, это усиливает нарастание кожи.',
+          care: 'Домашний уход: космецевтика от сухости, трещин и гиперкератоза',
+          img: 'img/cosmeceuticals.jpg',
+          caption: 'Профессиональная космецевтика для восстановления кожи стоп.'
+        },
+        fungus: {
+          title: 'Грибок ногтей (онихомикоз) и утолщение',
+          option: 'Грибок ногтей',
+          desc: 'Изменение цвета, утолщение, крошение или неприятный запах. Наружные средства не работают, пока плотный поражённый слой не зачищен аппаратом.',
+          steps: [
+            'Безболезненно снимаем утолщённый и поражённый слой ногтя аппаратом с пылесосом',
+            'Дезинфицируем ложе и помогаем составить схему ухода',
+            'Назначаем контрольные визиты по мере отрастания здоровой пластины'
+          ],
+          avoid: 'Не перекрывайте проблемный ноготь гель-лаком: под герметичным покрытием инфекция развивается быстрее.',
+          care: 'Домашний уход: средства для восстановления ногтей и от потливости',
+          img: 'img/equipment.jpg',
+          caption: 'Обработка проводится на профессиональном европейском оборудовании.'
+        },
+        onycholysis: {
+          title: 'Онихолизис и травмы ногтей',
+          option: 'Отслоение и травмы',
+          desc: 'Отслоение ногтевой пластины от ложа после удара, тесной обуви или длительного ношения плотного покрытия.',
+          steps: [
+            'Аккуратно убираем отслоившуюся часть пластины, под которой скапливается влага',
+            'Стимулируем и защищаем ногтевое ложе профессиональными каплями',
+            'Контролируем правильное прирастание нового ногтя без деформации'
+          ],
+          avoid: 'Не пытайтесь оторвать отходящий край или заклеить пустоту покрытием.',
+          care: 'Домашний уход: капли и масла для лечения и восстановления ногтей',
+          img: 'img/case-foot.jpg',
+          caption: 'Осмотр и оценка состояния ногтей и свода стопы на первом визите.'
+        },
+        orthonyxia: {
+          title: 'Коррекционные системы (ортониксия)',
+          option: 'Коррекционные системы',
+          desc: 'Установка скоб или титановой нити при деформированных, скрученных и хронически врастающих ногтях без хирургии и потери трудоспособности.',
+          steps: [
+            'Подготавливаем ногтевую пластину и оцениваем толщину и кривизну',
+            'Фиксируем коррекционную систему с мягким комфортным натяжением',
+            'Система незаметна в обуви и плавно выравнивает рост ногтя'
+          ],
+          avoid: 'Не откладывайте коррекцию при постоянном закручивании краёв ногтя внутрь.',
+          care: 'Домашний уход: регулярная профилактическая обработка раз в 4-6 недель',
+          img: 'img/bur-tool.jpg',
+          caption: 'Подготовка пластины перед установкой коррекционной системы.'
+        }
+      };
+
+      const problemTabs = document.querySelectorAll('.problem-tab');
+      const probTitle = document.getElementById('prob-title');
+      const probDesc = document.getElementById('prob-desc');
+      const probSteps = document.getElementById('prob-steps');
+      const probAvoid = document.getElementById('prob-avoid');
+      const probCare = document.getElementById('prob-care');
+      const probImg = document.getElementById('prob-img');
+      const probCaption = document.getElementById('prob-caption');
+      const probCta = document.getElementById('prob-cta');
+      const problemSelect = document.getElementById('f-problem');
+      let currentProblemKey = 'ingrown';
+
+      problemTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-problem');
+          const data = PROBLEMS[key];
+          if (!data) return;
+          currentProblemKey = key;
+
+          problemTabs.forEach((t) => {
+            const active = t === btn;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-[#1D63B8]', active);
+            t.classList.toggle('text-white', active);
+            t.classList.toggle('font-semibold', active);
+            t.classList.toggle('text-[#0F1F35]', !active);
+            t.classList.toggle('font-medium', !active);
+          });
+
+          probTitle.textContent = data.title;
+          probDesc.textContent = data.desc;
+          probSteps.innerHTML = data.steps.map((s) => `<li>${s}</li>`).join('');
+          probAvoid.textContent = data.avoid;
+          probCare.textContent = data.care;
+          probImg.src = data.img;
+          probCaption.textContent = data.caption;
+        });
+      });
+
+      if (probCta) {
+        probCta.addEventListener('click', () => {
+          const data = PROBLEMS[currentProblemKey];
+          if (problemSelect && data) {
+            problemSelect.value = data.option;
+          }
+          document.getElementById('booking-form').scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      // 5. Courses accordion
+      const coursesBtn = document.getElementById('courses-toggle');
+      const coursesBody = document.getElementById('courses-body');
+      const coursesChev = document.getElementById('courses-chevron');
+      if (coursesBtn && coursesBody) {
+        coursesBtn.addEventListener('click', () => {
+          const open = coursesBody.classList.contains('hidden');
+          coursesBody.classList.toggle('hidden', !open);
+          coursesBtn.setAttribute('aria-expanded', String(open));
+          coursesChev.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      }
+
+      // 6. Before & After / Clinical Practice Switcher
+      const CASES = {
+        nail: {
+          title: 'Снятие острой боли при вросшем ногте',
+          before: 'Боль при каждом шаге, воспаление бокового валика, страх перед хирургическим удалением пластины.',
+          during: 'Точечное освобождение вросшего угла прецизионным инструментом, антисептическая обработка и установка мягкой разгрузки.',
+          after: 'Острая боль уходит в день приёма, а при необходимости ставится корректирующая система, чтобы ноготь больше не врастал.',
+          img1: 'img/case-nail.jpg',
+          cap1: 'Деликатная работа с краем ногтя',
+          img2: 'img/bur-tool.jpg',
+          cap2: 'Точный инструмент для бережного снятия давления'
+        },
+        skin: {
+          title: 'Обработка глубоких трещин и стержневых мозолей',
+          before: 'Сухие болезненные трещины на пятках, жжение при ходьбе от стержневых мозолей и уплотнений.',
+          during: 'Аккуратное послойное снятие ороговения фрезами без лезвий и точечное удаление стержня мозоли.',
+          after: 'Кожа становится ровной и эластичной, уходит боль при наступании, а домашняя космецевтика закрепляет эффект.',
+          img1: 'img/case-pedicure.jpg',
+          cap1: 'Аппаратная шлифовка стопы без травмирования кожи',
+          img2: 'img/cosmeceuticals.jpg',
+          cap2: 'Профессиональный уход для профилактики сухости и трещин'
+        },
+        sterile: {
+          title: 'Многоэтапная стерилизация инструмента',
+          before: 'Главное опасение пациентов перед педикюром: безопасность, обработка щипцов и риск инфицирования.',
+          during: 'Инструменты проходят дезинфекцию, ультразвуковую очистку и стерилизацию в индивидуальных крафт-пакетах.',
+          after: 'Крафт-пакет с индикатором стерильности вскрывается строго перед вами на каждом приёме.',
+          img1: 'img/sterile-tools.jpg',
+          cap1: 'Запечатанный крафт-пакет с индикатором стерилизации',
+          img2: 'img/craft-packs.jpg',
+          cap2: 'Индивидуальные наборы инструмента для каждого пациента'
+        },
+        care: {
+          title: 'Оборудование европейского уровня и комфорт',
+          before: 'Неудобство в обычных салонах, пыль в воздухе, отсутствие системного подхода к сложным стопам.',
+          during: 'Удобное подологическое кресло, аппарат со встроенным пылесосом и бережный осмотр в перчатках.',
+          after: 'Спокойный приём по времени без очередей и понятный план дальнейшего ухода.',
+          img1: 'img/case-foot.jpg',
+          cap1: 'Внимательный осмотр стопы перед процедурой',
+          img2: 'img/equipment.jpg',
+          cap2: 'Профессиональный аппарат для медицинского педикюра'
+        }
+      };
+
+      const caseTabs = document.querySelectorAll('.case-tab');
+      const caseTitle = document.getElementById('case-title');
+      const caseBefore = document.getElementById('case-before');
+      const caseDuring = document.getElementById('case-during');
+      const caseAfter = document.getElementById('case-after');
+      const caseImg1 = document.getElementById('case-img-1');
+      const caseCap1 = document.getElementById('case-cap-1');
+      const caseImg2 = document.getElementById('case-img-2');
+      const caseCap2 = document.getElementById('case-cap-2');
+
+      caseTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-case');
+          const c = CASES[key];
+          if (!c) return;
+
+          caseTabs.forEach((t) => {
+            const active = t === btn;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-[#1D63B8]', active);
+            t.classList.toggle('text-white', active);
+            t.classList.toggle('font-semibold', active);
+            t.classList.toggle('text-[#0F1F35]', !active);
+            t.classList.toggle('font-medium', !active);
+          });
+
+          caseTitle.textContent = c.title;
+          caseBefore.textContent = c.before;
+          caseDuring.textContent = c.during;
+          caseAfter.textContent = c.after;
+
+          caseImg1.src = c.img1;
+          caseCap1.textContent = c.cap1;
+          caseImg1.closest('button').setAttribute('data-src', c.img1);
+          caseImg1.closest('button').setAttribute('data-caption', c.cap1);
+
+          caseImg2.src = c.img2;
+          caseCap2.textContent = c.cap2;
+          caseImg2.closest('button').setAttribute('data-src', c.img2);
+          caseImg2.closest('button').setAttribute('data-caption', c.cap2);
+        });
+      });
+
+      // 7. Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      document.querySelectorAll('.lightbox-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lightboxImg.src = btn.getAttribute('data-src');
+          lightboxImg.alt = btn.getAttribute('data-caption') || '';
+          lightboxCaption.textContent = btn.getAttribute('data-caption') || '';
+          lightbox.classList.remove('hidden');
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+      }
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightbox) lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+      // 8. Compliance modals (99-Z)
+      document.querySelectorAll('[data-modal]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const targetId = trigger.getAttribute('data-modal');
+          const el = document.getElementById(targetId);
+          if (el) el.classList.remove('hidden');
+        });
+      });
+      document.querySelectorAll('.close-modal').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.closest('[role="dialog"]').classList.add('hidden');
+        });
+      });
+      document.querySelectorAll('[role="dialog"]').forEach((dlg) => {
+        if (dlg.id === 'cookie-banner') return;
+        dlg.addEventListener('click', (e) => {
+          if (e.target === dlg) dlg.classList.add('hidden');
+        });
+      });
+
+      // 9. Demo Booking Form Validation
+      const form = document.getElementById('lead-form');
+      const formError = document.getElementById('form-error');
+      const formSuccess = document.getElementById('form-success');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          formError.classList.add('hidden');
+          formSuccess.classList.add('hidden');
+
+          const hp = form.querySelector('[name="website_url"]').value;
+          if (hp) return;
+
+          const name = document.getElementById('f-name').value.trim();
+          const phone = document.getElementById('f-phone').value.trim();
+          const consent = document.getElementById('f-consent').checked;
+
+          if (!name) {
+            formError.textContent = 'Пожалуйста, укажите ваше имя.';
+            formError.classList.remove('hidden');
+            return;
+          }
+          if (phone.replace(/\D/g, '').length < 7) {
+            formError.textContent = 'Пожалуйста, укажите корректный номер телефона.';
+            formError.classList.remove('hidden');
+            return;
+          }
+          if (!consent) {
+            formError.textContent = 'Необходимо отметить согласие на обработку персональных данных (Закон № 99-З).';
+            formError.classList.remove('hidden');
+            return;
+          }
+
+          formSuccess.classList.remove('hidden');
+          form.reset();
+        });
+      }
+
+      // 10. NCPDP Cookie Banner + Mobile Sticky Dock sync
+      const cookieBanner = document.getElementById('cookie-banner');
+      const stickyDock = document.getElementById('mobile-sticky-dock');
+      const modalCookie = document.getElementById('modal-cookie');
+      const analyticsToggle = document.getElementById('cookie-analytics-toggle');
+
+      function applyCookieState(saved) {
+        if (saved) {
+          cookieBanner.classList.add('hidden');
+          if (stickyDock) stickyDock.classList.remove('hidden');
+        } else {
+          cookieBanner.classList.remove('hidden');
+          if (stickyDock) stickyDock.classList.add('hidden');
+        }
+      }
+
+      let storedChoice = null;
+      try {
+        storedChoice = localStorage.getItem('dn_cookie_consent_v1');
+      } catch (_) {}
+      applyCookieState(storedChoice);
+
+      function saveCookieChoice(analyticsAllowed) {
+        try {
+          localStorage.setItem('dn_cookie_consent_v1', JSON.stringify({ necessary: true, analytics: analyticsAllowed, ts: Date.now() }));
+        } catch (_) {}
+        applyCookieState('saved');
+        if (modalCookie) modalCookie.classList.add('hidden');
+      }
+
+      document.getElementById('cookie-accept-all').addEventListener('click', () => saveCookieChoice(true));
+      document.getElementById('cookie-reject-opt').addEventListener('click', () => saveCookieChoice(false));
+      document.getElementById('cookie-customize-btn').addEventListener('click', () => {
+        if (modalCookie) modalCookie.classList.remove('hidden');
+      });
+      document.getElementById('open-cookie-settings').addEventListener('click', () => {
+        if (modalCookie) modalCookie.classList.remove('hidden');
+      });
+      document.getElementById('cookie-save-prefs').addEventListener('click', () => {
+        saveCookieChoice(Boolean(analyticsToggle && analyticsToggle.checked));
+      });
+    })();
+  </script>
+</body>
+</html>

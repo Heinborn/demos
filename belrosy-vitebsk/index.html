@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>База отдыха «Белые Росы» | Озеро Белое, 25 км от Витебска</title>
+  <meta name="description" content="Загородная база отдыха «Белые Росы» на берегу озера Белое в 25 км от Витебска. Дома Комфорт+, Комфорт и Шале, баня-бочка, беседки у воды и банкетный шатёр." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Philosopher', 'Georgia', 'serif'],
+            sans: ['"Golos Text"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            wood: '#3D2412',
+            bark: '#241409',
+            olive: '#556710',
+            oliveHover: '#45550B',
+            lime: '#9CB324',
+            cream: '#FAF8F4',
+            sand: '#F2EDE2',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #FAF8F4;
+      --bg-surface: #F2EDE2;
+      --bg-card: #FFFFFF;
+      --bg-header-scrolled: rgba(250, 248, 244, 0.96);
+      --text-primary: #2B190C;
+      --text-secondary: #5D4A3A;
+      --border-hairline: rgba(61, 36, 18, 0.14);
+      --accent-cta: #556710;
+      --accent-cta-hover: #44540A;
+      --accent-on-dark: #9CB324;
+      --text-heading: clamp(1.75rem, 2.8vw, 2.5rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-atmosphere="evening"] {
+      --bg-page: #180F09;
+      --bg-surface: #23160D;
+      --bg-card: #2B1C11;
+      --bg-header-scrolled: rgba(24, 15, 9, 0.96);
+      --text-primary: #FAF8F4;
+      --text-secondary: #D4C8B8;
+      --border-hairline: rgba(250, 248, 244, 0.14);
+      --accent-cta: #6F8518;
+      --accent-cta-hover: #839C1E;
+      --accent-on-dark: #B5CC38;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: 'Golos Text', system-ui, sans-serif;
+      font-size: var(--text-body);
+      line-height: 1.6;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      overflow-x: clip;
+      transition-property: background-color, color;
+      transition-duration: 240ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .font-display {
+      font-family: 'Philosopher', Georgia, serif;
+    }
+
+    .tnum {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .text-heading {
+      font-size: var(--text-heading);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .text-body {
+      font-size: var(--text-body);
+      line-height: 1.6;
+    }
+
+    .text-meta {
+      font-size: var(--text-sm);
+      line-height: 1.45;
+    }
+
+    .site-header {
+      transition-property: background-color, border-color, color, box-shadow;
+      transition-duration: 220ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .site-header.over-hero {
+      background-color: transparent;
+      color: #FAF8F4;
+      border-bottom-color: transparent;
+    }
+
+    .site-header.scrolled {
+      background-color: var(--bg-header-scrolled);
+      color: var(--text-primary);
+      border-bottom-color: var(--border-hairline);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-cta);
+      color: #FFFFFF;
+      transition-property: background-color, transform;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-cta-hover);
+      transform: translateY(-1px);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      border-radius: 9999px;
+      padding: 3px;
+    }
+
+    .seg-btn {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      color: var(--text-secondary);
+      transition-property: background-color, color;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background-color: var(--accent-cta);
+      color: #FFFFFF;
+    }
+
+    .hero-toggle {
+      background-color: rgba(24, 15, 9, 0.62);
+      border-color: rgba(250, 248, 244, 0.25);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .hero-toggle .seg-btn {
+      color: rgba(250, 248, 244, 0.85);
+    }
+
+    .hero-toggle .seg-btn[aria-pressed="true"] {
+      background-color: #9CB324;
+      color: #180F09;
+      font-weight: 600;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      transition-property: background-color, border-color, transform;
+      transition-duration: 200ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .surface-alt {
+      background-color: var(--bg-surface);
+      transition-property: background-color;
+      transition-duration: 220ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .img-zoom {
+      transition-property: transform, opacity, filter;
+      transition-duration: 360ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .card-hover:hover .img-zoom {
+      transform: scale(1.03);
+    }
+
+    html[data-atmosphere="evening"] .hero-img-filter {
+      filter: brightness(0.84) contrast(1.06) saturate(1.1);
+    }
+
+    .nav-link {
+      position: relative;
+      transition-property: color, opacity;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .nav-link[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2px;
+      background-color: currentColor;
+      border-radius: 2px;
+    }
+
+    .fade-view {
+      animation: viewIn 220ms var(--ease-out);
+    }
+
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-lime/30">
+
+  <!-- HEADER -->
+  <header id="site-header" class="site-header over-hero fixed top-0 left-0 right-0 z-40 border-b">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[74px] flex items-center justify-between gap-4">
+      <a href="#/" data-route="/" class="flex items-center gap-2.5 shrink-0 whitespace-nowrap group">
+        <span class="w-8 h-8 rounded-full bg-lime/20 border border-current/25 flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M3 16c2.5-2 5-2 7.5 0s5 2 7.5 0 3-1 3-1M5 20c2-1.5 4-1.5 6 0s4 1.5 6 0 2.5-.8 2.5-.8M12 3l5.5 7H6.5L12 3z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="font-display font-bold text-xl lg:text-2xl tracking-tight">Белые Росы</span>
+      </a>
+
+      <nav aria-label="Основное меню" class="hidden xl:flex items-center gap-6 text-meta font-medium whitespace-nowrap">
+        <a href="#/" data-route="/" class="nav-link hover:opacity-80">Главная</a>
+        <a href="#/placing" data-route="/placing" class="nav-link hover:opacity-80">Размещение</a>
+        <a href="#/fotografii-dom-standart" data-route="/fotografii-dom-standart" class="nav-link hover:opacity-80">Фотогалерея</a>
+        <a href="#/kontakty" data-route="/kontakty" class="nav-link hover:opacity-80">Контакты</a>
+        <a href="#/oplata-onlajn" data-route="/oplata-onlajn" class="nav-link hover:opacity-80">Оплата online</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 whitespace-nowrap">
+        <span id="live-status" class="hidden lg:inline-flex items-center gap-1.5 text-meta opacity-85 tnum">
+          <span class="w-2 h-2 rounded-full bg-lime shrink-0"></span>
+          <span>Заселение 24/7</span>
+        </span>
+
+        <a href="tel:+375291661818" class="hidden md:inline-flex items-center gap-1.5 text-meta font-semibold tnum hover:opacity-80">
+          +375 (29) 166-18-18
+        </a>
+
+        <a href="viber://chat?number=%2B375291661818" aria-label="Написать в Viber" title="Написать в Viber" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-current/25 hover:bg-current/10">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+        </a>
+
+        <a href="https://www.instagram.com/belrosyby/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @belrosyby" title="Instagram @belrosyby" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-current/25 hover:bg-current/10">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+            <circle cx="12" cy="12" r="4.2"/>
+            <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+
+        <button type="button" data-open-booking="Дом «Комфорт+»" class="btn-primary px-4 py-2 rounded-full text-meta font-semibold cursor-pointer">
+          Забронировать
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false" class="xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-current/25">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div id="mobile-drawer" class="hidden xl:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-page)] text-[var(--text-primary)] px-4 py-4">
+      <nav aria-label="Мобильное меню" class="flex flex-col gap-3 text-body font-medium">
+        <a href="#/" data-route="/" class="py-1">Главная</a>
+        <a href="#/placing" data-route="/placing" class="py-1">Размещение</a>
+        <a href="#/fotografii-dom-standart" data-route="/fotografii-dom-standart" class="py-1">Фотогалерея</a>
+        <a href="#/kontakty" data-route="/kontakty" class="py-1">Контакты</a>
+        <a href="#/oplata-onlajn" data-route="/oplata-onlajn" class="py-1">Оплата online</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN LANDING VIEW -->
+  <main id="view-home" class="fade-view">
+
+    <!-- FULL-BLEED HERO (y = 0, no split, no eyebrow, no pill wall, no KPI strip) -->
+    <section class="relative w-full min-h-[100dvh] md:min-h-[92dvh] flex items-end overflow-hidden bg-bark">
+      <img id="hero-bg-img" src="img/besedka.jpg" alt="Беседка и пирс базы отдыха Белые Росы на берегу озера Белое" class="hero-img-filter img-zoom absolute inset-0 w-full h-full object-cover object-center" />
+      <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to top, rgba(24,15,9,0.90) 0%, rgba(24,15,9,0.48) 45%, rgba(24,15,9,0.36) 100%);"></div>
+
+      <div class="relative z-10 w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-[196px] md:pb-14 lg:pb-16">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+          <div class="max-w-3xl text-cream">
+            <h1 id="hero-title" class="font-display font-bold text-[clamp(2.5rem,6vw,5.1rem)] leading-[0.96] tracking-[-0.025em]">
+              Отдых на берегу озера Белое
+            </h1>
+            <p id="hero-subtitle" class="mt-4 text-body text-cream/90 max-w-[46ch]">
+              Дома из сруба, баня на дровах и беседки у самой воды в 25 км от Витебска.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-4">
+              <button type="button" data-open-booking="Дом «Комфорт+»" class="btn-primary px-6 py-3.5 rounded-full text-body font-semibold inline-flex items-center gap-2 cursor-pointer">
+                <span>Забронировать отдых</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="seg-group hero-toggle" role="group" aria-label="Атмосфера отдыха">
+                <button type="button" class="seg-btn" data-atmo="day" aria-pressed="true">Дневное озеро</button>
+                <button type="button" class="seg-btn" data-atmo="evening" aria-pressed="false">Вечерняя баня и очаг</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE LOCATION & ATMOSPHERE STAGE (Уголки базы) -->
+    <section class="py-14 sm:py-20 border-b border-[var(--border-hairline)]">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-10">
+          <h2 class="font-display font-bold text-heading">Уголки базы отдыха</h2>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="seg-group overflow-x-auto max-w-full" role="tablist" aria-label="Локации территории">
+              <button type="button" role="tab" class="seg-btn" data-spot="houses" aria-pressed="true" aria-selected="true">Домики у озера</button>
+              <button type="button" role="tab" class="seg-btn" data-spot="sauna" aria-pressed="false" aria-selected="false">Баня</button>
+              <button type="button" role="tab" class="seg-btn" data-spot="gazebo" aria-pressed="false" aria-selected="false">Беседки с очагом</button>
+              <button type="button" role="tab" class="seg-btn" data-spot="beach" aria-pressed="false" aria-selected="false">Пляж и пирс</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 overflow-hidden rounded-2xl border border-[var(--border-hairline)] aspect-[16/10] bg-bark">
+            <img id="spot-img" src="img/komfort_plus.jpg" alt="Домики у озера базы отдыха Белые Росы" class="w-full h-full object-cover img-zoom" />
+          </div>
+          <div class="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <p id="spot-price" class="text-meta font-semibold text-olive dark:text-lime tnum" style="color: var(--accent-cta);">от 250 до 700 руб/сутки</p>
+              <h3 id="spot-title" class="mt-2 font-display font-bold text-heading">Жилые срубы в тишине сосен и елей</h3>
+              <p id="spot-desc" class="mt-4 text-body text-[var(--text-secondary)] max-w-[48ch]">
+                Двухэтажные дома «Комфорт+» и «Комфорт» для больших компаний до 10 гостей и уединённые срубы «Шале» для двоих с террасой, кухней и каминным залом.
+              </p>
+              <ul id="spot-features" class="mt-5 space-y-2 text-body text-[var(--text-primary)] border-t border-[var(--border-hairline)] pt-5">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-lime mt-2.5 shrink-0"></span>
+                  <span>Собственный мангал и выход на газон у каждого дома</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-lime mt-2.5 shrink-0"></span>
+                  <span>Оборудованная кухня, санузлы с душевыми и Wi-Fi</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-lime mt-2.5 shrink-0"></span>
+                  <span>Возможность аренды половины дома «Комфорт+»</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-7 flex flex-wrap items-center gap-5">
+              <button id="spot-book-btn" type="button" data-open-booking="Дом «Комфорт+»" class="btn-primary px-6 py-3 rounded-full text-meta font-semibold cursor-pointer">
+                Забронировать эту зону
+              </button>
+              <div class="inline-flex items-center gap-2 text-meta text-[var(--text-secondary)]">
+                <span>Настроение:</span>
+                <button type="button" id="spot-atmo-switch" class="underline underline-offset-4 hover:text-[var(--text-primary)] cursor-pointer">
+                  Переключить на вечернюю баню
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ACCOMMODATION CATALOG (Размещение) -->
+    <section id="placing-section" class="py-14 sm:py-20 surface-alt border-b border-[var(--border-hairline)]">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 sm:mb-10">
+          <div>
+            <h2 class="font-display font-bold text-heading">Размещение и площадки</h2>
+            <p class="mt-2 text-body text-[var(--text-secondary)] max-w-[54ch]">
+              Шесть форматов отдыха в деревне Пушкари: от уютного «Шале» для двоих до банкетного шатра на 100 гостей.
+            </p>
+          </div>
+          <div class="seg-group overflow-x-auto max-w-full" role="tablist" aria-label="Фильтр размещения">
+            <button type="button" class="seg-btn" data-filter="all" aria-pressed="true">Все форматы</button>
+            <button type="button" class="seg-btn" data-filter="houses" aria-pressed="false">Дома</button>
+            <button type="button" class="seg-btn" data-filter="bath" aria-pressed="false">Баня и беседки</button>
+            <button type="button" class="seg-btn" data-filter="events" aria-pressed="false">Торжества</button>
+          </div>
+        </div>
+
+        <div id="accom-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered cleanly by JS from SITE_CONFIG -->
+        </div>
+
+        <p class="mt-7 text-meta text-[var(--text-secondary)]">
+          Размещение с домашними животными запрещено. Указанные цены носят ориентировочный характер и не являются публичной офертой (ст. 407 ГК РБ).
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ACTIVITIES & GALLERY (Территория и досуг) -->
+    <section class="py-14 sm:py-20 border-b border-[var(--border-hairline)]">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-5">
+            <h2 class="font-display font-bold text-heading">Чем заняться на озере</h2>
+            <p class="mt-3 text-body text-[var(--text-secondary)] max-w-[44ch]">
+              Вся территория спроектирована так, чтобы компаниям, семьям с детьми и рыбакам было чем заняться в любое время года.
+            </p>
+
+            <div class="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[var(--border-hairline)] pt-6 text-body">
+              <div class="pb-3 border-b border-[var(--border-hairline)]">Прокат лодок и катамаранов</div>
+              <div class="pb-3 border-b border-[var(--border-hairline)]">Рыбалка с пирса</div>
+              <div class="pb-3 border-b border-[var(--border-hairline)]">Беседки с мангалом</div>
+              <div class="pb-3 border-b border-[var(--border-hairline)]">Печь-жаровня Тандыр</div>
+              <div class="pb-3 border-b border-[var(--border-hairline)]">Волейбольная площадка</div>
+              <div class="pb-3 border-b border-[var(--border-hairline)]">Стрельба из лука</div>
+              <div class="pb-3 border-b border-[var(--border-hairline)]">Детский городок и качели</div>
+              <div class="pb-3 border-b border-[var(--border-hairline)]">Сеновал и подарочные сертификаты</div>
+            </div>
+
+            <div class="mt-7">
+              <a href="#/fotografii-dom-standart" data-route="/fotografii-dom-standart" class="btn-primary px-6 py-3 rounded-full text-meta font-semibold inline-flex items-center gap-2">
+                <span>Открыть всю фотогалерею</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+            <button type="button" data-lightbox-idx="0" class="card-hover col-span-2 sm:col-span-2 aspect-[16/10] rounded-xl overflow-hidden border border-[var(--border-hairline)] cursor-pointer text-left">
+              <img src="img/aerial_pier.jpg" loading="lazy" alt="Панорама базы отдыха Белые Росы и озера Белое с воздуха" class="w-full h-full object-cover img-zoom" />
+            </button>
+            <button type="button" data-lightbox-idx="1" class="card-hover aspect-[4/3] sm:aspect-auto rounded-xl overflow-hidden border border-[var(--border-hairline)] cursor-pointer text-left">
+              <img src="img/photo_12.jpg" loading="lazy" alt="Подвесные кресла на берегу озера Белое" class="w-full h-full object-cover img-zoom" />
+            </button>
+            <button type="button" data-lightbox-idx="2" class="card-hover aspect-[4/3] rounded-xl overflow-hidden border border-[var(--border-hairline)] cursor-pointer text-left">
+              <img src="img/photo_01.jpg" loading="lazy" alt="Коттеджи и каменные дорожки на закате" class="w-full h-full object-cover img-zoom" />
+            </button>
+            <button type="button" data-lightbox-idx="3" class="card-hover aspect-[4/3] rounded-xl overflow-hidden border border-[var(--border-hairline)] cursor-pointer text-left">
+              <img src="img/photo_03.jpg" loading="lazy" alt="Оформление банкетного зала для торжеств" class="w-full h-full object-cover img-zoom" />
+            </button>
+            <button type="button" data-lightbox-idx="4" class="card-hover aspect-[4/3] rounded-xl overflow-hidden border border-[var(--border-hairline)] cursor-pointer text-left">
+              <img src="img/photo_05.jpg" loading="lazy" alt="Детская площадка и лужайка на базе отдыха" class="w-full h-full object-cover img-zoom" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: YANDEX REVIEWS + DIRECT BOOKING FORM -->
+    <section id="booking-section" class="py-14 sm:py-20 surface-alt border-b border-[var(--border-hairline)]">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div class="lg:col-span-7">
+          <div class="flex flex-wrap items-baseline justify-between gap-3 mb-5">
+            <h2 class="font-display font-bold text-heading">Отзывы гостей на Яндекс Картах</h2>
+            <a href="https://yandex.by/maps/org/belyye_rosy/68152933762/" target="_blank" rel="noopener noreferrer" class="text-meta font-medium underline underline-offset-4 hover:opacity-80">
+              Все отзывы на Яндекс Картах ↗
+            </a>
+          </div>
+          <div class="w-full rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-white h-[580px] sm:h-[620px]">
+            <iframe
+              src="https://yandex.by/maps-reviews-widget/68152933762?comments"
+              loading="lazy"
+              title="Отзывы о базе отдыха Белые Росы на Яндекс Картах"
+              class="w-full h-full border-0"
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-8">
+          <h2 class="font-display font-bold text-heading">Забронировать дом или беседку</h2>
+          <p class="mt-2 text-body text-[var(--text-secondary)]">
+            Оставьте контакты, и администратор уточнит свободные даты. Для дома «Комфорт+» доступна <a href="#/oplata-onlajn" data-route="/oplata-onlajn" class="underline underline-offset-4 font-medium text-[var(--text-primary)]">онлайн-оплата картой</a>.
+          </p>
+
+          <form id="inline-booking-form" class="mt-6 space-y-4" novalidate>
+            <input type="text" name="website_hp" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+            <div>
+              <label for="inline-name" class="block text-meta font-medium mb-1.5">Ваше имя</label>
+              <input id="inline-name" name="name" type="text" required placeholder="Например, Алексей" class="w-full px-4 py-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-page)] text-body focus:outline-none focus:ring-2 focus:ring-lime" />
+            </div>
+            <div>
+              <label for="inline-phone" class="block text-meta font-medium mb-1.5">Телефон (Viber / звонок)</label>
+              <input id="inline-phone" name="phone" type="tel" required placeholder="+375 (29) 000-00-00" class="w-full px-4 py-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-page)] text-body tnum focus:outline-none focus:ring-2 focus:ring-lime" />
+            </div>
+            <div>
+              <label for="inline-place" class="block text-meta font-medium mb-1.5">Вариант размещения</label>
+              <select id="inline-place" name="place" class="w-full px-4 py-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-page)] text-body focus:outline-none focus:ring-2 focus:ring-lime">
+                <option value="Дом «Комфорт+»">Дом «Комфорт+» (от 700 руб/сут)</option>
+                <option value="Дом «Комфорт»">Дом «Комфорт» (от 600 руб/сут)</option>
+                <option value="Дом «Шале»">Дом «Шале» (от 250 руб/сут)</option>
+                <option value="Шатёр для торжеств">Шатёр для торжеств (от 1 900 руб/сут)</option>
+                <option value="Баня «Бочка»">Баня «Бочка» (от 100 руб/час)</option>
+                <option value="Беседка у воды">Беседка у воды (от 100 руб/сут)</option>
+              </select>
+            </div>
+            <label class="flex items-start gap-2.5 text-meta text-[var(--text-secondary)] cursor-pointer select-none pt-1">
+              <input type="checkbox" required class="mt-1 w-4 h-4 rounded accent-olive shrink-0" />
+              <span>
+                Я даю <button type="button" data-legal="consent" class="underline underline-offset-2 text-[var(--text-primary)] cursor-pointer">согласие на обработку персональных данных</button> согласно Закону РБ № 99-З и принимаю <button type="button" data-legal="privacy" class="underline underline-offset-2 text-[var(--text-primary)] cursor-pointer">политику конфиденциальности</button>.
+              </span>
+            </label>
+            <button type="submit" class="btn-primary w-full py-3.5 rounded-full text-body font-semibold cursor-pointer">
+              Отправить заявку на бронь
+            </button>
+            <p class="form-feedback hidden text-meta font-medium text-olive"></p>
+          </form>
+
+          <div class="mt-6 pt-5 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3 text-meta">
+            <span class="text-[var(--text-secondary)]">Быстрая связь с администратором:</span>
+            <a href="viber://chat?number=%2B375291661818" class="inline-flex items-center gap-2 font-semibold hover:opacity-80">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+              <span>Написать в Viber</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: MAP & CONTACTS -->
+    <section class="py-14 sm:py-20">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+        <div class="lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <h2 class="font-display font-bold text-heading">Как добраться до базы отдыха</h2>
+            <p class="mt-3 text-body text-[var(--text-secondary)]">
+              25 км от Витебска в сторону Бешенковичей. Удобный асфальтированный подъезд прямо до территории базы на берегу озера Белое.
+            </p>
+            <dl class="mt-6 space-y-4 border-t border-[var(--border-hairline)] pt-5 text-body">
+              <div>
+                <dt class="text-meta text-[var(--text-secondary)]">Адрес</dt>
+                <dd class="font-medium mt-0.5">Витебская обл., Бешенковичский р-н, Островенский с/с, д. Пушкари, д. 2</dd>
+              </div>
+              <div>
+                <dt class="text-meta text-[var(--text-secondary)]">Телефон и Viber</dt>
+                <dd class="mt-0.5 flex flex-wrap items-center gap-4 tnum">
+                  <a href="tel:+375291661818" class="font-semibold hover:opacity-80">+375 (29) 166-18-18</a>
+                  <a href="viber://chat?number=%2B375291661818" class="inline-flex items-center gap-1.5 text-meta font-medium underline underline-offset-4">
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+                    <span>Viber</span>
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt class="text-meta text-[var(--text-secondary)]">Режим работы</dt>
+                <dd class="mt-0.5 tnum">Ежедневно, круглосуточное заселение по брони (администрация 08:00-20:00, Сб работает)</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="https://yandex.by/maps/org/belyye_rosy/68152933762/" target="_blank" rel="noopener noreferrer" class="btn-primary px-5 py-2.5 rounded-full text-meta font-semibold">
+              Яндекс Карты ↗
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=55.157934,29.876805" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full border border-[var(--border-hairline)] text-meta font-semibold hover:bg-[var(--bg-surface)]">
+              Google Maps ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 min-h-[340px] sm:min-h-[420px] rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+          <iframe
+            src="https://yandex.by/map-widget/v1/?ll=29.876805%2C55.157934&z=13&pt=29.876805,55.157934,pm2gnm"
+            loading="lazy"
+            title="Карта проезда к базе отдыха Белые Росы"
+            class="w-full h-full min-h-[340px] sm:min-h-[420px] border-0"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- INNER MULTI-PAGE ROUTER VIEW (#/placing, #/fotografii-dom-standart, #/kontakty, #/oplata-onlajn) -->
+  <section id="view-inner" class="hidden pt-24 sm:pt-28 pb-20 fade-view">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumbs + Studio Migration Notice -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[var(--border-hairline)]">
+        <div class="flex flex-wrap items-center gap-3 text-meta">
+          <a href="#/" data-route="/" class="inline-flex items-center gap-1.5 font-semibold hover:opacity-80">
+            ← На главную
+          </a>
+          <span class="opacity-40">/</span>
+          <span id="inner-breadcrumb" class="text-[var(--text-secondary)]">Раздел</span>
+        </div>
+        <div class="px-4 py-2.5 rounded-xl surface-alt border border-[var(--border-hairline)] text-meta text-[var(--text-secondary)]">
+          Демо внутреннего раздела: при запуске на WordPress бережно перенесём все ваши страницы и 367 URL без потери SEO
+        </div>
+      </div>
+
+      <div id="inner-content" class="mt-8 sm:mt-10">
+        <!-- Populated dynamically by router -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-bark text-cream py-12 sm:py-14 pb-24 md:pb-14">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-cream/15">
+        <div class="md:col-span-5">
+          <p class="font-display font-bold text-2xl">База отдыха «Белые Росы»</p>
+          <p class="mt-3 text-meta text-cream/75 max-w-[40ch]">
+            ИП Логунов Руслан Анатольевич · УНП 391507604<br />
+            Витебская область, Бешенковичский р-н, Островенский с/с, д. Пушкари, д. 2 (озеро Белое)
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 text-meta">
+          <p class="font-semibold text-cream mb-2">Разделы сайта</p>
+          <div class="flex flex-col gap-1.5 text-cream/80">
+            <a href="#/" data-route="/" class="hover:text-cream">Главная</a>
+            <a href="#/placing" data-route="/placing" class="hover:text-cream">Размещение и цены</a>
+            <a href="#/fotografii-dom-standart" data-route="/fotografii-dom-standart" class="hover:text-cream">Фотогалерея</a>
+            <a href="#/oplata-onlajn" data-route="/oplata-onlajn" class="hover:text-cream">Оплата online</a>
+            <a href="#/kontakty" data-route="/kontakty" class="hover:text-cream">Контакты и схема проезда</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5 text-meta">
+          <p class="font-semibold text-cream mb-2">Связь и соцсети</p>
+          <p class="tnum"><a href="tel:+375291661818" class="hover:text-lime font-semibold">+375 (29) 166-18-18</a></p>
+          <p class="tnum text-cream/75"><a href="tel:+375293660077" class="hover:text-cream">+375 (29) 366-00-77</a></p>
+          <p class="tnum text-cream/75"><a href="tel:+375296661890" class="hover:text-cream">+375 (29) 666-18-90</a></p>
+          <div class="pt-1 flex items-center gap-4">
+            <a href="viber://chat?number=%2B375291661818" class="inline-flex items-center gap-1.5 text-lime hover:opacity-85">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+              <span>Viber</span>
+            </a>
+            <a href="https://www.instagram.com/belrosyby/" target="_blank" rel="noopener noreferrer" class="hover:text-cream">@belrosyby</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-meta text-cream/65">
+        <p>© 2015-2026 База отдыха «Белые Росы». Информация на сайте не является публичной офертой (ст. 407 ГК РБ).</p>
+        <div class="flex flex-wrap gap-4">
+          <button type="button" data-legal="privacy" class="hover:text-cream underline underline-offset-4 cursor-pointer">Политика ПД (99-З)</button>
+          <button type="button" data-legal="consent" class="hover:text-cream underline underline-offset-4 cursor-pointer">Согласие на обработку</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY DOCK (<768px, hidden while cookie banner is open) -->
+  <div id="mobile-dock" class="hidden md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--border-hairline)] bg-[var(--bg-header-scrolled)] backdrop-blur-md px-3 py-2">
+    <div class="grid grid-cols-3 gap-2 text-meta font-semibold">
+      <a href="tel:+375291661818" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)]">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>Позвонить</span>
+      </a>
+      <a href="viber://chat?number=%2B375291661818" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)]">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+        <span>Viber</span>
+      </a>
+      <button type="button" data-open-booking="Дом «Комфорт+»" class="btn-primary py-2.5 rounded-xl text-center cursor-pointer">
+        Забронировать
+      </button>
+    </div>
+  </div>
+
+  <!-- COOKIE BANNER (НЦЗПД РБ: equal Accept / Reject buttons) -->
+  <div id="cookie-banner" role="dialog" aria-label="Настройки cookie" class="hidden fixed bottom-2.5 left-3 right-3 md:left-auto md:right-6 md:bottom-5 md:max-w-[390px] z-50 surface-card rounded-2xl p-3.5 sm:p-5 shadow-2xl">
+    <div class="flex items-baseline justify-between gap-2">
+      <p class="font-semibold text-body">Файлы cookie</p>
+      <button type="button" id="cookie-toggle-settings" class="text-meta underline underline-offset-4 text-[var(--text-secondary)] cursor-pointer shrink-0">
+        Настроить
+      </button>
+    </div>
+    <p class="mt-1 text-meta text-[var(--text-secondary)]">
+      Технические cookie нужны для работы сайта, а аналитика (Яндекс.Метрика) включается с вашего согласия.
+    </p>
+    <div id="cookie-details" class="hidden mt-3 pt-3 border-t border-[var(--border-hairline)] space-y-2 text-meta">
+      <label class="flex items-center justify-between gap-3">
+        <span>Технические cookie (обязательные)</span>
+        <input type="checkbox" checked disabled class="w-4 h-4 accent-olive" />
+      </label>
+      <label class="flex items-center justify-between gap-3 cursor-pointer">
+        <span>Аналитика Яндекс.Метрика</span>
+        <input id="cookie-analytics-chk" type="checkbox" class="w-4 h-4 accent-olive" />
+      </label>
+    </div>
+    <div class="mt-3 grid grid-cols-2 gap-2 text-[13px] font-semibold">
+      <button type="button" id="cookie-accept-all" class="btn-primary px-2.5 py-2 rounded-xl cursor-pointer text-center">
+        Принять все
+      </button>
+      <button type="button" id="cookie-reject-all" class="px-2.5 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:opacity-85 cursor-pointer text-center leading-tight">
+        Отклонить необязательные
+      </button>
+    </div>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="surface-card w-full max-w-md rounded-2xl p-6 sm:p-7 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" id="close-booking-modal" aria-label="Закрыть окно" class="absolute top-4 right-4 w-9 h-9 rounded-full border border-[var(--border-hairline)] flex items-center justify-center hover:bg-[var(--bg-surface)] cursor-pointer">
+        ✕
+      </button>
+      <h2 id="booking-modal-title" class="font-display font-bold text-2xl pr-8">Бронирование отдыха</h2>
+      <p class="mt-1.5 text-meta text-[var(--text-secondary)]">
+        Уточним наличие свободных дат и ответим в течение 15 минут в рабочее время.
+      </p>
+      <form id="modal-booking-form" class="mt-5 space-y-4" novalidate>
+        <input type="text" name="website_hp" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <div>
+          <label for="modal-name" class="block text-meta font-medium mb-1">Ваше имя</label>
+          <input id="modal-name" name="name" type="text" required placeholder="Ваше имя" class="w-full px-4 py-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-page)] text-body focus:outline-none focus:ring-2 focus:ring-lime" />
+        </div>
+        <div>
+          <label for="modal-phone" class="block text-meta font-medium mb-1">Телефон</label>
+          <input id="modal-phone" name="phone" type="tel" required placeholder="+375 (29) 000-00-00" class="w-full px-4 py-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-page)] text-body tnum focus:outline-none focus:ring-2 focus:ring-lime" />
+        </div>
+        <div>
+          <label for="modal-place" class="block text-meta font-medium mb-1">Размещение</label>
+          <select id="modal-place" name="place" class="w-full px-4 py-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-page)] text-body focus:outline-none focus:ring-2 focus:ring-lime">
+            <option value="Дом «Комфорт+»">Дом «Комфорт+» (от 700 руб/сут)</option>
+            <option value="Дом «Комфорт»">Дом «Комфорт» (от 600 руб/сут)</option>
+            <option value="Дом «Шале»">Дом «Шале» (от 250 руб/сут)</option>
+            <option value="Шатёр для торжеств">Шатёр для торжеств (от 1 900 руб/сут)</option>
+            <option value="Баня «Бочка»">Баня «Бочка» (от 100 руб/час)</option>
+            <option value="Беседка у воды">Беседка у воды (от 100 руб/сут)</option>
+          </select>
+        </div>
+        <label class="flex items-start gap-2.5 text-meta text-[var(--text-secondary)] cursor-pointer select-none">
+          <input type="checkbox" required class="mt-1 w-4 h-4 rounded accent-olive shrink-0" />
+          <span>
+            Даю <button type="button" data-legal="consent" class="underline underline-offset-2 text-[var(--text-primary)] cursor-pointer">согласие на обработку персональных данных</button> (Закон РБ № 99-З).
+          </span>
+        </label>
+        <button type="submit" class="btn-primary w-full py-3 rounded-full text-body font-semibold cursor-pointer">
+          Отправить заявку
+        </button>
+        <p class="form-feedback hidden text-meta font-medium text-olive"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- LEGAL MODAL (99-З Политика и Согласие) -->
+  <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="surface-card w-full max-w-xl rounded-2xl p-6 sm:p-7 relative max-h-[85vh] overflow-y-auto">
+      <button type="button" id="close-legal-modal" aria-label="Закрыть документ" class="absolute top-4 right-4 w-9 h-9 rounded-full border border-[var(--border-hairline)] flex items-center justify-center hover:bg-[var(--bg-surface)] cursor-pointer">
+        ✕
+      </button>
+      <h2 id="legal-modal-title" class="font-display font-bold text-2xl pr-8">Правовая информация</h2>
+      <div id="legal-modal-body" class="mt-4 space-y-3 text-body text-[var(--text-secondary)]"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
+    <button type="button" id="lightbox-close" aria-label="Закрыть галерею" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25 cursor-pointer">✕</button>
+    <button type="button" id="lightbox-prev" aria-label="Предыдущее фото" class="absolute left-3 sm:left-6 w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25 cursor-pointer">←</button>
+    <figure class="max-w-5xl w-full flex flex-col items-center">
+      <img id="lightbox-img" src="img/aerial_pier.jpg" alt="Фотография базы отдыха Белые Росы" class="max-h-[80vh] w-auto max-w-full rounded-xl object-contain" />
+      <figcaption id="lightbox-caption" class="mt-3 text-meta text-cream/85 text-center"></figcaption>
+    </figure>
+    <button type="button" id="lightbox-next" aria-label="Следующее фото" class="absolute right-3 sm:right-6 w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25 cursor-pointer">→</button>
+  </div>
+
+  <script>
+    const SITE_CONFIG = {
+      brand: 'Белые Росы',
+      owner: 'ИП Логунов Руслан Анатольевич',
+      unp: '391507604',
+      phoneDisplay: '+375 (29) 166-18-18',
+      phoneHref: 'tel:+375291661818',
+      viberHref: 'viber://chat?number=%2B375291661818',
+      instagramHref: 'https://www.instagram.com/belrosyby/',
+      address: 'РБ, Витебская область, Бешенковичский р-н, Островенский с/с, д. Пушкари, д. 2',
+      yandexOrgId: '68152933762',
+      accommodations: [
+        {
+          id: 'komfort-plus',
+          category: 'houses',
+          title: 'Дом «Комфорт+»',
+          price: 'от 700 руб/сутки',
+          capacity: '8 взрослых + 2 детей',
+          img: 'img/komfort_plus.jpg',
+          desc: 'Просторный сруб с каминным залом 50 кв.м, баней на дровах, бильярдом и 4 спальнями. Возможна аренда половины дома.',
+          specs: ['3 спальни с 2-местными кроватями + 1 с односпальными', 'Баня на дровах, бильярд, 2 санузла с душевыми', 'Оборудованная кухня, мангал, спутниковое ТВ, Wi-Fi']
+        },
+        {
+          id: 'komfort',
+          category: 'houses',
+          title: 'Дом «Комфорт»',
+          price: 'от 600 руб/сутки',
+          capacity: '8 взрослых + 2 детей',
+          img: 'img/komfort.jpg',
+          desc: 'Уютный дом вдали от других гостей для семейного отдыха и корпоратива с каминным залом и собственной баней.',
+          specs: ['3 комнаты с 2-местными кроватями', 'Каминный зал, оборудованная кухня, баня', '2 санузла с душевыми, мангал, спутниковое ТВ, Wi-Fi']
+        },
+        {
+          id: 'shale',
+          category: 'houses',
+          title: 'Дом «Шале»',
+          price: 'от 250 руб/сутки',
+          capacity: '1-2 гостя',
+          img: 'img/shale.jpg',
+          desc: 'Отдельный деревянный домик с крытой террасой, оборудованной кухней и мангальной зоной для спокойного отдыха вдвоём.',
+          specs: ['1 комната с 2-местной кроватью', 'Оборудованная кухня, СВЧ, чайник, ванная комната', 'Личная терраса, мангал и бесплатный Wi-Fi']
+        },
+        {
+          id: 'shater',
+          category: 'events',
+          title: 'Шатёр для торжеств',
+          price: 'от 1 900 руб/сутки',
+          capacity: 'до 100 гостей',
+          img: 'img/shater.jpg',
+          desc: 'Светлый павильон с панорамными окнами и выходом на зелёную лужайку для свадеб, юбилеев и выездных мероприятий.',
+          specs: ['Банкетная рассадка до 100 человек', 'Территория для выездной регистрации и фуршета', 'Рядом с озером и парковкой']
+        },
+        {
+          id: 'banya-bochka',
+          category: 'bath',
+          title: 'Баня «Бочка»',
+          price: 'от 100 руб/час',
+          capacity: 'У кромки озера',
+          img: 'img/bochka.png',
+          desc: 'Жаркая парная на дровах прямо на берегу озера Белое с мощёной площадкой и удобным выходом к воде.',
+          specs: ['Быстрый прогрев натуральной древесиной', 'Несколько шагов до озера и пирса', 'Удобно сочетать с арендой беседки у воды']
+        },
+        {
+          id: 'besedka',
+          category: 'bath',
+          title: 'Беседка у воды',
+          price: 'от 100 руб/сутки',
+          capacity: 'до 20 человек',
+          img: 'img/besedka.jpg',
+          desc: 'Просторная деревянная беседка с мангалом и видом на озеро Белое, в нескольких метрах от пляжа, пирса и лодок.',
+          specs: ['Вместимость до 20 гостей', 'Мангал рядом с беседкой', 'Бесплатный Wi-Fi, близость к пляжу и прокату']
+        }
+      ],
+      spots: {
+        houses: {
+          title: 'Жилые срубы в тишине сосен и елей',
+          price: 'от 250 до 700 руб/сутки',
+          img: 'img/komfort_plus.jpg',
+          eveningImg: 'img/photo_01.jpg',
+          desc: 'Двухэтажные дома «Комфорт+» и «Комфорт» для больших компаний до 10 гостей и уединённые срубы «Шале» для двоих с террасой, кухней и каминным залом.',
+          eveningDesc: 'Вечером на верандах зажигаются тёплые огни, в каминном зале разгорается дерево, а вокруг слышна только тишина озёрного берега.',
+          bookingName: 'Дом «Комфорт+»',
+          features: [
+            'Собственный мангал и выход на газон у каждого дома',
+            'Оборудованная кухня, санузлы с душевыми и Wi-Fi',
+            'Возможность аренды половины дома «Комфорт+»'
+          ]
+        },
+        sauna: {
+          title: 'Баня «Бочка» на берегу озера Белое',
+          price: 'от 100 руб/час',
+          img: 'img/bochka.png',
+          eveningImg: 'img/bochka.png',
+          desc: 'Настоящая баня на дровах прямо у кромки воды: мягкий густой пар, аромат дерева и быстрый спуск к озеру после парной.',
+          eveningDesc: 'Идеальный сценарий вечера: жаркая баня на дровах под звёздным небом, контраст прохладного озера и горячий чай на террасе.',
+          bookingName: 'Баня «Бочка»',
+          features: [
+            'Растопка натуральными дровами без лишнего дыма',
+            'Выход к озеру Белое прямо с площадки бани',
+            'В домах «Комфорт» и «Комфорт+» также есть собственные бани'
+          ]
+        },
+        gazebo: {
+          title: 'Беседки с мангалом и тандыр на закате',
+          price: 'от 100 руб/сутки',
+          img: 'img/besedka.jpg',
+          eveningImg: 'img/lake_pier.jpg',
+          desc: 'Деревянные беседки до 20 человек расположены вдоль береговой линии с видом на воду, мангалом и доступом к печи-жаровне тандыр.',
+          eveningDesc: 'Уютные посиделки у мангала и тандыра на закате, когда вода озера отражает огни берега и можно не торопиться домой.',
+          bookingName: 'Беседка у воды',
+          features: [
+            'Комфортное размещение компании до 20 человек',
+            'Личный мангал, освещение и Wi-Fi у берега',
+            'Рядом причал с лодками и катамаранами'
+          ]
+        },
+        beach: {
+          title: 'Свой пирс, лодки, катамараны и рыбалка',
+          price: 'На территории базы',
+          img: 'img/aerial_pier.jpg',
+          eveningImg: 'img/banya.jpg',
+          desc: 'Ухоженная береговая линия озера Белое с деревянным пирсом, прокатом лодок и катамаранов, подвесными креслами и детской зоной.',
+          eveningDesc: 'Вечерняя прогулка по каменным дорожкам мимо елей к воде, тихий клёв с пирса и спокойный воздух без городского шума.',
+          bookingName: 'Дом «Шале»',
+          features: [
+            'Прокат лодок, катамаранов и места для рыбалки',
+            'Волейбольная площадка, стрельба из лука и детская зона',
+            '25 км от Витебска по удобной трассе до д. Пушкари'
+          ]
+        }
+      },
+      gallery: [
+        { src: 'img/aerial_pier.jpg', caption: 'Панорама базы отдыха «Белые Росы» и береговой линии озера Белое', album: 'territory' },
+        { src: 'img/photo_12.jpg', caption: 'Зона отдыха с подвесными креслами у озера Белое', album: 'territory' },
+        { src: 'img/photo_01.jpg', caption: 'Коттеджи и мощёные дорожки на закате', album: 'komfort' },
+        { src: 'img/photo_03.jpg', caption: 'Оформление банкетного зала для торжеств и свадеб', album: 'banket' },
+        { src: 'img/photo_05.jpg', caption: 'Детский городок и ухоженная зелёная лужайка', album: 'territory' },
+        { src: 'img/komfort_plus.jpg', caption: 'Фасад дома «Комфорт+» среди голубых елей', album: 'komfort' },
+        { src: 'img/komfort.jpg', caption: 'Гостиная из цельного бревна в доме «Комфорт»', album: 'komfort' },
+        { src: 'img/photo_04.jpg', caption: 'Оборудованная деревянная кухня в жилом доме', album: 'komfort' },
+        { src: 'img/shale.jpg', caption: 'Дома «Шале» с крытыми террасами', album: 'shale' },
+        { src: 'img/shale_interior.jpg', caption: 'Спальня в доме «Шале» для комфортного отдыха вдвоём', album: 'shale' },
+        { src: 'img/shater.jpg', caption: 'Шатёр для торжеств с панорамным остеклением', album: 'banket' },
+        { src: 'img/besedka.jpg', caption: 'Беседка у самой воды, лодки и пирс на озере Белое', album: 'territory' }
+      ]
+    };
+
+    const state = {
+      atmosphere: 'day',
+      spot: 'houses',
+      filter: 'all',
+      route: '/',
+      lightboxIndex: 0
+    };
+
+    // ---------- ACCOMMODATION CARDS ----------
+    function renderAccommodations(filter) {
+      const grid = document.getElementById('accom-grid');
+      if (!grid) return;
+      const list = filter === 'all'
+        ? SITE_CONFIG.accommodations
+        : SITE_CONFIG.accommodations.filter(item => item.category === filter);
+
+      grid.innerHTML = list.map(item => `
+        <article class="surface-card card-hover rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="aspect-[16/10] overflow-hidden bg-bark">
+              <img src="${item.img}" loading="lazy" alt="${item.title}" class="w-full h-full object-cover img-zoom" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-display font-bold text-xl">${item.title}</h3>
+                <span class="text-meta font-semibold tnum shrink-0" style="color: var(--accent-cta);">${item.price}</span>
+              </div>
+              <p class="mt-1 text-meta text-[var(--text-secondary)] tnum">${item.capacity}</p>
+              <p class="mt-3 text-body text-[var(--text-secondary)]">${item.desc}</p>
+              <ul class="mt-4 pt-4 border-t border-[var(--border-hairline)] space-y-1.5 text-meta text-[var(--text-primary)]">
+                ${item.specs.map(s => `<li>• ${s}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-1">
+            <button type="button" data-open-booking="${item.title}" class="btn-primary w-full py-2.5 rounded-full text-meta font-semibold cursor-pointer">
+              Забронировать
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ---------- SPOT & ATMOSPHERE EXPLORER ----------
+    function updateAtmosphereUI() {
+      document.documentElement.setAttribute('data-atmosphere', state.atmosphere);
+      const heroImg = document.getElementById('hero-bg-img');
+      const heroSub = document.getElementById('hero-subtitle');
+      const spotSwitch = document.getElementById('spot-atmo-switch');
+      if (state.atmosphere === 'evening') {
+        heroImg.src = 'img/photo_01.jpg';
+        heroImg.alt = 'Дома из сруба базы отдыха Белые Росы на вечернем закате';
+        heroSub.textContent = 'Тёплый пар бани на дровах, треск поленьев в мангале и тихие огни у озера Белое в 25 км от Витебска.';
+        if (spotSwitch) spotSwitch.textContent = 'Вернуть дневное озеро';
+      } else {
+        heroImg.src = 'img/besedka.jpg';
+        heroImg.alt = 'Беседка и пирс базы отдыха Белые Росы на берегу озера Белое';
+        heroSub.textContent = 'Дома из сруба, баня на дровах и беседки у самой воды в 25 км от Витебска.';
+        if (spotSwitch) spotSwitch.textContent = 'Переключить на вечернюю баню';
+      }
+      document.querySelectorAll('[data-atmo]').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.atmo === state.atmosphere ? 'true' : 'false');
+      });
+      renderSpot();
+    }
+
+    function renderSpot() {
+      const s = SITE_CONFIG.spots[state.spot];
+      if (!s) return;
+      document.getElementById('spot-img').src = state.atmosphere === 'evening' ? s.eveningImg : s.img;
+      document.getElementById('spot-img').alt = s.title;
+      document.getElementById('spot-price').textContent = s.price;
+      document.getElementById('spot-title').textContent = s.title;
+      document.getElementById('spot-desc').textContent = state.atmosphere === 'evening' ? s.eveningDesc : s.desc;
+      document.getElementById('spot-book-btn').setAttribute('data-open-booking', s.bookingName);
+      document.getElementById('spot-features').innerHTML = s.features.map(f => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-lime mt-2.5 shrink-0"></span>
+          <span>${f}</span>
+        </li>
+      `).join('');
+      document.querySelectorAll('[data-spot]').forEach(btn => {
+        const active = btn.dataset.spot === state.spot;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    // ---------- HEADER SCROLL STATE ----------
+    function syncHeaderStyle() {
+      const hdr = document.getElementById('site-header');
+      const isInner = state.route !== '/';
+      if (isInner || window.scrollY > 40) {
+        hdr.classList.remove('over-hero');
+        hdr.classList.add('scrolled');
+      } else {
+        hdr.classList.add('over-hero');
+        hdr.classList.remove('scrolled');
+      }
+    }
+
+    // ---------- MULTI-PAGE HASH ROUTER ----------
+    function renderInnerRoute(route) {
+      const content = document.getElementById('inner-content');
+      const crumb = document.getElementById('inner-breadcrumb');
+
+      if (route === '/placing') {
+        crumb.textContent = 'Размещение';
+        content.innerHTML = `
+          <h1 class="font-display font-bold text-[clamp(2rem,4vw,3.25rem)] leading-tight">Размещение на базе отдыха «Белые Росы»</h1>
+          <p class="mt-3 text-body text-[var(--text-secondary)] max-w-[60ch]">
+            Выберите подходящий вариант проживания или площадки для торжества. Заселение круглосуточное по предварительной брони, размещение с домашними животными запрещено.
+          </p>
+          <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${SITE_CONFIG.accommodations.map(item => `
+              <article class="surface-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                <div>
+                  <div class="aspect-[16/10] overflow-hidden bg-bark">
+                    <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="p-6">
+                    <div class="flex items-baseline justify-between gap-2">
+                      <h2 class="font-display font-bold text-xl">${item.title}</h2>
+                      <span class="text-meta font-semibold tnum" style="color: var(--accent-cta);">${item.price}</span>
+                    </div>
+                    <p class="mt-1 text-meta text-[var(--text-secondary)] tnum">${item.capacity}</p>
+                    <p class="mt-3 text-body text-[var(--text-secondary)]">${item.desc}</p>
+                    <ul class="mt-4 pt-4 border-t border-[var(--border-hairline)] space-y-1.5 text-meta">
+                      ${item.specs.map(s => `<li>• ${s}</li>`).join('')}
+                    </ul>
+                  </div>
+                </div>
+                <div class="px-6 pb-6">
+                  <button type="button" data-open-booking="${item.title}" class="btn-primary w-full py-2.5 rounded-full text-meta font-semibold cursor-pointer">Забронировать</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      } else if (route === '/fotografii-dom-standart') {
+        crumb.textContent = 'Фотогалерея';
+        content.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h1 class="font-display font-bold text-[clamp(2rem,4vw,3.25rem)] leading-tight">Фотогалерея базы отдыха</h1>
+              <p class="mt-2 text-body text-[var(--text-secondary)]">Реальные фотографии домов, банкетного зала, бани и береговой линии озера Белое.</p>
+            </div>
+            <div class="seg-group overflow-x-auto max-w-full" role="tablist" aria-label="Альбомы фотогалереи">
+              <button type="button" class="seg-btn" data-album="all" aria-pressed="true">Все фото</button>
+              <button type="button" class="seg-btn" data-album="komfort" aria-pressed="false">Комфорт / Стандарт</button>
+              <button type="button" class="seg-btn" data-album="shale" aria-pressed="false">Дом «Шале»</button>
+              <button type="button" class="seg-btn" data-album="territory" aria-pressed="false">Озеро и беседки</button>
+              <button type="button" class="seg-btn" data-album="banket" aria-pressed="false">Банкетный зал</button>
+            </div>
+          </div>
+          <div id="inner-gallery-grid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        `;
+        const renderGalleryAlbum = (album) => {
+          const g = document.getElementById('inner-gallery-grid');
+          const items = SITE_CONFIG.gallery
+            .map((x, idx) => ({ ...x, idx }))
+            .filter(x => album === 'all' || x.album === album);
+          g.innerHTML = items.map(it => `
+            <button type="button" data-lightbox-idx="${it.idx}" class="surface-card card-hover rounded-2xl overflow-hidden text-left cursor-pointer">
+              <div class="aspect-[4/3] overflow-hidden bg-bark">
+                <img src="${it.src}" alt="${it.caption}" class="w-full h-full object-cover img-zoom" />
+              </div>
+              <p class="p-4 text-meta text-[var(--text-secondary)]">${it.caption}</p>
+            </button>
+          `).join('');
+        };
+        renderGalleryAlbum('all');
+        content.querySelectorAll('[data-album]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            content.querySelectorAll('[data-album]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+            btn.setAttribute('aria-pressed', 'true');
+            renderGalleryAlbum(btn.dataset.album);
+          });
+        });
+      } else if (route === '/kontakty') {
+        crumb.textContent = 'Контакты и схема проезда';
+        content.innerHTML = `
+          <h1 class="font-display font-bold text-[clamp(2rem,4vw,3.25rem)] leading-tight">Контакты и схема проезда</h1>
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-8 space-y-5">
+              <div>
+                <p class="text-meta text-[var(--text-secondary)]">Юридическая информация</p>
+                <p class="mt-1 font-semibold">${SITE_CONFIG.owner}</p>
+                <p class="text-meta text-[var(--text-secondary)] tnum">УНП ${SITE_CONFIG.unp}</p>
+              </div>
+              <div>
+                <p class="text-meta text-[var(--text-secondary)]">Адрес</p>
+                <p class="mt-1">${SITE_CONFIG.address}</p>
+              </div>
+              <div>
+                <p class="text-meta text-[var(--text-secondary)]">Телефоны бронирования</p>
+                <div class="mt-1 space-y-1 tnum font-semibold">
+                  <p><a href="tel:+375291661818" class="hover:opacity-80">+375 (29) 166-18-18 (основной + Viber)</a></p>
+                  <p><a href="tel:+375293660077" class="hover:opacity-80">+375 (29) 366-00-77</a></p>
+                  <p><a href="tel:+375296661890" class="hover:opacity-80">+375 (29) 666-18-90</a></p>
+                </div>
+              </div>
+              <div>
+                <p class="text-meta text-[var(--text-secondary)]">Режим работы</p>
+                <p class="mt-1 tnum">Администрация 08:00-20:00 ежедневно, круглосуточное заселение по брони.</p>
+              </div>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <a href="viber://chat?number=%2B375291661818" class="btn-primary px-5 py-2.5 rounded-full text-meta font-semibold inline-flex items-center gap-2">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+                  <span>Написать в Viber</span>
+                </a>
+                <a href="https://www.instagram.com/belrosyby/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full border border-[var(--border-hairline)] text-meta font-semibold">Instagram @belrosyby</a>
+              </div>
+            </div>
+            <div class="lg:col-span-7 min-h-[420px] rounded-2xl overflow-hidden border border-[var(--border-hairline)]">
+              <iframe src="https://yandex.by/map-widget/v1/?ll=29.876805%2C55.157934&z=13&pt=29.876805,55.157934,pm2gnm" loading="lazy" title="Яндекс Карта Белые Росы" class="w-full h-full min-h-[420px] border-0"></iframe>
+            </div>
+          </div>
+        `;
+      } else if (route === '/oplata-onlajn') {
+        crumb.textContent = 'Оплата online';
+        content.innerHTML = `
+          <h1 class="font-display font-bold text-[clamp(2rem,4vw,3.25rem)] leading-tight">Онлайн-оплата аренды</h1>
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 space-y-5">
+              <div class="p-4 rounded-xl surface-alt border border-[var(--border-hairline)]">
+                <p class="font-semibold text-body">Обращаем внимание</p>
+                <p class="mt-1.5 text-body text-[var(--text-secondary)]">
+                  На этой странице принимается оплата банковской картой (WebPay) за аренду жилого дома «Комфорт+» по адресу д. Пушкари, д. 2. Для внесения оплаты за другие дома и услуги воспользуйтесь оплатой по ЕРИП после согласования суммы с администратором.
+                </p>
+              </div>
+              <div>
+                <h2 class="font-display font-bold text-2xl">Как проходит оплата</h2>
+                <ol class="mt-3 space-y-2.5 text-body text-[var(--text-secondary)]">
+                  <li>1. Уточните наличие свободных дат, сроки пребывания и точную сумму по телефонам +375 (29) 166-18-18, +375 (29) 366-00-77 или +375 (29) 666-18-90.</li>
+                  <li>2. Получите подтверждение бронирования и выберите способ оплаты: картой через WebPay (для дома «Комфорт+») или через систему «Расчёт» (ЕРИП).</li>
+                  <li>3. При запуске обновлённого сайта на WordPress действующий шлюз WebPay и страница /oplata-onlajn сохраняются без изменений.</li>
+                </ol>
+              </div>
+            </div>
+            <div class="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-8">
+              <h2 class="font-display font-bold text-2xl">Подготовить бронь к оплате</h2>
+              <p class="mt-2 text-meta text-[var(--text-secondary)]">Оставьте контакты, администратор подтвердит даты и вышлет счёт или ссылку WebPay.</p>
+              <form id="pay-demo-form" class="mt-5 space-y-4" novalidate>
+                <input type="text" name="website_hp" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+                <input name="name" type="text" required placeholder="Ваше имя" class="w-full px-4 py-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-page)] text-body" />
+                <input name="phone" type="tel" required placeholder="+375 (29) 000-00-00" class="w-full px-4 py-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-page)] text-body tnum" />
+                <select name="place" class="w-full px-4 py-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-page)] text-body">
+                  <option value="Дом «Комфорт+» (WebPay)">Дом «Комфорт+» (оплата картой WebPay)</option>
+                  <option value="Другие дома / услуги (ЕРИП)">Другие дома и услуги (оплата по ЕРИП)</option>
+                </select>
+                <label class="flex items-start gap-2.5 text-meta text-[var(--text-secondary)] cursor-pointer select-none">
+                  <input type="checkbox" required class="mt-1 w-4 h-4 rounded accent-olive shrink-0" />
+                  <span>Даю согласие на обработку персональных данных (Закон РБ № 99-З).</span>
+                </label>
+                <button type="submit" class="btn-primary w-full py-3 rounded-full text-body font-semibold cursor-pointer">Запросить счёт на оплату</button>
+                <p class="form-feedback hidden text-meta font-medium text-olive"></p>
+              </form>
+            </div>
+          </div>
+        `;
+        const payForm = document.getElementById('pay-demo-form');
+        if (payForm) bindBookingForm(payForm);
+      }
+    }
+
+    function navigate(route) {
+      const normalized = route === '' ? '/' : route;
+      state.route = normalized;
+      const viewHome = document.getElementById('view-home');
+      const viewInner = document.getElementById('view-inner');
+
+      if (normalized === '/') {
+        viewInner.classList.add('hidden');
+        viewHome.classList.remove('hidden');
+      } else {
+        viewHome.classList.add('hidden');
+        renderInnerRoute(normalized);
+        viewInner.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('[data-route]').forEach(a => {
+        if (a.dataset.route === normalized) {
+          a.setAttribute('aria-current', 'page');
+        } else {
+          a.removeAttribute('aria-current');
+        }
+      });
+
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      if (mobileDrawer) mobileDrawer.classList.add('hidden');
+      document.getElementById('mobile-menu-btn')?.setAttribute('aria-expanded', 'false');
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      syncHeaderStyle();
+    }
+
+    function handleHashChange() {
+      const raw = window.location.hash.replace(/^#/, '') || '/';
+      const valid = ['/', '/placing', '/fotografii-dom-standart', '/kontakty', '/oplata-onlajn'];
+      navigate(valid.includes(raw) ? raw : '/');
+    }
+
+    // ---------- FORMS & MODALS ----------
+    function bindBookingForm(form) {
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const hp = form.querySelector('input[name="website_hp"]');
+        if (hp && hp.value.trim() !== '') return;
+        const fb = form.querySelector('.form-feedback');
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        const place = form.querySelector('[name="place"]')?.value || 'отдых';
+        fb.textContent = `Заявка на «${place}» принята (демо-режим). Администратор свяжется по указанному телефону.`;
+        fb.classList.remove('hidden');
+        form.reset();
+      });
+    }
+
+    function openBookingModal(preselect) {
+      const modal = document.getElementById('booking-modal');
+      const select = document.getElementById('modal-place');
+      if (preselect && select) {
+        for (const opt of select.options) {
+          if (opt.value.includes(preselect) || preselect.includes(opt.value)) {
+            select.value = opt.value;
+            break;
+          }
+        }
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function openLegalModal(type) {
+      const modal = document.getElementById('legal-modal');
+      const title = document.getElementById('legal-modal-title');
+      const body = document.getElementById('legal-modal-body');
+      if (type === 'consent') {
+        title.textContent = 'Согласие на обработку персональных данных';
+        body.innerHTML = `
+          <p>Заполняя форму на сайте базы отдыха «Белые Росы» (${SITE_CONFIG.owner}, УНП ${SITE_CONFIG.unp}), вы свободно и осознанно даёте согласие на обработку ваших персональных данных (имя, номер телефона, выбранный вариант размещения) в соответствии со статьями 5, 9 и 15 Закона Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p>
+          <p>Цель обработки: обратная связь, подтверждение свободных дат проживания и оформление бронирования. Вы вправе отозвать согласие или запросить удаление данных по телефону ${SITE_CONFIG.phoneDisplay}.</p>
+        `;
+      } else {
+        title.textContent = 'Политика конфиденциальности (Закон РБ № 99-З)';
+        body.innerHTML = `
+          <p>Оператор персональных данных: ${SITE_CONFIG.owner}, УНП ${SITE_CONFIG.unp}, адрес: ${SITE_CONFIG.address}.</p>
+          <p>Персональные данные собираются исключительно в объёме, необходимом для бронирования домов, бани и беседок. Данные не передаются третьим лицам без законных оснований. Аналитические cookie (Яндекс.Метрика) активируются только после вашего согласия в настройках cookie.</p>
+        `;
+      }
+      modal.classList.remove('hidden');
+    }
+
+    // ---------- LIGHTBOX ----------
+    function openLightbox(idx) {
+      state.lightboxIndex = (idx + SITE_CONFIG.gallery.length) % SITE_CONFIG.gallery.length;
+      const item = SITE_CONFIG.gallery[state.lightboxIndex];
+      document.getElementById('lightbox-img').src = item.src;
+      document.getElementById('lightbox-img').alt = item.caption;
+      document.getElementById('lightbox-caption').textContent = item.caption;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    // ---------- COOKIE BANNER + STICKY DOCK ----------
+    function initCookieAndDock() {
+      const banner = document.getElementById('cookie-banner');
+      const dock = document.getElementById('mobile-dock');
+      const saved = localStorage.getItem('belrosy_cookie_choice');
+      if (!saved) {
+        banner.classList.remove('hidden');
+        dock.classList.add('hidden');
+      } else {
+        banner.classList.add('hidden');
+        dock.classList.remove('hidden');
+      }
+
+      const saveChoice = (analytics) => {
+        localStorage.setItem('belrosy_cookie_choice', analytics ? 'all' : 'essential');
+        banner.classList.add('hidden');
+        dock.classList.remove('hidden');
+      };
+
+      document.getElementById('cookie-accept-all').addEventListener('click', () => saveChoice(true));
+      document.getElementById('cookie-reject-all').addEventListener('click', () => saveChoice(false));
+      document.getElementById('cookie-toggle-settings').addEventListener('click', () => {
+        document.getElementById('cookie-details').classList.toggle('hidden');
+      });
+    }
+
+    // ---------- INIT ----------
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAccommodations('all');
+      renderSpot();
+      updateAtmosphereUI();
+      initCookieAndDock();
+
+      // Header scroll
+      window.addEventListener('scroll', syncHeaderStyle, { passive: true });
+      syncHeaderStyle();
+
+      // Hash routing
+      window.addEventListener('hashchange', handleHashChange);
+      if (window.location.hash) handleHashChange();
+
+      // Atmosphere buttons
+      document.querySelectorAll('[data-atmo]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.atmosphere = btn.dataset.atmo;
+          updateAtmosphereUI();
+        });
+      });
+
+      document.getElementById('spot-atmo-switch')?.addEventListener('click', () => {
+        state.atmosphere = state.atmosphere === 'day' ? 'evening' : 'day';
+        updateAtmosphereUI();
+      });
+
+      // Spot tabs
+      document.querySelectorAll('[data-spot]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.spot = btn.dataset.spot;
+          renderSpot();
+        });
+      });
+
+      // Accommodation filter
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          renderAccommodations(state.filter);
+        });
+      });
+
+      // Mobile menu
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        const d = document.getElementById('mobile-drawer');
+        const expanded = !d.classList.contains('hidden');
+        d.classList.toggle('hidden');
+        document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      });
+
+      // Event delegation for booking, legal, lightbox
+      document.addEventListener('click', e => {
+        const bookBtn = e.target.closest('[data-open-booking]');
+        if (bookBtn) {
+          openBookingModal(bookBtn.getAttribute('data-open-booking'));
+          return;
+        }
+        const legalBtn = e.target.closest('[data-legal]');
+        if (legalBtn) {
+          openLegalModal(legalBtn.getAttribute('data-legal'));
+          return;
+        }
+        const lbBtn = e.target.closest('[data-lightbox-idx]');
+        if (lbBtn) {
+          openLightbox(parseInt(lbBtn.getAttribute('data-lightbox-idx'), 10));
+        }
+      });
+
+      // Modal closures
+      document.getElementById('close-booking-modal').addEventListener('click', () => {
+        document.getElementById('booking-modal').classList.add('hidden');
+      });
+      document.getElementById('close-legal-modal').addEventListener('click', () => {
+        document.getElementById('legal-modal').classList.add('hidden');
+      });
+      document.getElementById('lightbox-close').addEventListener('click', () => {
+        document.getElementById('lightbox-modal').classList.add('hidden');
+      });
+      document.getElementById('lightbox-prev').addEventListener('click', () => openLightbox(state.lightboxIndex - 1));
+      document.getElementById('lightbox-next').addEventListener('click', () => openLightbox(state.lightboxIndex + 1));
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          document.getElementById('booking-modal').classList.add('hidden');
+          document.getElementById('legal-modal').classList.add('hidden');
+          document.getElementById('lightbox-modal').classList.add('hidden');
+        } else if (!document.getElementById('lightbox-modal').classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') openLightbox(state.lightboxIndex - 1);
+          if (e.key === 'ArrowRight') openLightbox(state.lightboxIndex + 1);
+        }
+      });
+
+      bindBookingForm(document.getElementById('inline-booking-form'));
+      bindBookingForm(document.getElementById('modal-booking-form'));
+    });
+  </script>
+</body>
+</html>

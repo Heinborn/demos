@@ -150,10 +150,11 @@
         <span class="font-display text-lg font-bold tracking-tight">Алана</span>
       </a>
 
-      <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-7 type-sm font-medium">
+      <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-6 type-sm font-medium">
         <a href="#top" class="nav-link whitespace-nowrap hover:text-[#B31B1B] btn-transition">Главная</a>
         <a href="#about" class="nav-link whitespace-nowrap hover:text-[#B31B1B] btn-transition">Об автошколе</a>
         <a href="#pricing" class="nav-link whitespace-nowrap hover:text-[#B31B1B] btn-transition">Стоимость</a>
+        <a href="#med-commission" class="nav-link whitespace-nowrap hover:text-[#B31B1B] btn-transition">Медкомиссия</a>
         <a href="#contacts" class="nav-link whitespace-nowrap hover:text-[#B31B1B] btn-transition">Контакты</a>
       </nav>
 
@@ -184,6 +185,7 @@
         <a href="#top" class="mobile-nav-link py-1.5">Главная</a>
         <a href="#about" class="mobile-nav-link py-1.5">Об автошколе</a>
         <a href="#pricing" class="mobile-nav-link py-1.5">Стоимость</a>
+        <a href="#med-commission" class="mobile-nav-link py-1.5">Медкомиссия</a>
         <a href="#contacts" class="mobile-nav-link py-1.5">Контакты</a>
         <div class="mt-2 flex flex-wrap items-center gap-3 border-t border-black/10 pt-3 type-sm">
           <a href="tel:+375295469299" class="font-semibold tabular-nums text-[#B31B1B]">+375 (29) 546-92-99</a>
@@ -417,9 +419,14 @@
               Цена закрепляется в договоре в день начала занятий. Топливо и подача учебного автомобиля на экзамен в ГАИ уже включены.
             </p>
           </div>
-          <a href="#contacts" class="inline-flex h-11 items-center rounded-lg bg-[#17171A] px-5 type-sm font-medium text-white hover:bg-[#B31B1B] btn-transition">
-            Зафиксировать место в группе
-          </a>
+          <div class="flex flex-wrap gap-3">
+            <a href="#med-commission" class="inline-flex h-11 items-center rounded-lg border border-black/15 bg-[#F8F8FA] px-5 type-sm font-medium text-[#17171A] hover:border-[#B31B1B] hover:text-[#B31B1B] btn-transition">
+              Медкомиссия и документы
+            </a>
+            <a href="#contacts" class="inline-flex h-11 items-center rounded-lg bg-[#17171A] px-5 type-sm font-medium text-white hover:bg-[#B31B1B] btn-transition">
+              Зафиксировать место в группе
+            </a>
+          </div>
         </div>
 
         <!-- Clean Hairline Table -->
@@ -503,21 +510,24 @@
           </div>
         </div>
 
-        <p class="mt-4 type-sm text-[#52525B]">
-          Указанная стоимость носит справочный характер и не является публичной офертой (ст. 407 Гражданского кодекса Республики Беларусь).
-        </p>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+          <p class="type-sm text-[#52525B]">
+            Указанная стоимость носит справочный характер и не является публичной офертой (ст. 407 Гражданского кодекса Республики Беларусь).
+          </p>
+          <a href="#med-commission" class="inline-flex h-10 items-center gap-2 rounded-lg border border-black/15 bg-[#F8F8FA] px-4 type-sm font-semibold text-[#17171A] hover:border-[#B31B1B] hover:text-[#B31B1B] btn-transition whitespace-nowrap">
+            <span>Что нужно для медкомиссии</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
 
-        <!-- Medical Guide Accordion -->
-        <div class="mt-10 rounded-2xl border border-black/10 bg-[#F8F8FA]">
-          <button id="med-toggle" type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
-            <div>
-              <span class="font-display font-semibold type-body text-[#17171A]">Памятка по прохождению медицинской комиссии в Бобруйске</span>
-              <span class="block type-sm text-[#52525B]">Адреса поликлиник, телефоны для справок и перечень документов для зачисления</span>
-            </div>
-            <svg id="med-chevron" class="h-5 w-5 shrink-0 text-[#17171A] btn-transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
+        <!-- Medical Guide Block (Always visible & accessible from menu) -->
+        <div id="med-commission" class="mt-10 rounded-2xl border border-black/10 bg-[#F8F8FA] scroll-mt-24">
+          <div class="px-6 py-5 border-b border-black/10">
+            <h3 class="font-display font-bold text-xl text-[#17171A]">Прохождение медицинской комиссии для зачисления в автошколу</h3>
+            <p class="mt-1 type-sm text-[#52525B]">Для получения справки в Бобруйске обратитесь в одну из двух поликлиник и подготовьте документы по списку ниже.</p>
+          </div>
 
-          <div id="med-content" class="hidden border-t border-black/10 px-6 py-6 type-body text-[#52525B]">
+          <div id="med-content" class="px-6 py-6 type-body text-[#52525B]">
             <div class="grid gap-8 md:grid-cols-2">
               <div class="space-y-4">
                 <div>
@@ -532,12 +542,14 @@
                 </div>
               </div>
               <div>
-                <strong class="block text-[#17171A] mb-2">Что подготовить к комиссии:</strong>
+                <strong class="block text-[#17171A] mb-2">Для прохождения мед. освидетельствования необходимо:</strong>
                 <ul class="space-y-1.5 type-sm list-disc pl-5">
-                  <li>Паспорт (для заключения нарколога и психиатра) и военный билет при наличии.</li>
-                  <li>Две фотографии 3х4 см и квитанцию об оплате медосмотра.</li>
-                  <li>Флюорографию по месту жительства (лицам старше 40 лет также ЭКГ).</li>
-                  <li>Выписку из амбулаторной карты у участкового врача и осмотр гинеколога (каб. № 12 КУП БЛКП).</li>
+                  <li>Заполнить заявление по паспорту для получения заключения нарколога и психиатра.</li>
+                  <li>Иметь при себе две фотографии 3×4 см.</li>
+                  <li>Пройти флюорографию по месту жительства (лицам старше 40 лет также сделать ЭКГ).</li>
+                  <li>Получить выписку из амбулаторной карты у своего участкового врача.</li>
+                  <li>Женщинам — пройти осмотр гинеколога (каб. № 12 КУП БЛКП).</li>
+                  <li>Предоставить в регистратуру: паспорт, военный билет (при наличии), квитанцию об оплате и выписку из амбулаторной карты.</li>
                 </ul>
               </div>
             </div>
@@ -629,22 +641,31 @@
               </div>
             </div>
 
-            <!-- Live Yandex Map -->
+            <!-- Live Yandex Map with Location Switcher -->
             <div class="space-y-3">
+              <div class="inline-flex flex-wrap gap-1 rounded-xl border border-black/10 bg-[#F8F8FA] p-1" role="tablist" aria-label="Точки автошколы на карте">
+                <button type="button" role="tab" aria-selected="true" data-alana-loc="main" class="alana-map-tab rounded-lg bg-[#17171A] px-3 py-1.5 type-sm font-medium text-white btn-transition">
+                  ул. Минская, 123 (офис)
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-alana-loc="zapad" class="alana-map-tab rounded-lg px-3 py-1.5 type-sm font-medium text-[#52525B] hover:text-[#17171A] btn-transition">
+                  ул. Западная, 19 (автодром)
+                </button>
+              </div>
               <div class="overflow-hidden rounded-2xl border border-black/10 bg-[#F8F8FA]">
                 <iframe
-                  src="https://yandex.by/map-widget/v1/?oid=102648473178"
+                  id="alana-map-iframe"
+                  src="https://yandex.by/map-widget/v1/?ll=29.205065%2C53.162504&z=16&pt=29.205065,53.162504,pm2rdm"
                   title="Карта расположения автошколы Алана в Бобруйске"
                   loading="lazy"
                   class="h-[320px] w-full border-0"
                 ></iframe>
               </div>
               <div class="flex flex-wrap gap-3">
-                <a href="https://yandex.by/maps/org/alana/102648473178/" target="_blank" rel="noopener noreferrer" class="inline-flex h-10 items-center gap-2 rounded-lg border border-black/15 px-4 type-sm font-medium text-[#17171A] hover:border-[#B31B1B] hover:text-[#B31B1B] btn-transition">
+                <a id="alana-yandex-link" href="https://yandex.by/maps/org/alana/102648473178/" target="_blank" rel="noopener noreferrer" class="inline-flex h-10 items-center gap-2 rounded-lg border border-black/15 px-4 type-sm font-medium text-[#17171A] hover:border-[#B31B1B] hover:text-[#B31B1B] btn-transition">
                   <span>Открыть в Яндекс Картах</span>
                   <span aria-hidden="true">↗</span>
                 </a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Бобруйск+улица+Минская+123+корпус+6" target="_blank" rel="noopener noreferrer" class="inline-flex h-10 items-center gap-2 rounded-lg border border-black/15 px-4 type-sm font-medium text-[#17171A] hover:border-[#B31B1B] hover:text-[#B31B1B] btn-transition">
+                <a id="alana-google-link" href="https://www.google.com/maps/search/?api=1&query=Бобруйск+улица+Минская+123+корпус+6" target="_blank" rel="noopener noreferrer" class="inline-flex h-10 items-center gap-2 rounded-lg border border-black/15 px-4 type-sm font-medium text-[#17171A] hover:border-[#B31B1B] hover:text-[#B31B1B] btn-transition">
                   <span>Google Maps</span>
                   <span aria-hidden="true">↗</span>
                 </a>
@@ -799,7 +820,7 @@
         </p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button id="cookie-accept-all" type="button" class="h-9 sm:h-10 rounded-lg bg-[#17171A] px-3.5 type-sm font-medium text-white hover:bg-[#B31B1B] btn-transition whitespace-nowrap">
+        <button id="cookie-accept-all" type="button" class="h-9 sm:h-10 rounded-lg border border-black/20 bg-white px-3.5 type-sm font-medium text-[#17171A] hover:bg-[#F8F8FA] btn-transition whitespace-nowrap">
           Принять все
         </button>
         <button id="cookie-reject-optional" type="button" class="h-9 sm:h-10 rounded-lg border border-black/20 bg-white px-3.5 type-sm font-medium text-[#17171A] hover:bg-[#F8F8FA] btn-transition whitespace-nowrap">
@@ -1061,17 +1082,40 @@
       renderPlanner();
     })();
 
-    // 4. Medical Commission Accordion
-    (function initMedGuide() {
-      const btn = document.getElementById('med-toggle');
-      const content = document.getElementById('med-content');
-      const chevron = document.getElementById('med-chevron');
-      if (!btn || !content) return;
-      btn.addEventListener('click', () => {
-        const expanded = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', String(!expanded));
-        content.classList.toggle('hidden');
-        chevron.classList.toggle('rotate-180');
+    // 4. Yandex Map Location Switcher (Office & Autodrome)
+    (function initAlanaMapSwitcher() {
+      const iframe = document.getElementById('alana-map-iframe');
+      const yLink = document.getElementById('alana-yandex-link');
+      const gLink = document.getElementById('alana-google-link');
+      const tabs = document.querySelectorAll('.alana-map-tab');
+      if (!iframe || !tabs.length) return;
+      const LOCS = {
+        main: {
+          src: 'https://yandex.by/map-widget/v1/?ll=29.205065%2C53.162504&z=16&pt=29.205065,53.162504,pm2rdm',
+          yandex: 'https://yandex.by/maps/org/alana/102648473178/',
+          google: 'https://www.google.com/maps/search/?api=1&query=Бобруйск+улица+Минская+123+корпус+6'
+        },
+        zapad: {
+          src: 'https://yandex.by/map-widget/v1/?ll=29.171540%2C53.166364&z=16&pt=29.171540,53.166364,pm2rdm',
+          yandex: 'https://yandex.by/maps/?text=Бобруйск,+улица+Западная,+19',
+          google: 'https://www.google.com/maps/search/?api=1&query=Бобруйск+улица+Западная+19'
+        }
+      };
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const loc = LOCS[btn.dataset.alanaLoc];
+          if (!loc) return;
+          tabs.forEach(t => {
+            const active = t === btn;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'alana-map-tab rounded-lg bg-[#17171A] px-3 py-1.5 type-sm font-medium text-white btn-transition'
+              : 'alana-map-tab rounded-lg px-3 py-1.5 type-sm font-medium text-[#52525B] hover:text-[#17171A] btn-transition';
+          });
+          iframe.src = loc.src;
+          if (yLink) yLink.href = loc.yandex;
+          if (gLink) gLink.href = loc.google;
+        });
       });
     })();
 

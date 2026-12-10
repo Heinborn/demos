@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ИЧИГЭС | Элитный салон якутских унтов ручной работы в Якутске</title>
+  <meta name="description" content="Авторские и традиционные якутские унты ручной работы из натурального камуса северного оленя и бисерного шитья билэ. Два салона в Якутске и доставка по всей России.">
+  <meta property="og:title" content="ИЧИГЭС | Якутские унты ручной работы">
+  <meta property="og:description" content="Подбор готовой пары по размеру стопы и объёму голенища. Отборный камус оленя, ручная вышивка билэ, свежие поступления каждую неделю.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/hero-unty.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#12100E',
+            surface: '#1A1613',
+            elevated: '#231D18',
+            ivory: '#F5EFE6',
+            muted: '#B9AEA1',
+            gold: '#C8A46B',
+            goldSoft: '#E2C792',
+            goldDeep: '#8C6A34',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #12100E;
+      --bg-surface: #1A1613;
+      --bg-elevated: #231D18;
+      --ink-ivory: #F5EFE6;
+      --ink-muted: #B9AEA1;
+      --gold: #C8A46B;
+      --gold-soft: #E2C792;
+      --gold-deep: #8C6A34;
+      --border-gold: rgba(200, 164, 107, 0.22);
+
+      /* Strictly 3 body font-size steps below Hero */
+      --fs-heading: clamp(2rem, 3.6vw, 3.25rem);
+      --fs-body: 1rem;
+      --fs-sm: 0.875rem;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--ink-ivory);
+    }
+
+    body {
+      font-family: 'Manrope', system-ui, sans-serif;
+      font-size: var(--fs-body);
+      line-height: 1.65;
+      background-color: var(--bg-obsidian);
+      color: var(--ink-ivory);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    .fs-hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.75rem, 5.8vw, 5.25rem);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+
+    .fs-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: var(--fs-heading);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .fs-body {
+      font-size: var(--fs-body);
+      line-height: 1.65;
+    }
+
+    .fs-sm {
+      font-size: var(--fs-sm);
+      line-height: 1.5;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .hairline-gold {
+      border-color: var(--border-gold);
+    }
+
+    .ui-transition {
+      transition-property: color, background-color, border-color, opacity, transform;
+      transition-duration: 200ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-zoom {
+      transition-property: transform;
+      transition-duration: 500ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .group:hover .photo-zoom {
+      transform: scale(1.03);
+    }
+
+    /* Custom range slider for calf circumference */
+    input[type="range"].calf-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: rgba(18, 16, 14, 0.22);
+      outline: none;
+    }
+
+    input[type="range"].calf-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #12100E;
+      border: 2px solid #8C6A34;
+      cursor: pointer;
+    }
+
+    input[type="range"].calf-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #12100E;
+      border: 2px solid #8C6A34;
+      cursor: pointer;
+    }
+
+    /* Radio segmented pills */
+    .seg-option input:checked + span {
+      background-color: #12100E;
+      color: #F5EFE6;
+      border-color: #12100E;
+    }
+
+    .seg-dark-option input:checked + span {
+      background-color: #C8A46B;
+      color: #12100E;
+      border-color: #C8A46B;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .ui-transition,
+      .photo-zoom {
+        transition-duration: 0.01ms !important;
+      }
+      .group:hover .photo-zoom {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-ivory selection:bg-gold selection:text-obsidian">
+
+  <!-- CENTRAL SITE CONFIG -->
+  <script>
+    const SITE_CONFIG = {
+      brand: 'ИЧИГЭС',
+      city: 'Якутск',
+      timezone: 'Asia/Yakutsk',
+      openHour: 10,
+      closeHour: 19,
+      phoneDisplay: '+7 (962) 731-80-44',
+      phoneHref: 'tel:+79627318044',
+      whatsappNumber: '79627318044',
+      whatsappBase: 'https://wa.me/79627318044',
+      telegramChatUrl: 'https://t.me/unty_ichiges_chat',
+      telegramChannelUrl: 'https://t.me/unty_ichiges',
+      instagramUrl: 'https://instagram.com/unty_ichiges',
+      yandexOrgUrl: 'https://yandex.ru/maps/org/ichiges/234089196545/',
+      branches: {
+        yakutyanochka: {
+          id: 'yakutyanochka',
+          shortName: 'ТЦ «Якутяночка»',
+          address: 'г. Якутск, ул. Рыдзинского, 24, ТЦ «Якутяночка», 2 этаж, левое крыло, павильоны № 18, № 23',
+          lon: '129.718800',
+          lat: '62.047897',
+          dgisUrl: 'https://2gis.ru/yakutsk/firm/70000001006778424',
+          dgisReviewsUrl: 'https://2gis.ru/yakutsk/firm/70000001006778424/tab/reviews',
+          yandexUrl: 'https://yandex.ru/maps/org/ichiges/234089196545/?ll=129.718800%2C62.047897&z=16'
+        },
+        akvarium: {
+          id: 'akvarium',
+          shortName: 'ТЦ «Аквариум»',
+          address: 'г. Якутск, ул. Рыдзинского, 24/4, ТЦ «Аквариум», 1 этаж (рядом с рынком «Манньыаттаах»)',
+          lon: '129.718512',
+          lat: '62.048252',
+          dgisUrl: 'https://2gis.ru/yakutsk/firm/70000001110125014',
+          dgisReviewsUrl: 'https://2gis.ru/yakutsk/firm/70000001110125014/tab/reviews',
+          yandexUrl: 'https://yandex.ru/maps/org/akvarium/1835303724/?ll=129.718512%2C62.048252&z=16'
+        }
+      }
+    };
+  </script>
+
+  <!-- HEADER -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-40 ui-transition border-b border-transparent">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex items-center gap-3 shrink-0 whitespace-nowrap group" aria-label="ИЧИГЭС, на главную">
+        <svg class="w-5 h-5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M12 2L20 12L12 22L4 12L12 2Z" />
+          <path d="M12 7L16 12L12 17L8 12L12 7Z" />
+        </svg>
+        <span class="font-serif-display text-2xl sm:text-[1.75rem] tracking-[0.06em] font-medium text-ivory">ИЧИГЭС</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 whitespace-nowrap fs-sm text-muted" aria-label="Основная навигация">
+        <a href="#collections" class="hover:text-ivory ui-transition whitespace-nowrap">Коллекции</a>
+        <a href="#podbor" class="hover:text-ivory ui-transition whitespace-nowrap">Подбор пары</a>
+        <a href="#arrivals" class="hover:text-ivory ui-transition whitespace-nowrap">Поступления</a>
+        <a href="#delivery" class="hover:text-ivory ui-transition whitespace-nowrap">Уход и доставка</a>
+        <a href="#contacts" class="hover:text-ivory ui-transition whitespace-nowrap">Салоны</a>
+      </nav>
+
+      <!-- Desktop Contacts & Live Yakutsk Status -->
+      <div class="hidden md:flex items-center gap-5 shrink-0 whitespace-nowrap">
+        <div class="hidden xl:flex items-center gap-2 fs-sm text-muted whitespace-nowrap">
+          <span id="header-status-dot" class="w-2 h-2 rounded-full bg-gold shrink-0" aria-hidden="true"></span>
+          <span id="header-status" class="tabular-nums">Якутск: ежедневно 10:00-19:00</span>
+        </div>
+        <a href="tel:+79627318044" class="fs-sm font-medium text-ivory hover:text-goldSoft ui-transition tabular-nums whitespace-nowrap">+7 (962) 731-80-44</a>
+        <div class="flex items-center gap-2.5">
+          <a href="https://wa.me/79627318044" class="w-9 h-9 rounded-full border hairline-gold flex items-center justify-center text-ivory hover:border-gold hover:text-gold ui-transition" aria-label="Написать в WhatsApp">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.08c-.25.7-1.45 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.35-5.14-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.86 2.09.94 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.8 1.32 1.72 2.14 1.18 1.05 2.17 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+          </a>
+          <a href="https://t.me/unty_ichiges_chat" class="w-9 h-9 rounded-full border hairline-gold flex items-center justify-center text-ivory hover:border-gold hover:text-gold ui-transition" aria-label="Открыть Telegram-чат поступлений">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Right Controls -->
+      <div class="flex md:hidden items-center gap-3 shrink-0">
+        <a href="tel:+79627318044" class="fs-sm font-medium text-ivory tabular-nums whitespace-nowrap">+7 (962) 731-80-44</a>
+        <button id="mobile-menu-open" type="button" class="w-10 h-10 border hairline-gold flex items-center justify-center text-ivory hover:border-gold ui-transition" aria-label="Открыть меню" aria-expanded="false">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OVER DRAWER -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-obsidian/80 backdrop-blur-sm"></div>
+    <aside class="relative ml-auto w-full max-w-xs h-full bg-surface border-l hairline-gold p-7 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b hairline-gold">
+          <span class="font-serif-display text-2xl tracking-[0.06em] text-ivory">ИЧИГЭС</span>
+          <button id="mobile-menu-close" type="button" class="w-9 h-9 border hairline-gold flex items-center justify-center text-ivory" aria-label="Закрыть меню">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
+          </button>
+        </div>
+        <nav class="mt-7 flex flex-col gap-5 fs-body text-ivory">
+          <a href="#collections" class="mobile-nav-link hover:text-gold ui-transition">Направления коллекции</a>
+          <a href="#podbor" class="mobile-nav-link hover:text-gold ui-transition">Подбор пары по размеру</a>
+          <a href="#arrivals" class="mobile-nav-link hover:text-gold ui-transition">Свежие поступления</a>
+          <a href="#delivery" class="mobile-nav-link hover:text-gold ui-transition">Уход и доставка по РФ</a>
+          <a href="#reviews" class="mobile-nav-link hover:text-gold ui-transition">Отзывы покупателей</a>
+          <a href="#contacts" class="mobile-nav-link hover:text-gold ui-transition">Салоны в Якутске</a>
+        </nav>
+      </div>
+      <div class="pt-6 border-t hairline-gold space-y-3 fs-sm">
+        <p id="drawer-status" class="text-goldSoft tabular-nums">Якутск: ежедневно 10:00-19:00</p>
+        <a href="tel:+79627318044" class="block text-ivory font-medium tabular-nums">+7 (962) 731-80-44</a>
+        <div class="flex gap-3 pt-1">
+          <a href="https://wa.me/79627318044" class="px-4 py-2 border hairline-gold text-ivory hover:border-gold ui-transition">WhatsApp</a>
+          <a href="https://t.me/unty_ichiges_chat" class="px-4 py-2 border hairline-gold text-ivory hover:border-gold ui-transition">Telegram</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <!-- FULL-BLEED CINEMATIC HERO -->
+    <section id="top" class="relative min-h-[88svh] lg:min-h-[820px] flex items-end lg:items-center overflow-hidden bg-obsidian">
+      <img
+        src="img/hero-unty.jpg"
+        alt="Якутские унты ИЧИГЭС из натурального светлого камуса с ручным бисерным шитьём билэ"
+        class="absolute inset-0 w-full h-full object-cover object-[76%_35%] md:object-right"
+        fetchpriority="high"
+      >
+      <!-- Directional Scrim: keeps boots luminous on the right and text crisp on the left -->
+      <div class="absolute inset-0 hidden lg:block pointer-events-none" style="background: linear-gradient(95deg, rgba(18,16,14,0.94) 0%, rgba(18,16,14,0.82) 38%, rgba(18,16,14,0.34) 62%, rgba(18,16,14,0.12) 100%);"></div>
+      <div class="absolute inset-0 lg:hidden pointer-events-none" style="background: linear-gradient(180deg, rgba(18,16,14,0.48) 0%, rgba(18,16,14,0.35) 38%, rgba(18,16,14,0.88) 72%, rgba(18,16,14,0.96) 100%);"></div>
+
+      <div class="relative z-10 max-w-[1400px] w-full mx-auto px-5 sm:px-8 pt-24 pb-44 md:pt-28 md:pb-24 lg:py-32">
+        <div class="max-w-xl">
+          <!-- Subtle Yakut geometric accent line -->
+          <svg class="w-16 h-3 text-gold mb-6" viewBox="0 0 64 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+            <line x1="0" y1="6" x2="22" y2="6"></line>
+            <path d="M27 6L32 1L37 6L32 11L27 6Z"></path>
+            <line x1="42" y1="6" x2="64" y2="6"></line>
+          </svg>
+          <h1 class="fs-hero-title text-ivory font-normal">Якутские унты ручной работы</h1>
+          <p class="mt-6 fs-body text-ivory/90 max-w-[46ch]">Отборный камус северного оленя и бисерное шитьё билэ. Подбираем готовые пары по вашему размеру и объёму голенища.</p>
+          <div class="mt-9">
+            <a href="#podbor" class="inline-flex items-center gap-3 px-8 py-4 bg-gold text-obsidian font-medium fs-body hover:bg-goldSoft ui-transition">
+              <span>Подобрать пару в наличии</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTIONS SHOWCASE (ZERO STOCK MAINTENANCE) -->
+    <section id="collections" class="py-20 sm:py-28 bg-obsidian border-t hairline-gold">
+      <div class="max-w-[1400px] mx-auto px-5 sm:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b hairline-gold">
+          <div>
+            <h2 class="fs-heading text-ivory font-normal">Направления коллекции</h2>
+          </div>
+          <p class="fs-body text-muted max-w-[60ch]">Каждый сезон мастера создают 700-800 неповторимых пар, и свежие поступления раскупают за считаные дни. Здесь показаны основные направления и ориентир стоимости, а живые фото пар на ваш размер мы сразу присылаем в мессенджер.</p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+          <!-- Card 1 -->
+          <article class="group flex flex-col justify-between">
+            <div>
+              <button type="button" class="lightbox-trigger block w-full aspect-[4/5] overflow-hidden bg-surface border hairline-gold text-left" data-img="img/col-light-classic.jpg" data-title="Женские классические из светлого камуса">
+                <img src="img/col-light-classic.jpg" alt="Женские классические якутские унты из светлого камуса" class="w-full h-full object-cover object-center photo-zoom" loading="lazy">
+              </button>
+              <div class="mt-5 flex items-baseline justify-between gap-4">
+                <h3 class="font-serif-display text-ivory font-medium" style="font-size: var(--fs-body); letter-spacing: -0.01em;">Женские классические из светлого камуса</h3>
+                <span class="fs-sm text-goldSoft tabular-nums shrink-0">от 38 000 ₽</span>
+              </div>
+              <p class="mt-2 fs-sm text-muted">Сияющий светлый камус оленя, натуральная овчина внутри и лаконичная отделка. Ориентир до 65 000 ₽ в зависимости от меха.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t hairline-gold">
+              <button type="button" class="preset-match-btn w-full py-3 px-4 border hairline-gold text-ivory fs-sm font-medium hover:border-gold hover:text-goldSoft ui-transition flex items-center justify-between" data-audience="Женские" data-style="Светлый камус">
+                <span>Уточнить наличие моего размера</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="group flex flex-col justify-between">
+            <div>
+              <button type="button" class="lightbox-trigger block w-full aspect-[4/5] overflow-hidden bg-surface border hairline-gold text-left" data-img="img/col-bile-author.jpg" data-title="Авторские с бисерным шитьём билэ">
+                <img src="img/col-bile-author.jpg" alt="Авторские якутские унты с ручным бисерным шитьём билэ" class="w-full h-full object-cover object-center photo-zoom" loading="lazy">
+              </button>
+              <div class="mt-5 flex items-baseline justify-between gap-4">
+                <h3 class="font-serif-display text-ivory font-medium" style="font-size: var(--fs-body); letter-spacing: -0.01em;">Авторские с бисерным шитьём билэ</h3>
+                <span class="fs-sm text-goldSoft tabular-nums shrink-0">от 48 000 ₽</span>
+              </div>
+              <p class="mt-2 fs-sm text-muted">Ручная вышивка традиционным якутским орнаментом в единственном экземпляре. Ориентир до 85 000 ₽, зависит от узора и камуса.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t hairline-gold">
+              <button type="button" class="preset-match-btn w-full py-3 px-4 border hairline-gold text-ivory fs-sm font-medium hover:border-gold hover:text-goldSoft ui-transition flex items-center justify-between" data-audience="Женские" data-style="С бисерным шитьём билэ">
+                <span>Уточнить наличие моего размера</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="group flex flex-col justify-between">
+            <div>
+              <button type="button" class="lightbox-trigger block w-full aspect-[4/5] overflow-hidden bg-surface border hairline-gold text-left" data-img="img/col-botforty.jpg" data-title="Ботфорты из отборного камуса">
+                <img src="img/col-botforty.jpg" alt="Высокие унты-ботфорты из отборного камуса" class="w-full h-full object-cover object-center photo-zoom" loading="lazy">
+              </button>
+              <div class="mt-5 flex items-baseline justify-between gap-4">
+                <h3 class="font-serif-display text-ivory font-medium" style="font-size: var(--fs-body); letter-spacing: -0.01em;">Ботфорты из отборного камуса</h3>
+                <span class="fs-sm text-goldSoft tabular-nums shrink-0">от 52 000 ₽</span>
+              </div>
+              <p class="mt-2 fs-sm text-muted">Высокий вытянутый силуэт с точной посадкой по объёму голенища. Ориентир до 85 000 ₽ в зависимости от оттенка меха.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t hairline-gold">
+              <button type="button" class="preset-match-btn w-full py-3 px-4 border hairline-gold text-ivory fs-sm font-medium hover:border-gold hover:text-goldSoft ui-transition flex items-center justify-between" data-audience="Женские" data-style="Ботфорты">
+                <span>Уточнить наличие моего размера</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="group flex flex-col justify-between">
+            <div>
+              <button type="button" class="lightbox-trigger block w-full aspect-[4/5] overflow-hidden bg-surface border hairline-gold text-left" data-img="img/col-short-city.jpg" data-title="Укороченные городские унты">
+                <img src="img/col-short-city.jpg" alt="Укороченные городские якутские унты" class="w-full h-full object-cover object-center photo-zoom" loading="lazy">
+              </button>
+              <div class="mt-5 flex items-baseline justify-between gap-4">
+                <h3 class="font-serif-display text-ivory font-medium" style="font-size: var(--fs-body); letter-spacing: -0.01em;">Укороченные городские</h3>
+                <span class="fs-sm text-goldSoft tabular-nums shrink-0">от 32 000 ₽</span>
+              </div>
+              <p class="mt-2 fs-sm text-muted">Лёгкая посадка на каждый день и за руль без потери тепла. Ориентир 32 000-49 000 ₽ в зависимости от отделки.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t hairline-gold">
+              <button type="button" class="preset-match-btn w-full py-3 px-4 border hairline-gold text-ivory fs-sm font-medium hover:border-gold hover:text-goldSoft ui-transition flex items-center justify-between" data-audience="Женские" data-style="Укороченные">
+                <span>Уточнить наличие моего размера</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="group flex flex-col justify-between">
+            <div>
+              <button type="button" class="lightbox-trigger block w-full aspect-[4/5] overflow-hidden bg-surface border hairline-gold text-left" data-img="img/col-mens-dark.jpg" data-title="Мужские морозостойкие унты">
+                <img src="img/col-mens-dark.jpg" alt="Мужские морозостойкие унты из тёмного камуса" class="w-full h-full object-cover object-center photo-zoom" loading="lazy">
+              </button>
+              <div class="mt-5 flex items-baseline justify-between gap-4">
+                <h3 class="font-serif-display text-ivory font-medium" style="font-size: var(--fs-body); letter-spacing: -0.01em;">Мужские морозостойкие</h3>
+                <span class="fs-sm text-goldSoft tabular-nums shrink-0">от 38 000 ₽</span>
+              </div>
+              <p class="mt-2 fs-sm text-muted">Глубокий тёмный камус, плотная овчина и усиленная прошитая подошва для суровых морозов. Размеры до 45 включительно.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t hairline-gold">
+              <button type="button" class="preset-match-btn w-full py-3 px-4 border hairline-gold text-ivory fs-sm font-medium hover:border-gold hover:text-goldSoft ui-transition flex items-center justify-between" data-audience="Мужские" data-style="Тёмный камус">
+                <span>Уточнить наличие моего размера</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="group flex flex-col justify-between">
+            <div>
+              <button type="button" class="lightbox-trigger block w-full aspect-[4/5] overflow-hidden bg-surface border hairline-gold text-left" data-img="img/col-kids.jpg" data-title="Детские унты из мягкого камуса">
+                <img src="img/col-kids.jpg" alt="Детские якутские унты из мягкого камуса" class="w-full h-full object-cover object-center photo-zoom" loading="lazy">
+              </button>
+              <div class="mt-5 flex items-baseline justify-between gap-4">
+                <h3 class="font-serif-display text-ivory font-medium" style="font-size: var(--fs-body); letter-spacing: -0.01em;">Детские унты</h3>
+                <span class="fs-sm text-goldSoft tabular-nums shrink-0">от 18 000 ₽</span>
+              </div>
+              <p class="mt-2 fs-sm text-muted">Мягкий лёгкий камус и комфортная колодка для детских ног на морозе. Помогаем подобрать запас под тёплый носок.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t hairline-gold">
+              <button type="button" class="preset-match-btn w-full py-3 px-4 border hairline-gold text-ivory fs-sm font-medium hover:border-gold hover:text-goldSoft ui-transition flex items-center justify-between" data-audience="Детские" data-style="Светлый камус">
+                <span>Уточнить наличие моего размера</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <p class="mt-12 fs-sm text-muted/85 italic">Демонстрационные фото бутика: при запуске заменим на ваши реальные пары и модели.</p>
+      </div>
+    </section>
+
+    <!-- SIGNATURE WOW FEATURE: INTERACTIVE FOOT + CALF MATCHER -->
+    <section id="podbor" class="py-20 sm:py-28 bg-surface border-t hairline-gold">
+      <div class="max-w-[1400px] mx-auto px-5 sm:px-8">
+        <div id="matcher-card" class="bg-ivory text-obsidian p-6 sm:p-10 lg:p-14 border border-gold/40">
+          <div class="max-w-3xl pb-8 border-b border-obsidian/15">
+            <h2 class="fs-heading text-obsidian font-normal">Подбор пары по размеру и объёму голенища</h2>
+            <p class="mt-3 fs-body text-obsidian/80">Укажите параметры, чтобы менеджер сразу прислал фото и видео сегодняшних пар именно на ваш размер без долгой переписки.</p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <!-- Left Controls -->
+            <div class="lg:col-span-7 space-y-8">
+              <!-- 1. For whom -->
+              <div>
+                <p class="fs-sm font-semibold text-obsidian mb-3">1. Для кого подбираем пару</p>
+                <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Для кого подбираем пару">
+                  <label class="seg-option cursor-pointer">
+                    <input type="radio" name="audience" value="Женские" class="sr-only" checked>
+                    <span class="block text-center py-3 px-3 border border-obsidian/25 fs-sm font-medium text-obsidian ui-transition hover:border-obsidian">Женские</span>
+                  </label>
+                  <label class="seg-option cursor-pointer">
+                    <input type="radio" name="audience" value="Мужские" class="sr-only">
+                    <span class="block text-center py-3 px-3 border border-obsidian/25 fs-sm font-medium text-obsidian ui-transition hover:border-obsidian">Мужские</span>
+                  </label>
+                  <label class="seg-option cursor-pointer">
+                    <input type="radio" name="audience" value="Детские" class="sr-only">
+                    <span class="block text-center py-3 px-3 border border-obsidian/25 fs-sm font-medium text-obsidian ui-transition hover:border-obsidian">Детские</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 2. Fur shade & height -->
+              <div>
+                <p class="fs-sm font-semibold text-obsidian mb-3">2. Оттенок камуса и высота</p>
+                <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Оттенок камуса и высота">
+                  <label class="seg-option cursor-pointer">
+                    <input type="radio" name="style" value="Светлый камус" class="sr-only" checked>
+                    <span class="inline-block py-2.5 px-4 border border-obsidian/25 fs-sm font-medium text-obsidian ui-transition hover:border-obsidian">Светлый камус</span>
+                  </label>
+                  <label class="seg-option cursor-pointer">
+                    <input type="radio" name="style" value="Тёмный камус" class="sr-only">
+                    <span class="inline-block py-2.5 px-4 border border-obsidian/25 fs-sm font-medium text-obsidian ui-transition hover:border-obsidian">Тёмный камус</span>
+                  </label>
+                  <label class="seg-option cursor-pointer">
+                    <input type="radio" name="style" value="С бисерным шитьём билэ" class="sr-only">
+                    <span class="inline-block py-2.5 px-4 border border-obsidian/25 fs-sm font-medium text-obsidian ui-transition hover:border-obsidian">С бисерным шитьём билэ</span>
+                  </label>
+                  <label class="seg-option cursor-pointer">
+                    <input type="radio" name="style" value="Ботфорты" class="sr-only">
+                    <span class="inline-block py-2.5 px-4 border border-obsidian/25 fs-sm font-medium text-obsidian ui-transition hover:border-obsidian">Ботфорты</span>
+                  </label>
+                  <label class="seg-option cursor-pointer">
+                    <input type="radio" name="style" value="Укороченные" class="sr-only">
+                    <span class="inline-block py-2.5 px-4 border border-obsidian/25 fs-sm font-medium text-obsidian ui-transition hover:border-obsidian">Укороченные</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 3. Foot Size & Calf Circumference -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                <div>
+                  <label for="foot-size-select" class="block fs-sm font-semibold text-obsidian mb-2">3. Размер стопы</label>
+                  <select id="foot-size-select" class="w-full bg-transparent border border-obsidian/30 px-4 py-3 fs-body text-obsidian tabular-nums focus:outline-none focus:border-obsidian">
+                    <option value="35">35 размер</option>
+                    <option value="36">36 размер</option>
+                    <option value="37" selected>37 размер</option>
+                    <option value="38">38 размер</option>
+                    <option value="39">39 размер</option>
+                    <option value="40">40 размер</option>
+                    <option value="41">41 размер</option>
+                    <option value="42">42 размер</option>
+                    <option value="43">43 размер</option>
+                    <option value="44">44 размер</option>
+                    <option value="45">45 размер</option>
+                    <option value="Помогите определить по длине стопы">Помогите определить по длине стопы</option>
+                  </select>
+                </div>
+
+                <div>
+                  <div class="flex items-baseline justify-between mb-2">
+                    <label for="calf-range" class="fs-sm font-semibold text-obsidian">Обхват голенища</label>
+                    <span id="calf-readout" class="fs-body font-semibold text-goldDeep tabular-nums">36 см</span>
+                  </div>
+                  <div class="pt-3 pb-2">
+                    <input id="calf-range" type="range" min="24" max="50" value="36" class="calf-slider">
+                  </div>
+                  <div class="flex justify-between fs-sm text-obsidian/60 tabular-nums">
+                    <span>24 см</span>
+                    <span>50 см</span>
+                  </div>
+                </div>
+              </div>
+
+              <label class="inline-flex items-center gap-3 cursor-pointer fs-sm text-obsidian/85">
+                <input id="calf-unknown" type="checkbox" class="w-4 h-4 accent-obsidian">
+                <span>Не знаю объём голенища, замерю вместе с консультантом</span>
+              </label>
+
+              <!-- 10-second Home Measurement Guide -->
+              <details class="border-t border-obsidian/15 pt-5 group/guide">
+                <summary class="cursor-pointer fs-sm font-semibold text-goldDeep hover:text-obsidian ui-transition list-none flex items-center justify-between gap-4">
+                  <span>Как за 10 секунд снять мерки стопы и голенища дома</span>
+                  <span class="text-obsidian/70 group-open/guide:rotate-45 ui-transition inline-block" aria-hidden="true">+</span>
+                </summary>
+                <div class="mt-5 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center pt-2">
+                  <div class="sm:col-span-4 flex justify-center p-4 bg-obsidian/5">
+                    <svg class="w-28 h-28 text-obsidian" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <path d="M44 18V76C44 82 32 88 26 94C22 98 25 104 34 104H76C82 104 84 96 78 90C71 83 68 74 68 62V18" stroke-linecap="round" stroke-linejoin="round"/>
+                      <ellipse cx="56" cy="36" rx="15" ry="4.5" stroke="#8C6A34" stroke-width="1.8" stroke-dasharray="3 2"/>
+                      <line x1="24" y1="111" x2="80" y2="111" stroke="#8C6A34" stroke-width="1.8"/>
+                      <path d="M24 108V114M80 108V114" stroke="#8C6A34" stroke-width="1.5"/>
+                    </svg>
+                  </div>
+                  <div class="sm:col-span-8 space-y-2 fs-sm text-obsidian/85">
+                    <p><strong class="text-obsidian">1. Стопа:</strong> встаньте на лист бумаги в зимнем носке, отметьте пятку и самый длинный палец, измерьте длину в сантиметрах.</p>
+                    <p><strong class="text-obsidian">2. Голенище:</strong> измерьте обхват самой широкой части икры сантиметровой лентой поверх брюк, в которых планируете носить унты.</p>
+                    <p><strong class="text-obsidian">3. Высота:</strong> для ботфортов дополнительно отметьте высоту голени, чтобы мы сразу отсеяли неподходящие лекала.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <!-- Right Panel: Live Prefilled Message & Messenger Launch -->
+            <div class="lg:col-span-5 bg-obsidian text-ivory p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <p class="fs-sm text-goldSoft font-medium">Готовый запрос для менеджера</p>
+                <p id="matcher-preview" class="mt-4 fs-body text-ivory/95 leading-relaxed bg-surface p-5 border hairline-gold">
+                  Здравствуйте! Подберите, пожалуйста, унты Ичигэс в наличии. Модель: Женские, Светлый камус. Размер стопы: 37, обхват голенища: 36 см. Пришлите, пожалуйста, фото актуальных пар и цены.
+                </p>
+              </div>
+
+              <div class="mt-7 space-y-3">
+                <a id="matcher-wa-link" href="https://wa.me/79627318044?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%B4%D0%B1%D0%B5%D1%80%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D1%83%D0%BD%D1%82%D1%8B%20%D0%98%D1%87%D0%B8%D0%B3%D1%8D%D1%81%20%D0%B2%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B8.%20%D0%9C%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C%3A%20%D0%96%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B5%2C%20%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%BC%D1%83%D1%81.%20%D0%A0%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20%D1%81%D1%82%D0%BE%D0%BF%D1%8B%3A%2037%2C%20%D0%BE%D0%B1%D1%85%D0%B2%D0%B0%D1%82%20%D0%B3%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B0%3A%2036%20%D1%81%D0%BC.%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D1%84%D0%BE%D1%82%D0%BE%20%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BF%D0%B0%D1%80%20%D0%B8%20%D1%86%D0%B5%D0%BD%D1%8B." class="w-full py-4 px-5 bg-gold text-obsidian font-medium fs-body hover:bg-goldSoft ui-transition flex items-center justify-center gap-2.5 text-center">
+                  <span>Подобрать пары в WhatsApp</span>
+                </a>
+
+                <button id="matcher-tg-copy" type="button" class="w-full py-3.5 px-5 border hairline-gold text-ivory fs-sm font-medium hover:border-gold hover:text-goldSoft ui-transition text-center">
+                  Скопировать подбор и открыть Telegram-чат
+                </button>
+                <p id="matcher-copy-note" class="hidden fs-sm text-goldSoft text-center" aria-live="polite">Параметры скопированы, открываем чат поступлений...</p>
+
+                <button id="open-callback-from-matcher" type="button" class="w-full pt-2 fs-sm text-muted hover:text-ivory underline underline-offset-4 ui-transition text-center">
+                  Или оставить номер для подбора на сайте
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEKLY ARRIVALS: TELEGRAM CHAT -->
+    <section id="arrivals" class="py-20 sm:py-28 bg-obsidian border-t hairline-gold">
+      <div class="max-w-[1400px] mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6">
+            <svg class="w-16 h-3 text-gold mb-6" viewBox="0 0 64 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <line x1="0" y1="6" x2="22" y2="6"></line>
+              <path d="M27 6L32 1L37 6L32 11L27 6Z"></path>
+              <line x1="42" y1="6" x2="64" y2="6"></line>
+            </svg>
+            <h2 class="fs-heading text-ivory font-normal">Свежие поступления каждую неделю</h2>
+            <p class="mt-6 fs-body text-muted max-w-[54ch]">С августа по февраль новые партии отборных пар приходят еженедельно. В нашем открытом Telegram-чате мы публикуем живые фото и видео сразу после выкладки в салоне.</p>
+
+            <div class="mt-8 pt-6 border-t hairline-gold grid grid-cols-1 sm:grid-cols-2 gap-6 fs-body">
+              <div>
+                <p class="text-goldSoft font-serif-display text-[1.75rem] leading-none tabular-nums" style="font-size: var(--fs-heading);">414+</p>
+                <p class="mt-2 fs-sm text-muted">Участников в Telegram-чате свежих поступлений</p>
+              </div>
+              <div>
+                <p class="text-goldSoft font-serif-display leading-none" style="font-size: var(--fs-heading);">Еженедельно</p>
+                <p class="mt-2 fs-sm text-muted">Живое обновление ассортимента в сезон с августа по февраль</p>
+              </div>
+            </div>
+
+            <div class="mt-9 flex flex-wrap items-center gap-6">
+              <a href="https://t.me/unty_ichiges_chat" class="inline-flex items-center gap-3 px-7 py-4 bg-gold text-obsidian font-medium fs-body hover:bg-goldSoft ui-transition">
+                <span>Открыть Telegram-чат поступлений</span>
+              </a>
+              <div class="flex items-center gap-5 fs-sm">
+                <a href="https://t.me/unty_ichiges" class="text-ivory hover:text-goldSoft underline underline-offset-4 ui-transition">Telegram-канал</a>
+                <a href="https://instagram.com/unty_ichiges" target="_blank" rel="noopener noreferrer" class="text-ivory hover:text-goldSoft underline underline-offset-4 ui-transition">Instagram*</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="bg-surface border hairline-gold p-7 sm:p-10 space-y-6">
+              <p class="fs-sm text-goldSoft font-medium">Что вы видите в чате @unty_ichiges_chat</p>
+              <div class="space-y-5 border-t hairline-gold pt-6">
+                <div class="pb-5 border-b hairline-gold">
+                  <p class="fs-body text-ivory font-medium">Фото и видео при дневном свете</p>
+                  <p class="mt-1 fs-sm text-muted">Реальный оттенок ворса, перелив камуса и детали ручной вышивки без студийной ретуши.</p>
+                </div>
+                <div class="pb-5 border-b hairline-gold">
+                  <p class="fs-body text-ivory font-medium">Точные замеры в подписи к паре</p>
+                  <p class="mt-1 fs-sm text-muted">Сразу указываем размер, длину стельки и обхват голенища конкретных поступивших унтов.</p>
+                </div>
+                <div>
+                  <p class="fs-body text-ivory font-medium">Мгновенная бронь пары до примерки</p>
+                  <p class="mt-1 fs-sm text-muted">Откладываем понравившуюся модель на примерку в Якутске или на отправку в ваш город РФ.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DELIVERY ACROSS RUSSIA & KAMUS CARE -->
+    <section id="delivery" class="py-20 sm:py-28 bg-surface border-t hairline-gold">
+      <div class="max-w-[1400px] mx-auto px-5 sm:px-8">
+        <div class="pb-10 border-b hairline-gold">
+          <h2 class="fs-heading text-ivory font-normal">Доставка по всей России и бережный уход</h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+          <!-- Column 1: Delivery -->
+          <div class="lg:pr-8 lg:border-r hairline-gold">
+            <h3 class="font-serif-display text-goldSoft font-medium" style="font-size: var(--fs-heading);">Отправка в любой город РФ</h3>
+            <div class="mt-8 space-y-7">
+              <div class="pb-6 border-b hairline-gold">
+                <p class="fs-body text-ivory font-medium">1. Видеообзор вашей пары при дневном свете</p>
+                <p class="mt-2 fs-sm text-muted">Перед отправкой снимаем конкретную пару со всех ракурсов, показываем густоту ворса, швы, подошву и бисерный орнамент.</p>
+              </div>
+              <div class="pb-6 border-b hairline-gold">
+                <p class="fs-body text-ivory font-medium">2. Проверка замеров стопы и голенища до оплаты</p>
+                <p class="mt-2 fs-sm text-muted">Сверяем стельку и посадку по вашим меркам, чтобы унты сели свободно с тёплым носком и не жали в икре.</p>
+              </div>
+              <div>
+                <p class="fs-body text-ivory font-medium">3. Надёжная упаковка и быстрая доставка</p>
+                <p class="mt-2 fs-sm text-muted">Аккуратно упаковываем и отправляем СДЭК, Почтой России или авиадоставкой с отслеживанием по трек-номеру.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Care -->
+          <div>
+            <h3 class="font-serif-display text-goldSoft font-medium" style="font-size: var(--fs-heading);">Уход за натуральным камусом</h3>
+            <ul class="mt-8 space-y-6 fs-body text-muted">
+              <li class="pb-5 border-b hairline-gold">
+                <span class="block text-ivory font-medium">Сушка только при комнатной температуре</span>
+                <span class="block mt-1.5 fs-sm">Держите унты вдали от батарей, обогревателей и открытого огня, чтобы мездра и мех оставались эластичными.</span>
+              </li>
+              <li class="pb-5 border-b hairline-gold">
+                <span class="block text-ivory font-medium">Стряхивайте снег мягкой щёткой по ворсу</span>
+                <span class="block mt-1.5 fs-sm">После улицы сразу уберите снег с голенища сухой мягкой щёткой строго по направлению роста волосков.</span>
+              </li>
+              <li class="pb-5 border-b hairline-gold">
+                <span class="block text-ivory font-medium">Берегите от оттепели и дорожных реагентов</span>
+                <span class="block mt-1.5 fs-sm">Натуральный камус создан для сухого мороза и снега: избегайте глубокой слякоти и уличной соли.</span>
+              </li>
+              <li>
+                <span class="block text-ivory font-medium">Летнее хранение в дышащем чехле</span>
+                <span class="block mt-1.5 fs-sm">Просушенные пары убирайте в полотняный мешок со средством от моли и формодержателями в прохладное сухое место.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPUTATION & REVIEWS (2GIS + YANDEX MAPS + TELEGRAM) -->
+    <section id="reviews" class="py-20 sm:py-28 bg-obsidian border-t hairline-gold">
+      <div class="max-w-[1400px] mx-auto px-5 sm:px-8">
+        <div class="pb-10 border-b hairline-gold">
+          <h2 class="fs-heading text-ivory font-normal">Отзывы и доверие покупателей</h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+          <!-- Featured Verified 2GIS Card -->
+          <div class="lg:col-span-6 bg-surface border hairline-gold p-8 sm:p-10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-4">
+                <span class="font-serif-display text-goldSoft tabular-nums leading-none" style="font-size: var(--fs-heading);">4.9</span>
+                <div class="flex items-center gap-1 text-gold" aria-label="Рейтинг 4.9 из 5 в 2ГИС">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                </div>
+              </div>
+              <p class="mt-4 fs-body text-ivory font-medium tabular-nums">216 оценок и 167 отзывов в 2ГИС</p>
+              <p class="mt-2 fs-sm text-muted max-w-[46ch]">По подтверждённой карточке салона в ТЦ «Якутяночка». Покупатели отмечают аккуратный крой, лёгкость и тёплую посадку камуса, а также внимательную помощь консультантов с подбором размера.</p>
+            </div>
+            <div class="mt-8 pt-6 border-t hairline-gold">
+              <a href="https://2gis.ru/yakutsk/firm/70000001006778424/tab/reviews" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 fs-sm font-medium text-goldSoft hover:text-ivory ui-transition">
+                <span>Читать отзывы в 2ГИС ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Companion Open Platforms Strip -->
+          <div class="lg:col-span-6 flex flex-col justify-between border-t lg:border-t-0 hairline-gold">
+            <a href="https://yandex.ru/maps/org/ichiges/234089196545/" target="_blank" rel="noopener noreferrer" class="py-7 border-b hairline-gold flex items-center justify-between gap-4 group">
+              <div>
+                <p class="fs-body text-ivory font-medium group-hover:text-goldSoft ui-transition">Яндекс Карты</p>
+                <p class="mt-1 fs-sm text-muted">Карточка салона «Ичигэс» на ул. Рыдзинского, 24 и быстрый маршрут</p>
+              </div>
+              <span class="fs-sm text-gold shrink-0">Открыть ↗</span>
+            </a>
+
+            <a href="https://t.me/unty_ichiges_chat" class="py-7 border-b hairline-gold flex items-center justify-between gap-4 group">
+              <div>
+                <p class="fs-body text-ivory font-medium group-hover:text-goldSoft ui-transition">Telegram-чат @unty_ichiges_chat</p>
+                <p class="mt-1 fs-sm text-muted">414+ участников: живое общение, свежие поступления и отклики покупателей</p>
+              </div>
+              <span class="fs-sm text-gold shrink-0">Перейти →</span>
+            </a>
+
+            <a href="https://instagram.com/unty_ichiges" target="_blank" rel="noopener noreferrer" class="py-7 border-b hairline-gold flex items-center justify-between gap-4 group">
+              <div>
+                <p class="fs-body text-ivory font-medium group-hover:text-goldSoft ui-transition">Instagram @unty_ichiges*</p>
+                <p class="mt-1 fs-sm text-muted">Образы, детали ручной вышивки билэ и видеопримерки новых пар</p>
+              </div>
+              <span class="fs-sm text-gold shrink-0">Открыть ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SALONS IN YAKUTSK, LIVE MAP & REQUEST FORM -->
+    <section id="contacts" class="py-20 sm:py-28 bg-surface border-t hairline-gold">
+      <div class="max-w-[1400px] mx-auto px-5 sm:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b hairline-gold">
+          <div>
+            <h2 class="fs-heading text-ivory font-normal">Салоны в Якутске</h2>
+          </div>
+          <p id="contacts-yakutsk-status" class="fs-sm text-goldSoft tabular-nums">Ежедневно с 10:00 до 19:00 без перерывов и выходных (время Якутска)</p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Column: Branch Switcher, Direct Contacts & Callback Form -->
+          <div class="lg:col-span-5 space-y-8">
+            <!-- Branch Switcher -->
+            <div>
+              <p class="fs-sm text-muted mb-3">Выберите салон на карте</p>
+              <div class="grid grid-cols-2 gap-2" role="tablist" aria-label="Салоны Ичигэс в Якутске">
+                <button type="button" id="branch-btn-yakutyanochka" class="branch-switch py-3 px-4 border fs-sm font-medium ui-transition text-left bg-gold text-obsidian border-gold" data-branch="yakutyanochka" role="tab" aria-selected="true">
+                  ТЦ «Якутяночка»
+                </button>
+                <button type="button" id="branch-btn-akvarium" class="branch-switch py-3 px-4 border hairline-gold fs-sm font-medium ui-transition text-left text-ivory hover:border-gold" data-branch="akvarium" role="tab" aria-selected="false">
+                  ТЦ «Аквариум»
+                </button>
+              </div>
+              <div class="mt-5 p-5 bg-obsidian border hairline-gold space-y-3">
+                <p id="branch-address" class="fs-body text-ivory">г. Якутск, ул. Рыдзинского, 24, ТЦ «Якутяночка», 2 этаж, левое крыло, павильоны № 18, № 23</p>
+                <div class="flex flex-wrap gap-5 fs-sm pt-1">
+                  <a id="branch-2gis-link" href="https://2gis.ru/yakutsk/firm/70000001006778424" target="_blank" rel="noopener noreferrer" class="text-goldSoft hover:text-ivory underline underline-offset-4 ui-transition">Открыть в 2ГИС ↗</a>
+                  <a id="branch-yandex-link" href="https://yandex.ru/maps/org/ichiges/234089196545/?ll=129.718800%2C62.047897&z=16" target="_blank" rel="noopener noreferrer" class="text-ivory/85 hover:text-goldSoft underline underline-offset-4 ui-transition">Открыть в Яндекс Картах ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Direct Contacts -->
+            <div class="space-y-3 pt-2 border-t hairline-gold">
+              <p class="fs-sm text-muted">Прямая связь с салоном</p>
+              <a href="tel:+79627318044" class="block font-serif-display text-ivory hover:text-goldSoft ui-transition tabular-nums" style="font-size: var(--fs-heading);">+7 (962) 731-80-44</a>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <a href="https://wa.me/79627318044" class="px-5 py-2.5 bg-gold text-obsidian fs-sm font-medium hover:bg-goldSoft ui-transition">Написать в WhatsApp</a>
+                <a href="https://t.me/unty_ichiges_chat" class="px-5 py-2.5 border hairline-gold text-ivory fs-sm font-medium hover:border-gold ui-transition">Telegram-чат</a>
+                <a href="https://t.me/unty_ichiges" class="px-5 py-2.5 border hairline-gold text-ivory fs-sm font-medium hover:border-gold ui-transition">Telegram-канал</a>
+              </div>
+            </div>
+
+            <!-- Inline Quick Request Form (152-ФЗ) -->
+            <div class="pt-6 border-t hairline-gold">
+              <p class="fs-body text-ivory font-medium">Заказать подбор по телефону</p>
+              <form id="inline-lead-form" class="mt-4 space-y-3" novalidate>
+                <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+                <div>
+                  <label for="inline-name" class="sr-only">Ваше имя</label>
+                  <input id="inline-name" name="name" type="text" required placeholder="Ваше имя" class="w-full bg-obsidian border hairline-gold px-4 py-3 fs-sm text-ivory placeholder:text-muted/60 focus:outline-none focus:border-gold">
+                </div>
+                <div>
+                  <label for="inline-phone" class="sr-only">Телефон или WhatsApp</label>
+                  <input id="inline-phone" name="phone" type="tel" required placeholder="+7 (___) ___-__-__" class="w-full bg-obsidian border hairline-gold px-4 py-3 fs-sm text-ivory placeholder:text-muted/60 tabular-nums focus:outline-none focus:border-gold">
+                </div>
+                <div>
+                  <label for="inline-comment" class="sr-only">Размер или пожелания</label>
+                  <input id="inline-comment" name="comment" type="text" placeholder="Размер стопы, обхват голенища или город доставки" class="w-full bg-obsidian border hairline-gold px-4 py-3 fs-sm text-ivory placeholder:text-muted/60 focus:outline-none focus:border-gold">
+                </div>
+                <label class="flex items-start gap-3 cursor-pointer fs-sm text-muted pt-1">
+                  <input id="inline-consent" type="checkbox" required class="mt-1 w-4 h-4 accent-gold shrink-0">
+                  <span>Согласен на обработку персональных данных по <button type="button" class="open-legal-btn underline underline-offset-4 text-ivory hover:text-goldSoft" data-legal="consent">152-ФЗ</button> и ознакомлен с <button type="button" class="open-legal-btn underline underline-offset-4 text-ivory hover:text-goldSoft" data-legal="privacy">Политикой конфиденциальности</button>.</span>
+                </label>
+                <p id="inline-form-msg" class="hidden fs-sm text-goldSoft" aria-live="polite"></p>
+                <button type="submit" class="w-full py-3.5 px-5 border hairline-gold text-ivory fs-sm font-medium hover:bg-gold hover:text-obsidian hover:border-gold ui-transition">
+                  Отправить заявку на подбор
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Yandex Map Widget -->
+          <div class="lg:col-span-7">
+            <div class="border hairline-gold bg-obsidian overflow-hidden">
+              <iframe
+                id="yakutsk-map-iframe"
+                src="https://yandex.ru/map-widget/v1/?ll=129.718800%2C62.047897&z=16&pt=129.718800,62.047897,pm2blm"
+                class="w-full h-[420px] sm:h-[480px] border-0 block"
+                loading="lazy"
+                title="Салоны унтов Ичигэс на карте Якутска"
+              ></iframe>
+            </div>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-4 fs-sm text-muted">
+              <span>Рядом с рынком «Манньыаттаах», удобная парковка у торговых центров.</span>
+              <div class="flex items-center gap-4">
+                <a id="map-2gis-btn" href="https://2gis.ru/yakutsk/firm/70000001006778424" target="_blank" rel="noopener noreferrer" class="text-goldSoft hover:text-ivory underline underline-offset-4 ui-transition">Маршрут в 2ГИС ↗</a>
+                <a id="map-yandex-btn" href="https://yandex.ru/maps/org/ichiges/234089196545/?ll=129.718800%2C62.047897&z=16" target="_blank" rel="noopener noreferrer" class="text-ivory/85 hover:text-goldSoft underline underline-offset-4 ui-transition">Яндекс Карты ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-obsidian border-t hairline-gold py-14 pb-28 md:pb-14">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b hairline-gold">
+        <div class="md:col-span-5">
+          <span class="font-serif-display text-2xl tracking-[0.06em] text-ivory">ИЧИГЭС</span>
+          <p class="mt-3 fs-sm text-muted max-w-[44ch]">Элитный салон авторских и традиционных якутских унтов ручной работы из натурального камуса северного оленя.</p>
+        </div>
+        <div class="md:col-span-4 space-y-2 fs-sm text-muted">
+          <p class="text-ivory font-medium">Адреса в Якутске</p>
+          <p>ул. Рыдзинского, 24, ТЦ «Якутяночка», 2 этаж, пав. № 18, № 23</p>
+          <p>ул. Рыдзинского, 24/4, ТЦ «Аквариум», 1 этаж</p>
+          <p class="tabular-nums text-goldSoft">Ежедневно 10:00-19:00 (Asia/Yakutsk)</p>
+        </div>
+        <div class="md:col-span-3 space-y-2 fs-sm">
+          <p class="text-ivory font-medium">Документы и настройки</p>
+          <button type="button" class="open-legal-btn block text-muted hover:text-ivory ui-transition text-left" data-legal="privacy">Политика конфиденциальности (152-ФЗ)</button>
+          <button type="button" class="open-legal-btn block text-muted hover:text-ivory ui-transition text-left" data-legal="consent">Согласие на обработку персональных данных</button>
+          <button type="button" id="open-cookie-settings-footer" class="block text-muted hover:text-ivory ui-transition text-left">Настройки cookie</button>
+        </div>
+      </div>
+
+      <div class="pt-8 space-y-2 fs-sm text-muted/80">
+        <p>Информация на сайте носит ознакомительный характер и не является публичной офертой в соответствии со ст. 437 Гражданского кодекса Российской Федерации.</p>
+        <p>*Instagram принадлежит компании Meta Platforms Inc., деятельность которой признана экстремистской и запрещена на территории Российской Федерации.</p>
+        <p>Реквизиты ИП / ИНН / ОГРНИП салона «ИЧИГЭС» (г. Якутск) размещаются при запуске на основном домене.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-obsidian/92 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="relative max-w-2xl w-full bg-surface border hairline-gold p-3 sm:p-4">
+      <button id="lightbox-close" type="button" class="absolute top-5 right-5 z-10 w-10 h-10 bg-obsidian/85 border hairline-gold text-ivory flex items-center justify-center hover:border-gold ui-transition" aria-label="Закрыть фото">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
+      </button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain mx-auto">
+      <p id="lightbox-caption" class="mt-3 px-2 fs-sm text-ivory text-center"></p>
+    </div>
+  </div>
+
+  <!-- CALLBACK / FITTING MODAL (PREFILLED FROM MATCHER) -->
+  <div id="callback-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/88 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="callback-modal-title">
+    <div class="relative max-w-lg w-full bg-surface border hairline-gold p-6 sm:p-8">
+      <button id="callback-close" type="button" class="absolute top-5 right-5 w-9 h-9 border hairline-gold text-ivory flex items-center justify-center hover:border-gold ui-transition" aria-label="Закрыть окно">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
+      </button>
+      <h3 id="callback-modal-title" class="font-serif-display text-ivory font-normal" style="font-size: var(--fs-heading);">Заявка на подбор пары</h3>
+      <p class="mt-2 fs-sm text-muted">Оставьте телефон, и консультант подберёт актуальные пары из наличия и свяжется с вами в рабочее время Якутска.</p>
+
+      <form id="modal-lead-form" class="mt-6 space-y-4" novalidate>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+        <div>
+          <label for="modal-name" class="block fs-sm text-ivory mb-1.5">Ваше имя</label>
+          <input id="modal-name" name="name" type="text" required placeholder="Например, Айыына" class="w-full bg-obsidian border hairline-gold px-4 py-3 fs-sm text-ivory placeholder:text-muted/60 focus:outline-none focus:border-gold">
+        </div>
+        <div>
+          <label for="modal-phone" class="block fs-sm text-ivory mb-1.5">Телефон или WhatsApp</label>
+          <input id="modal-phone" name="phone" type="tel" required placeholder="+7 (___) ___-__-__" class="w-full bg-obsidian border hairline-gold px-4 py-3 fs-sm text-ivory placeholder:text-muted/60 tabular-nums focus:outline-none focus:border-gold">
+        </div>
+        <div>
+          <label for="modal-params" class="block fs-sm text-ivory mb-1.5">Выбранные параметры</label>
+          <textarea id="modal-params" name="params" rows="3" class="w-full bg-obsidian border hairline-gold px-4 py-3 fs-sm text-ivory focus:outline-none focus:border-gold"></textarea>
+        </div>
+        <label class="flex items-start gap-3 cursor-pointer fs-sm text-muted">
+          <input id="modal-consent" type="checkbox" required class="mt-1 w-4 h-4 accent-gold shrink-0">
+          <span>Даю согласие на обработку персональных данных согласно <button type="button" class="open-legal-btn underline underline-offset-4 text-ivory hover:text-goldSoft" data-legal="consent">152-ФЗ</button> и <button type="button" class="open-legal-btn underline underline-offset-4 text-ivory hover:text-goldSoft" data-legal="privacy">Политике конфиденциальности</button>.</span>
+        </label>
+        <p id="modal-form-msg" class="hidden fs-sm text-goldSoft" aria-live="polite"></p>
+        <button type="submit" class="w-full py-3.5 px-5 bg-gold text-obsidian font-medium fs-body hover:bg-goldSoft ui-transition">
+          Отправить заявку
+        </button>
+        <div id="modal-wa-fallback" class="hidden pt-2 text-center">
+          <a id="modal-wa-direct" href="https://wa.me/79627318044" class="inline-block fs-sm text-goldSoft underline underline-offset-4">Отправить эти параметры сразу в WhatsApp →</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 152-FZ LEGAL MODAL (PRIVACY & CONSENT) -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/88 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="relative max-w-2xl w-full max-h-[85vh] flex flex-col bg-surface border hairline-gold p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b hairline-gold">
+        <h3 id="legal-modal-title" class="font-serif-display text-ivory font-normal" style="font-size: var(--fs-heading);">Документы</h3>
+        <button id="legal-close" type="button" class="w-9 h-9 border hairline-gold text-ivory flex items-center justify-center hover:border-gold ui-transition shrink-0" aria-label="Закрыть документ">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
+        </button>
+      </div>
+      <div id="legal-modal-body" class="mt-5 overflow-y-auto pr-2 space-y-4 fs-sm text-muted leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- COOKIE SETTINGS MODAL -->
+  <div id="cookie-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/88 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="cookie-modal-title">
+    <div class="relative max-w-md w-full bg-surface border hairline-gold p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b hairline-gold">
+        <h3 id="cookie-modal-title" class="font-serif-display text-ivory font-normal" style="font-size: var(--fs-heading);">Настройки cookie</h3>
+        <button id="cookie-modal-close" type="button" class="w-9 h-9 border hairline-gold text-ivory flex items-center justify-center hover:border-gold ui-transition shrink-0" aria-label="Закрыть настройки">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
+        </button>
+      </div>
+      <div class="mt-5 space-y-4 fs-sm">
+        <label class="flex items-start justify-between gap-4 pb-4 border-b hairline-gold">
+          <span>
+            <span class="block text-ivory font-medium">Технические cookie</span>
+            <span class="block text-muted mt-1">Необходимы для работы подбора размера, формы и сохранения вашего выбора.</span>
+          </span>
+          <input type="checkbox" checked disabled class="mt-1 w-4 h-4 accent-gold shrink-0">
+        </label>
+        <label class="flex items-start justify-between gap-4 cursor-pointer">
+          <span>
+            <span class="block text-ivory font-medium">Аналитические cookie</span>
+            <span class="block text-muted mt-1">Помогают улучшать витрину и оценивать интерес к направлениям коллекции.</span>
+          </span>
+          <input id="cookie-analytics-toggle" type="checkbox" class="mt-1 w-4 h-4 accent-gold shrink-0">
+        </label>
+      </div>
+      <div class="mt-6 grid grid-cols-2 gap-3">
+        <button id="cookie-save-pref" type="button" class="py-3 px-4 border hairline-gold bg-elevated text-ivory fs-sm font-medium hover:border-gold ui-transition">Сохранить выбор</button>
+        <button id="cookie-accept-modal" type="button" class="py-3 px-4 border hairline-gold bg-elevated text-ivory fs-sm font-medium hover:border-gold ui-transition">Принять все</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RF COOKIE BANNER (EQUAL-WEIGHT BUTTONS) -->
+  <div id="cookie-banner" class="fixed bottom-0 inset-x-0 z-50 bg-surface/95 backdrop-blur-md border-t hairline-gold hidden" role="region" aria-label="Уведомление об использовании файлов cookie">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-8 py-3 sm:py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4">
+      <p class="fs-sm text-muted max-w-2xl leading-snug">
+        Мы используем файлы cookie для корректной работы подбора размера и улучшения сервиса по 152-ФЗ.
+        <button id="cookie-open-settings" type="button" class="text-ivory underline underline-offset-4 hover:text-goldSoft ml-1">Настроить</button>
+      </p>
+      <div class="grid grid-cols-2 md:flex items-center gap-2 sm:gap-2.5 shrink-0 w-full md:w-auto">
+        <button id="cookie-accept-all" type="button" class="px-3 sm:px-5 py-2.5 border hairline-gold bg-elevated text-ivory fs-sm font-medium hover:border-gold ui-transition text-center leading-tight">
+          Принять все
+        </button>
+        <button id="cookie-reject-opt" type="button" class="px-3 sm:px-5 py-2.5 border hairline-gold bg-elevated text-ivory fs-sm font-medium hover:border-gold ui-transition text-center leading-tight">
+          Отклонить необязательные
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE APP-LIKE STICKY DOCK (HIDDEN WHILE COOKIE BANNER IS OPEN) -->
+  <div id="mobile-sticky-dock" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-obsidian/92 backdrop-blur-md border-t hairline-gold hidden">
+    <div class="grid grid-cols-3 divide-x divide-gold/20">
+      <a href="tel:+79627318044" class="py-3.5 px-2 flex items-center justify-center gap-1.5 fs-sm font-medium text-ivory hover:text-goldSoft ui-transition">
+        <span>Позвонить</span>
+      </a>
+      <a href="https://wa.me/79627318044" class="py-3.5 px-2 flex items-center justify-center gap-1.5 fs-sm font-medium text-goldSoft hover:text-ivory ui-transition">
+        <span>WhatsApp</span>
+      </a>
+      <a href="#podbor" class="py-3.5 px-2 flex items-center justify-center gap-1.5 fs-sm font-medium text-ivory hover:text-goldSoft ui-transition">
+        <span>Подбор пары</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE LOGIC -->
+  <script>
+    (function () {
+      // 1. Header scroll polish
+      const header = document.getElementById('site-header');
+      function updateHeader() {
+        if (window.scrollY > 40) {
+          header.classList.add('bg-obsidian/92', 'backdrop-blur-md', 'border-gold/20');
+          header.classList.remove('border-transparent');
+        } else {
+          header.classList.remove('bg-obsidian/92', 'backdrop-blur-md', 'border-gold/20');
+          header.classList.add('border-transparent');
+        }
+      }
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+
+      // 2. Live Yakutsk Status (Asia/Yakutsk, UTC+9)
+      function updateYakutskStatus() {
+        try {
+          const now = new Date();
+          const parts = new Intl.DateTimeFormat('ru-RU', {
+            timeZone: SITE_CONFIG.timezone,
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).formatToParts(now);
+          const hour = parseInt(parts.find(p => p.type === 'hour').value, 10);
+          const minute = parts.find(p => p.type === 'minute').value;
+          const timeStr = `${String(hour).padStart(2, '0')}:${minute}`;
+          const isOpen = hour >= SITE_CONFIG.openHour && hour < SITE_CONFIG.closeHour;
+
+          const headerStatus = document.getElementById('header-status');
+          const headerDot = document.getElementById('header-status-dot');
+          const drawerStatus = document.getElementById('drawer-status');
+          const contactsStatus = document.getElementById('contacts-yakutsk-status');
+
+          const shortLabel = isOpen
+            ? `Якутск ${timeStr}: открыто до 19:00`
+            : `Якутск ${timeStr}: откроемся в 10:00`;
+
+          if (headerStatus) headerStatus.textContent = shortLabel;
+          if (drawerStatus) drawerStatus.textContent = shortLabel;
+          if (headerDot) {
+            headerDot.classList.toggle('bg-emerald-400', isOpen);
+            headerDot.classList.toggle('bg-gold', !isOpen);
+          }
+          if (contactsStatus) {
+            contactsStatus.textContent = isOpen
+              ? `Ежедневно с 10:00 до 19:00 · Сейчас в Якутске ${timeStr}, салоны открыты`
+              : `Ежедневно с 10:00 до 19:00 · Сейчас в Якутске ${timeStr}, откроемся в 10:00`;
+          }
+        } catch (err) {
+          // Fallback static text already present in DOM
+        }
+      }
+      updateYakutskStatus();
+      setInterval(updateYakutskStatus, 60000);
+
+      // 3. Mobile Drawer
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const mobileOpenBtn = document.getElementById('mobile-menu-open');
+      const mobileCloseBtn = document.getElementById('mobile-menu-close');
+      const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+
+      function setDrawer(open) {
+        if (!mobileDrawer) return;
+        mobileDrawer.classList.toggle('hidden', !open);
+        mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (mobileOpenBtn) mobileOpenBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      if (mobileOpenBtn) mobileOpenBtn.addEventListener('click', () => setDrawer(true));
+      if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', () => setDrawer(false));
+      if (mobileBackdrop) mobileBackdrop.addEventListener('click', () => setDrawer(false));
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => setDrawer(false));
+      });
+
+      // 4. Interactive Size & Calf Circumference Matcher (#podbor)
+      const sizeSelect = document.getElementById('foot-size-select');
+      const calfRange = document.getElementById('calf-range');
+      const calfReadout = document.getElementById('calf-readout');
+      const calfUnknown = document.getElementById('calf-unknown');
+      const matcherPreview = document.getElementById('matcher-preview');
+      const matcherWaLink = document.getElementById('matcher-wa-link');
+      const matcherTgCopy = document.getElementById('matcher-tg-copy');
+      const matcherCopyNote = document.getElementById('matcher-copy-note');
+
+      const SIZE_PRESETS = {
+        'Женские': { sizes: [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45], defaultSize: '37', defaultCalf: 36 },
+        'Мужские': { sizes: [39, 40, 41, 42, 43, 44, 45], defaultSize: '42', defaultCalf: 40 },
+        'Детские': { sizes: [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34], defaultSize: '30', defaultCalf: 28 }
+      };
+
+      function getCheckedValue(name) {
+        const el = document.querySelector(`input[name="${name}"]:checked`);
+        return el ? el.value : '';
+      }
+
+      function populateSizeOptions(audience) {
+        const preset = SIZE_PRESETS[audience] || SIZE_PRESETS['Женские'];
+        const current = sizeSelect.value;
+        sizeSelect.innerHTML = '';
+        preset.sizes.forEach(s => {
+          const opt = document.createElement('option');
+          opt.value = String(s);
+          opt.textContent = `${s} размер`;
+          sizeSelect.appendChild(opt);
+        });
+        const helpOpt = document.createElement('option');
+        helpOpt.value = 'Помогите определить по длине стопы';
+        helpOpt.textContent = 'Помогите определить по длине стопы';
+        sizeSelect.appendChild(helpOpt);
+
+        const stillExists = Array.from(sizeSelect.options).some(o => o.value === current);
+        sizeSelect.value = stillExists ? current : preset.defaultSize;
+      }
+
+      function buildMatcherMessage() {
+        const audience = getCheckedValue('audience') || 'Женские';
+        const style = getCheckedValue('style') || 'Светлый камус';
+        const sizeVal = sizeSelect.value;
+        const sizeText = sizeVal === 'Помогите определить по длине стопы'
+          ? 'помогите определить по длине стопы'
+          : sizeVal;
+        const calfText = calfUnknown.checked
+          ? 'обхват голенища замерю с консультантом'
+          : `обхват голенища: ${calfRange.value} см`;
+
+        return `Здравствуйте! Подберите, пожалуйста, унты Ичигэс в наличии. Модель: ${audience}, ${style}. Размер стопы: ${sizeText}, ${calfText}. Пришлите, пожалуйста, фото актуальных пар и цены.`;
+      }
+
+      function syncMatcher() {
+        const isUnknown = calfUnknown.checked;
+        calfRange.disabled = isUnknown;
+        calfRange.classList.toggle('opacity-40', isUnknown);
+        calfReadout.textContent = isUnknown ? 'подскажем' : `${calfRange.value} см`;
+
+        const msg = buildMatcherMessage();
+        matcherPreview.textContent = msg;
+        matcherWaLink.href = `${SITE_CONFIG.whatsappBase}?text=${encodeURIComponent(msg)}`;
+      }
+
+      document.querySelectorAll('input[name="audience"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          const aud = radio.value;
+          populateSizeOptions(aud);
+          const preset = SIZE_PRESETS[aud];
+          if (preset && !calfUnknown.checked) {
+            calfRange.value = String(preset.defaultCalf);
+          }
+          syncMatcher();
+        });
+      });
+
+      document.querySelectorAll('input[name="style"]').forEach(radio => {
+        radio.addEventListener('change', syncMatcher);
+      });
+
+      sizeSelect.addEventListener('change', syncMatcher);
+      calfRange.addEventListener('input', syncMatcher);
+      calfUnknown.addEventListener('change', syncMatcher);
+
+      if (matcherTgCopy) {
+        matcherTgCopy.addEventListener('click', async () => {
+          const msg = buildMatcherMessage();
+          try {
+            await navigator.clipboard.writeText(msg);
+          } catch (e) {
+            // Clipboard fallback ignored if blocked
+          }
+          if (matcherCopyNote) matcherCopyNote.classList.remove('hidden');
+          setTimeout(() => {
+            window.location.href = SITE_CONFIG.telegramChatUrl;
+          }, 450);
+        });
+      }
+
+      // Preset from collection cards
+      document.querySelectorAll('.preset-match-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const aud = btn.getAttribute('data-audience');
+          const sty = btn.getAttribute('data-style');
+          const audRadio = document.querySelector(`input[name="audience"][value="${aud}"]`);
+          const styRadio = document.querySelector(`input[name="style"][value="${sty}"]`);
+          if (audRadio) {
+            audRadio.checked = true;
+            populateSizeOptions(aud);
+            const preset = SIZE_PRESETS[aud];
+            if (preset && !calfUnknown.checked) calfRange.value = String(preset.defaultCalf);
+          }
+          if (styRadio) styRadio.checked = true;
+          syncMatcher();
+          const podborEl = document.getElementById('podbor');
+          if (podborEl) podborEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      syncMatcher();
+
+      // 5. Branch Switcher + Live Yandex Map
+      const branchBtns = document.querySelectorAll('.branch-switch');
+      const branchAddress = document.getElementById('branch-address');
+      const branch2gisLink = document.getElementById('branch-2gis-link');
+      const branchYandexLink = document.getElementById('branch-yandex-link');
+      const map2gisBtn = document.getElementById('map-2gis-btn');
+      const mapYandexBtn = document.getElementById('map-yandex-btn');
+      const mapIframe = document.getElementById('yakutsk-map-iframe');
+
+      branchBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-branch');
+          const data = SITE_CONFIG.branches[key];
+          if (!data) return;
+
+          branchBtns.forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.classList.toggle('bg-gold', active);
+            b.classList.toggle('text-obsidian', active);
+            b.classList.toggle('border-gold', active);
+            b.classList.toggle('text-ivory', !active);
+            b.classList.toggle('hairline-gold', !active);
+          });
+
+          if (branchAddress) branchAddress.textContent = data.address;
+          if (branch2gisLink) branch2gisLink.href = data.dgisUrl;
+          if (branchYandexLink) branchYandexLink.href = data.yandexUrl;
+          if (map2gisBtn) map2gisBtn.href = data.dgisUrl;
+          if (mapYandexBtn) mapYandexBtn.href = data.yandexUrl;
+          if (mapIframe) {
+            mapIframe.src = `https://yandex.ru/map-widget/v1/?ll=${data.lon}%2C${data.lat}&z=16&pt=${data.lon},${data.lat},pm2blm`;
+          }
+        });
+      });
+
+      // 6. Lightbox Modal
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.lightbox-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const src = trigger.getAttribute('data-img');
+          const title = trigger.getAttribute('data-title');
+          lightboxImg.src = src;
+          lightboxImg.alt = title;
+          lightboxCaption.textContent = title;
+          lightboxModal.classList.remove('hidden');
+          lightboxModal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightboxModal) {
+        lightboxModal.addEventListener('click', e => {
+          if (e.target === lightboxModal) closeLightbox();
+        });
+      }
+
+      // 7. Callback Modal + Inline Form (152-ФЗ validation & honeypot)
+      const callbackModal = document.getElementById('callback-modal');
+      const callbackClose = document.getElementById('callback-close');
+      const openCallbackBtn = document.getElementById('open-callback-from-matcher');
+      const modalParams = document.getElementById('modal-params');
+      const modalForm = document.getElementById('modal-lead-form');
+      const modalFormMsg = document.getElementById('modal-form-msg');
+      const modalWaFallback = document.getElementById('modal-wa-fallback');
+      const modalWaDirect = document.getElementById('modal-wa-direct');
+
+      function openCallbackModal() {
+        if (modalParams) modalParams.value = buildMatcherMessage();
+        callbackModal.classList.remove('hidden');
+        callbackModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCallbackModal() {
+        callbackModal.classList.add('hidden');
+        callbackModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      if (openCallbackBtn) openCallbackBtn.addEventListener('click', openCallbackModal);
+      if (callbackClose) callbackClose.addEventListener('click', closeCallbackModal);
+      if (callbackModal) {
+        callbackModal.addEventListener('click', e => {
+          if (e.target === callbackModal) closeCallbackModal();
+        });
+      }
+
+      function handleLeadSubmit(formEl, msgEl, nameId, phoneId, consentId, textSummaryFn, onSuccess) {
+        formEl.addEventListener('submit', e => {
+          e.preventDefault();
+          const trap = formEl.querySelector('input[name="website"]');
+          if (trap && trap.value.trim() !== '') return;
+
+          const nameVal = document.getElementById(nameId).value.trim();
+          const phoneVal = document.getElementById(phoneId).value.trim();
+          const consentChecked = document.getElementById(consentId).checked;
+
+          msgEl.classList.remove('hidden');
+          if (!nameVal || phoneVal.replace(/\D/g, '').length < 10) {
+            msgEl.textContent = 'Пожалуйста, укажите имя и корректный номер телефона.';
+            return;
+          }
+          if (!consentChecked) {
+            msgEl.textContent = 'Отметьте согласие на обработку персональных данных по 152-ФЗ.';
+            return;
+          }
+
+          msgEl.textContent = 'Заявка зафиксирована. На основном домене она мгновенно поступит менеджеру, а сейчас можно сразу отправить запрос в WhatsApp.';
+          if (onSuccess) onSuccess(textSummaryFn(nameVal, phoneVal));
+        });
+      }
+
+      const inlineForm = document.getElementById('inline-lead-form');
+      const inlineFormMsg = document.getElementById('inline-form-msg');
+      if (inlineForm) {
+        handleLeadSubmit(
+          inlineForm,
+          inlineFormMsg,
+          'inline-name',
+          'inline-phone',
+          'inline-consent',
+          (n, p) => `Здравствуйте! Меня зовут ${n}, телефон ${p}. ${document.getElementById('inline-comment').value.trim() || 'Прошу подобрать унты Ичигэс.'}`
+        );
+      }
+
+      if (modalForm) {
+        handleLeadSubmit(
+          modalForm,
+          modalFormMsg,
+          'modal-name',
+          'modal-phone',
+          'modal-consent',
+          (n, p) => `Здравствуйте! Меня зовут ${n}, телефон ${p}. ${modalParams.value.trim()}`,
+          fullText => {
+            if (modalWaFallback && modalWaDirect) {
+              modalWaDirect.href = `${SITE_CONFIG.whatsappBase}?text=${encodeURIComponent(fullText)}`;
+              modalWaFallback.classList.remove('hidden');
+            }
+          }
+        );
+      }
+
+      // 8. 152-FZ Legal Modals
+      const legalModal = document.getElementById('legal-modal');
+      const legalTitle = document.getElementById('legal-modal-title');
+      const legalBody = document.getElementById('legal-modal-body');
+      const legalClose = document.getElementById('legal-close');
+
+      const LEGAL_DOCS = {
+        privacy: {
+          title: 'Политика конфиденциальности (152-ФЗ)',
+          html: `
+            <p>Настоящая Политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки и меры по обеспечению безопасности персональных данных посетителей сайта салона унтов «ИЧИГЭС» (г. Якутск).</p>
+            <p><strong class="text-ivory">1. Какие данные обрабатываются:</strong> имя, номер телефона и параметры подбора обуви (размер стопы, обхват голенища, пожелания к модели), которые пользователь добровольно передаёт через формы сайта или при переходе в мессенджеры.</p>
+            <p><strong class="text-ivory">2. Цели обработки:</strong> подбор пары обуви в наличии, фото- и видеоконсультация по моделям, согласование примерки в салонах Якутска или доставки по территории Российской Федерации.</p>
+            <p><strong class="text-ivory">3. Хранение и защита:</strong> персональные данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ или необходимых для доставки заказа выбранной транспортной компанией по поручению клиента.</p>
+            <p><strong class="text-ivory">4. Права субъекта ПД:</strong> вы вправе запросить уточнение, блокирование или удаление своих данных, обратившись по телефону +7 (962) 731-80-44 или в мессенджеры салона.</p>
+          `
+        },
+        consent: {
+          title: 'Согласие на обработку персональных данных',
+          html: `
+            <p>Проставляя отметку в соответствующем поле формы на сайте салона унтов «ИЧИГЭС», я свободно, своей волей и в своём интересе даю конкретное, предметное, информированное, сознательное и однозначное согласие на обработку моих персональных данных в соответствии со ст. 9 Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+            <p><strong class="text-ivory">Перечень данных:</strong> имя, контактный номер телефона (WhatsApp / Telegram), размер обуви, обхват голенища и комментарий к заявке.</p>
+            <p><strong class="text-ivory">Способы и цели обработки:</strong> сбор, запись, систематизация, хранение, уточнение и использование исключительно для консультации по ассортименту в наличии, подбора пары и оформления доставки по РФ.</p>
+            <p><strong class="text-ivory">Срок действия и отзыв:</strong> согласие действует до достижения целей обработки либо до момента его отзыва путём обращения по контактам салона, указанным на сайте.</p>
+          `
+        }
+      };
+
+      function closeLegal() {
+        legalModal.classList.add('hidden');
+        legalModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.open-legal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const doc = LEGAL_DOCS[btn.getAttribute('data-legal')] || LEGAL_DOCS.privacy;
+          legalTitle.textContent = doc.title;
+          legalBody.innerHTML = doc.html;
+          legalModal.classList.remove('hidden');
+          legalModal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+      if (legalClose) legalClose.addEventListener('click', closeLegal);
+      if (legalModal) {
+        legalModal.addEventListener('click', e => {
+          if (e.target === legalModal) closeLegal();
+        });
+      }
+
+      // 9. Cookie Banner, Settings & Mobile Sticky Dock Coordination
+      const COOKIE_KEY = 'ichiges_cookie_consent_v1';
+      const cookieBanner = document.getElementById('cookie-banner');
+      const stickyDock = document.getElementById('mobile-sticky-dock');
+      const cookieModal = document.getElementById('cookie-modal');
+      const analyticsToggle = document.getElementById('cookie-analytics-toggle');
+
+      function updateCookieAndDock() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(COOKIE_KEY);
+        } catch (e) {}
+
+        const showBanner = !saved;
+        cookieBanner.classList.toggle('hidden', !showBanner);
+        // Hide sticky dock whenever cookie banner is open
+        stickyDock.classList.toggle('hidden', showBanner);
+      }
+
+      function saveCookieChoice(analyticsAllowed) {
+        try {
+          localStorage.setItem(COOKIE_KEY, JSON.stringify({ necessary: true, analytics: Boolean(analyticsAllowed), ts: Date.now() }));
+        } catch (e) {}
+        if (cookieModal) {
+          cookieModal.classList.add('hidden');
+          cookieModal.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+        updateCookieAndDock();
+      }
+
+      function openCookieSettings() {
+        try {
+          const raw = localStorage.getItem(COOKIE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            analyticsToggle.checked = Boolean(parsed.analytics);
+          }
+        } catch (e) {}
+        cookieModal.classList.remove('hidden');
+        cookieModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      document.getElementById('cookie-accept-all').addEventListener('click', () => saveCookieChoice(true));
+      document.getElementById('cookie-reject-opt').addEventListener('click', () => saveCookieChoice(false));
+      document.getElementById('cookie-open-settings').addEventListener('click', openCookieSettings);
+      document.getElementById('open-cookie-settings-footer').addEventListener('click', openCookieSettings);
+      document.getElementById('cookie-modal-close').addEventListener('click', () => {
+        cookieModal.classList.add('hidden');
+        cookieModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      });
+      document.getElementById('cookie-save-pref').addEventListener('click', () => saveCookieChoice(analyticsToggle.checked));
+      document.getElementById('cookie-accept-modal').addEventListener('click', () => saveCookieChoice(true));
+
+      updateCookieAndDock();
+
+      // Escape key closes any open dialog
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeCallbackModal();
+          closeLegal();
+          setDrawer(false);
+          cookieModal.classList.add('hidden');
+          cookieModal.classList.remove('flex');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

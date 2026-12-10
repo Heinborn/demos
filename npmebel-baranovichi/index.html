@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NPmebel: Корпусная мебель и кухни на заказ в Барановичах</title>
+  <meta name="description" content="Изготовление кухонь, шкафов-купе и корпусной мебели по индивидуальным размерам в Барановичах с 2012 года. Бесплатный замер, рассрочка 0%, гарантия до 24 месяцев." />
+  <meta name="theme-color" content="#FAF9F7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FAF9F7',
+            surface: '#F2EFE9',
+            ink: '#1F1F1F',
+            muted: '#5A5854',
+            accent: '#C82020',
+            accentDark: '#A31717'
+          },
+          fontFamily: {
+            display: ['Unbounded', 'sans-serif'],
+            sans: ['Manrope', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #FAF9F7;
+      --bg-surface: #F2EFE9;
+      --ink-primary: #1F1F1F;
+      --ink-muted: #5A5854;
+      --accent-red: #C82020;
+      --hairline: rgba(31, 31, 31, 0.12);
+    }
+
+    html {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: 'Manrope', sans-serif;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Strict 3-size body scale below hero */
+    .type-section-title {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(1.625rem, 2.7vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+    }
+
+    .type-body {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .type-sm {
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .hero-title {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(1.75rem, 4.5vw, 4.15rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      font-weight: 600;
+    }
+
+    /* Explicit transition properties only */
+    .btn-transition {
+      transition-property: background-color, color, border-color, transform;
+      transition-duration: 200ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-media {
+      transition-property: transform;
+      transition-duration: 360ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gallery-card:hover .card-media {
+      transform: scale(1.03);
+    }
+
+    .header-scrolled {
+      background-color: rgba(250, 249, 247, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(31, 31, 31, 0.1);
+    }
+
+    /* Architectural subtle grid line background for CAD schematic stage */
+    .cad-grid {
+      background-image:
+        linear-gradient(to right, rgba(31, 31, 31, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 31, 31, 0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Range slider styling */
+    input[type='range'].studio-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: rgba(31, 31, 31, 0.16);
+      outline: none;
+    }
+    input[type='range'].studio-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      background: #C82020;
+      border: 2px solid #FAF9F7;
+      cursor: pointer;
+    }
+    input[type='range'].studio-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      background: #C82020;
+      border: 2px solid #FAF9F7;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white">
+  <script>
+    const SITE_CONFIG = {
+      brand: "NPmebel",
+      legalName: "ИП Наумов Павел Сергеевич",
+      unp: "291487104",
+      certificate: "свидетельство № 291487104 от 13.06.2012 г.",
+      city: "г. Барановичи",
+      address: "г. Барановичи, ул. Минина и Пожарского, д. 4",
+      phoneDisplay: "+375 (29) 725-58-91",
+      phoneHref: "tel:+375297255891",
+      viberHref: "viber://chat?number=%2B375297255891",
+      telegramHref: "https://t.me/+375297255891",
+      instagramHref: "https://www.instagram.com/NPmebel/",
+      vkHref: "https://vk.com/mebelvbaranovichah",
+      facebookHref: "https://www.facebook.com/groups/1867471576819545/",
+      yandexOrgHref: "https://yandex.by/maps/org/npmebel/176503172027/",
+      yandexMapWidget: "https://yandex.by/map-widget/v1/?ll=25.998969%2C53.129062&z=16&pt=25.998969,53.129062,pm2rdm",
+      ymId: "55169419",
+      jivoReady: true
+    };
+  </script>
+
+  <!-- Fixed Single-Row Header -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 border-b border-transparent btn-transition">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-[72px] flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#hero" class="flex items-center gap-3 shrink-0 group focus:outline-none">
+        <span class="inline-flex items-center justify-center w-9 h-9 bg-accent text-white font-display font-bold text-sm tracking-tighter">NP</span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display font-bold text-lg tracking-tight text-ink">NPmebel</span>
+          <span class="text-[13px] text-muted hidden sm:block">Барановичи, с 2012 года</span>
+        </span>
+      </a>
+
+      <!-- Desktop Single-Line Navigation -->
+      <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-7 whitespace-nowrap">
+        <a href="#hero" class="type-sm font-medium text-ink hover:text-accent btn-transition">Главная</a>
+        <a href="#about" class="type-sm font-medium text-ink hover:text-accent btn-transition">О нас</a>
+        <a href="#works" class="type-sm font-medium text-ink hover:text-accent btn-transition">Наши работы</a>
+        <a href="#materials" class="type-sm font-medium text-ink hover:text-accent btn-transition">Материалы</a>
+        <a href="#contacts" class="type-sm font-medium text-ink hover:text-accent btn-transition">Контакты</a>
+      </nav>
+
+      <!-- Header Right Actions -->
+      <div class="flex items-center gap-3 shrink-0 whitespace-nowrap">
+        <div class="hidden sm:flex items-center gap-1.5">
+          <a href="viber://chat?number=%2B375297255891" aria-label="Написать в Viber" title="Написать в Viber" class="inline-flex items-center justify-center w-9 h-9 border border-ink/15 text-ink hover:border-accent hover:text-accent btn-transition">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+          </a>
+          <a href="https://t.me/+375297255891" aria-label="Написать в Telegram" title="Написать в Telegram" class="inline-flex items-center justify-center w-9 h-9 border border-ink/15 text-ink hover:border-accent hover:text-accent btn-transition">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          </a>
+        </div>
+        <a href="tel:+375297255891" class="hidden md:inline-block type-sm font-semibold text-ink hover:text-accent tabular-nums btn-transition whitespace-nowrap">
+          +375 (29) 725-58-91
+        </a>
+        <a href="#order" class="hidden xl:inline-flex items-center px-4 py-2.5 bg-ink text-white type-sm font-medium hover:bg-accent btn-transition">
+          Вызвать замерщика
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-ink/20 text-ink">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-canvas border-t border-ink/10 px-4 py-5">
+      <nav aria-label="Мобильная навигация" class="flex flex-col gap-3">
+        <a href="#hero" class="mobile-nav-link type-body font-medium py-1.5 text-ink">Главная</a>
+        <a href="#about" class="mobile-nav-link type-body font-medium py-1.5 text-ink">О нас</a>
+        <a href="#works" class="mobile-nav-link type-body font-medium py-1.5 text-ink">Наши работы</a>
+        <a href="#materials" class="mobile-nav-link type-body font-medium py-1.5 text-ink">Материалы</a>
+        <a href="#contacts" class="mobile-nav-link type-body font-medium py-1.5 text-ink">Контакты</a>
+        <div class="pt-3 mt-1 border-t border-ink/10 flex flex-col gap-2.5">
+          <a href="tel:+375297255891" class="type-body font-semibold text-ink tabular-nums">+375 (29) 725-58-91</a>
+          <div class="flex items-center gap-3">
+            <a href="viber://chat?number=%2B375297255891" class="inline-flex items-center gap-2 px-3.5 py-2 border border-ink/20 type-sm font-medium text-ink">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+              Viber
+            </a>
+            <a href="https://t.me/+375297255891" class="inline-flex items-center gap-2 px-3.5 py-2 border border-ink/20 type-sm font-medium text-ink">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+              Telegram
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: Architectural Editorial Composition bleeding cleanly from y=0 -->
+    <section id="hero" class="pt-[96px] sm:pt-[112px] pb-12 sm:pb-16 border-b border-ink/10">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <!-- Monumental Editorial Headline + Sharp Action -->
+        <div class="max-w-[1160px] mb-8 sm:mb-10">
+          <h1 class="hero-title text-ink mb-5">
+            Корпусная мебель и кухни на заказ в Барановичах
+          </h1>
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <p class="type-body text-muted max-w-[54ch]">
+              Проектируем и собираем по индивидуальным размерам с 2012 года. Бесплатный выезд замерщика, рассрочка 0% на 3 месяца и гарантия до 24 месяцев.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
+              <a href="#configurator" class="inline-flex items-center justify-center px-4 py-3 sm:px-6 sm:py-3.5 bg-accent text-white type-sm sm:type-body font-semibold hover:bg-ink btn-transition">
+                Рассчитать стоимость
+              </a>
+              <a href="#order" class="inline-flex items-center justify-center px-4 py-3 sm:px-6 sm:py-3.5 border border-ink text-ink type-sm sm:type-body font-semibold hover:bg-ink hover:text-white btn-transition">
+                Вызвать замерщика
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wide Architectural Showcase Stage (constrained to native 2200px max for 2K sharpness) -->
+        <div class="max-w-[1440px] mx-auto bg-surface border border-ink/10 overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-8 relative overflow-hidden bg-surface">
+              <img
+                src="img/kuhnya-straight.jpg"
+                alt="Реализованная кухня под потолок с матовыми фасадами и LED-подсветкой от NPmebel в Барановичах"
+                class="w-full h-[250px] sm:h-[400px] lg:h-[445px] object-cover object-[center_72%] block"
+              />
+            </div>
+            <div class="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between bg-surface border-t lg:border-t-0 lg:border-l border-ink/10">
+              <div>
+                <h2 class="font-display font-semibold text-xl leading-snug text-ink mb-3">
+                  Пришлите размеры или фото помещения
+                </h2>
+                <p class="type-sm text-muted mb-5">
+                  Обсудим планировку, подскажем по материалам Kronospan, Кедр или пластику и подготовим ориентировочный расчет до выезда мастера.
+                </p>
+                <div class="flex flex-wrap items-center gap-2.5 mb-6">
+                  <a href="viber://chat?number=%2B375297255891" class="inline-flex items-center gap-2 px-4 py-2.5 bg-canvas border border-ink/20 text-ink type-sm font-semibold hover:border-accent hover:text-accent btn-transition">
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+                    Viber
+                  </a>
+                  <a href="https://t.me/+375297255891" class="inline-flex items-center gap-2 px-4 py-2.5 bg-canvas border border-ink/20 text-ink type-sm font-semibold hover:border-accent hover:text-accent btn-transition">
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                    Telegram
+                  </a>
+                </div>
+              </div>
+
+              <div class="pt-5 border-t border-ink/10 grid grid-cols-2 gap-4">
+                <div>
+                  <div class="type-sm font-semibold text-ink tabular-nums">0% рассрочка</div>
+                  <div class="type-sm text-muted">на 3 месяца без переплат</div>
+                </div>
+                <div>
+                  <div class="type-sm font-semibold text-ink tabular-nums">До 24 мес</div>
+                  <div class="type-sm text-muted">гарантия по договору</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE STUDIO CONFIGURATOR: Layout + Facade Swatches + Installment Planner -->
+    <section id="configurator" class="py-16 sm:py-24 border-b border-ink/10">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-[660px]">
+            <h2 class="type-section-title text-ink mb-3">
+              Подберите планировку и оттенок фасадов
+            </h2>
+            <p class="type-body text-muted">
+              Переключайте геометрию гарнитура и палитру материалов, чтобы оценить сочетание еще до визита дизайнера-замерщика.
+            </p>
+          </div>
+          <!-- Segmented Layout Tabs -->
+          <div role="tablist" aria-label="Выбор планировки" class="inline-flex flex-wrap border border-ink/20 bg-surface p-1 gap-1 self-start">
+            <button type="button" role="tab" aria-selected="true" data-layout="straight" class="layout-tab px-4 py-2 type-sm font-semibold bg-ink text-white btn-transition">
+              Прямая кухня
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-layout="corner" class="layout-tab px-4 py-2 type-sm font-semibold text-ink hover:bg-canvas btn-transition">
+              Угловая кухня
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-layout="u-shape" class="layout-tab px-4 py-2 type-sm font-semibold text-ink hover:bg-canvas btn-transition">
+              П-образная кухня
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-layout="wardrobe" class="layout-tab px-4 py-2 type-sm font-semibold text-ink hover:bg-canvas btn-transition">
+              Шкаф-купе
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 border border-ink/15 bg-canvas">
+          <!-- Left: Real Project Photo + Live Architectural Elevation Visualizer -->
+          <div class="lg:col-span-7 flex flex-col border-b lg:border-b-0 lg:border-r border-ink/15">
+            <div class="relative overflow-hidden bg-surface">
+              <img
+                id="cfg-photo"
+                src="img/kuhnya-straight.jpg"
+                alt="Реальный проект NPmebel"
+                class="w-full h-[260px] sm:h-[360px] object-cover object-center block btn-transition"
+              />
+            </div>
+
+            <!-- Live Architectural Facade + Plan Stage (updates colors & geometry dynamically) -->
+            <div class="p-5 sm:p-7 cad-grid bg-surface/60 border-t border-ink/10 flex-1 flex flex-col justify-between gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div id="cfg-title" class="font-display font-semibold text-lg text-ink">Прямая кухня до потолка</div>
+                  <div id="cfg-subtitle" class="type-sm text-muted">Идеально для вытянутых помещений и студий в Барановичах</div>
+                </div>
+                <div id="cfg-dims" class="type-sm font-semibold text-ink tabular-nums">Длина: 3,2 м</div>
+              </div>
+
+              <!-- Interactive SVG Facade Preview -->
+              <div id="cfg-svg-stage" class="w-full bg-canvas border border-ink/10 p-4 sm:p-6 flex items-center justify-center min-h-[190px]">
+                <!-- Dynamically rendered architectural elevation SVG -->
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-ink/10 type-sm text-muted">
+                <span>Активный фасад: <strong id="cfg-facade-label" class="text-ink font-semibold">Кашемир матовый</strong></span>
+                <span>Столешница / профиль: <strong id="cfg-top-label" class="text-ink font-semibold">Кедр Камень серый</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Swatches + Dimension & Payment Selector -->
+          <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-canvas">
+            <div class="space-y-6">
+              <!-- Facade Swatch Selector -->
+              <div>
+                <div class="type-sm font-semibold text-ink mb-3">Оттенок фасадов и текстура</div>
+                <div id="swatch-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button type="button" data-swatch="cashmere" class="swatch-btn flex items-center gap-3 p-2.5 border-2 border-ink bg-surface text-left btn-transition">
+                    <span class="w-7 h-7 shrink-0 border border-ink/20" style="background-color:#D8CFC2"></span>
+                    <span class="min-w-0">
+                      <span class="block type-sm font-semibold text-ink truncate">Кашемир мат</span>
+                      <span class="block text-[13px] text-muted truncate">Пластик / ЛДСП</span>
+                    </span>
+                  </button>
+                  <button type="button" data-swatch="graphite" class="swatch-btn flex items-center gap-3 p-2.5 border border-ink/15 hover:border-ink/50 text-left btn-transition">
+                    <span class="w-7 h-7 shrink-0 border border-ink/20" style="background-color:#3B3E42"></span>
+                    <span class="min-w-0">
+                      <span class="block type-sm font-semibold text-ink truncate">Графит антрацит</span>
+                      <span class="block text-[13px] text-muted truncate">Суперматовый пластик</span>
+                    </span>
+                  </button>
+                  <button type="button" data-swatch="oak" class="swatch-btn flex items-center gap-3 p-2.5 border border-ink/15 hover:border-ink/50 text-left btn-transition">
+                    <span class="w-7 h-7 shrink-0 border border-ink/20" style="background-color:#B4885B"></span>
+                    <span class="min-w-0">
+                      <span class="block type-sm font-semibold text-ink truncate">Дуб Вотан</span>
+                      <span class="block text-[13px] text-muted truncate">Kronospan текстура</span>
+                    </span>
+                  </button>
+                  <button type="button" data-swatch="white" class="swatch-btn flex items-center gap-3 p-2.5 border border-ink/15 hover:border-ink/50 text-left btn-transition">
+                    <span class="w-7 h-7 shrink-0 border border-ink/20" style="background-color:#F3F2EE"></span>
+                    <span class="min-w-0">
+                      <span class="block type-sm font-semibold text-ink truncate">Ультра-белый</span>
+                      <span class="block text-[13px] text-muted truncate">Стекло AGC / Глянец</span>
+                    </span>
+                  </button>
+                  <button type="button" data-swatch="concrete" class="swatch-btn flex items-center gap-3 p-2.5 border border-ink/15 hover:border-ink/50 text-left btn-transition sm:col-span-2">
+                    <span class="w-7 h-7 shrink-0 border border-ink/20" style="background-color:#989993"></span>
+                    <span class="min-w-0">
+                      <span class="block type-sm font-semibold text-ink truncate">Серый бетон + чёрный профиль</span>
+                      <span class="block text-[13px] text-muted truncate">Лофт и современная классика</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Length Slider -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label for="cfg-length" class="type-sm font-semibold text-ink">Ориентировочная длина</label>
+                  <span id="cfg-length-val" class="type-sm font-semibold text-accent tabular-nums">3,2 м</span>
+                </div>
+                <input id="cfg-length" type="range" min="1.6" max="5.6" step="0.2" value="3.2" class="studio-range" />
+                <div class="flex justify-between text-[13px] text-muted tabular-nums mt-1">
+                  <span>1,6 м</span>
+                  <span>3,6 м</span>
+                  <span>5,6 м</span>
+                </div>
+              </div>
+
+              <!-- Material Tier Select -->
+              <div>
+                <label for="cfg-material" class="block type-sm font-semibold text-ink mb-2">Основной материал</label>
+                <select id="cfg-material" class="w-full px-3.5 py-2.5 bg-surface border border-ink/20 type-sm text-ink focus:outline-none focus:border-ink">
+                  <option value="ЛДСП Kronospan">ЛДСП Kronospan + кромка ПВХ</option>
+                  <option value="Пластик и постформинг Кедр">Пластик + постформинг Кедр</option>
+                  <option value="Стекло AGC / Скинали Albiko">Стекло AGC + скинали Albiko</option>
+                </select>
+              </div>
+
+              <!-- Installment / Payment Planner -->
+              <div class="pt-4 border-t border-ink/10">
+                <div class="type-sm font-semibold text-ink mb-2.5">Удобный вариант оплаты</div>
+                <div class="grid grid-cols-1 gap-2" role="radiogroup" aria-label="Вариант оплаты">
+                  <label class="flex items-start gap-2.5 p-2.5 bg-surface border border-ink/15 cursor-pointer">
+                    <input type="radio" name="payPlan" value="Рассрочка 0% на 3 месяца" checked class="mt-1 accent-[#C82020]" />
+                    <span class="type-sm text-ink">
+                      <span class="font-semibold block">Рассрочка 0% на 3 месяца</span>
+                      <span class="text-muted text-[13px]">Без процентов и переплат напрямую от мастерской</span>
+                    </span>
+                  </label>
+                  <label class="flex items-start gap-2.5 p-2.5 bg-surface border border-ink/15 cursor-pointer">
+                    <input type="radio" name="payPlan" value="Рассрочка до 12 месяцев" class="mt-1 accent-[#C82020]" />
+                    <span class="type-sm text-ink">
+                      <span class="font-semibold block">Беспроцентная рассрочка до 12 месяцев</span>
+                      <span class="text-muted text-[13px]">Оформление с удобным ежемесячным графиком</span>
+                    </span>
+                  </label>
+                  <label class="flex items-start gap-2.5 p-2.5 bg-surface border border-ink/15 cursor-pointer">
+                    <input type="radio" name="payPlan" value="Кредит до 3 лет без справок" class="mt-1 accent-[#C82020]" />
+                    <span class="type-sm text-ink">
+                      <span class="font-semibold block">Кредит до 3 лет без справок и поручителей</span>
+                      <span class="text-muted text-[13px]">Через АСБ «Беларусбанк» и ЗАО «Банк «Решение»</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button id="apply-config-btn" type="button" class="w-full py-3.5 px-6 bg-accent text-white type-body font-semibold hover:bg-ink btn-transition">
+                Отправить эту подборку на расчет
+              </button>
+              <p class="text-[13px] text-muted mt-2 text-center">
+                Точную смету составим после бесплатного замера в Барановичах и районе
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & TRUST SECTION (No empty Yandex reviews widget! Real studio proof + socials) -->
+    <section id="about" class="py-16 sm:py-24 bg-surface border-b border-ink/10">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-5">
+            <h2 class="type-section-title text-ink mb-5">
+              С 2012 года делаем мебель в Барановичах без шаблонных модулей
+            </h2>
+            <p class="type-body text-muted mb-4">
+              ИП Наумов Павел Сергеевич занимается производством корпусной и встроенной мебели по индивидуальным замерам: кухни, шкафы-купе, спальные гарнитуры, прихожие, столы и тумбы под ТВ с доставкой и установкой.
+            </p>
+            <p class="type-body text-muted mb-6">
+              Вся продукция имеет сертификаты соответствия требованиям безопасности и экологичности ЕАС. Работаем по официальному договору и фиксируем сроки сборки.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="https://www.instagram.com/NPmebel/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-canvas border border-ink/20 type-sm font-semibold text-ink hover:border-accent hover:text-accent btn-transition">
+                Instagram @NPmebel ↗
+              </a>
+              <a href="https://vk.com/mebelvbaranovichah" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-canvas border border-ink/20 type-sm font-semibold text-ink hover:border-accent hover:text-accent btn-transition">
+                ВКонтакте ↗
+              </a>
+              <a href="https://www.facebook.com/groups/1867471576819545/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-canvas border border-ink/20 type-sm font-semibold text-ink hover:border-accent hover:text-accent btn-transition">
+                Facebook ↗
+              </a>
+              <a href="https://yandex.by/maps/org/npmebel/176503172027/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-canvas border border-ink/20 type-sm font-semibold text-ink hover:border-accent hover:text-accent btn-transition">
+                Яндекс Карты ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- 4 Architectural Proof Blocks separated by hairline borders (no nested card-in-card) -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 border-t border-l border-ink/15 bg-canvas">
+            <div class="p-6 sm:p-7 border-r border-b border-ink/15">
+              <div class="font-display font-semibold text-lg text-ink mb-2">Бесплатный выезд замерщика</div>
+              <p class="type-sm text-muted">
+                Дизайнер-замерщик приедет в удобное для вас время с образцами ЛДСП, пластика, столешниц и поможет продумать эргономику.
+              </p>
+            </div>
+            <div class="p-6 sm:p-7 border-r border-b border-ink/15">
+              <div class="font-display font-semibold text-lg text-ink mb-2">Рассрочка 0% и кредит</div>
+              <p class="type-sm text-muted">
+                Рассрочка 0% на 3 месяца без переплат (программы до 12 мес) или кредит до 3 лет без справок через Беларусбанк и Банк «Решение».
+              </p>
+            </div>
+            <div class="p-6 sm:p-7 border-r border-b border-ink/15">
+              <div class="font-display font-semibold text-lg text-ink mb-2">Гарантия до 24 месяцев</div>
+              <p class="type-sm text-muted">
+                Используем сертифицированные плиты ЕАС, долговечную фурнитуру Blum и Boyard, прочную кромку и проверенную сборку.
+              </p>
+            </div>
+            <div class="p-6 sm:p-7 border-r border-b border-ink/15">
+              <div class="font-display font-semibold text-lg text-ink mb-2">Работаем официально</div>
+              <p class="type-sm text-muted">
+                Договор, точные сроки изготовления, доставка и профессиональный монтаж. УНП 291487104, свидетельство от 13.06.2012.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL WORKS GALLERY WITH FILTER & LIGHTBOX -->
+    <section id="works" class="py-16 sm:py-24 border-b border-ink/10">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <h2 class="type-section-title text-ink mb-3">Наши работы</h2>
+            <p class="type-body text-muted max-w-[54ch]">
+              Реальные проекты, установленные в квартирах и домах Барановичей. Нажмите на любое фото, чтобы рассмотреть детали.
+            </p>
+          </div>
+          <div role="tablist" aria-label="Фильтр проектов" class="inline-flex flex-wrap border border-ink/20 bg-surface p-1 gap-1 self-start">
+            <button type="button" data-filter="all" class="work-filter-btn px-4 py-2 type-sm font-semibold bg-ink text-white btn-transition">Все работы</button>
+            <button type="button" data-filter="kitchen" class="work-filter-btn px-4 py-2 type-sm font-semibold text-ink hover:bg-canvas btn-transition">Кухни</button>
+            <button type="button" data-filter="wardrobe" class="work-filter-btn px-4 py-2 type-sm font-semibold text-ink hover:bg-canvas btn-transition">Шкафы-купе</button>
+            <button type="button" data-filter="corpus" class="work-filter-btn px-4 py-2 type-sm font-semibold text-ink hover:bg-canvas btn-transition">Корпусная мебель</button>
+            <button type="button" data-filter="other" class="work-filter-btn px-4 py-2 type-sm font-semibold text-ink hover:bg-canvas btn-transition">Другое</button>
+          </div>
+        </div>
+
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cards populated cleanly by JS from verified local client photos -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERIALS & PARTNERS SECTION (Exact sections from /materialy/) -->
+    <section id="materials" class="py-16 sm:py-24 bg-surface border-b border-ink/10">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <h2 class="type-section-title text-ink mb-3">Материалы и фурнитура</h2>
+            <p class="type-body text-muted max-w-[56ch]">
+              Подбираем практичные сочетания под бюджет и нагрузку: от износостойких столешниц до интерьерного стекла.
+            </p>
+          </div>
+          <div role="tablist" aria-label="Разделы материалов" class="inline-flex flex-wrap border border-ink/20 bg-canvas p-1 gap-1 self-start">
+            <button type="button" data-mat="ldsp" class="mat-tab px-4 py-2 type-sm font-semibold bg-ink text-white btn-transition">ЛДСП</button>
+            <button type="button" data-mat="postforming" class="mat-tab px-4 py-2 type-sm font-semibold text-ink hover:bg-surface btn-transition">Постформинг</button>
+            <button type="button" data-mat="plastic" class="mat-tab px-4 py-2 type-sm font-semibold text-ink hover:bg-surface btn-transition">Пластик</button>
+            <button type="button" data-mat="glass" class="mat-tab px-4 py-2 type-sm font-semibold text-ink hover:bg-surface btn-transition">Стекло</button>
+            <button type="button" data-mat="skinali" class="mat-tab px-4 py-2 type-sm font-semibold text-ink hover:bg-surface btn-transition">Скинали</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 border border-ink/15 bg-canvas">
+          <div class="lg:col-span-7 p-6 sm:p-9 border-b lg:border-b-0 lg:border-r border-ink/15 flex flex-col justify-between gap-6">
+            <div>
+              <h3 id="mat-title" class="font-display font-semibold text-xl text-ink mb-3">ЛДСП Kronospan</h3>
+              <p id="mat-desc" class="type-body text-muted mb-6">
+                Экологичные ламинированные плиты класса Е1 с высокой плотностью. Подходят для корпусов кухонь, шкафов-купе, прихожих и письменных столов.
+              </p>
+              <div id="mat-specs" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-ink/10 type-sm">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+            <div class="pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-4">
+              <span class="type-sm text-muted">Привезем реальные образцы материалов прямо на замер</span>
+              <a href="#order" class="type-sm font-semibold text-accent hover:text-ink btn-transition">Заказать замер с образцами →</a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 p-6 sm:p-9 bg-surface/50 flex flex-col justify-between gap-6">
+            <div>
+              <div class="type-sm font-semibold text-ink mb-4">Популярные декоры из каталога</div>
+              <div id="mat-decors" class="grid grid-cols-2 gap-3">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-ink/10">
+              <div class="type-sm text-muted mb-2">Проверенные партнеры и фурнитура</div>
+              <div class="flex flex-wrap gap-x-5 gap-y-2 font-display font-semibold text-sm text-ink">
+                <span>Kronospan</span>
+                <span>Кедр</span>
+                <span>Albiko</span>
+                <span>AGC Glass</span>
+                <span>Blum</span>
+                <span>Boyard</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER / MEASUREMENT FORM SECTION -->
+    <section id="order" class="py-16 sm:py-24 border-b border-ink/10">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+            <div>
+              <h2 class="type-section-title text-ink mb-4">Вызвать замерщика или рассчитать проект</h2>
+              <p class="type-body text-muted mb-6">
+                Оставьте контакты, и мы договоримся о бесплатном замере в удобное время. Если уже есть эскиз от руки или фото комнаты, проще сразу отправить их в Viber или Telegram.
+              </p>
+              <div class="space-y-3 pt-4 border-t border-ink/10">
+                <a href="viber://chat?number=%2B375297255891" class="flex items-center justify-between p-4 bg-surface border border-ink/15 hover:border-accent btn-transition">
+                  <span class="flex items-center gap-3">
+                    <svg class="h-4 w-4 shrink-0 text-ink" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+                    <span class="type-sm font-semibold text-ink">Отправить эскиз или размеры в Viber</span>
+                  </span>
+                  <span class="type-sm text-muted">→</span>
+                </a>
+                <a href="https://t.me/+375297255891" class="flex items-center justify-between p-4 bg-surface border border-ink/15 hover:border-accent btn-transition">
+                  <span class="flex items-center gap-3">
+                    <svg class="h-4 w-4 shrink-0 text-ink" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                    <span class="type-sm font-semibold text-ink">Написать в Telegram</span>
+                  </span>
+                  <span class="type-sm text-muted">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="lead-form" class="p-6 sm:p-9 bg-surface border border-ink/15 space-y-5" novalidate>
+              <!-- Honeypot anti-spam -->
+              <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="f-name" class="block type-sm font-semibold text-ink mb-1.5">Ваше имя</label>
+                  <input id="f-name" name="name" type="text" required placeholder="Например, Ольга" class="w-full px-4 py-3 bg-canvas border border-ink/20 type-body text-ink focus:outline-none focus:border-ink" />
+                </div>
+                <div>
+                  <label for="f-phone" class="block type-sm font-semibold text-ink mb-1.5">Телефон (Viber / МТС / А1)</label>
+                  <input id="f-phone" name="phone" type="tel" required placeholder="+375 (29) 000-00-00" class="w-full px-4 py-3 bg-canvas border border-ink/20 type-body text-ink tabular-nums focus:outline-none focus:border-ink" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="f-type" class="block type-sm font-semibold text-ink mb-1.5">Что планируете заказать</label>
+                  <select id="f-type" name="type" class="w-full px-4 py-3 bg-canvas border border-ink/20 type-body text-ink focus:outline-none focus:border-ink">
+                    <option value="Кухня на заказ">Кухня на заказ</option>
+                    <option value="Шкаф-купе">Шкаф-купе</option>
+                    <option value="Прихожая или гардеробная">Прихожая или гардеробная</option>
+                    <option value="Корпусная мебель (стол, тумба, спальня)">Корпусная мебель (стол, тумба, спальня)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="f-config" class="block type-sm font-semibold text-ink mb-1.5">Выбранные параметры</label>
+                  <input id="f-config" name="config" type="text" placeholder="Например: угловая, дуб Вотан, рассрочка 0%" class="w-full px-4 py-3 bg-canvas border border-ink/20 type-body text-ink focus:outline-none focus:border-ink" />
+                </div>
+              </div>
+
+              <div>
+                <label for="f-note" class="block type-sm font-semibold text-ink mb-1.5">Размеры и пожелания</label>
+                <textarea id="f-note" name="note" rows="3" placeholder="Укажите примерные размеры стены или удобное время для замера" class="w-full px-4 py-3 bg-canvas border border-ink/20 type-body text-ink focus:outline-none focus:border-ink"></textarea>
+              </div>
+
+              <!-- Mandatory RB Law 99-З Checkbox (unchecked by default!) -->
+              <div class="pt-1">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input id="f-consent" name="consent" type="checkbox" required class="mt-1 w-4 h-4 shrink-0 accent-[#C82020]" />
+                  <span class="type-sm text-muted">
+                    Даю согласие на обработку моих персональных данных согласно
+                    <button type="button" data-open-modal="policy" class="underline text-ink hover:text-accent">Политике конфиденциальности</button>
+                    и
+                    <button type="button" data-open-modal="consent" class="underline text-ink hover:text-accent">Согласию по Закону РБ № 99-З</button>.
+                  </span>
+                </label>
+              </div>
+
+              <div id="form-feedback" class="hidden p-4 border type-sm"></div>
+
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-accent text-white type-body font-semibold hover:bg-ink btn-transition">
+                Отправить заявку на замер
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS & LIVE YANDEX MAP -->
+    <section id="contacts" class="py-16 sm:py-24 bg-canvas">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+          <div class="lg:col-span-5 flex flex-col justify-between gap-8">
+            <div>
+              <h2 class="type-section-title text-ink mb-6">Контакты</h2>
+              <div class="space-y-5 divide-y divide-ink/10">
+                <div class="pt-1">
+                  <div class="type-sm text-muted mb-1">Телефон для связи и замеров</div>
+                  <a href="tel:+375297255891" class="font-display font-semibold text-2xl text-ink hover:text-accent tabular-nums btn-transition">
+                    +375 (29) 725-58-91
+                  </a>
+                </div>
+                <div class="pt-5">
+                  <div class="type-sm text-muted mb-1">Адрес</div>
+                  <div class="type-body font-medium text-ink">г. Барановичи, ул. Минина и Пожарского, д. 4</div>
+                </div>
+                <div class="pt-5">
+                  <div class="type-sm text-muted mb-1">Выезд на замер</div>
+                  <div class="type-body text-ink">По предварительной договоренности в удобное для вас время</div>
+                </div>
+                <div class="pt-5">
+                  <div class="type-sm text-muted mb-2.5">Мессенджеры и соцсети</div>
+                  <div class="flex flex-wrap gap-2.5">
+                    <a href="viber://chat?number=%2B375297255891" class="inline-flex items-center gap-2 px-3.5 py-2 border border-ink/20 type-sm font-semibold text-ink hover:border-accent hover:text-accent btn-transition">
+                      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+                      Viber
+                    </a>
+                    <a href="https://t.me/+375297255891" class="inline-flex items-center gap-2 px-3.5 py-2 border border-ink/20 type-sm font-semibold text-ink hover:border-accent hover:text-accent btn-transition">
+                      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                      Telegram
+                    </a>
+                    <a href="https://www.instagram.com/NPmebel/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3.5 py-2 border border-ink/20 type-sm font-semibold text-ink hover:border-accent hover:text-accent btn-transition">Instagram</a>
+                    <a href="https://vk.com/mebelvbaranovichah" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3.5 py-2 border border-ink/20 type-sm font-semibold text-ink hover:border-accent hover:text-accent btn-transition">VK</a>
+                    <a href="https://www.facebook.com/groups/1867471576819545/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3.5 py-2 border border-ink/20 type-sm font-semibold text-ink hover:border-accent hover:text-accent btn-transition">Facebook</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="https://yandex.by/maps/org/npmebel/176503172027/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2.5 bg-surface border border-ink/20 type-sm font-semibold text-ink hover:border-ink btn-transition">
+                Открыть в Яндекс Картах ↗
+              </a>
+              <a href="https://maps.google.com/?q=53.129062,25.998969" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2.5 bg-surface border border-ink/20 type-sm font-semibold text-ink hover:border-ink btn-transition">
+                Google Maps ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Verified Yandex Map Widget -->
+          <div class="lg:col-span-7 border border-ink/15 bg-surface overflow-hidden min-h-[340px] sm:min-h-[420px]">
+            <iframe
+              src="https://yandex.by/map-widget/v1/?ll=25.998969%2C53.129062&z=16&pt=25.998969,53.129062,pm2rdm"
+              title="Карта проезда: NPmebel, г. Барановичи, ул. Минина и Пожарского, 4"
+              class="w-full h-full min-h-[340px] sm:min-h-[420px] border-0 block"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink text-canvas pt-12 pb-28 md:pb-12 border-t border-ink">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/15">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 bg-accent text-white font-display font-bold text-xs">NP</span>
+            <span class="font-display font-bold text-lg text-white">NPmebel</span>
+          </div>
+          <p class="type-sm text-white/75">
+            ИП Наумов Павел Сергеевич, УНП 291487104 (свидетельство № 291487104 от 13.06.2012 г.).
+            г. Барановичи, ул. Минина и Пожарского, д. 4.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 type-sm">
+          <div class="font-semibold text-white">Разделы сайта</div>
+          <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-white/75">
+            <a href="#hero" class="hover:text-white">Главная</a>
+            <a href="#about" class="hover:text-white">О нас</a>
+            <a href="#works" class="hover:text-white">Наши работы</a>
+            <a href="#materials" class="hover:text-white">Материалы</a>
+            <a href="#contacts" class="hover:text-white">Контакты</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 type-sm">
+          <div class="font-semibold text-white">Документы и cookie</div>
+          <div class="flex flex-col items-start gap-1.5 text-white/75">
+            <button type="button" data-open-modal="policy" class="hover:text-white text-left">Политика обработки персональных данных</button>
+            <button type="button" data-open-modal="consent" class="hover:text-white text-left">Согласие на обработку данных (99-З)</button>
+            <button type="button" id="open-cookie-settings" class="hover:text-white text-left">Настройки cookie</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-white/60">
+        <p>
+          Информация на сайте носит справочный характер и не является публичной офертой (ст. 407 ГК РБ). При запуске подключается действующая Яндекс.Метрика и онлайн-чат JivoSite.
+        </p>
+        <p class="shrink-0 tabular-nums">© 2012-2026 NPmebel</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY DOCK (< 768px, hidden while cookie banner is open) -->
+  <div id="mobile-dock" class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-canvas/95 backdrop-blur-md border-t border-ink/15 px-3 py-2.5 transition-transform duration-200">
+    <div class="grid grid-cols-3 gap-2">
+      <a href="tel:+375297255891" class="flex items-center justify-center gap-1.5 py-2.5 bg-surface border border-ink/15 text-ink type-sm font-semibold">
+        Позвонить
+      </a>
+      <a href="viber://chat?number=%2B375297255891" class="flex items-center justify-center gap-1.5 py-2.5 bg-surface border border-ink/15 text-ink type-sm font-semibold">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+        Viber
+      </a>
+      <a href="#order" class="flex items-center justify-center py-2.5 bg-accent text-white type-sm font-semibold">
+        Замер
+      </a>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр проекта" class="hidden fixed inset-0 z-50 bg-ink/95 text-white flex items-center justify-center p-4 sm:p-8">
+    <button id="lb-close" type="button" aria-label="Закрыть просмотр" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 border border-white/25 flex items-center justify-center text-white hover:bg-white hover:text-ink btn-transition">
+      ✕
+    </button>
+    <div class="max-w-[1100px] w-full flex flex-col gap-4">
+      <div class="relative bg-black/40 border border-white/15 flex items-center justify-center overflow-hidden">
+        <img id="lb-img" src="" alt="" class="max-h-[72vh] w-auto object-contain mx-auto block" />
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div id="lb-title" class="font-display font-semibold text-lg text-white"></div>
+          <div id="lb-meta" class="type-sm text-white/75"></div>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button id="lb-prev" type="button" class="px-4 py-2 border border-white/25 type-sm font-semibold hover:bg-white hover:text-ink btn-transition">← Назад</button>
+          <button id="lb-next" type="button" class="px-4 py-2 border border-white/25 type-sm font-semibold hover:bg-white hover:text-ink btn-transition">Далее →</button>
+          <button id="lb-order" type="button" class="px-4 py-2 bg-accent text-white type-sm font-semibold hover:bg-white hover:text-ink btn-transition">Хочу такой проект</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RB LAW 99-З POLICY & CONSENT MODALS -->
+  <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="hidden fixed inset-0 z-50 bg-ink/70 flex items-center justify-center p-4">
+    <div class="max-w-[680px] w-full max-h-[85vh] bg-canvas border border-ink/20 flex flex-col">
+      <div class="px-6 py-4 border-b border-ink/10 flex items-center justify-between gap-4">
+        <h3 id="legal-modal-title" class="font-display font-semibold text-lg text-ink"></h3>
+        <button id="legal-modal-close" type="button" aria-label="Закрыть окно" class="w-9 h-9 border border-ink/20 flex items-center justify-center text-ink hover:bg-ink hover:text-white btn-transition">✕</button>
+      </div>
+      <div id="legal-modal-body" class="p-6 overflow-y-auto type-sm text-muted space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- COOKIE BANNER (НЦЗПД РБ: visually balanced buttons!) -->
+  <div id="cookie-banner" role="region" aria-label="Настройки cookie" class="hidden fixed bottom-0 left-0 right-0 z-50 bg-canvas border-t-2 border-ink shadow-xl">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="max-w-[780px]">
+        <p class="type-sm text-ink">
+          Мы используем технические файлы cookie для корректной работы сайта, а также аналитические cookie (Яндекс.Метрика, JivoSite) с вашего согласия в соответствии с требованиями законодательства Республики Беларусь.
+        </p>
+        <div id="cookie-settings-panel" class="hidden mt-3 pt-3 border-t border-ink/10 flex flex-wrap gap-4 type-sm text-ink">
+          <label class="inline-flex items-center gap-2">
+            <input type="checkbox" checked disabled class="accent-[#1F1F1F]" />
+            <span>Технические cookie (обязательные)</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input id="ck-analytics" type="checkbox" checked class="accent-[#1F1F1F]" />
+            <span>Аналитические cookie (Яндекс.Метрика / JivoSite)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Visually Equal-Weight Buttons (same bg, border, text color, padding) -->
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <button id="ck-accept" type="button" class="px-4 py-2.5 bg-surface border border-ink text-ink type-sm font-semibold hover:bg-ink hover:text-white btn-transition">
+          Принять все
+        </button>
+        <button id="ck-reject" type="button" class="px-4 py-2.5 bg-surface border border-ink text-ink type-sm font-semibold hover:bg-ink hover:text-white btn-transition">
+          Отклонить необязательные
+        </button>
+        <button id="ck-toggle-settings" type="button" class="px-3 py-2.5 text-ink type-sm font-medium underline hover:text-accent btn-transition">
+          Настроить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Header scroll state
+      const header = document.getElementById('site-header');
+      const syncHeader = () => {
+        if (window.scrollY > 18) header.classList.add('header-scrolled');
+        else header.classList.remove('header-scrolled');
+      };
+      window.addEventListener('scroll', syncHeader, { passive: true });
+      syncHeader();
+
+      // 2. Mobile menu drawer
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // 3. Interactive Studio Configurator Data
+      const layouts = {
+        straight: {
+          name: 'Прямая кухня до потолка',
+          subtitle: 'Идеально для линейной планировки и студий в Барановичах',
+          photo: 'img/kuhnya-straight.jpg',
+          typeLabel: 'Кухня на заказ',
+          unit: 'м',
+          min: 1.8, max: 5.0, def: 3.2
+        },
+        corner: {
+          name: 'Угловая кухня с пеналами',
+          subtitle: 'Эффективный рабочий треугольник и максимальное хранение',
+          photo: 'img/kuhnya-corner.jpg',
+          typeLabel: 'Кухня на заказ',
+          unit: 'м',
+          min: 2.4, max: 6.0, def: 4.0
+        },
+        'u-shape': {
+          name: 'П-образная кухня с широкой рабочей зоной',
+          subtitle: 'Просторная столешница под окном или с барным выступом',
+          photo: 'img/kuhnya-u.jpg',
+          typeLabel: 'Кухня на заказ',
+          unit: 'м',
+          min: 3.2, max: 6.6, def: 4.6
+        },
+        wardrobe: {
+          name: 'Встроенный шкаф-купе во всю стену',
+          subtitle: 'Проектирование под каждый сантиметр ниши и высоты потолка',
+          photo: 'img/shkaf-hero.jpg',
+          typeLabel: 'Шкаф-купе',
+          unit: 'м',
+          min: 1.4, max: 4.4, def: 2.6
+        }
+      };
+
+      const swatches = {
+        cashmere: { label: 'Кашемир матовый', top: 'Кедр Камень светлый', upper: '#E4DDD2', lower: '#CFC5B7', counter: '#9B938A', accentLine: '#3A3835' },
+        graphite: { label: 'Графит антрацит', top: 'Кедр Дуб Вотан', upper: '#46494E', lower: '#323539', counter: '#B4885B', accentLine: '#1F1F1F' },
+        oak: { label: 'Дуб Вотан текстурный', top: 'Кедр Мрамор темный', upper: '#C49A6C', lower: '#A87D52', counter: '#3B3A39', accentLine: '#2B2520' },
+        white: { label: 'Ультра-белый глянец', top: 'Кедр Калакатта', upper: '#F6F5F1', lower: '#EAE8E2', counter: '#D9D6CE', accentLine: '#8B8984' },
+        concrete: { label: 'Серый бетон + профиль', top: 'Алюминий / черный мат', upper: '#A6A7A1', lower: '#8A8B85', counter: '#2A2A29', accentLine: '#1F1F1F' }
+      };
+
+      let activeLayout = 'straight';
+      let activeSwatch = 'cashmere';
+
+      const cfgPhoto = document.getElementById('cfg-photo');
+      const cfgTitle = document.getElementById('cfg-title');
+      const cfgSubtitle = document.getElementById('cfg-subtitle');
+      const cfgDims = document.getElementById('cfg-dims');
+      const cfgSvgStage = document.getElementById('cfg-svg-stage');
+      const cfgFacadeLabel = document.getElementById('cfg-facade-label');
+      const cfgTopLabel = document.getElementById('cfg-top-label');
+      const cfgLength = document.getElementById('cfg-length');
+      const cfgLengthVal = document.getElementById('cfg-length-val');
+      const cfgMaterial = document.getElementById('cfg-material');
+
+      function renderSchematicSVG() {
+        const sw = swatches[activeSwatch];
+        const lenStr = Number(cfgLength.value).toFixed(1).replace('.', ',') + ' м';
+        cfgDims.textContent = (activeLayout === 'wardrobe' ? 'Ширина: ' : 'Длина: ') + lenStr;
+        cfgLengthVal.textContent = lenStr;
+        cfgFacadeLabel.textContent = sw.label;
+        cfgTopLabel.textContent = sw.top;
+
+        if (activeLayout === 'straight') {
+          cfgSvgStage.innerHTML = `
+            <svg viewBox="0 0 560 170" class="w-full max-w-[520px] h-auto" aria-label="Схема прямой кухни">
+              <rect x="20" y="16" width="520" height="22" fill="${sw.upper}" stroke="#1F1F1F" stroke-width="1.2" opacity="0.9"/>
+              <line x1="150" y1="16" x2="150" y2="38" stroke="#1F1F1F" stroke-width="1"/>
+              <line x1="280" y1="16" x2="280" y2="38" stroke="#1F1F1F" stroke-width="1"/>
+              <line x1="410" y1="16" x2="410" y2="38" stroke="#1F1F1F" stroke-width="1"/>
+              <rect x="20" y="38" width="430" height="44" fill="${sw.upper}" stroke="#1F1F1F" stroke-width="1.2"/>
+              <line x1="106" y1="38" x2="106" y2="82" stroke="#1F1F1F" stroke-width="1"/>
+              <line x1="192" y1="38" x2="192" y2="82" stroke="#1F1F1F" stroke-width="1"/>
+              <line x1="278" y1="38" x2="278" y2="82" stroke="#1F1F1F" stroke-width="1"/>
+              <line x1="364" y1="38" x2="364" y2="82" stroke="#1F1F1F" stroke-width="1"/>
+              <rect x="20" y="82" width="430" height="24" fill="#FAF9F7" stroke="#1F1F1F" stroke-width="1" stroke-dasharray="3 3"/>
+              <rect x="20" y="106" width="430" height="7" fill="${sw.counter}" stroke="#1F1F1F" stroke-width="1.2"/>
+              <rect x="20" y="113" width="430" height="42" fill="${sw.lower}" stroke="#1F1F1F" stroke-width="1.2"/>
+              <line x1="128" y1="113" x2="128" y2="155" stroke="#1F1F1F" stroke-width="1"/>
+              <line x1="236" y1="113" x2="236" y2="155" stroke="#1F1F1F" stroke-width="1"/>
+              <line x1="344" y1="113" x2="344" y2="155" stroke="#1F1F1F" stroke-width="1"/>
+              <rect x="260" y="121" width="60" height="26" fill="#2A2A29" stroke="#1F1F1F" stroke-width="1"/>
+              <rect x="450" y="38" width="90" height="117" fill="${sw.upper}" stroke="#1F1F1F" stroke-width="1.2"/>
+              <rect x="462" y="76" width="66" height="32" fill="#2A2A29" stroke="#1F1F1F" stroke-width="1"/>
+              <line x1="20" y1="165" x2="540" y2="165" stroke="#C82020" stroke-width="1.5"/>
+              <text x="280" y="162" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11" font-weight="600" fill="#1F1F1F">${lenStr}</text>
+            </svg>`;
+        } else if (activeLayout === 'corner') {
+          cfgSvgStage.innerHTML = `
+            <svg viewBox="0 0 560 170" class="w-full max-w-[520px] h-auto" aria-label="Схема угловой кухни">
+              <polygon points="36,20 350,20 350,72 92,72 92,150 36,150" fill="${sw.lower}" stroke="#1F1F1F" stroke-width="1.5"/>
+              <polygon points="36,20 350,20 350,62 82,62 82,150 36,150" fill="${sw.counter}" stroke="#1F1F1F" stroke-width="1.2"/>
+              <rect x="130" y="28" width="44" height="24" fill="#FAF9F7" stroke="#1F1F1F" stroke-width="1"/>
+              <rect x="240" y="26" width="54" height="30" fill="#2A2A29" stroke="#1F1F1F" stroke-width="1"/>
+              <rect x="380" y="20" width="144" height="130" fill="${sw.upper}" stroke="#1F1F1F" stroke-width="1.2"/>
+              <line x1="452" y1="20" x2="452" y2="150" stroke="#1F1F1F" stroke-width="1"/>
+              <rect x="380" y="88" width="144" height="7" fill="${sw.counter}" stroke="#1F1F1F" stroke-width="1"/>
+              <rect x="380" y="95" width="144" height="55" fill="${sw.lower}" stroke="#1F1F1F" stroke-width="1.2"/>
+              <text x="200" y="128" font-family="Manrope, sans-serif" font-size="11" font-weight="600" fill="#1F1F1F">Вид сверху (L) + фасад · ${lenStr}</text>
+            </svg>`;
+        } else if (activeLayout === 'u-shape') {
+          cfgSvgStage.innerHTML = `
+            <svg viewBox="0 0 560 170" class="w-full max-w-[520px] h-auto" aria-label="Схема П-образной кухни">
+              <path d="M40,22 H350 V148 H292 V74 H98 V148 H40 Z" fill="${sw.lower}" stroke="#1F1F1F" stroke-width="1.4"/>
+              <path d="M44,24 H346 V144 H296 V68 H94 V144 H44 Z" fill="${sw.counter}" stroke="#1F1F1F" stroke-width="1"/>
+              <rect x="166" y="30" width="60" height="28" fill="#FAF9F7" stroke="#1F1F1F" stroke-width="1"/>
+              <rect x="302" y="90" width="38" height="44" fill="#2A2A29" stroke="#1F1F1F" stroke-width="1"/>
+              <rect x="384" y="22" width="136" height="126" fill="${sw.upper}" stroke="#1F1F1F" stroke-width="1.2"/>
+              <rect x="384" y="90" width="136" height="7" fill="${sw.counter}" stroke="#1F1F1F" stroke-width="1"/>
+              <rect x="384" y="97" width="136" height="51" fill="${sw.lower}" stroke="#1F1F1F" stroke-width="1.2"/>
+              <text x="195" y="132" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11" font-weight="600" fill="#1F1F1F">П-контур · ${lenStr}</text>
+            </svg>`;
+        } else {
+          cfgSvgStage.innerHTML = `
+            <svg viewBox="0 0 560 170" class="w-full max-w-[520px] h-auto" aria-label="Схема встроенного шкафа-купе">
+              <rect x="40" y="18" width="480" height="134" fill="${sw.upper}" stroke="${sw.accentLine}" stroke-width="3"/>
+              <line x1="200" y1="18" x2="200" y2="152" stroke="${sw.accentLine}" stroke-width="2.5"/>
+              <line x1="360" y1="18" x2="360" y2="152" stroke="${sw.accentLine}" stroke-width="2.5"/>
+              <rect x="42" y="68" width="156" height="24" fill="${sw.counter}" stroke="${sw.accentLine}" stroke-width="1"/>
+              <rect x="202" y="68" width="156" height="24" fill="${sw.counter}" stroke="${sw.accentLine}" stroke-width="1"/>
+              <rect x="362" y="68" width="156" height="24" fill="${sw.counter}" stroke="${sw.accentLine}" stroke-width="1"/>
+              <text x="280" y="166" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11" font-weight="600" fill="#1F1F1F">3-секционный профиль · ${lenStr}</text>
+            </svg>`;
+        }
+      }
+
+      document.querySelectorAll('.layout-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeLayout = btn.dataset.layout;
+          const l = layouts[activeLayout];
+          document.querySelectorAll('.layout-tab').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('bg-ink', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('text-ink', !active);
+          });
+          cfgPhoto.src = l.photo;
+          cfgTitle.textContent = l.name;
+          cfgSubtitle.textContent = l.subtitle;
+          cfgLength.min = l.min;
+          cfgLength.max = l.max;
+          cfgLength.value = l.def;
+          renderSchematicSVG();
+        });
+      });
+
+      document.querySelectorAll('.swatch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSwatch = btn.dataset.swatch;
+          document.querySelectorAll('.swatch-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('border-2', active);
+            b.classList.toggle('border-ink', active);
+            b.classList.toggle('bg-surface', active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-ink/15', !active);
+          });
+          renderSchematicSVG();
+        });
+      });
+
+      cfgLength.addEventListener('input', renderSchematicSVG);
+      renderSchematicSVG();
+
+      document.getElementById('apply-config-btn').addEventListener('click', () => {
+        const l = layouts[activeLayout];
+        const sw = swatches[activeSwatch];
+        const pay = document.querySelector('input[name="payPlan"]:checked')?.value || 'Рассрочка 0%';
+        const lenStr = Number(cfgLength.value).toFixed(1).replace('.', ',') + ' м';
+        document.getElementById('f-type').value = l.typeLabel;
+        document.getElementById('f-config').value = `${l.name}, ${sw.label}, ${lenStr}, ${cfgMaterial.value}, ${pay}`;
+        document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('f-name').focus(), 350);
+      });
+
+      // 4. Real Projects Gallery + Filter + Lightbox
+      const projects = [
+        { img: 'img/kuhnya-straight.jpg', cat: 'kitchen', catLabel: 'Кухня', title: 'Прямая кухня до потолка с LED-подсветкой', meta: 'Матовые бежевые фасады, пенал под технику, столешница под бетон' },
+        { img: 'img/kuhnya-corner.jpg', cat: 'kitchen', catLabel: 'Кухня', title: 'Угловая кухня графит и дуб', meta: 'Фартук и столешница в древесном декоре, чёрная мойка и встроенная вытяжка' },
+        { img: 'img/kuhnya-42.jpg', cat: 'kitchen', catLabel: 'Кухня', title: 'Двухцветная кухня с антресолями', meta: 'Белый матовый верх, графитовый низ и глубокая мойка из искусственного камня' },
+        { img: 'img/kuhnya-40.jpg', cat: 'kitchen', catLabel: 'Кухня', title: 'Кухня в мятно-сером и графитовом исполнении', meta: 'Профильные ручки, компактная встройка духового шкафа' },
+        { img: 'img/kuhnya-u.jpg', cat: 'kitchen', catLabel: 'Кухня', title: 'Светлая кухня с мраморной столешницей', meta: 'Асимметричный верх с открытой нишей, интегрированная мойка' },
+        { img: 'img/kuhnya-46.jpg', cat: 'kitchen', catLabel: 'Кухня', title: 'Кухня с рабочей зоной у окна', meta: 'Графитовые нижние секции и столешница под тёплый дуб' },
+        { img: 'img/shkaf-hero.jpg', cat: 'wardrobe', catLabel: 'Шкаф-купе', title: 'Встроенный 3-дверный шкаф-купе с тёмным стеклом', meta: 'Анодированный бронзовый профиль, светлое ЛДСП и вставки Lacobel' },
+        { img: 'img/shkaf-67.jpg', cat: 'wardrobe', catLabel: 'Шкаф-купе', title: 'Четырёхдверный шкаф-купе в декоре под бетон', meta: 'Двойная горизонтальная вставка чёрного глянцевого стекла' },
+        { img: 'img/shkaf-71.jpg', cat: 'wardrobe', catLabel: 'Шкаф-купе', title: 'Шкаф-купе с боковыми радиусными полками', meta: 'Комбинация светлого и графитового бетона в алюминиевом профиле' },
+        { img: 'img/shkaf-64.jpg', cat: 'wardrobe', catLabel: 'Шкаф-купе', title: 'Прихожая со встроенным зеркальным шкафом-купе', meta: 'Панель с крючками, банкетка с обувницей и антресоли до потолка' },
+        { img: 'img/korpus-1.jpg', cat: 'corpus', catLabel: 'Корпусная мебель', title: 'Рабочая зона и система хранения вокруг окна', meta: 'Широкая столешница, два пенала со стеклянными фасадами и открытые полки' },
+        { img: 'img/korpus-2.jpg', cat: 'corpus', catLabel: 'Корпусная мебель', title: 'Гарнитур для прихожей с большим зеркалом', meta: 'Светлый дуб, выдвижные ящики, тумбы и настенная вешалка' },
+        { img: 'img/kuhnya-45.jpg', cat: 'kitchen', catLabel: 'Кухня', title: 'Компактная кухня под отдельностоящую плиту', meta: 'Графитовые фасады с профильной ручкой и стеновая панель дуб' },
+        { img: 'img/drugoe-12.jpg', cat: 'other', catLabel: 'Другое', title: 'Встроенная тумба на лоджию под бетон и дуб', meta: 'Изготовление по точным размерам ниши балкона' }
+      ];
+
+      const galleryGrid = document.getElementById('gallery-grid');
+      let currentFiltered = projects.slice();
+      let lbIndex = 0;
+
+      function renderGallery(filter) {
+        currentFiltered = filter === 'all' ? projects : projects.filter((p) => p.cat === filter);
+        galleryGrid.innerHTML = currentFiltered.map((item, idx) => `
+          <article class="gallery-card group border border-ink/15 bg-canvas flex flex-col cursor-pointer" data-idx="${idx}" tabindex="0" role="button" aria-label="Открыть проект: ${item.title}">
+            <div class="overflow-hidden bg-surface aspect-[4/3]">
+              <img src="${item.img}" alt="${item.title}" loading="lazy" class="card-media w-full h-full object-cover object-center block" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-2 border-t border-ink/10">
+              <div>
+                <div class="type-sm font-semibold text-accent mb-1">${item.catLabel}</div>
+                <h3 class="font-display font-semibold text-base text-ink leading-snug mb-1.5">${item.title}</h3>
+                <p class="type-sm text-muted">${item.meta}</p>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        galleryGrid.querySelectorAll('.gallery-card').forEach((card) => {
+          const openHandler = () => openLightbox(Number(card.dataset.idx));
+          card.addEventListener('click', openHandler);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openHandler();
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll('.work-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.work-filter-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-ink', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('text-ink', !active);
+          });
+          renderGallery(btn.dataset.filter);
+        });
+      });
+      renderGallery('all');
+
+      // Lightbox controls
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbTitle = document.getElementById('lb-title');
+      const lbMeta = document.getElementById('lb-meta');
+
+      function updateLightbox() {
+        const item = currentFiltered[lbIndex];
+        if (!item) return;
+        lbImg.src = item.img;
+        lbImg.alt = item.title;
+        lbTitle.textContent = item.title;
+        lbMeta.textContent = `${item.catLabel} · ${item.meta}`;
+      }
+
+      function openLightbox(idx) {
+        lbIndex = idx;
+        updateLightbox();
+        lightbox.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('lb-close').addEventListener('click', closeLightbox);
+      document.getElementById('lb-prev').addEventListener('click', () => {
+        lbIndex = (lbIndex - 1 + currentFiltered.length) % currentFiltered.length;
+        updateLightbox();
+      });
+      document.getElementById('lb-next').addEventListener('click', () => {
+        lbIndex = (lbIndex + 1) % currentFiltered.length;
+        updateLightbox();
+      });
+      document.getElementById('lb-order').addEventListener('click', () => {
+        const item = currentFiltered[lbIndex];
+        closeLightbox();
+        if (item) {
+          document.getElementById('f-config').value = `Похожий проект: ${item.title}`;
+        }
+        document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      });
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') document.getElementById('lb-prev').click();
+          if (e.key === 'ArrowRight') document.getElementById('lb-next').click();
+        }
+        if (!document.getElementById('legal-modal').classList.contains('hidden') && e.key === 'Escape') {
+          closeLegalModal();
+        }
+      });
+
+      // 5. Materials Tabs (Exact categories from /materialy/)
+      const materialsData = {
+        ldsp: {
+          title: 'ЛДСП Kronospan',
+          desc: 'Ламинированные древесно-стружечные плиты с сертификацией ЕАС и точным подбором кромки ПВХ. Надежная основа для корпусов кухонь, шкафов-купе, прихожих и письменных столов.',
+          specs: [
+            ['Толщина плит', '10 / 18 / 36 мм'],
+            ['Поверхность', 'Матовая, древесные поры, бетон'],
+            ['Применение', 'Корпуса, шкафы-купе, прихожие'],
+            ['Производитель', 'Kronospan']
+          ],
+          decors: [
+            { name: 'Дуб Крафт золотой', color: '#B88B5B' },
+            { name: 'Дуб Сонома светлый', color: '#D3BF9F' },
+            { name: 'Орех Селект темный', color: '#6E503B' },
+            { name: 'Клубхаус серый', color: '#8E8B84' }
+          ]
+        },
+        postforming: {
+          title: 'Постформинг и столешницы Кедр',
+          desc: 'Износостойкие столешницы с влагостойким покрытием HPL. Выдерживают бытовую нагрузку на кухне, перепады влажности и ежедневную готовку.',
+          specs: [
+            ['Толщина столешницы', '26 / 38 мм'],
+            ['Защита от влаги', 'Каплесборник и плотная кромка'],
+            ['Фактуры', 'Камень, мрамор, дерево, сланец'],
+            ['Производитель', 'Кедр']
+          ],
+          decors: [
+            { name: 'Мрамор Калакатта', color: '#E5E2DC' },
+            { name: 'Дуб Вотан', color: '#AD8258' },
+            { name: 'Ардезия темная', color: '#555350' },
+            { name: 'Белый кристалл', color: '#F3F2EE' }
+          ]
+        },
+        plastic: {
+          title: 'Фасады из пластика HPL',
+          desc: 'Практичные и стойкие к царапинам кухонные фасады. Не выцветают на солнце и легко очищаются, сохраняя четкую геометрию кромок.',
+          specs: [
+            ['Основа', 'МДФ с двусторонним пластиком'],
+            ['Покрытие', 'Суперматовое или глубокий глянец'],
+            ['Устойчивость', 'К пару, температуре и чистке'],
+            ['Кромка', 'ПВХ или алюминиевый профиль']
+          ],
+          decors: [
+            { name: 'Антрацит матовый', color: '#393B3F' },
+            { name: 'Кашемир светлый', color: '#DCD4C8' },
+            { name: 'Серый шелк', color: '#A9A8A2' },
+            { name: 'Терракота', color: '#B34C3E' }
+          ]
+        },
+        glass: {
+          title: 'Интерьерное стекло и зеркала AGC',
+          desc: 'Безопасное лакированное стекло Lacobel, зеркала серебро, бронза и графит, а также рифленое стекло для дверей шкафов-купе и кухонных витрин.',
+          specs: [
+            ['Безопасность', 'Защитная пленка с обратной стороны'],
+            ['Варианты зеркал', 'Серебро, бронза, графит'],
+            ['Декор', 'Lacobel, матовое сатинато, Flutes'],
+            ['Производитель', 'AGC Glass']
+          ],
+          decors: [
+            { name: 'Ультра-белый мат', color: '#F2F3F0' },
+            { name: 'Черно-серый Lacobel', color: '#2F3134' },
+            { name: 'Зеркало бронза', color: '#8C7A68' },
+            { name: 'Светло-бежевый', color: '#DFD4C4' }
+          ]
+        },
+        skinali: {
+          title: 'Скинали и стеновые панели Albiko',
+          desc: 'Защита рабочей стены кухни без швов и затирки. Гладкие панели с текстурой камня, мрамора и бетона идеально стыкуются со столешницей.',
+          specs: [
+            ['Формат', 'Высокий глянец и матовый камень'],
+            ['Монтаж', 'Быстрая установка без грязи и плиточников'],
+            ['Уход', 'Сплошная поверхность без межплиточных швов'],
+            ['Производитель', 'Albiko']
+          ],
+          decors: [
+            { name: 'Мрамор светлый', color: '#EAE6DF' },
+            { name: 'Бетон лофт', color: '#9D9E98' },
+            { name: 'Монохром графит', color: '#4B4C4F' },
+            { name: 'Оникс теплый', color: '#D2C2AE' }
+          ]
+        }
+      };
+
+      const matTitle = document.getElementById('mat-title');
+      const matDesc = document.getElementById('mat-desc');
+      const matSpecs = document.getElementById('mat-specs');
+      const matDecors = document.getElementById('mat-decors');
+
+      function renderMaterial(key) {
+        const m = materialsData[key];
+        matTitle.textContent = m.title;
+        matDesc.textContent = m.desc;
+        matSpecs.innerHTML = m.specs.map(([k, v]) => `
+          <div>
+            <div class="text-muted text-[13px]">${k}</div>
+            <div class="font-semibold text-ink">${v}</div>
+          </div>
+        `).join('');
+        matDecors.innerHTML = m.decors.map((d) => `
+          <div class="p-3 bg-canvas border border-ink/10 flex items-center gap-3">
+            <span class="w-8 h-8 shrink-0 border border-ink/20" style="background-color:${d.color}"></span>
+            <span class="type-sm font-medium text-ink leading-tight">${d.name}</span>
+          </div>
+        `).join('');
+      }
+
+      document.querySelectorAll('.mat-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mat-tab').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-ink', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('text-ink', !active);
+          });
+          renderMaterial(btn.dataset.mat);
+        });
+      });
+      renderMaterial('ldsp');
+
+      // 6. Demo Lead Form Validation (99-З + Honeypot)
+      const leadForm = document.getElementById('lead-form');
+      const formFeedback = document.getElementById('form-feedback');
+      leadForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const hp = leadForm.querySelector('[name="website_url"]').value;
+        if (hp) return;
+
+        const name = document.getElementById('f-name').value.trim();
+        const phone = document.getElementById('f-phone').value.trim();
+        const consent = document.getElementById('f-consent').checked;
+
+        formFeedback.classList.remove('hidden', 'bg-accent/10', 'border-accent', 'text-accent', 'bg-surface', 'border-ink', 'text-ink');
+
+        if (!name || phone.replace(/\D/g, '').length < 9) {
+          formFeedback.classList.add('bg-accent/10', 'border-accent', 'text-accent');
+          formFeedback.textContent = 'Пожалуйста, укажите имя и корректный номер телефона для связи.';
+          return;
+        }
+        if (!consent) {
+          formFeedback.classList.add('bg-accent/10', 'border-accent', 'text-accent');
+          formFeedback.textContent = 'Для отправки заявки необходимо отметить согласие на обработку персональных данных.';
+          return;
+        }
+
+        formFeedback.classList.add('bg-surface', 'border-ink', 'text-ink');
+        formFeedback.textContent = `Спасибо, ${name}! Заявка принята в демо-режиме. При запуске сайта она будет мгновенно приходить вам в Telegram и на почту.`;
+        leadForm.reset();
+      });
+
+      // 7. Legal Modals (RB Law 99-З)
+      const legalModal = document.getElementById('legal-modal');
+      const legalTitle = document.getElementById('legal-modal-title');
+      const legalBody = document.getElementById('legal-modal-body');
+
+      const legalTexts = {
+        policy: {
+          title: 'Политика обработки персональных данных',
+          body: `
+            <p><strong>1. Оператор:</strong> ИП Наумов Павел Сергеевич, УНП 291487104 (свидетельство о госрегистрации № 291487104 от 13.06.2012 г.), адрес: г. Барановичи, ул. Минина и Пожарского, д. 4.</p>
+            <p><strong>2. Цели обработки:</strong> обработка заявок на выезд замерщика, предварительный расчет стоимости изготовления мебели по индивидуальным размерам, обратная связь с клиентом по телефону, Viber или Telegram.</p>
+            <p><strong>3. Перечень данных:</strong> имя, номер телефона, сведения о планируемом заказе и размерах помещения, добровольно указанные пользователем в форме обратной связи.</p>
+            <p><strong>4. Срок и защита:</strong> персональные данные обрабатываются не дольше, чем этого требуют цели обработки, не передаются третьим лицам без законных оснований и защищаются организационными и техническими мерами согласно Закону Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p>
+          `
+        },
+        consent: {
+          title: 'Согласие на обработку персональных данных (Закон РБ № 99-З)',
+          body: `
+            <p>Проставляя отметку в чекбоксе под формой заявки, вы свободно, однозначно и информированно выражаете согласие ИП Наумову Павлу Сергеевичу (УНП 291487104) на обработку указанных вами персональных данных (имя, телефон, комментарий к заказу).</p>
+            <p>Обработка включает сбор, систематизацию, хранение, использование для связи с вами по вопросам замера, дизайна и расчета стоимости мебели, а также удаление данных по вашему требованию.</p>
+            <p>Согласие действует до момента достижения целей обработки или до его отзыва путем обращения по телефону +375 (29) 725-58-91 или по адресу г. Барановичи, ул. Минина и Пожарского, д. 4. Разъяснение прав субъекта персональных данных предусмотрено статьями 10-15 Закона РБ № 99-З.</p>
+          `
+        }
+      };
+
+      function openLegalModal(type) {
+        const data = legalTexts[type];
+        if (!data) return;
+        legalTitle.textContent = data.title;
+        legalBody.innerHTML = data.body;
+        legalModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLegalModal() {
+        legalModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openLegalModal(btn.dataset.openModal));
+      });
+      document.getElementById('legal-modal-close').addEventListener('click', closeLegalModal);
+      legalModal.addEventListener('click', (e) => {
+        if (e.target === legalModal) closeLegalModal();
+      });
+
+      // 8. Cookie Banner (НЦЗПД РБ) + Mobile Dock coordination
+      const cookieBanner = document.getElementById('cookie-banner');
+      const mobileDock = document.getElementById('mobile-dock');
+      const settingsPanel = document.getElementById('cookie-settings-panel');
+      const COOKIE_KEY = 'npmebel_cookie_consent_v1';
+
+      function showCookieBanner() {
+        cookieBanner.classList.remove('hidden');
+        mobileDock.classList.add('translate-y-full', 'pointer-events-none');
+      }
+
+      function hideCookieBanner(choice) {
+        try { localStorage.setItem(COOKIE_KEY, choice); } catch (err) {}
+        cookieBanner.classList.add('hidden');
+        mobileDock.classList.remove('translate-y-full', 'pointer-events-none');
+      }
+
+      let savedCookie = null;
+      try { savedCookie = localStorage.getItem(COOKIE_KEY); } catch (err) {}
+      if (!savedCookie) {
+        showCookieBanner();
+      }
+
+      document.getElementById('ck-accept').addEventListener('click', () => hideCookieBanner('all'));
+      document.getElementById('ck-reject').addEventListener('click', () => hideCookieBanner('essential'));
+      document.getElementById('ck-toggle-settings').addEventListener('click', () => {
+        settingsPanel.classList.toggle('hidden');
+      });
+      document.getElementById('open-cookie-settings').addEventListener('click', () => {
+        settingsPanel.classList.remove('hidden');
+        showCookieBanner();
+      });
+    })();
+  </script>
+</body>
+</html>

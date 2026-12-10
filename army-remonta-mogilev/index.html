@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Армия ремонта: ремонт квартир, домов и санузлов под ключ в Могилёве</title>
+  <meta name="description" content="Ремонт и отделка квартир, ванных комнат и домов под ключ в Могилёве и области. Фиксированная смета в договоре, гарантия сроков с возвратом 0,1% в день, бесплатный замер за 40 минут." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            graphite: '#181A1F',
+            concrete: '#F7F7F5',
+            steel: '#23262E',
+            safety: '#F5C700',
+            safetyHover: '#E0B500',
+            brandRed: '#B81D24',
+            hairline: '#E2E2DC',
+            inkMuted: '#575B66'
+          },
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            sans: ['Commissioner', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-dark: #181A1F;
+      --bg-light: #FFFFFF;
+      --bg-surface: #F7F7F5;
+      --text-main: #181A1F;
+      --text-muted: #575B66;
+      --accent: #F5C700;
+      --brand-red: #B81D24;
+      --border-subtle: #E2E2DC;
+      --text-h2: clamp(1.85rem, 3.2vw, 2.75rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+    }
+
+    body {
+      font-family: 'Commissioner', sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-light);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, .font-display {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .type-h2 {
+      font-size: var(--text-h2);
+      line-height: 1.08;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .type-body {
+      font-size: var(--text-body);
+      line-height: 1.6;
+    }
+
+    .type-sm {
+      font-size: var(--text-sm);
+      line-height: 1.5;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom architectural range slider */
+    input[type="range"].arch-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #E2E2DC;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].arch-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      background: #181A1F;
+      border: 3px solid #F5C700;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    input[type="range"].arch-range::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+    }
+    input[type="range"].arch-range::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      background: #181A1F;
+      border: 3px solid #F5C700;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .header-scrolled {
+      background-color: rgba(24, 26, 31, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-safety selection:text-graphite pb-20 md:pb-0">
+  <script>
+    const SITE_CONFIG = {
+      brand: 'Армия ремонта',
+      unp: 'MB0537782',
+      city: 'Могилёв',
+      addressLabel: 'г. Могилёв, р-н пл. Славы (выезд на замер по Могилёву и области)',
+      phoneDisplay: '+375 (29) 380-91-88',
+      phoneHref: 'tel:+375293809188',
+      viberHref: 'viber://chat?number=%2B375293809188',
+      telegramHref: 'https://t.me/+375293809188',
+      instagramHref: 'https://www.instagram.com/army_remonta/',
+      yandexOrgHref: 'https://yandex.by/maps/org/armiya_remonta/62731659630/',
+      yandexMapSrc: 'https://yandex.by/map-widget/v1/?ll=30.330591%2C53.894501&z=13&pt=30.330591,53.894501,pm2rdm',
+      schedule: {
+        weekdays: 'Пн-Пт: 08:00-20:30',
+        weekends: 'Сб-Вс: 09:00-19:00'
+      },
+      analyticsReady: {
+        yandexMetrika: 'ym(52049427)',
+        googleAnalytics: 'G-Z3HQLLK79M / UA-133161498-1',
+        vkRetargeting: 'VK-RTRG-326855-5Vhnf'
+      }
+    };
+  </script>
+
+  <!-- Fixed Site Header -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 transition-[background-color,border-color] duration-200 bg-graphite/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Row 1: Brand + Desktop Nav + Contacts -->
+      <div class="h-16 md:h-20 flex items-center justify-between gap-3">
+        <a href="#top" class="flex items-center gap-3 shrink-0 group">
+          <span class="bg-brandRed text-white font-display font-bold uppercase tracking-wide px-2.5 py-1 text-base sm:text-lg leading-none">
+            АРМИЯ РЕМОНТА
+          </span>
+          <span class="hidden xl:inline-block text-white/75 type-sm whitespace-nowrap">
+            Могилёв
+          </span>
+        </a>
+
+        <!-- Desktop 4-item menu (all 4 items strictly 1 line) -->
+        <nav aria-label="Основная навигация" class="hidden md:flex items-center gap-5 lg:gap-7 whitespace-nowrap">
+          <a href="#bathroom" class="text-white/90 hover:text-safety type-sm font-medium transition-[color] duration-150">Ремонт ванной</a>
+          <a href="#projects" class="text-white/90 hover:text-safety type-sm font-medium transition-[color] duration-150">Наши проекты</a>
+          <a href="#prices" class="text-white/90 hover:text-safety type-sm font-medium transition-[color] duration-150">Цены</a>
+          <a href="#faq" class="text-white/90 hover:text-safety type-sm font-medium transition-[color] duration-150">Вопросы</a>
+        </nav>
+
+        <!-- Contacts & Live Schedule Status -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div class="hidden xl:flex flex-col items-end pr-2 border-r border-white/15">
+            <span id="live-status-text" class="text-white/85 text-[13px] leading-tight whitespace-nowrap">Пн-Пт 08:00-20:30</span>
+            <span class="text-white/60 text-[13px] leading-tight whitespace-nowrap">Сб-Вс 09:00-19:00</span>
+          </div>
+
+          <a href="tel:+375293809188" class="text-white hover:text-safety font-semibold text-sm sm:text-base whitespace-nowrap tabular-nums transition-[color] duration-150">
+            +375 (29) 380-91-88
+          </a>
+
+          <a href="viber://chat?number=%2B375293809188" aria-label="Написать в Viber" title="Viber" class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-sm bg-white/10 hover:bg-[#7360F2] text-white transition-[background-color] duration-150">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+          </a>
+
+          <a href="https://t.me/+375293809188" aria-label="Написать в Telegram" title="Telegram" class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-sm bg-white/10 hover:bg-[#229ED9] text-white transition-[background-color] duration-150">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </a>
+
+          <button type="button" onclick="openCallbackModal('Заказать звонок из шапки')" class="hidden lg:inline-flex items-center justify-center bg-safety hover:bg-safetyHover text-graphite font-semibold type-sm px-4 py-2 rounded-sm whitespace-nowrap transition-[background-color] duration-150">
+            Заказать звонок
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Row 2: All 4 navigation items visible immediately on 390px (fixes missing "Цены") -->
+      <nav aria-label="Мобильная навигация" class="md:hidden border-t border-white/10 py-2 flex items-center justify-between gap-1 text-[13px] font-medium">
+        <a href="#bathroom" class="text-white/90 hover:text-safety py-1 px-1 whitespace-nowrap">Ремонт ванной</a>
+        <a href="#projects" class="text-white/90 hover:text-safety py-1 px-1 whitespace-nowrap">Наши проекты</a>
+        <a href="#prices" class="text-safety font-semibold py-1 px-1 whitespace-nowrap">Цены</a>
+        <a href="#faq" class="text-white/90 hover:text-safety py-1 px-1 whitespace-nowrap">Вопросы</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Bleed Architectural Hero -->
+    <section class="relative min-h-[640px] md:min-h-[620px] lg:min-h-[760px] flex items-start md:items-end bg-graphite pt-32 md:pt-28 pb-52 md:pb-16 lg:pb-24 overflow-hidden">
+      <img src="img/hero.jpg" alt="Готовый интерьер квартиры под ключ в Могилёве от Армии ремонта" class="absolute inset-0 w-full h-full object-cover object-center" />
+      <div class="absolute inset-0" style="background: linear-gradient(96deg, rgba(24,26,31,0.94) 0%, rgba(24,26,31,0.82) 52%, rgba(24,26,31,0.38) 100%);"></div>
+
+      <div class="relative z-10 w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl">
+          <h1 class="font-display font-bold uppercase text-white tracking-tight leading-[0.96]" style="font-size: clamp(2.35rem, 5.4vw, 5rem);">
+            Ремонт квартир и санузлов под ключ в Могилёве
+          </h1>
+          <p class="mt-6 text-white/90 type-body max-w-xl">
+            Фиксированная смета в договоре, оптовая закупка материалов со скидкой 5-15% и возврат 0,1% за каждый день просрочки.
+          </p>
+          <div class="mt-8">
+            <a href="#calculator" class="inline-flex items-center gap-3 bg-safety hover:bg-safetyHover text-graphite font-semibold text-base px-7 py-4 rounded-sm transition-[background-color,transform] duration-150 active:translate-y-px">
+              Рассчитать смету за 1 минуту
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="square" stroke-linejoin="miter" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Niche Wow-Feature: 5-Step Engineering Estimate Calculator -->
+    <section id="calculator" class="py-16 lg:py-24 bg-concrete border-b border-hairline scroll-mt-24">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <h2 class="type-h2 text-graphite">Инженерный расчёт сметы за 5 шагов</h2>
+          <p class="mt-3 text-inkMuted type-body max-w-[65ch]">
+            Укажите параметры объекта, чтобы сразу увидеть ориентир бюджета, срок работ и передать точный запрос на бесплатный выезд замерщика по Могилёву и области.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Interactive 5-Step Workbench -->
+          <div class="lg:col-span-7 bg-white border border-hairline p-6 sm:p-8">
+            <!-- Step Progress Bar -->
+            <div class="flex items-center justify-between border-b border-hairline pb-4 mb-7">
+              <div class="flex items-center gap-2" role="tablist" aria-label="Шаги калькулятора">
+                <button type="button" onclick="goToStep(1)" class="calc-step-tab w-9 h-9 font-semibold type-sm tabular-nums border transition-[background-color,color,border-color] duration-150" data-step="1">1</button>
+                <button type="button" onclick="goToStep(2)" class="calc-step-tab w-9 h-9 font-semibold type-sm tabular-nums border transition-[background-color,color,border-color] duration-150" data-step="2">2</button>
+                <button type="button" onclick="goToStep(3)" class="calc-step-tab w-9 h-9 font-semibold type-sm tabular-nums border transition-[background-color,color,border-color] duration-150" data-step="3">3</button>
+                <button type="button" onclick="goToStep(4)" class="calc-step-tab w-9 h-9 font-semibold type-sm tabular-nums border transition-[background-color,color,border-color] duration-150" data-step="4">4</button>
+                <button type="button" onclick="goToStep(5)" class="calc-step-tab w-9 h-9 font-semibold type-sm tabular-nums border transition-[background-color,color,border-color] duration-150" data-step="5">5</button>
+              </div>
+              <span id="calc-step-label" class="type-sm font-medium text-inkMuted tabular-nums">Шаг 1 из 5</span>
+            </div>
+
+            <!-- Step 1: Object Type -->
+            <div id="step-panel-1" class="calc-panel space-y-5">
+              <h3 class="font-display text-2xl font-semibold uppercase text-graphite">1. Где планируется ремонт?</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="calc-radio-card cursor-pointer border p-4 flex flex-col gap-1 transition-[border-color,background-color] duration-150" data-group="object">
+                  <input type="radio" name="calc_object" value="newbuild" class="sr-only" checked />
+                  <span class="font-semibold text-graphite type-body">Квартира в новостройке</span>
+                  <span class="type-sm text-inkMuted">Свободная планировка или черновая отделка</span>
+                </label>
+                <label class="calc-radio-card cursor-pointer border p-4 flex flex-col gap-1 transition-[border-color,background-color] duration-150" data-group="object">
+                  <input type="radio" name="calc_object" value="secondary" class="sr-only" />
+                  <span class="font-semibold text-graphite type-body">Вторичное жильё (панель, хрущёвка)</span>
+                  <span class="type-sm text-inkMuted">С демонтажем и выравниванием стен</span>
+                </label>
+                <label class="calc-radio-card cursor-pointer border p-4 flex flex-col gap-1 transition-[border-color,background-color] duration-150" data-group="object">
+                  <input type="radio" name="calc_object" value="bathroom" class="sr-only" />
+                  <span class="font-semibold text-graphite type-body">Ванная и санузел под ключ</span>
+                  <span class="type-sm text-inkMuted">Разводка ХВС/ГВС, плитка, инсталляция</span>
+                </label>
+                <label class="calc-radio-card cursor-pointer border p-4 flex flex-col gap-1 transition-[border-color,background-color] duration-150" data-group="object">
+                  <input type="radio" name="calc_object" value="house" class="sr-only" />
+                  <span class="font-semibold text-graphite type-body">Частный дом или коттедж</span>
+                  <span class="type-sm text-inkMuted">Комплексная отделка и инженерные сети</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 2: Area -->
+            <div id="step-panel-2" class="calc-panel hidden space-y-6">
+              <h3 class="font-display text-2xl font-semibold uppercase text-graphite">2. Площадь объекта по полу</h3>
+              <div class="bg-concrete border border-hairline p-5">
+                <div class="flex items-baseline justify-between mb-4">
+                  <span class="type-sm text-inkMuted">Выберите площадь</span>
+                  <span class="font-display text-4xl font-bold text-graphite tabular-nums"><span id="calc-area-value">62</span> м²</span>
+                </div>
+                <input id="calc-area-range" type="range" min="4" max="180" value="62" class="arch-range" aria-label="Площадь объекта в квадратных метрах" />
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <button type="button" onclick="setCalcArea(5)" class="area-preset px-3 py-1.5 border border-hairline bg-white hover:border-graphite type-sm tabular-nums transition-[border-color,background-color] duration-150">5 м² (санузел)</button>
+                  <button type="button" onclick="setCalcArea(38)" class="area-preset px-3 py-1.5 border border-hairline bg-white hover:border-graphite type-sm tabular-nums transition-[border-color,background-color] duration-150">38 м²</button>
+                  <button type="button" onclick="setCalcArea(54)" class="area-preset px-3 py-1.5 border border-hairline bg-white hover:border-graphite type-sm tabular-nums transition-[border-color,background-color] duration-150">54 м²</button>
+                  <button type="button" onclick="setCalcArea(76)" class="area-preset px-3 py-1.5 border border-hairline bg-white hover:border-graphite type-sm tabular-nums transition-[border-color,background-color] duration-150">76 м²</button>
+                  <button type="button" onclick="setCalcArea(110)" class="area-preset px-3 py-1.5 border border-hairline bg-white hover:border-graphite type-sm tabular-nums transition-[border-color,background-color] duration-150">110 м²</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Repair Tier -->
+            <div id="step-panel-3" class="calc-panel hidden space-y-5">
+              <h3 class="font-display text-2xl font-semibold uppercase text-graphite">3. Какой уровень ремонта нужен?</h3>
+              <div class="space-y-3">
+                <label class="calc-radio-card cursor-pointer border p-4 flex items-center justify-between gap-4 transition-[border-color,background-color] duration-150" data-group="tier">
+                  <input type="radio" name="calc_tier" value="cosmetic" class="sr-only" />
+                  <div>
+                    <div class="font-semibold text-graphite type-body">Косметический</div>
+                    <div class="type-sm text-inkMuted">Снятие старого покрытия, выравнивание, чистовая отделка, розетки</div>
+                  </div>
+                  <div class="font-display text-xl font-semibold text-graphite whitespace-nowrap tabular-nums">от 59 руб./м²</div>
+                </label>
+                <label class="calc-radio-card cursor-pointer border p-4 flex items-center justify-between gap-4 transition-[border-color,background-color] duration-150" data-group="tier">
+                  <input type="radio" name="calc_tier" value="capital" class="sr-only" checked />
+                  <div>
+                    <div class="font-semibold text-graphite type-body">Капитальный</div>
+                    <div class="type-sm text-inkMuted">Перепланировка, замена электрики, ХВС/ГВС, штукатурка, двери, отделка</div>
+                  </div>
+                  <div class="font-display text-xl font-semibold text-graphite whitespace-nowrap tabular-nums">от 99 руб./м²</div>
+                </label>
+                <label class="calc-radio-card cursor-pointer border p-4 flex items-center justify-between gap-4 transition-[border-color,background-color] duration-150" data-group="tier">
+                  <input type="radio" name="calc_tier" value="elite" class="sr-only" />
+                  <div>
+                    <div class="font-semibold text-graphite type-body">Элитный с дизайн-проектом</div>
+                    <div class="type-sm text-inkMuted">Дизайн-проект, премиальные материалы, климат и тёплые полы</div>
+                  </div>
+                  <div class="font-display text-xl font-semibold text-graphite whitespace-nowrap tabular-nums">от 199 руб./м²</div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 4: Additional Engineering Works -->
+            <div id="step-panel-4" class="calc-panel hidden space-y-5">
+              <h3 class="font-display text-2xl font-semibold uppercase text-graphite">4. Какие работы потребуются дополнительно?</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="calc-check-card cursor-pointer border p-4 flex items-start gap-3 transition-[border-color,background-color] duration-150">
+                  <input type="checkbox" name="calc_extra" value="electric" class="mt-1 h-4 w-4 accent-graphite" checked />
+                  <div>
+                    <span class="block font-semibold text-graphite type-body">Электрика и щиток</span>
+                    <span class="block type-sm text-inkMuted">Штробление, линии, автоматы</span>
+                  </div>
+                </label>
+                <label class="calc-check-card cursor-pointer border p-4 flex items-start gap-3 transition-[border-color,background-color] duration-150">
+                  <input type="checkbox" name="calc_extra" value="plumbing" class="mt-1 h-4 w-4 accent-graphite" checked />
+                  <div>
+                    <span class="block font-semibold text-graphite type-body">Сантехника и разводка</span>
+                    <span class="block type-sm text-inkMuted">Трубы ХВС/ГВС, защита от протечек</span>
+                  </div>
+                </label>
+                <label class="calc-check-card cursor-pointer border p-4 flex items-start gap-3 transition-[border-color,background-color] duration-150">
+                  <input type="checkbox" name="calc_extra" value="tile" class="mt-1 h-4 w-4 accent-graphite" />
+                  <div>
+                    <span class="block font-semibold text-graphite type-body">Укладка плитки и тёплый пол</span>
+                    <span class="block type-sm text-inkMuted">Санузел, кухня, коридор</span>
+                  </div>
+                </label>
+                <label class="calc-check-card cursor-pointer border p-4 flex items-start gap-3 transition-[border-color,background-color] duration-150">
+                  <input type="checkbox" name="calc_extra" value="balcony" class="mt-1 h-4 w-4 accent-graphite" />
+                  <div>
+                    <span class="block font-semibold text-graphite type-body">Отделка балкона</span>
+                    <span class="block type-sm text-inkMuted">Утепление, штукатурка, плитка</span>
+                  </div>
+                </label>
+                <label class="calc-check-card cursor-pointer border p-4 flex items-start gap-3 sm:col-span-2 transition-[border-color,background-color] duration-150">
+                  <input type="checkbox" name="calc_extra" value="materials" class="mt-1 h-4 w-4 accent-graphite" checked />
+                  <div>
+                    <span class="block font-semibold text-graphite type-body">Оптовая закупка и доставка стройматериалов</span>
+                    <span class="block type-sm text-inkMuted">Экономия 5-15% по чекам, остатки забираем с возвратом денег</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 5: Booking & Transfer to Lead Form -->
+            <div id="step-panel-5" class="calc-panel hidden space-y-5">
+              <h3 class="font-display text-2xl font-semibold uppercase text-graphite">5. Запись на бесплатный замер за 40 минут</h3>
+              <p class="type-sm text-inkMuted">
+                Выбранные параметры автоматически прикреплены к заявке. Специалист приедет в удобное время, составит точную смету и график этапов.
+              </p>
+              <form id="calc-booking-form" class="space-y-4" onsubmit="return handleDemoFormSubmit(event, 'calc-booking-form', 'calc-booking-success')">
+                <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+                <input type="hidden" id="calc-summary-input" name="summary" value="" />
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="calc-name" class="block type-sm font-medium text-graphite mb-1">Ваше имя</label>
+                    <input id="calc-name" name="name" type="text" required placeholder="Например, Александр" class="w-full border border-hairline bg-concrete px-4 py-3 text-graphite focus:outline-none focus:border-graphite" />
+                  </div>
+                  <div>
+                    <label for="calc-phone" class="block type-sm font-medium text-graphite mb-1">Телефон для связи</label>
+                    <input id="calc-phone" name="phone" type="tel" required placeholder="+375 (29) ___-__-__" class="w-full border border-hairline bg-concrete px-4 py-3 text-graphite tabular-nums focus:outline-none focus:border-graphite" />
+                  </div>
+                </div>
+
+                <!-- Unchecked mandatory 99-Z checkbox -->
+                <label class="flex items-start gap-3 cursor-pointer pt-1">
+                  <input type="checkbox" name="consent" required class="mt-1 h-4 w-4 shrink-0 accent-graphite" />
+                  <span class="type-sm text-inkMuted">
+                    Даю согласие на обработку персональных данных в соответствии с Законом РБ № 99-З и принимаю
+                    <button type="button" onclick="openLegalModal('policy')" class="underline text-graphite hover:text-brandRed">Положение</button>
+                    и
+                    <button type="button" onclick="openLegalModal('consent')" class="underline text-graphite hover:text-brandRed">Согласие</button>.
+                  </span>
+                </label>
+
+                <button type="submit" class="w-full sm:w-auto bg-safety hover:bg-safetyHover text-graphite font-semibold text-base px-8 py-4 rounded-sm transition-[background-color] duration-150">
+                  Заказать бесплатный замер и смету
+                </button>
+                <div id="calc-booking-success" class="hidden p-4 bg-concrete border-l-4 border-safety text-graphite type-sm">
+                  Заявка сформирована в демонстрационном режиме. На рабочем сайте заявка с вашей сметой отправится напрямую мастеру в Telegram, а также вы можете позвонить на <a href="tel:+375293809188" class="font-semibold underline">+375 (29) 380-91-88</a>.
+                </div>
+              </form>
+            </div>
+
+            <!-- Step Controls -->
+            <div class="mt-8 pt-5 border-t border-hairline flex items-center justify-between gap-4">
+              <button id="calc-prev-btn" type="button" onclick="prevStep()" class="px-5 py-2.5 border border-hairline bg-white hover:border-graphite text-graphite type-sm font-medium rounded-sm transition-[border-color] duration-150 invisible">
+                Назад
+              </button>
+              <button id="calc-next-btn" type="button" onclick="nextStep()" class="px-6 py-3 bg-graphite hover:bg-steel text-white type-sm font-semibold rounded-sm transition-[background-color] duration-150">
+                Далее
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Live Specification Sheet -->
+          <aside class="lg:col-span-5 bg-graphite text-white p-6 sm:p-8 border border-graphite">
+            <div class="pb-4 border-b border-white/15 flex items-baseline justify-between">
+              <span class="font-display text-xl uppercase tracking-wide text-white">Предварительный расчёт</span>
+              <span class="type-sm text-safety tabular-nums">Могилёв и область</span>
+            </div>
+
+            <dl class="mt-6 space-y-3 type-sm">
+              <div class="flex justify-between gap-4 pb-3 border-b border-white/10">
+                <dt class="text-white/65">Объект</dt>
+                <dd id="spec-object" class="font-medium text-right text-white">Квартира в новостройке</dd>
+              </div>
+              <div class="flex justify-between gap-4 pb-3 border-b border-white/10">
+                <dt class="text-white/65">Площадь</dt>
+                <dd id="spec-area" class="font-medium text-right text-white tabular-nums">62 м²</dd>
+              </div>
+              <div class="flex justify-between gap-4 pb-3 border-b border-white/10">
+                <dt class="text-white/65">Формат ремонта</dt>
+                <dd id="spec-tier" class="font-medium text-right text-white">Капитальный (от 99 руб./м²)</dd>
+              </div>
+              <div class="flex justify-between gap-4 pb-3 border-b border-white/10">
+                <dt class="text-white/65">Инженерия и опции</dt>
+                <dd id="spec-extras" class="font-medium text-right text-white">Электрика, сантехника, закупка</dd>
+              </div>
+              <div class="flex justify-between gap-4 pb-3 border-b border-white/10">
+                <dt class="text-white/65">Ориентир по сроку</dt>
+                <dd id="spec-duration" class="font-medium text-right text-white tabular-nums">45-65 дней по графику</dd>
+              </div>
+            </dl>
+
+            <div class="mt-7 p-5 bg-steel border border-white/10">
+              <div class="type-sm text-white/70">Ориентировочная стоимость работ</div>
+              <div id="spec-price" class="mt-1 font-display text-4xl font-bold text-safety tabular-nums">
+                от 6 140 руб.
+              </div>
+              <p class="mt-2 text-white/65 text-[13px] leading-relaxed">
+                Точную сумму фиксируем в договоре после замера (до 40 минут, выезд бесплатный).
+              </p>
+            </div>
+
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+              <button type="button" onclick="goToStep(5)" class="flex-1 bg-safety hover:bg-safetyHover text-graphite font-semibold type-sm px-5 py-3.5 rounded-sm text-center transition-[background-color] duration-150">
+                Перейти к записи на замер
+              </button>
+              <a href="viber://chat?number=%2B375293809188" class="inline-flex items-center justify-center gap-2 border border-white/25 hover:border-white text-white type-sm font-medium px-4 py-3.5 rounded-sm transition-[border-color] duration-150">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+                Viber
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bathroom & Plumbing Engineering Section -->
+    <section id="bathroom" class="py-16 lg:py-24 bg-white border-b border-hairline scroll-mt-24">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-5 space-y-6">
+            <h2 class="type-h2 text-graphite">Ремонт ванной комнаты и сантехники под ключ</h2>
+            <p class="type-body text-inkMuted max-w-[65ch]">
+              Берём на себя полный цикл работ в санузле: от демонтажа старых коммуникаций до скрытой разводки труб, установки инсталляции и точной укладки плитки.
+            </p>
+            <ul class="space-y-3 border-t border-hairline pt-5 type-body text-graphite">
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-2 h-2 bg-safety shrink-0"></span>
+                <span>Скрытый перенос полотенцесушителя по полу и замена труб ХВС/ГВС</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-2 h-2 bg-safety shrink-0"></span>
+                <span>Защита от протечек, насосы повышения давления и удобный ревизионный шкаф</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-2 h-2 bg-safety shrink-0"></span>
+                <span>Инсталляция, псевдобиде со скрытым термостатом, вытяжная вентиляция</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-2 h-2 bg-safety shrink-0"></span>
+                <span>Облицовка плиткой, покраска верхних зон, потолок с лепниной или натяжной</span>
+              </li>
+            </ul>
+            <div class="pt-2">
+              <button type="button" onclick="selectBathroomInCalc()" class="bg-safety hover:bg-safetyHover text-graphite font-semibold type-sm px-6 py-3.5 rounded-sm transition-[background-color] duration-150">
+                Рассчитать ремонт ванной
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+            <button type="button" onclick="openLightbox('img/bathroom-mira.jpg', 'Санузел на пр-те Мира: инсталляция, гигиенический душ и умывальник')" class="group text-left border border-hairline overflow-hidden bg-concrete">
+              <img src="img/bathroom-mira.jpg" alt="Ремонт туалета и инсталляции на проспекте Мира в Могилёве" class="w-full h-64 sm:h-72 object-cover transition-[transform] duration-200 group-hover:scale-[1.02]" loading="lazy" />
+              <div class="p-4">
+                <div class="font-semibold text-graphite type-sm">Инсталляция и псевдобиде</div>
+                <div class="text-inkMuted text-[13px]">Плитка-кабанчик и скрытый монтаж</div>
+              </div>
+            </button>
+            <button type="button" onclick="openLightbox('img/plumbing-node.jpg', 'Ревизионный шкаф на пр-те Мира: система от протечек, насосы и коллекторы')" class="group text-left border border-hairline overflow-hidden bg-concrete max-w-[380px] mx-auto w-full">
+              <img src="img/plumbing-node.jpg" alt="Инженерная разводка труб, защита от протечек и насосы давления в нише" class="w-full h-64 sm:h-72 object-cover transition-[transform] duration-200 group-hover:scale-[1.02]" loading="lazy" />
+              <div class="p-4">
+                <div class="font-semibold text-graphite type-sm">Коллекторный узел в нише</div>
+                <div class="text-inkMuted text-[13px]">Защита от протечек и насосы давления</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Mogilev Projects & Video Walkthroughs -->
+    <section id="projects" class="py-16 lg:py-24 bg-concrete border-b border-hairline scroll-mt-24">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <h2 class="type-h2 text-graphite">Реальные объекты в Могилёве</h2>
+            <p class="mt-3 text-inkMuted type-body max-w-[60ch]">
+              Фотографии выполненных работ без стоков и рендеров. Нажмите на любой снимок, чтобы рассмотреть детали укладки и отделки.
+            </p>
+          </div>
+
+          <!-- Connected segmented control for projects -->
+          <div class="inline-flex flex-wrap border border-graphite bg-white" role="tablist" aria-label="Выбор объекта портфолио">
+            <button type="button" onclick="switchProject('mira-bath')" class="project-tab px-4 py-2.5 type-sm font-medium transition-[background-color,color] duration-150" data-project="mira-bath">Санузел, пр-т Мира</button>
+            <button type="button" onclick="switchProject('mira-25g')" class="project-tab px-4 py-2.5 type-sm font-medium border-l border-hairline transition-[background-color,color] duration-150" data-project="mira-25g">Квартира, пр-т Мира, 25г</button>
+            <button type="button" onclick="switchProject('chigrinova')" class="project-tab px-4 py-2.5 type-sm font-medium border-l border-hairline transition-[background-color,color] duration-150" data-project="chigrinova">Трёшка и балкон, ул. Чигринова</button>
+          </div>
+        </div>
+
+        <!-- Active Project View -->
+        <div id="project-stage" class="mt-10 bg-white border border-hairline p-6 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-5">
+              <h3 id="proj-title" class="font-display text-2xl sm:text-3xl font-semibold uppercase text-graphite"></h3>
+              <dl class="space-y-2 border-y border-hairline py-4 type-sm">
+                <div class="flex justify-between gap-4">
+                  <dt class="text-inkMuted">Адрес объекта</dt>
+                  <dd id="proj-address" class="font-semibold text-graphite text-right"></dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-inkMuted">Задача и сроки</dt>
+                  <dd id="proj-task" class="font-semibold text-graphite text-right"></dd>
+                </div>
+              </dl>
+              <p id="proj-desc" class="type-body text-inkMuted"></p>
+              <div class="pt-2">
+                <button type="button" onclick="openCallbackModal('Расчёт стоимости похожего проекта')" class="bg-safety hover:bg-safetyHover text-graphite font-semibold type-sm px-6 py-3.5 rounded-sm transition-[background-color] duration-150">
+                  Заказать расчёт похожего объекта
+                </button>
+              </div>
+            </div>
+
+            <div id="proj-gallery" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Real YouTube Video Walkthroughs (replaces empty Yandex review widget honestly) -->
+        <div class="mt-12">
+          <h3 class="font-display text-2xl font-semibold uppercase text-graphite">Видеообзоры готовых квартир</h3>
+          <p class="mt-2 type-body text-inkMuted max-w-[60ch]">
+            Живые обзоры выполненных ремонтов с мебелью и деталями инженерных решений.
+          </p>
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white border border-hairline overflow-hidden">
+              <div class="aspect-video w-full bg-graphite">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/Fqr2OvRGMOM" title="Обзор ремонта квартиры с мебелью, Армия ремонта" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="p-4 font-semibold text-graphite type-sm">Обзор ремонта квартиры с мебелью</div>
+            </div>
+            <div class="bg-white border border-hairline overflow-hidden">
+              <div class="aspect-video w-full bg-graphite">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/hVfisYTj_9U" title="Видеообзор готового ремонта, Армия ремонта Могилёв" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="p-4 font-semibold text-graphite type-sm">Видеообзор готового объекта в Могилёве</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Tariffs & Contract Guarantees -->
+    <section id="prices" class="py-16 lg:py-24 bg-white border-b border-hairline scroll-mt-24">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <h2 class="type-h2 text-graphite">Цены на ремонт и юридические гарантии</h2>
+          <p class="mt-3 text-inkMuted type-body max-w-[65ch]">
+            Все расценки фиксируются в смете и договоре до начала работ. Оплата проводится поэтапно по факту приёмки каждого этапа.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Cosmetic -->
+          <div class="border border-hairline bg-concrete p-7 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-2xl font-semibold uppercase text-graphite">Косметический</h3>
+              <p class="mt-2 type-sm text-inkMuted">
+                Быстрый и доступный способ освежить интерьер, подготовить жильё для установки техники.
+              </p>
+              <div class="mt-5 pb-5 border-b border-hairline flex items-baseline gap-3">
+                <span class="font-display text-4xl font-bold text-graphite tabular-nums">от 59 руб./м²</span>
+                <span class="type-sm text-inkMuted line-through tabular-nums">89 руб.</span>
+              </div>
+              <ul class="mt-5 space-y-2.5 type-sm text-graphite">
+                <li>Удаление старой отделки</li>
+                <li>Выравнивание стен и пола</li>
+                <li>Финишная отделка стен, пола и потолка</li>
+                <li>Монтаж розеток и выключателей</li>
+                <li>Возможна замена сантехники и электрики</li>
+                <li>Финишная уборка объекта</li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectTierInCalc('cosmetic')" class="mt-8 w-full border border-graphite bg-white hover:bg-graphite hover:text-white text-graphite font-semibold type-sm py-3.5 rounded-sm transition-[background-color,color] duration-150">
+              Рассчитать косметический
+            </button>
+          </div>
+
+          <!-- Capital (Highlighted in dark graphite) -->
+          <div class="border border-graphite bg-graphite text-white p-7 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-2xl font-semibold uppercase text-white">Капитальный</h3>
+              <p class="mt-2 type-sm text-white/75">
+                Полное обновление интерьера, перепланировка и замена всех инженерных коммуникаций.
+              </p>
+              <div class="mt-5 pb-5 border-b border-white/15 flex items-baseline gap-3">
+                <span class="font-display text-4xl font-bold text-safety tabular-nums">от 99 руб./м²</span>
+                <span class="type-sm text-white/55 line-through tabular-nums">149 руб.</span>
+              </div>
+              <ul class="mt-5 space-y-2.5 type-sm text-white/90">
+                <li>Демонтаж и выравнивание стен и пола</li>
+                <li>Монтаж электропроводки, розеток и щитка</li>
+                <li>Замена труб ХВС, ГВС, канализации и сантехники</li>
+                <li>Модернизация системы отопления</li>
+                <li>Установка межкомнатных дверей и окон</li>
+                <li>Чистовая отделка и уборка</li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectTierInCalc('capital')" class="mt-8 w-full bg-safety hover:bg-safetyHover text-graphite font-semibold type-sm py-3.5 rounded-sm transition-[background-color] duration-150">
+              Рассчитать капитальный
+            </button>
+          </div>
+
+          <!-- Elite -->
+          <div class="border border-hairline bg-concrete p-7 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-2xl font-semibold uppercase text-graphite">Элитный</h3>
+              <p class="mt-2 type-sm text-inkMuted">
+                Сложные архитектурные решения, дизайн-проект и премиальные отделочные материалы.
+              </p>
+              <div class="mt-5 pb-5 border-b border-hairline flex items-baseline gap-3">
+                <span class="font-display text-4xl font-bold text-graphite tabular-nums">от 199 руб./м²</span>
+              </div>
+              <ul class="mt-5 space-y-2.5 type-sm text-graphite">
+                <li>Разработка дизайн-проекта</li>
+                <li>Перепланировка квартиры или дома</li>
+                <li>Модернизация сетей под климат и технику</li>
+                <li>Укладка плитки и монтаж тёплых полов</li>
+                <li>Подбор мебели, сантехники и освещения</li>
+                <li>Полное ведение документации и сдача</li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectTierInCalc('elite')" class="mt-8 w-full border border-graphite bg-white hover:bg-graphite hover:text-white text-graphite font-semibold type-sm py-3.5 rounded-sm transition-[background-color,color] duration-150">
+              Рассчитать элитный
+            </button>
+          </div>
+        </div>
+
+        <!-- Legal Guarantees Row -->
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-10 border-t border-hairline">
+          <div>
+            <div class="font-display text-2xl font-bold text-graphite tabular-nums">0,1% за день просрочки</div>
+            <p class="mt-1.5 type-sm text-inkMuted">Сроки закрепляем в договоре. За каждый день задержки возвращаем 0,1% от стоимости работ.</p>
+          </div>
+          <div>
+            <div class="font-display text-2xl font-bold text-graphite">Фиксированная смета</div>
+            <p class="mt-1.5 type-sm text-inkMuted">Стоимость работ прописывается в договоре и остаётся неизменной до завершения объекта.</p>
+          </div>
+          <div>
+            <div class="font-display text-2xl font-bold text-graphite tabular-nums">5 лет гарантии</div>
+            <p class="mt-1.5 type-sm text-inkMuted">Полная гарантия 5 лет на выполненные работы и материалы по договору.</p>
+          </div>
+          <div>
+            <div class="font-display text-2xl font-bold text-graphite tabular-nums">Экономия 5-15%</div>
+            <p class="mt-1.5 type-sm text-inkMuted">Оптовая закупка материалов по чекам. Возвращаем деньги за неиспользованные остатки.</p>
+          </div>
+        </div>
+
+        <p class="mt-8 text-[13px] text-inkMuted">
+          Информация о стоимости работ на сайте носит ориентировочный справочный характер и не является публичной офертой (ст. 407 ГК РБ). Итоговая стоимость определяется после бесплатного замера.
+        </p>
+      </div>
+    </section>
+
+    <!-- Honest Client Feedback & Instagram / Yandex Card (NO empty Yandex widget) -->
+    <section id="reviews" class="py-16 lg:py-24 bg-concrete border-b border-hairline">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <h2 class="type-h2 text-graphite">Отзывы заказчиков и живая лента объектов</h2>
+            <p class="type-body text-inkMuted max-w-[60ch]">
+              Вместо шаблонных текстов показываем реальные анкеты клиентов по итогам приёмки работ, а ежедневный процесс ремонта публикуем в Instagram.
+            </p>
+            <div class="pt-2 space-y-3">
+              <a href="https://www.instagram.com/army_remonta/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between border border-hairline bg-white hover:border-graphite px-5 py-4 transition-[border-color] duration-150">
+                <div>
+                  <div class="font-semibold text-graphite type-body">Instagram @army_remonta</div>
+                  <div class="type-sm text-inkMuted">Ежедневные отчёты с объектов в Могилёве</div>
+                </div>
+                <span class="type-sm font-semibold text-graphite">Открыть ↗</span>
+              </a>
+              <a href="https://yandex.by/maps/org/armiya_remonta/62731659630/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between border border-hairline bg-white hover:border-graphite px-5 py-4 transition-[border-color] duration-150">
+                <div>
+                  <div class="font-semibold text-graphite type-body">Карточка компании на Яндекс Картах</div>
+                  <div class="type-sm text-inkMuted">Профиль «Армия ремонта», Могилёв</div>
+                </div>
+                <span class="type-sm font-semibold text-graphite">Смотреть ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <button type="button" onclick="openLightbox('img/anketa-1.jpg', 'Анкета клиента, ул. Кутепова 14: оценка результата 10 из 10')" class="group text-left bg-white border border-hairline p-4 hover:border-graphite transition-[border-color] duration-150">
+              <img src="img/anketa-1.jpg" alt="Анкета клиента после ремонта ванной комнаты на ул. Кутепова 14 в Могилёве" class="w-full h-72 object-cover object-top border border-hairline" loading="lazy" />
+              <div class="mt-3 font-semibold text-graphite type-sm">ул. Кутепова, 14 (ванная комната)</div>
+              <div class="text-inkMuted text-[13px]">Оценка заказчика: 10 из 10</div>
+            </button>
+            <button type="button" onclick="openLightbox('img/anketa-2.jpg', 'Анкета клиента, ул. Жемчужная 16: оценка результата 10 из 10')" class="group text-left bg-white border border-hairline p-4 hover:border-graphite transition-[border-color] duration-150">
+              <img src="img/anketa-2.jpg" alt="Анкета клиента после ремонта санузла на ул. Жемчужная 16 в Могилёве" class="w-full h-72 object-cover object-top border border-hairline" loading="lazy" />
+              <div class="mt-3 font-semibold text-graphite type-sm">ул. Жемчужная, 16 (санузел)</div>
+              <div class="text-inkMuted text-[13px]">Оценка заказчика: 10 из 10</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open FAQ -->
+    <section id="faq" class="py-16 lg:py-24 bg-white border-b border-hairline scroll-mt-24">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <h2 class="type-h2 text-graphite">Ответы на частые вопросы</h2>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="border border-hairline bg-concrete p-6 sm:p-7">
+            <h3 class="font-display text-xl font-semibold uppercase text-graphite">Как оплачивается ремонт?</h3>
+            <p class="mt-3 type-body text-inkMuted">
+              Оплата производится поэтапно. Перед началом ремонта согласуется график работ: по каждому этапу прописывается перечень работ, срок и сумма. Вы оплачиваете этап только после его завершения и проверки качества.
+            </p>
+          </article>
+
+          <article class="border border-hairline bg-concrete p-6 sm:p-7">
+            <h3 class="font-display text-xl font-semibold uppercase text-graphite">Закупка и доставка стройматериалов</h3>
+            <p class="mt-3 type-body text-inkMuted">
+              Можем взять закупку и доставку всех стройматериалов на себя. Закупаем материалы оптом, поэтому вы экономите от 5% до 15%. Расчёт строго по чекам, за оставшийся материал возвращаем деньги.
+            </p>
+          </article>
+
+          <article class="border border-hairline bg-concrete p-6 sm:p-7">
+            <h3 class="font-display text-xl font-semibold uppercase text-graphite">У меня уже есть дизайн-проект, сделаете ремонт?</h3>
+            <p class="mt-3 type-body text-inkMuted">
+              Да, работаем по вашему готовому дизайн-проекту и техническим чертежам. Пришлите планировку или оставьте номер телефона, чтобы обсудить смету и сроки старта.
+            </p>
+          </article>
+
+          <article class="border border-hairline bg-concrete p-6 sm:p-7">
+            <h3 class="font-display text-xl font-semibold uppercase text-graphite">Сколько длится замер и что я получу?</h3>
+            <p class="mt-3 type-body text-inkMuted">
+              Бесплатный выезд по Могилёву и области занимает не более 40 минут. Вы получите точную смету с указанием стоимости, расчётное время ремонтных работ и рекомендации по планировке.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts, Map & Quick Request -->
+    <section id="contacts" class="py-16 lg:py-24 bg-graphite text-white scroll-mt-24">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5 space-y-6">
+            <h2 class="type-h2 text-white">Контакты в Могилёве</h2>
+            <p class="type-body text-white/75">
+              г. Могилёв, р-н пл. Славы. Выезжаем на бесплатный замер по всему городу и Могилёвской области.
+            </p>
+
+            <div class="space-y-4 pt-2">
+              <div>
+                <div class="type-sm text-white/60">Единый телефон</div>
+                <a href="tel:+375293809188" class="font-display text-3xl font-bold text-safety hover:text-white tabular-nums transition-[color] duration-150">
+                  +375 (29) 380-91-88
+                </a>
+              </div>
+              <div>
+                <div class="type-sm text-white/60">Время работы</div>
+                <div class="type-body text-white tabular-nums">Пн-Пт: 08:00-20:30 · Сб-Вс: 09:00-19:00</div>
+              </div>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <a href="viber://chat?number=%2B375293809188" class="inline-flex items-center gap-2 bg-[#7360F2] hover:opacity-90 text-white type-sm font-semibold px-4 py-3 rounded-sm transition-[opacity] duration-150">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+                  Написать в Viber
+                </a>
+                <a href="https://t.me/+375293809188" class="inline-flex items-center gap-2 bg-[#229ED9] hover:opacity-90 text-white type-sm font-semibold px-4 py-3 rounded-sm transition-[opacity] duration-150">
+                  Написать в Telegram
+                </a>
+                <a href="https://www.instagram.com/army_remonta/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-white/25 hover:border-white text-white type-sm font-semibold px-4 py-3 rounded-sm transition-[border-color] duration-150">
+                  Instagram ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- Inline Quick Form -->
+            <form id="footer-form" class="mt-6 bg-steel border border-white/10 p-5 space-y-4" onsubmit="return handleDemoFormSubmit(event, 'footer-form', 'footer-form-success')">
+              <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+              <div class="font-display text-xl uppercase text-white">Остались вопросы? Перезвоним</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input name="name" type="text" required placeholder="Ваше имя" class="w-full bg-graphite border border-white/20 px-4 py-3 text-white placeholder:text-white/50 focus:outline-none focus:border-safety" />
+                <input name="phone" type="tel" required placeholder="+375 (29) ___-__-__" class="w-full bg-graphite border border-white/20 px-4 py-3 text-white placeholder:text-white/50 tabular-nums focus:outline-none focus:border-safety" />
+              </div>
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" name="consent" required class="mt-1 h-4 w-4 shrink-0 accent-safety" />
+                <span class="text-[13px] text-white/75 leading-snug">
+                  Даю согласие на обработку данных по Закону РБ № 99-З и принимаю
+                  <button type="button" onclick="openLegalModal('policy')" class="underline text-white hover:text-safety">Положение</button>
+                  и
+                  <button type="button" onclick="openLegalModal('consent')" class="underline text-white hover:text-safety">Согласие</button>.
+                </span>
+              </label>
+              <button type="submit" class="w-full bg-safety hover:bg-safetyHover text-graphite font-semibold type-sm py-3.5 rounded-sm transition-[background-color] duration-150">
+                Заказать консультацию
+              </button>
+              <div id="footer-form-success" class="hidden p-3 bg-graphite border-l-4 border-safety text-white/90 text-[13px]">
+                Демо-заявка принята. На боевом сайте данные уйдут напрямую в Telegram, а сейчас можно позвонить на <a href="tel:+375293809188" class="underline text-safety">+375 (29) 380-91-88</a>.
+              </div>
+            </form>
+          </div>
+
+          <!-- Verified Yandex Map -->
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <div class="w-full h-[360px] lg:h-[460px] border border-white/15 bg-steel overflow-hidden">
+              <iframe src="https://yandex.by/map-widget/v1/?ll=30.330591%2C53.894501&z=13&pt=30.330591,53.894501,pm2rdm" class="w-full h-full border-0" loading="lazy" title="Карта работы Армии ремонта в Могилёве"></iframe>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 text-[13px] text-white/70">
+              <span>г. Могилёв, р-н пл. Славы (выезд на объект по городу и области)</span>
+              <div class="flex items-center gap-4">
+                <a href="https://yandex.by/maps/org/armiya_remonta/62731659630/" target="_blank" rel="noopener noreferrer" class="underline hover:text-safety">Открыть в Яндекс Картах ↗</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=53.894501,30.330591" target="_blank" rel="noopener noreferrer" class="underline hover:text-safety">Google Maps ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legal & Analytics Footer -->
+        <div class="mt-14 pt-8 border-t border-white/15 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[13px] text-white/60">
+          <div>
+            «Армия ремонта» · УНП MB0537782 · Ремонт квартир, домов и санузлов под ключ в Могилёве
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <button type="button" onclick="openLegalModal('policy')" class="hover:text-white underline">Положение о ПД</button>
+            <button type="button" onclick="openLegalModal('consent')" class="hover:text-white underline">Согласие (99-З)</button>
+            <button type="button" onclick="openCookieSettings()" class="hover:text-white underline">Настройки cookie</button>
+            <span>Счётчики готовы к переносу: ym(52049427), G-Z3HQLLK79M</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Sticky Dock (automatically hidden while cookie banner is visible) -->
+  <div id="mobile-sticky-dock" class="hidden md:hidden fixed bottom-0 left-0 right-0 z-30 bg-graphite/95 backdrop-blur-md border-t border-white/15 px-3 py-2">
+    <div class="grid grid-cols-3 gap-2">
+      <a href="tel:+375293809188" class="flex items-center justify-center gap-1.5 bg-white/10 text-white type-sm font-semibold py-2.5 rounded-sm">
+        Позвонить
+      </a>
+      <a href="viber://chat?number=%2B375293809188" class="flex items-center justify-center gap-1.5 bg-[#7360F2] text-white type-sm font-semibold py-2.5 rounded-sm">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+        Viber
+      </a>
+      <button type="button" onclick="openCallbackModal('Заявка с мобильной панели')" class="flex items-center justify-center bg-safety text-graphite type-sm font-semibold py-2.5 rounded-sm">
+        Заявка
+      </button>
+    </div>
+  </div>
+
+  <!-- Cookie Banner (НЦЗПД РБ: strictly visually equal Accept & Reject buttons) -->
+  <div id="cookie-banner" role="dialog" aria-label="Уведомление об использовании файлов cookie" class="fixed bottom-3 left-3 right-3 md:bottom-5 md:left-auto md:right-6 md:max-w-lg z-50 bg-graphite text-white border border-white/20 p-3.5 sm:p-5 shadow-2xl">
+    <div class="flex items-center justify-between gap-3">
+      <div class="font-semibold text-white text-sm sm:text-base">Файлы cookie и аналитика</div>
+      <button type="button" onclick="openCookieSettings()" class="text-[13px] text-white/70 hover:text-white underline shrink-0">Настроить</button>
+    </div>
+    <p class="mt-1.5 text-white/80 text-[13px] leading-snug">
+      Используем cookie для работы сайта и аналитики. Вы можете принять все cookie или отклонить необязательные.
+    </p>
+    <div class="mt-3 grid grid-cols-2 gap-2">
+      <button type="button" onclick="saveCookieChoice('all')" class="border border-white/40 bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-[13px] px-2 py-2.5 rounded-sm transition-[background-color] duration-150 text-center">
+        Принять все
+      </button>
+      <button type="button" onclick="saveCookieChoice('essential')" class="border border-white/40 bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-[13px] px-2 py-2.5 rounded-sm transition-[background-color] duration-150 text-center">
+        Отклонить необязательные
+      </button>
+    </div>
+  </div>
+
+  <!-- Callback Modal -->
+  <div id="callback-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="callback-modal-title">
+    <div class="bg-white border border-hairline w-full max-w-md p-6 sm:p-8 relative">
+      <button type="button" onclick="closeCallbackModal()" aria-label="Закрыть окно" class="absolute top-4 right-4 w-9 h-9 flex items-center justify-center text-graphite hover:bg-concrete text-xl">×</button>
+      <h3 id="callback-modal-title" class="font-display text-2xl font-semibold uppercase text-graphite">Заказать звонок</h3>
+      <p id="callback-modal-context" class="mt-1 type-sm text-inkMuted">Оставьте номер, специалист перезвонит в рабочее время.</p>
+
+      <form id="modal-callback-form" class="mt-5 space-y-4" onsubmit="return handleDemoFormSubmit(event, 'modal-callback-form', 'modal-callback-success')">
+        <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <div>
+          <label for="modal-name" class="block type-sm font-medium text-graphite mb-1">Ваше имя</label>
+          <input id="modal-name" name="name" type="text" required placeholder="Ваше имя" class="w-full border border-hairline bg-concrete px-4 py-3 text-graphite focus:outline-none focus:border-graphite" />
+        </div>
+        <div>
+          <label for="modal-phone" class="block type-sm font-medium text-graphite mb-1">Телефон</label>
+          <input id="modal-phone" name="phone" type="tel" required placeholder="+375 (29) ___-__-__" class="w-full border border-hairline bg-concrete px-4 py-3 text-graphite tabular-nums focus:outline-none focus:border-graphite" />
+        </div>
+        <label class="flex items-start gap-3 cursor-pointer">
+          <input type="checkbox" name="consent" required class="mt-1 h-4 w-4 shrink-0 accent-graphite" />
+          <span class="text-[13px] text-inkMuted leading-snug">
+            Согласен на обработку персональных данных (Закон РБ № 99-З), принимаю
+            <button type="button" onclick="openLegalModal('policy')" class="underline text-graphite">Положение</button>
+            и
+            <button type="button" onclick="openLegalModal('consent')" class="underline text-graphite">Согласие</button>.
+          </span>
+        </label>
+        <button type="submit" class="w-full bg-safety hover:bg-safetyHover text-graphite font-semibold type-sm py-3.5 rounded-sm transition-[background-color] duration-150">
+          Отправить заявку
+        </button>
+        <div id="modal-callback-success" class="hidden p-3 bg-concrete border-l-4 border-safety text-graphite text-[13px]">
+          Демо-заявка принята. На боевом сайте заявка сразу попадёт в Telegram. Телефон для связи: <a href="tel:+375293809188" class="font-semibold underline">+375 (29) 380-91-88</a>.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Legal Modal (99-Z Policy & Consent + Cookie Settings) -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="bg-white border border-hairline w-full max-w-xl max-h-[85vh] overflow-y-auto p-6 sm:p-8 relative">
+      <button type="button" onclick="closeLegalModal()" aria-label="Закрыть документ" class="sticky top-0 float-right w-9 h-9 flex items-center justify-center bg-concrete text-graphite hover:bg-hairline text-xl">×</button>
+      <h3 id="legal-modal-title" class="font-display text-2xl font-semibold uppercase text-graphite pr-10">Документ</h3>
+      <div id="legal-modal-body" class="mt-4 space-y-3 type-sm text-inkMuted"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" role="dialog" aria-modal="true" onclick="closeLightbox(event)">
+    <div class="relative max-w-4xl w-full flex flex-col items-center">
+      <button type="button" onclick="closeLightbox()" aria-label="Закрыть просмотр" class="self-end mb-2 w-10 h-10 bg-white/10 hover:bg-white/20 text-white text-2xl flex items-center justify-center">×</button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-auto object-contain border border-white/20" />
+      <p id="lightbox-caption" class="mt-3 text-white/85 type-sm text-center"></p>
+    </div>
+  </div>
+
+  <script>
+    // Header scroll separation
+    const siteHeader = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 36) {
+        siteHeader.classList.add('header-scrolled');
+      } else {
+        siteHeader.classList.remove('header-scrolled');
+      }
+    }, { passive: true });
+
+    // Live work schedule indicator (Europe/Minsk)
+    function updateLiveSchedule() {
+      const el = document.getElementById('live-status-text');
+      if (!el) return;
+      try {
+        const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Minsk' }));
+        const day = now.getDay();
+        const mins = now.getHours() * 60 + now.getMinutes();
+        const isWeekend = day === 0 || day === 6;
+        const open = isWeekend ? (mins >= 540 && mins <= 1140) : (mins >= 480 && mins <= 1230);
+        el.textContent = open ? 'Сейчас принимаем заявки (до ' + (isWeekend ? '19:00)' : '20:30)') : 'Пн-Пт 08:00-20:30';
+      } catch (e) {
+        el.textContent = 'Пн-Пт 08:00-20:30';
+      }
+    }
+    updateLiveSchedule();
+
+    // 5-Step Engineering Calculator State
+    let currentStep = 1;
+    const calcState = {
+      object: 'newbuild',
+      area: 62,
+      tier: 'capital',
+      extras: ['electric', 'plumbing', 'materials']
+    };
+
+    const OBJECT_LABELS = {
+      newbuild: 'Квартира в новостройке',
+      secondary: 'Вторичное жильё (панель, хрущёвка)',
+      bathroom: 'Ванная и санузел под ключ',
+      house: 'Частный дом или коттедж'
+    };
+
+    const TIER_INFO = {
+      cosmetic: { label: 'Косметический (от 59 руб./м²)', rate: 59, daysBase: 14 },
+      capital: { label: 'Капитальный (от 99 руб./м²)', rate: 99, daysBase: 40 },
+      elite: { label: 'Элитный (от 199 руб./м²)', rate: 199, daysBase: 65 }
+    };
+
+    const EXTRA_LABELS = {
+      electric: 'Электрика',
+      plumbing: 'Сантехника',
+      tile: 'Плитка и тёплый пол',
+      balcony: 'Отделка балкона',
+      materials: 'Закупка (-5-15%)'
+    };
+
+    function syncCalcUI() {
+      // Tabs
+      document.querySelectorAll('.calc-step-tab').forEach(btn => {
+        const s = Number(btn.dataset.step);
+        btn.classList.remove('bg-graphite', 'text-white', 'border-graphite', 'bg-safety', 'text-graphite', 'border-safety', 'bg-white', 'text-inkMuted', 'border-hairline');
+        if (s === currentStep) {
+          btn.classList.add('bg-safety', 'text-graphite', 'border-safety');
+        } else if (s < currentStep) {
+          btn.classList.add('bg-graphite', 'text-white', 'border-graphite');
+        } else {
+          btn.classList.add('bg-white', 'text-inkMuted', 'border-hairline');
+        }
+      });
+
+      // Panels
+      for (let i = 1; i <= 5; i++) {
+        const panel = document.getElementById('step-panel-' + i);
+        if (panel) panel.classList.toggle('hidden', i !== currentStep);
+      }
+      document.getElementById('calc-step-label').textContent = 'Шаг ' + currentStep + ' из 5';
+
+      const prevBtn = document.getElementById('calc-prev-btn');
+      const nextBtn = document.getElementById('calc-next-btn');
+      prevBtn.classList.toggle('invisible', currentStep === 1);
+      nextBtn.classList.toggle('hidden', currentStep === 5);
+
+      // Radio styling
+      document.querySelectorAll('.calc-radio-card').forEach(card => {
+        const inp = card.querySelector('input[type="radio"]');
+        if (inp && inp.checked) {
+          card.classList.add('border-graphite', 'bg-concrete');
+          card.classList.remove('border-hairline', 'bg-white');
+        } else {
+          card.classList.remove('border-graphite', 'bg-concrete');
+          card.classList.add('border-hairline', 'bg-white');
+        }
+      });
+
+      // Checkbox styling
+      document.querySelectorAll('.calc-check-card').forEach(card => {
+        const inp = card.querySelector('input[type="checkbox"]');
+        if (inp && inp.checked) {
+          card.classList.add('border-graphite', 'bg-concrete');
+          card.classList.remove('border-hairline', 'bg-white');
+        } else {
+          card.classList.remove('border-graphite', 'bg-concrete');
+          card.classList.add('border-hairline', 'bg-white');
+        }
+      });
+
+      // Estimate calculation
+      const tier = TIER_INFO[calcState.tier];
+      let baseSum = calcState.area * tier.rate;
+      if (calcState.object === 'bathroom') {
+        // Bathroom turnkey has compact floor area but dense plumbing/tile work
+        baseSum = Math.max(1650, Math.round(calcState.area * tier.rate * 2.8));
+      } else if (calcState.object === 'secondary') {
+        baseSum = Math.round(baseSum * 1.08);
+      }
+
+      let extraAdd = 0;
+      if (calcState.extras.includes('electric')) extraAdd += calcState.object === 'bathroom' ? 280 : Math.round(calcState.area * 12);
+      if (calcState.extras.includes('plumbing')) extraAdd += calcState.object === 'bathroom' ? 420 : 550;
+      if (calcState.extras.includes('tile')) extraAdd += calcState.object === 'bathroom' ? 480 : Math.round(calcState.area * 10);
+      if (calcState.extras.includes('balcony')) extraAdd += 650;
+
+      const totalEstimate = Math.round((baseSum + extraAdd) / 10) * 10;
+      const daysMin = calcState.object === 'bathroom' ? 12 : Math.max(14, Math.round(tier.daysBase + calcState.area * 0.35));
+      const daysMax = daysMin + (calcState.object === 'bathroom' ? 6 : 15);
+
+      const extrasText = calcState.extras.length
+        ? calcState.extras.map(k => EXTRA_LABELS[k]).join(', ')
+        : 'Базовый перечень работ';
+
+      document.getElementById('calc-area-value').textContent = calcState.area;
+      document.getElementById('calc-area-range').value = calcState.area;
+      document.getElementById('spec-object').textContent = OBJECT_LABELS[calcState.object];
+      document.getElementById('spec-area').textContent = calcState.area + ' м²';
+      document.getElementById('spec-tier').textContent = tier.label;
+      document.getElementById('spec-extras').textContent = extrasText;
+      document.getElementById('spec-duration').textContent = daysMin + '-' + daysMax + ' дней по графику';
+      document.getElementById('spec-price').textContent = 'от ' + totalEstimate.toLocaleString('ru-RU') + ' руб.';
+
+      document.getElementById('calc-summary-input').value =
+        OBJECT_LABELS[calcState.object] + ', ' + calcState.area + ' м², ' + tier.label + ', опции: ' + extrasText + ', ориентир от ' + totalEstimate + ' руб.';
+    }
+
+    function goToStep(step) {
+      currentStep = Math.min(5, Math.max(1, step));
+      syncCalcUI();
+    }
+    function nextStep() { goToStep(currentStep + 1); }
+    function prevStep() { goToStep(currentStep - 1); }
+    function setCalcArea(val) {
+      calcState.area = val;
+      syncCalcUI();
+    }
+
+    function selectBathroomInCalc() {
+      calcState.object = 'bathroom';
+      calcState.area = 6;
+      const radio = document.querySelector('input[name="calc_object"][value="bathroom"]');
+      if (radio) radio.checked = true;
+      currentStep = 2;
+      syncCalcUI();
+      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectTierInCalc(tierVal) {
+      calcState.tier = tierVal;
+      const radio = document.querySelector('input[name="calc_tier"][value="' + tierVal + '"]');
+      if (radio) radio.checked = true;
+      currentStep = 4;
+      syncCalcUI();
+      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('input[name="calc_object"]').forEach(r => {
+      r.addEventListener('change', e => {
+        calcState.object = e.target.value;
+        if (calcState.object === 'bathroom' && calcState.area > 15) calcState.area = 6;
+        if (calcState.object !== 'bathroom' && calcState.area < 20) calcState.area = 54;
+        syncCalcUI();
+      });
+    });
+
+    document.querySelectorAll('input[name="calc_tier"]').forEach(r => {
+      r.addEventListener('change', e => {
+        calcState.tier = e.target.value;
+        syncCalcUI();
+      });
+    });
+
+    document.getElementById('calc-area-range').addEventListener('input', e => {
+      calcState.area = Number(e.target.value);
+      syncCalcUI();
+    });
+
+    document.querySelectorAll('input[name="calc_extra"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        calcState.extras = Array.from(document.querySelectorAll('input[name="calc_extra"]:checked')).map(c => c.value);
+        syncCalcUI();
+      });
+    });
+
+    syncCalcUI();
+
+    // Real Portfolio Switcher
+    const PROJECTS_DATA = {
+      'mira-bath': {
+        title: 'Ванная, туалет и коридор возле г-цы «Могилёв»',
+        address: 'г. Могилёв, пр-т Мира',
+        task: 'Санузел под ключ',
+        desc: 'Полный демонтаж советского санузла, перенос полотенцесушителя по полу, прокладка новых труб ХВС и ГВС, монтаж системы от протечек и насосов давления на 10-м этаже. Установлена инсталляция, псевдобиде со скрытым термостатом, ревизионный шкаф с полками и два вытяжных вентилятора.',
+        images: [
+          { src: 'img/bathroom-mira.jpg', alt: 'Инсталляция, мини-умывальник и псевдобиде на пр-те Мира', cap: 'Туалет с инсталляцией и гигиеническим душем' },
+          { src: 'img/bathroom-tile.jpg', alt: 'Плитка-кабанчик и покраска верхней зоны ванной', cap: 'Укладка плитки и угловая зона душа' },
+          { src: 'img/plumbing-node.jpg', alt: 'Ревизионный шкаф с коллекторами, фильтрами и насосами давления', cap: 'Скрытый коллекторный узел и защита от протечек' },
+          { src: 'img/corridor-mira.jpg', alt: 'Отделка коридора и напольное покрытие на пр-те Мира', cap: 'Коридор после чистовой отделки' }
+        ]
+      },
+      'mira-25g': {
+        title: 'Ремонт квартиры под ключ на пр-те Мира, 25г',
+        address: 'г. Могилёв, пр-т Мира, 25г',
+        task: 'Под ключ за 74 дня',
+        desc: 'Частично переделана электропроводка, выполнена черновая отделка стен и залита полусухая стяжка пола. Далее выполнен ремонт санузла, чистовая отделка комнат, укладка ламината, установка межкомнатных дверей и сантехники.',
+        images: [
+          { src: 'img/living-room.jpg', alt: 'Гостиная с нишевой подсветкой потолка на пр-те Мира, 25г', cap: 'Жилая комната и освещение потолка' },
+          { src: 'img/corridor-mira.jpg', alt: 'Укладка напольного покрытия и установка дверей', cap: 'Коридор, двери и чистовой пол' },
+          { src: 'img/mira25g-1.jpg', alt: 'Комната с точечным светом и скрытым карнизом на пр-те Мира 25г', cap: 'Точечное освещение и чистовая отделка стен' },
+          { src: 'img/mira25g-2.png', alt: 'Коридор квартиры на пр-те Мира, 25г', cap: 'Готовый коридор с встроенными светильниками' }
+        ]
+      },
+      'chigrinova': {
+        title: 'Ремонт трёхкомнатной квартиры и балкона',
+        address: 'г. Могилёв, ул. Чигринова',
+        task: 'Новостройка под ключ',
+        desc: 'Выравнивание стен и потолков, полная замена электропроводки, разводка водопроводных труб и перенос полотенцесушителя. Укладка плитки в ванной, туалете, коридоре и на кухне. Отделка балконов декоративной штукатуркой, плиткой и электрическим тёплым полом.',
+        images: [
+          { src: 'img/flat-chigrinova.jpg', alt: 'Коридор трёхкомнатной квартиры на ул. Чигринова в Могилёве', cap: 'Керамогранит в коридоре и проёмы' },
+          { src: 'img/balcony-chigrinova.jpg', alt: 'Отделка балкона декоративной штукатуркой на ул. Чигринова', cap: 'Утеплённый балкон с декоративной штукатуркой' },
+          { src: 'img/balcony-floor.jpg', alt: 'Укладка плитки и тёплого пола на балконе', cap: 'Напольная плитка с электрическим тёплым полом' },
+          { src: 'img/bathroom-tile.jpg', alt: 'Укладка плитки в санузле новостройки', cap: 'Детали облицовки плиткой' }
+        ]
+      }
+    };
+
+    function switchProject(key) {
+      const data = PROJECTS_DATA[key];
+      if (!data) return;
+      document.querySelectorAll('.project-tab').forEach(btn => {
+        const active = btn.dataset.project === key;
+        btn.classList.toggle('bg-graphite', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-graphite', !active);
+      });
+      document.getElementById('proj-title').textContent = data.title;
+      document.getElementById('proj-address').textContent = data.address;
+      document.getElementById('proj-task').textContent = data.task;
+      document.getElementById('proj-desc').textContent = data.desc;
+
+      const gal = document.getElementById('proj-gallery');
+      gal.innerHTML = data.images.map(img => `
+        <button type="button" onclick="openLightbox('${img.src}', '${img.cap.replace(/'/g, "\\'")}')" class="group text-left border border-hairline overflow-hidden bg-concrete">
+          <img src="${img.src}" alt="${img.alt}" class="w-full h-56 object-cover transition-[transform] duration-200 group-hover:scale-[1.03]" loading="lazy" />
+          <div class="px-3.5 py-2.5 text-[13px] text-graphite font-medium">${img.cap}</div>
+        </button>
+      `).join('');
+    }
+    switchProject('mira-bath');
+
+    // Demo form submission handler
+    function handleDemoFormSubmit(e, formId, successId) {
+      e.preventDefault();
+      const form = document.getElementById(formId);
+      const hp = form.querySelector('input[name="website_url"]');
+      if (hp && hp.value.trim() !== '') return false;
+      const box = document.getElementById(successId);
+      if (box) box.classList.remove('hidden');
+      return false;
+    }
+
+    // Callback Modal
+    function openCallbackModal(contextText) {
+      document.getElementById('callback-modal-context').textContent = contextText || 'Оставьте номер, специалист перезвонит в рабочее время.';
+      document.getElementById('modal-callback-success').classList.add('hidden');
+      document.getElementById('callback-modal').classList.remove('hidden');
+    }
+    function closeCallbackModal() {
+      document.getElementById('callback-modal').classList.add('hidden');
+    }
+
+    // Legal & Cookie Modals
+    const LEGAL_DOCS = {
+      policy: {
+        title: 'Положение об обработке персональных данных',
+        body: '<p>Настоящее Положение определяет порядок обработки персональных данных пользователей сайта «Армия ремонта» (УНП MB0537782, г. Могилёв) в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p><p>Обработка имени и номера телефона осуществляется исключительно для связи с пользователем, консультации по ремонту, согласования выезда замерщика и составления сметы.</p><p>Персональные данные не передаются третьим лицам в рекламных целях и хранятся в течение срока, необходимого для обработки обращения или исполнения договора подряда.</p>'
+      },
+      consent: {
+        title: 'Согласие на обработку персональных данных (ст. 9-15 Закона РБ № 99-З)',
+        body: '<p>Проставляя отметку в форме обратной связи, субъект персональных данных свободно, однозначно и информированно выражает согласие «Армии ремонта» (УНП MB0537782) на обработку предоставленных контактных данных (имя, номер телефона, параметры заявки).</p><p>Вы имеете право на получение информации о своих данных, их изменение, прекращение обработки и отзыв согласия, обратившись по телефону +375 (29) 380-91-88.</p>'
+      },
+      cookies: {
+        title: 'Настройки файлов cookie (НЦЗПД РБ)',
+        body: '<p>Технические cookie обеспечивают корректную работу форм и сохранение параметров вашего расчёта.</p><p>Аналитические cookie (Яндекс.Метрика 52049427, Google Analytics G-Z3HQLLK79M) включаются только с вашего согласия.</p><div class="pt-3 flex flex-col sm:flex-row gap-2.5"><button type="button" onclick="saveCookieChoice(\'all\'); closeLegalModal();" class="flex-1 border border-graphite bg-concrete hover:bg-hairline text-graphite font-medium px-4 py-2.5">Принять все</button><button type="button" onclick="saveCookieChoice(\'essential\'); closeLegalModal();" class="flex-1 border border-graphite bg-concrete hover:bg-hairline text-graphite font-medium px-4 py-2.5">Только обязательные</button></div>'
+      }
+    };
+
+    function openLegalModal(type) {
+      const doc = LEGAL_DOCS[type] || LEGAL_DOCS.policy;
+      document.getElementById('legal-modal-title').textContent = doc.title;
+      document.getElementById('legal-modal-body').innerHTML = doc.body;
+      document.getElementById('legal-modal').classList.remove('hidden');
+    }
+    function closeLegalModal() {
+      document.getElementById('legal-modal').classList.add('hidden');
+    }
+    function openCookieSettings() {
+      openLegalModal('cookies');
+    }
+
+    // Cookie Banner + Mobile Dock Coordination
+    const cookieBanner = document.getElementById('cookie-banner');
+    const mobileDock = document.getElementById('mobile-sticky-dock');
+
+    function syncDockVisibility() {
+      const choice = localStorage.getItem('army_remonta_cookie_consent');
+      if (choice) {
+        cookieBanner.classList.add('hidden');
+        mobileDock.classList.remove('hidden');
+      } else {
+        cookieBanner.classList.remove('hidden');
+        mobileDock.classList.add('hidden');
+      }
+    }
+
+    function saveCookieChoice(choice) {
+      localStorage.setItem('army_remonta_cookie_consent', choice);
+      syncDockVisibility();
+    }
+    syncDockVisibility();
+
+    // Lightbox
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-img').alt = caption || '';
+      document.getElementById('lightbox-caption').textContent = caption || '';
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+    function closeLightbox(e) {
+      if (!e || e.target.id === 'lightbox-modal') {
+        document.getElementById('lightbox-modal').classList.add('hidden');
+      }
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeCallbackModal();
+        closeLegalModal();
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>

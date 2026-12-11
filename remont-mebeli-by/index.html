@@ -131,17 +131,24 @@
       background-color: #211C17;
       color: #F4EFE6;
       border: 1px solid rgba(200, 166, 117, 0.45);
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 0.625rem 0.75rem;
-      min-height: 2.75rem;
+      padding: 0.45rem 0.65rem;
+      min-height: 2.35rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      line-height: 1.25;
+      line-height: 1.2;
       border-radius: 0.375rem;
       transition: background-color 160ms ease-out, border-color 160ms ease-out;
+    }
+    @media (min-width: 640px) {
+      .cookie-equal-btn {
+        font-size: 0.8125rem;
+        padding: 0.625rem 0.75rem;
+        min-height: 2.75rem;
+      }
     }
     .cookie-equal-btn:hover {
       background-color: #2B241D;
@@ -258,9 +265,10 @@
   </header>
 
   <main id="top">
-    <!-- Hero: кинематографичный полноэкранный вход (фото 1920px ограничено родной шириной для 2K без пикселизации) -->
-    <section class="relative min-h-[580px] sm:min-h-[680px] lg:min-h-[820px] flex items-center sm:items-end pb-40 sm:pb-24 pt-24 sm:pt-28 overflow-hidden bg-atelier-bg">
-      <div class="absolute inset-0 flex justify-center pointer-events-none">
+    <!-- Hero: на мобилке чистая редакционная витрина без текста поверх дивана; на ПК кинематографичный вход -->
+    <section class="relative min-h-[100svh] sm:min-h-[680px] lg:min-h-[820px] flex flex-col sm:flex-row sm:items-end pt-[68px] sm:pt-28 pb-44 sm:pb-24 overflow-hidden bg-atelier-bg">
+      <!-- Десктопный полноширинный фон (>=640px) -->
+      <div class="hidden sm:flex absolute inset-0 justify-center pointer-events-none">
         <div class="relative w-full max-w-[1920px] h-full">
           <img src="img/header_bg.jpg" alt="Перетяжка кожаного дивана Честерфилд в мастерской" class="w-full h-full object-cover object-center brightness-125 contrast-105" width="1920" height="1206">
           <div class="absolute inset-0 hero-vignette"></div>
@@ -268,19 +276,41 @@
         </div>
       </div>
 
-      <div class="relative z-10 max-w-[1380px] mx-auto w-full px-4 sm:px-6 lg:px-8">
+      <!-- Мобильное чистое фото дивана сверху (<640px, без наложения текста) -->
+      <div class="sm:hidden relative w-full h-[196px] shrink-0 overflow-hidden bg-atelier-bg">
+        <img src="img/header_bg.jpg" alt="Перетяжка кожаного дивана Честерфилд в мастерской" class="w-full h-full object-cover object-center brightness-125 contrast-105" width="1920" height="1206">
+        <div class="absolute inset-x-0 bottom-0 h-16 pointer-events-none" style="background: linear-gradient(180deg, rgba(14,12,10,0) 0%, #0E0C0A 100%);"></div>
+      </div>
+
+      <div class="relative z-10 max-w-[1380px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-2.5 sm:pt-0">
         <div class="max-w-3xl">
-          <h1 class="font-display text-[2.05rem] sm:text-5xl lg:text-[4.25rem] leading-[1.08] text-atelier-ivory">
+          <p class="sm:hidden text-[11px] uppercase tracking-[0.18em] text-atelier-gold font-semibold mb-2">Могилёв · Брест · Цех 600 м²</p>
+          <h1 class="font-display text-[1.58rem] sm:text-5xl lg:text-[4.25rem] leading-[1.12] sm:leading-[1.08] text-atelier-ivory">
             Перетяжка и реставрация мягкой мебели в Могилёве и Бресте
           </h1>
-          <p class="mt-4 sm:mt-5 text-[15px] sm:text-lg text-atelier-ivory/85 max-w-[54ch] leading-relaxed">
+          <p class="mt-2.5 sm:mt-5 text-[14px] sm:text-lg text-atelier-ivory/85 max-w-[54ch] leading-snug sm:leading-relaxed">
             Восстановим любимый диван в цеху 600 м² с гарантией 3 года и рассрочкой 0% до 24 месяцев. Мастер привезёт более 400 образцов ткани бесплатно.
           </p>
-          <div class="mt-6 sm:mt-8">
-            <a href="#photo-calc" class="btn-gold inline-flex items-center gap-3 px-6 sm:px-7 py-3.5 sm:py-4 rounded-md text-[15px] sm:text-base">
+          <div class="mt-4 sm:mt-8">
+            <a href="#photo-calc" class="btn-gold w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 sm:px-7 py-3 sm:py-4 rounded-md text-[15px] sm:text-base">
               <span>Рассчитать стоимость по фото</span>
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </a>
+          </div>
+          <!-- Компактная полоса доверия на мобилке -->
+          <div class="sm:hidden mt-4 pt-3.5 border-t hairline grid grid-cols-3 gap-2 text-center">
+            <div>
+              <p class="font-display text-[15px] text-atelier-gold tabular-nums">16 лет</p>
+              <p class="text-[11px] text-atelier-muted">опыта в цеху</p>
+            </div>
+            <div>
+              <p class="font-display text-[15px] text-atelier-gold tabular-nums">400+</p>
+              <p class="text-[11px] text-atelier-muted">образцов тканей</p>
+            </div>
+            <div>
+              <p class="font-display text-[15px] text-atelier-gold tabular-nums">3 года</p>
+              <p class="text-[11px] text-atelier-muted">гарантии</p>
+            </div>
           </div>
         </div>
       </div>
@@ -324,7 +354,7 @@
             <!-- Интерактивные свотчи тканей -->
             <div>
               <span class="block ui-sm font-semibold text-atelier-ivory mb-3">Обивка из нашего каталога (более 400 расцветок у мастера)</span>
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
                 <button type="button" aria-pressed="true" data-fabric="velur" class="swatch-tile text-left p-2.5 rounded-md border hairline bg-atelier-surface flex items-center gap-3">
                   <img src="img/materials/velur.jpg" alt="Образец ткани велюр антикоготь" class="w-12 h-12 rounded object-cover shrink-0" width="48" height="48">
                   <span class="min-w-0">
@@ -943,13 +973,16 @@
     </a>
   </div>
 
-  <!-- Cookie-баннер НЦЗПД (строго равновесные кнопки Принять все и Отклонить необязательные) -->
-  <div id="cookie-banner" role="dialog" aria-label="Настройки использования cookie" class="fixed bottom-3 left-3 right-3 sm:bottom-5 sm:left-auto sm:right-6 sm:max-w-xl z-50 p-4 sm:p-5 rounded-lg bg-atelier-surface border hairline shadow-2xl">
-    <p class="text-sm font-semibold text-atelier-ivory">Использование файлов cookie</p>
-    <p class="mt-1 text-[13px] sm:text-sm text-atelier-muted leading-snug sm:leading-relaxed">
-      Мы используем технические cookie для работы сайта и аналитические для оценки обращений согласно требованиям НЦЗПД РБ.
+  <!-- Cookie-баннер НЦЗПД (компактный на мобилке, строго равновесные кнопки Принять все и Отклонить необязательные) -->
+  <div id="cookie-banner" role="dialog" aria-label="Настройки использования cookie" class="fixed bottom-2.5 left-3 right-3 sm:bottom-5 sm:left-auto sm:right-6 sm:max-w-xl z-50 p-3 sm:p-5 rounded-lg bg-atelier-surface/95 backdrop-blur border hairline shadow-2xl">
+    <div class="flex items-baseline justify-between gap-2">
+      <p class="text-[13px] sm:text-sm font-semibold text-atelier-ivory">Файлы cookie</p>
+      <button type="button" id="cookie-toggle-prefs" class="text-[12px] sm:text-sm text-atelier-muted underline hover:text-atelier-gold">Настроить</button>
+    </div>
+    <p class="mt-1 text-[12px] sm:text-sm text-atelier-muted leading-snug sm:leading-relaxed">
+      Используем технические и аналитические cookie по требованиям НЦЗПД РБ.
     </p>
-    <div id="cookie-prefs-panel" class="hidden mt-3 pt-3 border-t hairline space-y-2 text-sm text-atelier-muted">
+    <div id="cookie-prefs-panel" class="hidden mt-2.5 pt-2.5 border-t hairline space-y-2 text-xs sm:text-sm text-atelier-muted">
       <label class="flex items-center justify-between gap-3">
         <span>Необходимые (работа форм и настроек)</span>
         <input type="checkbox" checked disabled class="h-4 w-4 accent-[#C8A675]">
@@ -959,10 +992,9 @@
         <input type="checkbox" id="cookie-analytics-toggle" class="h-4 w-4 accent-[#C8A675]">
       </label>
     </div>
-    <div class="mt-3 sm:mt-4 grid grid-cols-2 sm:flex sm:items-stretch gap-2">
-      <button type="button" id="cookie-accept-all" class="cookie-equal-btn sm:flex-1 sm:whitespace-nowrap text-[12px] sm:text-[13px]">Принять все</button>
-      <button type="button" id="cookie-reject-opt" class="cookie-equal-btn sm:flex-1 sm:whitespace-nowrap text-[12px] sm:text-[13px]">Отклонить необязательные</button>
-      <button type="button" id="cookie-toggle-prefs" class="col-span-2 sm:col-span-1 text-[13px] sm:text-sm text-atelier-muted underline hover:text-atelier-gold px-2 py-1 text-center sm:text-left">Настроить</button>
+    <div class="mt-2.5 sm:mt-4 grid grid-cols-2 gap-2">
+      <button type="button" id="cookie-accept-all" class="cookie-equal-btn">Принять все</button>
+      <button type="button" id="cookie-reject-opt" class="cookie-equal-btn">Отклонить необязательные</button>
     </div>
   </div>
 

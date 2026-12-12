@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мастерская массажа «Линии Тела» в Бресте — Алексей Высоцкий</title>
+  <meta name="description" content="Частная мастерская массажа Алексея Высоцкого в Бресте (ул. Гоголя, 65, фитнес-центр DELTA). Классический, спортивный, тайский, Ломи-Ломи, стоун-терапия, коррекция лица и SPA-сертификаты." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0D0B0E',
+            charcoal: '#171419',
+            plum: {
+              DEFAULT: '#A56B8D',
+              deep: '#854D6E',
+              light: '#C995B4',
+              soft: '#F4EAF0'
+            },
+            alabaster: '#F5F0EC',
+            sand: '#EAE2DC',
+            ink: '#18141A',
+            muted: '#665D68'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Golos Text"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      font-family: 'Golos Text', system-ui, sans-serif;
+      background-color: #F5F0EC;
+      color: #18141A;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .glass-dark {
+      background: rgba(13, 11, 14, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hairline-plum {
+      border-color: rgba(165, 107, 141, 0.28);
+    }
+    .ritual-card-active {
+      background-color: #171419;
+      color: #F7F4F1;
+      border-color: #A56B8D;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-plum selection:text-white">
+
+  <script>
+    const SITE_CONFIG = {
+      brand: 'Линии Тела',
+      subtitle: 'Мастерская массажа',
+      masterName: 'Алексей Высоцкий',
+      masterTitle: 'Специалист и преподаватель массажа, судья международных турниров по массажу',
+      legalName: 'ИП Высоцкий Алексей Владимирович',
+      unp: 'УНП 290961554',
+      city: 'Брест',
+      address: 'г. Брест, ул. Гоголя, 65 (фитнес-центр DELTA, пом. 109)',
+      schedule: 'Пн–Вс: 10:00–22:00',
+      phoneDisplay: '+375 (33) 323-40-40',
+      phoneClean: '+375333234040',
+      phoneAltDisplay: '+375 (33) 333-95-95',
+      phoneAltClean: '+375333339595',
+      viberUrl: 'viber://chat?number=%2B375333234040',
+      whatsappUrl: 'https://api.whatsapp.com/send?phone=375333234040',
+      instagramUrl: 'https://www.instagram.com/linii.tela/',
+      vkUrl: 'https://vk.com/liniitela777',
+      yandexOrgUrl: 'https://yandex.by/maps/org/linii_tela/182090181682/reviews/',
+      yandexMapUrl: 'https://yandex.by/maps/?ll=23.698168%2C52.093333&z=16&pt=23.698168,52.093333,pm2blm',
+      googleMapUrl: 'https://www.google.com/maps/search/?api=1&query=52.093333,23.698168'
+    };
+
+    const SERVICES = [
+      {
+        id: 'classic',
+        name: 'Классический оздоровительный массаж',
+        category: 'body',
+        duration: '1 ч',
+        price: 40,
+        goal: ['back', 'stress'],
+        photo: 'img/hero-hands.jpg',
+        desc: 'Глубокая проработка мышц спины, шеи и поясницы для снятия зажимов и восстановления тонуса.'
+      },
+      {
+        id: 'classic-home',
+        name: 'Классический массаж с выездом к клиенту',
+        category: 'special',
+        duration: '1 ч',
+        price: 60,
+        goal: ['back'],
+        photo: 'img/hero-hands.jpg',
+        desc: 'Полноценный оздоровительный сеанс у вас дома или в гостинице со всем необходимым оснащением.'
+      },
+      {
+        id: 'sport',
+        name: 'Спортивный массаж',
+        category: 'body',
+        duration: '1 ч',
+        price: 50,
+        goal: ['sport', 'back'],
+        photo: 'img/massage-tape.jpg',
+        desc: 'Интенсивная работа с фасциями и нагруженными группами мышц до и после тренировок и стартов.'
+      },
+      {
+        id: 'holistic',
+        name: 'Холистический-пульсационный массаж',
+        category: 'spa',
+        duration: '1 ч',
+        price: 40,
+        goal: ['stress'],
+        photo: 'img/massage-holistic.jpg',
+        desc: 'Мягкие ритмичные покачивания в одежде, снимающие внутреннее напряжение и тревожность.'
+      },
+      {
+        id: 'thai',
+        name: 'Тайский массаж',
+        category: 'body',
+        duration: '1 ч 30 мин',
+        price: 55,
+        goal: ['sport', 'back'],
+        photo: 'img/massage-thai.jpg',
+        desc: 'Традиционная пассивная йога на мате: точечная работа по линиям энергии и мягкие скручивания.'
+      },
+      {
+        id: 'lymph',
+        name: 'Лимфодренажный массаж',
+        category: 'body',
+        duration: '1 ч',
+        price: 40,
+        goal: ['stress', 'sport'],
+        photo: 'img/massage-holistic.jpg',
+        desc: 'Плавная ритмичная техника для уменьшения отёчности, лёгкости в ногах и ускорения обмена.'
+      },
+      {
+        id: 'stones',
+        name: 'Массаж горячими базальтовыми камнями',
+        category: 'spa',
+        duration: '1 ч',
+        price: 45,
+        goal: ['stress', 'back'],
+        photo: 'img/massage-stones.jpg',
+        desc: 'Термотерапия вулканическим базальтом: глубокий прогрев спазмированных мышц и полный покой.'
+      },
+      {
+        id: 'lomi',
+        name: 'Гавайский массаж Ломи-Ломи',
+        category: 'spa',
+        duration: '1 ч',
+        price: 45,
+        goal: ['stress'],
+        photo: 'img/massage-lomi.jpg',
+        desc: 'Непрерывные плавные движения предплечьями, возвращающие телесную гармонию и глубокий сон.'
+      },
+      {
+        id: 'pregnant',
+        name: 'Массаж для беременных',
+        category: 'face',
+        duration: '1 ч',
+        price: 40,
+        goal: ['face'],
+        photo: 'img/massage-pregnant.jpg',
+        desc: 'Бережная разгрузка поясницы, ног и плечевого пояса в безопасном положении.'
+      },
+      {
+        id: 'guasha',
+        name: 'Гуаша спины',
+        category: 'body',
+        duration: '30 мин',
+        price: 30,
+        goal: ['back'],
+        photo: 'img/massage-tape.jpg',
+        desc: 'Локальная проработка скребком по точкам вдоль позвоночника для быстрого снятия скованности.'
+      },
+      {
+        id: 'face',
+        name: 'Эстетическая коррекция лица',
+        category: 'face',
+        duration: '45 мин',
+        price: 45,
+        goal: ['face'],
+        photo: 'img/massage-face.jpg',
+        desc: 'Моделирующая работа с мышцами лица, шеи и зоны декольте для свежего и чёткого контура.'
+      },
+      {
+        id: 'oils',
+        name: 'Индивидуальный подбор эфирных масел',
+        category: 'spa',
+        duration: '10 мин',
+        price: 10,
+        goal: ['stress'],
+        photo: 'img/massage-stones.jpg',
+        desc: 'Аромадиагностика и составление композиции натуральных масел под ваше состояние.'
+      },
+      {
+        id: 'all-spa',
+        name: 'Сертификат «Весь SPA»',
+        category: 'special',
+        duration: '3 ч 30 мин',
+        price: 140,
+        goal: ['stress', 'face'],
+        photo: 'img/massage-lomi.jpg',
+        desc: 'Комплексная авторская программа отдыха и восстановления продолжительностью три с половиной часа.'
+      }
+    ];
+  </script>
+
+  <!-- HEADER (Strict 1-line at 1440px, whitespace-nowrap, real channels only) -->
+  <header class="sticky top-0 z-40 glass-dark border-b border-white/10 text-white">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink group">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-plum/40 bg-plum/10 flex items-center justify-center shrink-0 transition-colors group-hover:bg-plum/20">
+          <!-- Custom brand lotus mark echoing the studio's original emblem -->
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-plum-light" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M24 9c-2.8 4.2-4.2 8.2-4.2 12.2 0 4.2 1.7 7.6 4.2 10.3 2.5-2.7 4.2-6.1 4.2-10.3C28.2 17.2 26.8 13.2 24 9Z" />
+            <path d="M24 31.5c-5.4-1.3-10.4-5.4-12.7-12.1 4.5.3 8.1 2.2 10.4 5.5" />
+            <path d="M24 31.5c5.4-1.3 10.4-5.4 12.7-12.1-4.5.3-8.1 2.2-10.4 5.5" />
+            <path d="M18.6 34.8c-6.2-.5-11.2-4-13.6-9.5 4.2-.8 8 .3 10.9 3.1" />
+            <path d="M29.4 34.8c6.2-.5 11.2-4 13.6-9.5-4.2-.8-8 .3-10.9 3.1" />
+            <circle cx="24" cy="18.2" r="2.2" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <div class="leading-tight min-w-0">
+          <span class="block font-editorial text-lg sm:text-[22px] tracking-[0.04em] font-semibold text-white truncate">ЛИНИИ ТЕЛА</span>
+          <span class="block text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-plum-light/90 truncate">Мастерская массажа · Брест</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-5 text-[13px] tracking-wide text-white/80 whitespace-nowrap" aria-label="Основное меню">
+        <a href="#rituals" class="hover:text-plum-light transition-colors">Подбор</a>
+        <a href="#master" class="hover:text-plum-light transition-colors">О мастере</a>
+        <a href="#prices" class="hover:text-plum-light transition-colors">Цены</a>
+        <a href="#certificate" class="hover:text-plum-light transition-colors">Сертификат</a>
+        <a href="#reviews" class="hover:text-plum-light transition-colors">Отзывы 5.0</a>
+        <a href="#contacts" class="hover:text-plum-light transition-colors">Контакты</a>
+      </nav>
+
+      <!-- Right Contact & Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0 whitespace-nowrap">
+        <div id="live-status" class="hidden xl:flex items-center gap-1.5 text-xs text-white/70 pr-2.5 border-r border-white/10">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="live-status-text">До 22:00</span>
+        </div>
+
+        <a href="tel:+375333234040" class="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-plum-light transition-colors">
+          <span>+375 (33) 323-40-40</span>
+        </a>
+
+        <a href="tel:+375333234040" aria-label="Позвонить" class="sm:hidden w-9 h-9 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-plum-light">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+        </a>
+
+        <div class="hidden md:flex items-center gap-1.5">
+          <a href="viber://chat?number=%2B375333234040" aria-label="Написать в Viber" title="Viber" class="w-8 h-8 rounded-full border border-white/15 bg-white/5 hover:border-plum hover:bg-plum/20 flex items-center justify-center text-white/85 transition-colors">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+          </a>
+          <a href="https://api.whatsapp.com/send?phone=375333234040" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp" title="WhatsApp" class="w-8 h-8 rounded-full border border-white/15 bg-white/5 hover:border-plum hover:bg-plum/20 flex items-center justify-center text-white/85 transition-colors">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.03 6.48 2.03 12c0 1.77.46 3.49 1.34 5L2 22l5.13-1.34c1.46.79 3.12 1.21 4.9 1.21 5.52 0 10-4.48 10-10S17.55 2 12.03 2Zm5.84 14.12c-.25.7-1.44 1.33-2 1.41-.51.08-1.17.11-1.88-.11-.43-.14-.99-.32-1.7-.63-2.98-1.29-4.93-4.3-5.08-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.06.92 2.21.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.18.3.78 1.28 1.67 2.07 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.41-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.58.35.07.12.07.72-.18 1.42Z"/></svg>
+          </a>
+        </div>
+
+        <button type="button" onclick="openBookingModal()" class="hidden sm:inline-flex px-4 py-2 rounded-full bg-plum hover:bg-plum-deep text-white text-xs sm:text-sm font-medium tracking-wide transition-colors">
+          Онлайн-запись
+        </button>
+
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Меню" class="lg:hidden w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-obsidian px-4 py-4 space-y-3 text-sm">
+      <div class="grid grid-cols-2 gap-2">
+        <a href="#rituals" onclick="toggleMobileMenu(false)" class="py-2 px-3 rounded-lg bg-white/5 text-white/90">Подбор ритуала</a>
+        <a href="#master" onclick="toggleMobileMenu(false)" class="py-2 px-3 rounded-lg bg-white/5 text-white/90">О мастере</a>
+        <a href="#prices" onclick="toggleMobileMenu(false)" class="py-2 px-3 rounded-lg bg-white/5 text-white/90">Цены (13)</a>
+        <a href="#certificate" onclick="toggleMobileMenu(false)" class="py-2 px-3 rounded-lg bg-white/5 text-white/90">Сертификат</a>
+        <a href="#reviews" onclick="toggleMobileMenu(false)" class="py-2 px-3 rounded-lg bg-white/5 text-white/90">Отзывы 5.0</a>
+        <a href="#contacts" onclick="toggleMobileMenu(false)" class="py-2 px-3 rounded-lg bg-white/5 text-white/90">Контакты</a>
+      </div>
+      <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-white/75">
+        <span>г. Брест, ул. Гоголя, 65 (DELTA)</span>
+        <a href="tel:+375333234040" class="text-plum-light font-medium">+375 (33) 323-40-40</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <!-- Mobile (<640px): clean top photo (210px) with smooth bottom fade, NO white headline on photo, min-h-[100svh] so 2nd section never peeks under cookie banner -->
+    <!-- Desktop (>=640px): theatrical 2K full-bleed dark editorial atelier stage -->
+    <section class="relative bg-obsidian text-white overflow-hidden min-h-[calc(100svh-64px)] sm:min-h-[calc(100svh-72px)] flex flex-col justify-between">
+      <!-- Desktop 2K Background Photo (hidden on mobile <640px so mobile uses clean top photo frame) -->
+      <div class="hidden sm:block absolute inset-0 pointer-events-none">
+        <div class="max-w-[2200px] mx-auto h-full relative">
+          <img
+            src="img/hero-hands.jpg"
+            alt="Мастерская массажа Линии Тела в Бресте — работа мастера"
+            class="w-full h-full object-cover object-center opacity-85"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/80 to-obsidian/20"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/55"></div>
+        </div>
+      </div>
+
+      <!-- Mobile Clean Top Photo Frame (NO text overlaid on photo!) -->
+      <div class="sm:hidden relative w-full h-[172px] shrink-0 overflow-hidden bg-obsidian">
+        <img
+          src="img/hero-hands.jpg"
+          alt="Мастерская массажа Линии Тела в Бресте"
+          class="w-full h-full object-cover object-[72%_38%] brightness-95"
+        />
+        <div class="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-obsidian/70 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-obsidian via-obsidian/75 to-transparent"></div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 max-w-[1380px] w-full mx-auto px-4 sm:px-6 pt-1.5 pb-4 sm:pt-16 sm:pb-12 flex-1 flex flex-col justify-between">
+        <div class="max-w-2xl">
+          <p class="text-[10px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.22em] text-plum-light mb-1.5 sm:mb-4">
+            Брест · ул. Гоголя, 65 (DELTA) · Рейтинг 5.0 (170 отз.)
+          </p>
+
+          <h1 class="font-editorial text-[30px] sm:text-6xl lg:text-[68px] leading-[1.04] font-semibold tracking-tight text-white mb-2 sm:mb-5">
+            Массаж, которому доверяют <span class="italic font-normal text-plum-light">самое ценное</span>
+          </h1>
+
+          <p class="text-[13px] sm:text-lg text-white/80 leading-relaxed max-w-xl mb-3.5 sm:mb-8">
+            Авторская мастерская Алексея Высоцкого в центре Бреста. 13 проверенных техник восстановления от классики и тайского массажа до стоун-терапии и эстетики лица.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onclick="openBookingModal()"
+              class="w-full sm:w-auto px-7 py-2.5 sm:py-3.5 rounded-full bg-plum hover:bg-plum-deep text-white font-medium text-sm sm:text-base tracking-wide transition-colors shadow-lg shadow-plum/20 text-center"
+            >
+              Онлайн-запись
+            </button>
+            <a
+              href="#rituals"
+              class="w-full sm:w-auto px-6 py-2.5 sm:py-3.5 rounded-full border border-white/25 hover:border-plum-light text-white/90 hover:text-white text-xs sm:text-base text-center transition-colors"
+            >
+              Подобрать ритуал под задачу
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Architectural Facts Bar -->
+        <div class="mt-3 sm:mt-12 pt-2.5 sm:pt-6 border-t border-white/15 grid grid-cols-3 gap-2 sm:gap-8 max-w-2xl pb-[158px] sm:pb-0">
+          <div>
+            <div class="font-editorial text-lg sm:text-3xl font-semibold text-white">13 техник</div>
+            <div class="text-[10px] sm:text-xs text-white/65">классика, SPA, лицо</div>
+          </div>
+          <div>
+            <div class="font-editorial text-lg sm:text-3xl font-semibold text-plum-light">от 30 BYN</div>
+            <div class="text-[10px] sm:text-xs text-white/65">честный прайс</div>
+          </div>
+          <div>
+            <div class="font-editorial text-lg sm:text-3xl font-semibold text-white">10:00–22:00</div>
+            <div class="text-[10px] sm:text-xs text-white/65">без выходных</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE WOW FEATURE: RITUAL SELECTOR BY SENSATION / GOAL -->
+    <section id="rituals" class="py-14 sm:py-24 bg-alabaster">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-plum-deep font-semibold">Интерактивный подбор</span>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-ink mt-1.5 leading-tight">
+              Выберите, что нужно вашему телу сегодня
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-muted max-w-md">
+            Нажмите на задачу ниже — мастерская сразу покажет подходящие техники, длительность сеанса и точную стоимость в BYN.
+          </p>
+        </div>
+
+        <!-- 4 Sensation / Goal Selector Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8" role="tablist" aria-label="Выбор цели массажа">
+          <button type="button" onclick="selectGoal('stress')" data-goal="stress" class="goal-btn ritual-card-active text-left p-5 rounded-2xl border transition-all">
+            <span class="text-[11px] uppercase tracking-[0.18em] opacity-70 block mb-1">01 · Релакс и сон</span>
+            <span class="font-editorial text-2xl font-semibold block">Снять стресс и усталость</span>
+          </button>
+          <button type="button" onclick="selectGoal('back')" data-goal="back" class="goal-btn bg-white text-ink border-ink/10 hover:border-plum text-left p-5 rounded-2xl border transition-all">
+            <span class="text-[11px] uppercase tracking-[0.18em] text-muted block mb-1">02 · Спина и шея</span>
+            <span class="font-editorial text-2xl font-semibold block">Убрать зажимы и боль</span>
+          </button>
+          <button type="button" onclick="selectGoal('sport')" data-goal="sport" class="goal-btn bg-white text-ink border-ink/10 hover:border-plum text-left p-5 rounded-2xl border transition-all">
+            <span class="text-[11px] uppercase tracking-[0.18em] text-muted block mb-1">03 · Тонус и мышцы</span>
+            <span class="font-editorial text-2xl font-semibold block">Восстановление после спорта</span>
+          </button>
+          <button type="button" onclick="selectGoal('face')" data-goal="face" class="goal-btn bg-white text-ink border-ink/10 hover:border-plum text-left p-5 rounded-2xl border transition-all">
+            <span class="text-[11px] uppercase tracking-[0.18em] text-muted block mb-1">04 · Особый уход</span>
+            <span class="font-editorial text-2xl font-semibold block">Лицо, бережный уход, SPA</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Ritual Showcase -->
+        <div id="ritual-showcase" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MASTER SIGNATURE & PHILOSOPHY -->
+    <section id="master" class="py-16 sm:py-24 bg-charcoal text-white">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl overflow-hidden border border-white/10 bg-sand">
+              <img
+                src="img/master-aleksei.jpg"
+                alt="Алексей Высоцкий — основатель мастерской массажа Линии Тела"
+                class="w-full aspect-[4/3] object-cover object-top"
+                loading="lazy"
+              />
+              <div class="p-4 sm:p-5 bg-obsidian/95 border-t border-white/10 flex items-center justify-between gap-4">
+                <div>
+                  <div class="font-editorial text-xl font-semibold text-white">Алексей Высоцкий</div>
+                  <div class="text-xs text-plum-light">Основатель мастерской · Брест</div>
+                </div>
+                <span class="text-xs text-white/60 uppercase tracking-widest">УНП 290961554</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <span class="text-xs uppercase tracking-[0.2em] text-plum-light font-semibold">О мастере и подходе</span>
+            <blockquote class="font-editorial text-3xl sm:text-[42px] leading-[1.14] italic text-white font-medium">
+              «Для меня большая привилегия быть на месте человека, которому люди доверяют самое дорогое — своё тело.»
+            </blockquote>
+            <p class="text-base sm:text-lg text-white/75 leading-relaxed">
+              Алексей Высоцкий — специалист и преподаватель массажа, судья международных турниров по массажу. Каждый сеанс выстраивается индивидуально под состояние мышц, самочувствие и задачу гостя — без шаблонных схем и спешки.
+            </p>
+
+            <!-- Real Studio Photo Gallery (Lightbox enabled) -->
+            <div class="pt-2">
+              <div class="text-xs uppercase tracking-[0.18em] text-white/55 mb-3">Реальные фото практики (нажмите для увеличения)</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <button type="button" onclick="openLightbox('img/massage-lomi.jpg', 'Гавайский массаж Ломи-Ломи')" class="group relative rounded-xl overflow-hidden border border-white/10 aspect-[4/3] bg-obsidian">
+                  <img src="img/massage-lomi.jpg" alt="Гавайский массаж Ломи-Ломи" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                  <span class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/80 to-transparent text-[11px] text-white text-left">Ломи-Ломи</span>
+                </button>
+                <button type="button" onclick="openLightbox('img/massage-stones.jpg', 'Массаж горячими базальтовыми камнями')" class="group relative rounded-xl overflow-hidden border border-white/10 aspect-[4/3] bg-obsidian">
+                  <img src="img/massage-stones.jpg" alt="Стоун-терапия базальтовыми камнями" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                  <span class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/80 to-transparent text-[11px] text-white text-left">Стоун-терапия</span>
+                </button>
+                <button type="button" onclick="openLightbox('img/massage-thai.jpg', 'Тайский массаж')" class="group relative rounded-xl overflow-hidden border border-white/10 aspect-[4/3] bg-obsidian">
+                  <img src="img/massage-thai.jpg" alt="Тайский массаж" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                  <span class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/80 to-transparent text-[11px] text-white text-left">Тайский</span>
+                </button>
+                <button type="button" onclick="openLightbox('img/massage-tape.jpg', 'Восстановительный и спортивный подход')" class="group relative rounded-xl overflow-hidden border border-white/10 aspect-[4/3] bg-obsidian">
+                  <img src="img/massage-tape.jpg" alt="Спортивный массаж и тейпирование" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                  <span class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/80 to-transparent text-[11px] text-white text-left">Восстановление</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL TRANSPARENT PRICE MENU (All 13 real services in BYN, open by default) -->
+    <section id="prices" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-plum-deep font-semibold">Актуальный прайс-лист</span>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-ink mt-1.5">
+              Все 13 программ и точные цены
+            </h2>
+          </div>
+
+          <!-- Filter chips -->
+          <div class="flex flex-wrap gap-2" id="price-filters">
+            <button type="button" onclick="filterPrices('all')" data-cat="all" class="price-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-charcoal text-white transition-colors">Все (13)</button>
+            <button type="button" onclick="filterPrices('body')" data-cat="body" class="price-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-alabaster text-ink hover:bg-sand transition-colors">Тело и спина</button>
+            <button type="button" onclick="filterPrices('spa')" data-cat="spa" class="price-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-alabaster text-ink hover:bg-sand transition-colors">SPA и релакс</button>
+            <button type="button" onclick="filterPrices('face')" data-cat="face" class="price-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-alabaster text-ink hover:bg-sand transition-colors">Лицо и уход</button>
+            <button type="button" onclick="filterPrices('special')" data-cat="special" class="price-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-alabaster text-ink hover:bg-sand transition-colors">Выезд и SPA-день</button>
+          </div>
+        </div>
+
+        <div id="prices-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Rendered by JS from SERVICES (all 13 visible on load) -->
+        </div>
+
+        <p class="mt-6 text-xs text-muted">
+          Указанная стоимость носит информационный характер и не является публичной офертой (ст. 407 ГК РБ). Все программы проводятся по предварительной записи.
+        </p>
+      </div>
+    </section>
+
+    <!-- GIFT CERTIFICATE ATELIER -->
+    <section id="certificate" class="py-16 sm:py-24 bg-alabaster border-y border-ink/5">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs uppercase tracking-[0.2em] text-plum-deep font-semibold">Подарок со смыслом</span>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-ink leading-tight">
+              Именной подарочный сертификат
+            </h2>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Соберите персональный сертификат прямо здесь: выберите программу из прайса, укажите имя получателя и стиль оформления. Готовый сертификат можно забрать в студии на ул. Гоголя, 65 или заказать электронную версию.
+            </p>
+
+            <div class="space-y-4 bg-white p-5 sm:p-6 rounded-2xl border border-ink/10">
+              <div>
+                <label for="cert-service" class="block text-xs font-medium uppercase tracking-wider text-muted mb-1.5">Программа для подарка</label>
+                <select id="cert-service" onchange="updateCertificate()" class="w-full rounded-xl border border-ink/15 bg-alabaster/50 px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-plum">
+                  <option value="Сертификат «Весь SPA»|3 ч 30 мин|140 BYN">Сертификат «Весь SPA» — 3 ч 30 мин (140 BYN)</option>
+                  <option value="Тайский массаж|1 ч 30 мин|55 BYN">Тайский массаж — 1 ч 30 мин (55 BYN)</option>
+                  <option value="Массаж горячими базальтовыми камнями|1 ч|45 BYN">Массаж горячими базальтовыми камнями — 1 ч (45 BYN)</option>
+                  <option value="Гавайский массаж Ломи-Ломи|1 ч|45 BYN">Гавайский массаж Ломи-Ломи — 1 ч (45 BYN)</option>
+                  <option value="Эстетическая коррекция лица|45 мин|45 BYN">Эстетическая коррекция лица — 45 мин (45 BYN)</option>
+                  <option value="Классический оздоровительный массаж|1 ч|40 BYN">Классический оздоровительный массаж — 1 ч (40 BYN)</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cert-recipient" class="block text-xs font-medium uppercase tracking-wider text-muted mb-1.5">Кому (имя на карте)</label>
+                  <input id="cert-recipient" type="text" maxlength="32" placeholder="Например: Екатерине" oninput="updateCertificate()" class="w-full rounded-xl border border-ink/15 bg-alabaster/50 px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-plum" />
+                </div>
+                <div>
+                  <span class="block text-xs font-medium uppercase tracking-wider text-muted mb-1.5">Оформление карты</span>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="setCertTheme('dark')" id="cert-btn-dark" class="py-2.5 px-3 rounded-xl text-xs font-medium bg-charcoal text-white border border-charcoal transition-colors">Тёмный шёлк</button>
+                    <button type="button" onclick="setCertTheme('light')" id="cert-btn-light" class="py-2.5 px-3 rounded-xl text-xs font-medium bg-alabaster text-ink border border-ink/15 transition-colors">Перламутр</button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" onclick="orderCertificate()" class="w-full py-3.5 rounded-full bg-plum hover:bg-plum-deep text-white font-medium text-sm transition-colors">
+                Заказать этот сертификат
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Certificate Visual Preview -->
+          <div class="lg:col-span-6">
+            <div id="cert-card" class="relative rounded-3xl p-7 sm:p-10 bg-obsidian text-white border border-plum/40 shadow-2xl overflow-hidden transition-colors duration-300">
+              <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-plum/15 blur-2xl pointer-events-none"></div>
+              <div class="relative z-10 flex items-start justify-between gap-4 mb-10 sm:mb-14">
+                <div class="flex items-center gap-3">
+                  <svg class="w-9 h-9 text-plum-light shrink-0" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M24 9c-2.8 4.2-4.2 8.2-4.2 12.2 0 4.2 1.7 7.6 4.2 10.3 2.5-2.7 4.2-6.1 4.2-10.3C28.2 17.2 26.8 13.2 24 9Z" />
+                    <path d="M24 31.5c-5.4-1.3-10.4-5.4-12.7-12.1 4.5.3 8.1 2.2 10.4 5.5" />
+                    <path d="M24 31.5c5.4-1.3 10.4-5.4 12.7-12.1-4.5.3-8.1 2.2-10.4 5.5" />
+                    <path d="M18.6 34.8c-6.2-.5-11.2-4-13.6-9.5 4.2-.8 8 .3 10.9 3.1" />
+                    <path d="M29.4 34.8c6.2-.5 11.2-4 13.6-9.5-4.2-.8-8 .3-10.9 3.1" />
+                    <circle cx="24" cy="18.2" r="2.2" fill="currentColor" stroke="none" />
+                  </svg>
+                  <div>
+                    <div class="font-editorial text-2xl tracking-wider font-semibold">ЛИНИИ ТЕЛА</div>
+                    <div class="text-[10px] uppercase tracking-[0.22em] opacity-70">Мастерская массажа · Брест</div>
+                  </div>
+                </div>
+                <span class="text-[11px] uppercase tracking-[0.2em] px-3 py-1 rounded-full border border-plum/40 text-plum-light">Gift Pass</span>
+              </div>
+
+              <div class="relative z-10 space-y-2 mb-8 sm:mb-12">
+                <div class="text-xs uppercase tracking-[0.2em] opacity-65">Подарочный сертификат</div>
+                <div id="cert-preview-title" class="font-editorial text-3xl sm:text-4xl font-semibold leading-tight">Сертификат «Весь SPA»</div>
+                <div class="text-sm opacity-80">Для: <span id="cert-preview-recipient" class="font-medium underline decoration-plum/60 underline-offset-4">Дорогого гостя</span></div>
+              </div>
+
+              <div class="relative z-10 pt-5 border-t border-current/15 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm">
+                <div>
+                  <span class="opacity-65">Длительность: </span>
+                  <span id="cert-preview-duration" class="font-medium">3 ч 30 мин</span>
+                </div>
+                <div class="font-editorial text-2xl sm:text-3xl font-semibold text-plum-light" id="cert-preview-price">140 BYN</div>
+              </div>
+              <div class="relative z-10 mt-3 text-[11px] opacity-60">
+                г. Брест, ул. Гоголя, 65 (DELTA, пом. 109) · +375 (33) 323-40-40
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFIED YANDEX MAPS REVIEWS WIDGET (ORG_ID 182090181682, Rating 5.0, 170 reviews) -->
+    <section id="reviews" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-plum-deep font-semibold">Живые оценки гостей</span>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-ink mt-1.5">
+              Рейтинг 5.0 на Яндекс Картах
+            </h2>
+            <p class="text-sm text-muted mt-2">170 реальных оценок и отзывов посетителей мастерской в Бресте.</p>
+          </div>
+          <a href="https://yandex.by/maps/org/linii_tela/182090181682/reviews/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-ink/20 hover:border-plum text-sm font-medium text-ink transition-colors whitespace-nowrap">
+            Читать все отзывы на Яндекс Картах ↗
+          </a>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden border border-ink/10 bg-alabaster p-2 sm:p-3">
+          <iframe
+            src="https://yandex.by/maps-reviews-widget/182090181682?comments"
+            loading="lazy"
+            title="Отзывы о мастерской массажа Линии Тела на Яндекс Картах"
+            class="w-full h-[600px] border-0 rounded-xl bg-white"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS, LIVE YANDEX MAP & BOOKING FORM -->
+    <section id="contacts" class="py-16 sm:py-24 bg-obsidian text-white">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          <!-- Left: Real Brest Address + Yandex Map -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-plum-light font-semibold">Как нас найти в Бресте</span>
+              <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-white mt-1.5">
+                ул. Гоголя, 65 (DELTA, пом. 109)
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-charcoal border border-white/10 space-y-2">
+                <div class="text-xs uppercase tracking-wider text-plum-light">Телефоны и мессенджеры</div>
+                <a href="tel:+375333234040" class="block text-lg font-semibold text-white hover:text-plum-light transition-colors">+375 (33) 323-40-40</a>
+                <a href="tel:+375333339595" class="block text-sm text-white/75 hover:text-plum-light transition-colors">+375 (33) 333-95-95 (доп.)</a>
+                <div class="pt-2 flex flex-wrap gap-2">
+                  <a href="viber://chat?number=%2B375333234040" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-plum/25 border border-white/15 text-xs text-white transition-colors">
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+                    Viber
+                  </a>
+                  <a href="https://api.whatsapp.com/send?phone=375333234040" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-plum/25 border border-white/15 text-xs text-white transition-colors">
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-charcoal border border-white/10 space-y-2">
+                <div class="text-xs uppercase tracking-wider text-plum-light">График и соцсети</div>
+                <div class="text-lg font-semibold text-white">Пн–Вс: 10:00–22:00</div>
+                <div class="text-sm text-white/70">Приём по предварительной записи</div>
+                <div class="pt-2 flex flex-wrap gap-2">
+                  <a href="https://www.instagram.com/linii.tela/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-plum/25 border border-white/15 text-xs text-white transition-colors">Instagram</a>
+                  <a href="https://vk.com/liniitela777" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-plum/25 border border-white/15 text-xs text-white transition-colors">ВКонтакте</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Yandex Map Widget by coordinates ll=23.698168,52.093333 -->
+            <div class="rounded-2xl overflow-hidden border border-white/15 bg-charcoal">
+              <iframe
+                src="https://yandex.by/map-widget/v1/?ll=23.698168%2C52.093333&z=16&pt=23.698168,52.093333,pm2blm"
+                loading="lazy"
+                title="Карта проезда: г. Брест, ул. Гоголя, 65"
+                class="w-full h-[300px] sm:h-[340px] border-0"
+              ></iframe>
+              <div class="px-4 py-3 bg-charcoal border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="text-white/70">Фитнес-центр DELTA, пом. 109</span>
+                <div class="flex items-center gap-3">
+                  <a href="https://yandex.by/maps/?ll=23.698168%2C52.093333&z=16&pt=23.698168,52.093333,pm2blm" target="_blank" rel="noopener noreferrer" class="text-plum-light hover:underline">Яндекс Карты ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=52.093333,23.698168" target="_blank" rel="noopener noreferrer" class="text-white/75 hover:text-white hover:underline">Google Maps ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Contact & Booking Form (RB Law 99-Z compliant) -->
+          <div class="lg:col-span-5">
+            <div class="p-6 sm:p-8 rounded-3xl bg-charcoal border border-white/15 h-full flex flex-col justify-between">
+              <div>
+                <span class="text-xs uppercase tracking-[0.2em] text-plum-light font-semibold">Быстрая заявка</span>
+                <h3 class="font-editorial text-3xl font-semibold text-white mt-1 mb-2">Записаться на сеанс</h3>
+                <p class="text-sm text-white/70 mb-6">
+                  Оставьте контакты — Алексей уточнит удобное время и ответит на вопросы по программе.
+                </p>
+
+                <form id="contact-form" onsubmit="handleFormSubmit(event, 'contact-form', 'contact-success')" class="space-y-4">
+                  <!-- Honeypot -->
+                  <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+                  <div>
+                    <label for="cf-name" class="block text-xs text-white/70 mb-1">Ваше имя</label>
+                    <input id="cf-name" name="name" type="text" required placeholder="Например, Анна" class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-3 text-sm text-white placeholder-white/35 focus:outline-none focus:border-plum" />
+                  </div>
+
+                  <div>
+                    <label for="cf-phone" class="block text-xs text-white/70 mb-1">Телефон для связи</label>
+                    <input id="cf-phone" name="phone" type="tel" required placeholder="+375 (__) ___-__-__" class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-3 text-sm text-white placeholder-white/35 focus:outline-none focus:border-plum" />
+                  </div>
+
+                  <div>
+                    <label for="cf-service" class="block text-xs text-white/70 mb-1">Интересующая программа</label>
+                    <select id="cf-service" name="service" class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-plum">
+                      <option value="Подбор при консультации">Помочь подобрать на консультации</option>
+                      <option value="Классический оздоровительный массаж (40 BYN)">Классический оздоровительный — 40 BYN</option>
+                      <option value="Спортивный массаж (50 BYN)">Спортивный массаж — 50 BYN</option>
+                      <option value="Тайский массаж (55 BYN)">Тайский массаж — 55 BYN</option>
+                      <option value="Массаж горячими камнями (45 BYN)">Стоун-терапия — 45 BYN</option>
+                      <option value="Гавайский Ломи-Ломи (45 BYN)">Гавайский Ломи-Ломи — 45 BYN</option>
+                      <option value="Эстетическая коррекция лица (45 BYN)">Эстетическая коррекция лица — 45 BYN</option>
+                      <option value="Сертификат «Весь SPA» (140 BYN)">Сертификат «Весь SPA» — 140 BYN</option>
+                    </select>
+                  </div>
+
+                  <!-- Unchecked required checkbox (Law 99-Z) -->
+                  <label class="flex items-start gap-2.5 text-xs text-white/75 cursor-pointer pt-1">
+                    <input type="checkbox" required class="mt-0.5 rounded border-white/30 bg-obsidian text-plum focus:ring-plum shrink-0" />
+                    <span>
+                      Я даю согласие на обработку персональных данных в соответствии с
+                      <button type="button" onclick="openLegalModal('policy')" class="underline text-plum-light hover:text-white">Политикой</button>
+                      и
+                      <button type="button" onclick="openLegalModal('consent')" class="underline text-plum-light hover:text-white">Законом РБ № 99-З (ст. 9–15)</button>.
+                    </span>
+                  </label>
+
+                  <button type="submit" class="w-full py-3.5 rounded-full bg-plum hover:bg-plum-deep text-white font-medium text-sm transition-colors">
+                    Отправить заявку
+                  </button>
+                </form>
+
+                <div id="contact-success" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-sm text-emerald-200">
+                  Заявка принята (демо-режим макета). При запуске сайта заявки будут приходить вам напрямую в мессенджер или на почту.
+                </div>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-white/10 text-[11px] text-white/50">
+                При запуске на WordPress подключим напрямую к вашему действующему виджету онлайн-записи.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (Strict compliance: legal entity, UNP, address, privacy modals, NO third-party studio credit) -->
+  <footer class="bg-[#09070A] text-white/65 border-t border-white/10 py-10 pb-24 md:pb-10">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs">
+      <div class="space-y-1.5">
+        <div class="text-white font-medium">Мастерская массажа «Линии Тела» · г. Брест</div>
+        <div>ИП Высоцкий Алексей Владимирович · УНП 290961554</div>
+        <div>г. Брест, ул. Гоголя, 65 (фитнес-центр DELTA, пом. 109) · Пн–Вс 10:00–22:00</div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <button type="button" onclick="openLegalModal('policy')" class="hover:text-white underline underline-offset-4">Политика ПД (99-З)</button>
+        <button type="button" onclick="openLegalModal('consent')" class="hover:text-white underline underline-offset-4">Согласие на обработку ПД</button>
+        <button type="button" onclick="openCookieSettings()" class="hover:text-white underline underline-offset-4">Настройки cookie</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE APP-LIKE STICKY DOCK (<768px, hidden while cookie banner is open) -->
+  <div id="mobile-dock" class="md:hidden fixed bottom-0 inset-x-0 z-30 glass-dark border-t border-white/15 px-3 py-2 flex items-center justify-between gap-2 hidden">
+    <a href="tel:+375333234040" class="flex-1 py-2.5 px-2 rounded-xl bg-white/10 text-white text-xs font-medium flex items-center justify-center gap-1.5">
+      <svg class="w-4 h-4 text-plum-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+      <span>Позвонить</span>
+    </a>
+    <a href="viber://chat?number=%2B375333234040" class="flex-1 py-2.5 px-2 rounded-xl bg-white/10 text-white text-xs font-medium flex items-center justify-center gap-1.5">
+      <svg class="h-4 w-4 shrink-0 text-plum-light" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+      <span>Viber</span>
+    </a>
+    <button type="button" onclick="openBookingModal()" class="flex-1 py-2.5 px-2 rounded-xl bg-plum text-white text-xs font-medium">
+      Запись
+    </button>
+  </div>
+
+  <!-- COMPACT BALANCED COOKIE BANNER (NCPDP / 99-Z: equal visual weight for both primary buttons!) -->
+  <div id="cookie-banner" class="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-md z-50 rounded-2xl bg-charcoal/95 backdrop-blur-md border border-white/15 p-3 sm:p-4 text-white shadow-2xl">
+    <div class="flex items-center justify-between gap-2 mb-1">
+      <span class="text-xs font-semibold text-white">Файлы cookie</span>
+      <button type="button" onclick="openCookieSettings()" class="text-[11px] text-plum-light underline underline-offset-2">Настроить</button>
+    </div>
+    <p class="text-[11px] sm:text-xs text-white/75 leading-snug mb-2.5">
+      Используем cookie для корректной работы карт и сохранения вашего выбора.
+    </p>
+    <div id="cookie-details" class="hidden mb-2.5 pt-2 border-t border-white/10 space-y-1.5 text-[11px] text-white/80">
+      <label class="flex items-center justify-between">
+        <span>Обязательные (работа сайта)</span>
+        <input type="checkbox" checked disabled class="rounded accent-plum" />
+      </label>
+      <label class="flex items-center justify-between cursor-pointer">
+        <span>Виджеты карт и отзывов</span>
+        <input id="cookie-analytics" type="checkbox" checked class="rounded accent-plum" />
+      </label>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <button type="button" onclick="saveCookieChoice(true)" class="min-h-[38px] px-2 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] sm:text-xs font-medium text-white transition-colors">
+        Принять все
+      </button>
+      <button type="button" onclick="saveCookieChoice(false)" class="min-h-[38px] px-2 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] sm:text-xs font-medium text-white transition-colors">
+        Отклонить необязательные
+      </button>
+    </div>
+  </div>
+
+  <!-- ONLINE BOOKING MODAL -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="bm-title">
+    <div class="bg-charcoal border border-white/15 text-white rounded-3xl max-w-lg w-full p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto">
+      <button type="button" onclick="closeBookingModal()" aria-label="Закрыть" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">✕</button>
+      <span class="text-[11px] uppercase tracking-[0.2em] text-plum-light">Мастерская «Линии Тела»</span>
+      <h3 id="bm-title" class="font-editorial text-3xl font-semibold text-white mt-1 mb-2">Онлайн-запись на сеанс</h3>
+      <p class="text-xs text-white/65 mb-5">При запуске сайта форма подключается напрямую к вашему действующему виджету записи.</p>
+
+      <form id="modal-booking-form" onsubmit="handleFormSubmit(event, 'modal-booking-form', 'modal-success')" class="space-y-3.5">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <div>
+          <label for="bm-service" class="block text-xs text-white/70 mb-1">Программа</label>
+          <select id="bm-service" name="service" class="w-full rounded-xl bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-plum"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="bm-day" class="block text-xs text-white/70 mb-1">Удобный день</label>
+            <select id="bm-day" name="day" class="w-full rounded-xl bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-white">
+              <option>Сегодня / завтра</option>
+              <option>Будний день</option>
+              <option>Выходной (Сб–Вс)</option>
+            </select>
+          </div>
+          <div>
+            <label for="bm-time" class="block text-xs text-white/70 mb-1">Время</label>
+            <select id="bm-time" name="time" class="w-full rounded-xl bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-white">
+              <option>10:00–13:00</option>
+              <option>13:00–17:00</option>
+              <option>17:00–21:30</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="bm-name" class="block text-xs text-white/70 mb-1">Имя</label>
+            <input id="bm-name" type="text" required placeholder="Ваше имя" class="w-full rounded-xl bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-white" />
+          </div>
+          <div>
+            <label for="bm-phone" class="block text-xs text-white/70 mb-1">Телефон</label>
+            <input id="bm-phone" type="tel" required placeholder="+375 (__) ___-__-__" class="w-full rounded-xl bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-white" />
+          </div>
+        </div>
+
+        <label class="flex items-start gap-2.5 text-xs text-white/75 cursor-pointer pt-1">
+          <input type="checkbox" required class="mt-0.5 rounded border-white/30 bg-obsidian text-plum shrink-0" />
+          <span>
+            Согласен(а) на обработку персональных данных согласно
+            <button type="button" onclick="openLegalModal('policy')" class="underline text-plum-light">Политике</button>
+            и
+            <button type="button" onclick="openLegalModal('consent')" class="underline text-plum-light">Закону РБ № 99-З</button>.
+          </span>
+        </label>
+
+        <button type="submit" class="w-full py-3.5 rounded-full bg-plum hover:bg-plum-deep text-white font-medium text-sm transition-colors">
+          Подтвердить запрос на запись
+        </button>
+      </form>
+
+      <div id="modal-success" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-sm text-emerald-200">
+        Запрос сформирован (демо-режим макета). Для живой записи также доступны звонок, Viber и WhatsApp.
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGAL MODAL (Law 99-Z Policy & Consent) -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white text-ink rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[85vh] overflow-y-auto">
+      <button type="button" onclick="closeLegalModal()" aria-label="Закрыть" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-alabaster hover:bg-sand flex items-center justify-center text-ink">✕</button>
+      <h3 id="legal-title" class="font-editorial text-3xl font-semibold mb-4">Политика обработки персональных данных</h3>
+      <div id="legal-body" class="text-sm text-muted space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="max-w-4xl w-full relative" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()" aria-label="Закрыть" class="absolute -top-11 right-0 text-white/80 hover:text-white text-sm">Закрыть ✕</button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[80vh] object-contain rounded-2xl" />
+      <p id="lightbox-caption" class="text-center text-sm text-white/80 mt-3"></p>
+    </div>
+  </div>
+
+  <script>
+    // 1. Live Minsk Studio Status
+    (function updateMinskStatus() {
+      try {
+        const now = new Date();
+        const minskHour = parseInt(new Intl.DateTimeFormat('ru-RU', {
+          timeZone: 'Europe/Minsk',
+          hour: 'numeric',
+          hour12: false
+        }).format(now), 10);
+        const el = document.getElementById('live-status-text');
+        const dot = document.querySelector('#live-status span:first-child');
+        if (el && dot) {
+          if (minskHour >= 10 && minskHour < 22) {
+            el.textContent = 'Открыто сегодня до 22:00';
+            dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          } else {
+            el.textContent = 'Запись онлайн · с 10:00';
+            dot.className = 'w-2 h-2 rounded-full bg-plum-light';
+          }
+        }
+      } catch (e) {}
+    })();
+
+    // 2. Interactive Ritual Selector
+    function selectGoal(goalKey) {
+      document.querySelectorAll('.goal-btn').forEach((btn) => {
+        const active = btn.dataset.goal === goalKey;
+        btn.classList.toggle('ritual-card-active', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-ink', !active);
+        btn.classList.toggle('border-ink/10', !active);
+      });
+
+      const matches = SERVICES.filter((s) => s.goal.includes(goalKey));
+      const container = document.getElementById('ritual-showcase');
+      if (!container || !matches.length) return;
+
+      const lead = matches[0];
+      const others = matches.slice(1, 4);
+
+      container.innerHTML = `
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden bg-white border border-ink/10 shadow-sm flex flex-col sm:flex-row animate-fade-up">
+          <div class="sm:w-1/2 relative min-h-[220px] bg-charcoal">
+            <img src="${lead.photo}" alt="${lead.name}" class="w-full h-full object-cover" />
+          </div>
+          <div class="sm:w-1/2 p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.18em] text-plum-deep font-semibold">Рекомендуемый ритуал</span>
+              <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-ink mt-1.5 mb-2.5">${lead.name}</h3>
+              <p class="text-sm text-muted leading-relaxed mb-4">${lead.desc}</p>
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between py-3 border-y border-ink/10 mb-4">
+                <span class="text-xs text-muted">${lead.duration}</span>
+                <span class="font-editorial text-3xl font-semibold text-ink">${lead.price} BYN</span>
+              </div>
+              <button type="button" onclick="openBookingModal('${lead.name} (${lead.price} BYN)')" class="w-full py-3 rounded-full bg-charcoal hover:bg-plum text-white text-sm font-medium transition-colors">
+                Записаться на программу
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 flex flex-col gap-3 animate-fade-up">
+          ${others.map((item) => `
+            <div class="p-5 rounded-2xl bg-white border border-ink/10 hover:border-plum/60 transition-colors flex items-center justify-between gap-4 flex-1">
+              <div>
+                <div class="font-semibold text-ink text-sm sm:text-base">${item.name}</div>
+                <div class="text-xs text-muted mt-1">${item.duration} · ${item.desc.slice(0, 74)}...</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="font-editorial text-2xl font-semibold text-ink">${item.price} BYN</div>
+                <button type="button" onclick="openBookingModal('${item.name} (${item.price} BYN)')" class="text-xs font-medium text-plum-deep hover:underline mt-0.5">Выбрать →</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // 3. Full Prices Renderer (All 13 visible by default)
+    function filterPrices(cat) {
+      document.querySelectorAll('.price-filter').forEach((btn) => {
+        const active = btn.dataset.cat === cat;
+        btn.classList.toggle('bg-charcoal', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-alabaster', !active);
+        btn.classList.toggle('text-ink', !active);
+      });
+
+      const list = cat === 'all' ? SERVICES : SERVICES.filter((s) => s.category === cat);
+      const wrap = document.getElementById('prices-list');
+      if (!wrap) return;
+
+      wrap.innerHTML = list.map((s) => `
+        <div class="p-5 rounded-2xl bg-alabaster/70 border border-ink/10 hover:border-plum/50 transition-colors flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <h3 class="font-semibold text-ink text-base">${s.name}</h3>
+            <p class="text-xs text-muted mt-1 line-clamp-2">${s.desc}</p>
+            <span class="inline-block mt-2 text-[11px] uppercase tracking-wider text-plum-deep font-medium">Длительность: ${s.duration}</span>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="font-editorial text-2xl sm:text-3xl font-semibold text-ink whitespace-nowrap">${s.price} BYN</div>
+            <button type="button" onclick="openBookingModal('${s.name} (${s.price} BYN)')" class="mt-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-plum hover:text-white border border-ink/15 text-xs font-medium text-ink transition-colors">
+              Записаться
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 4. Gift Certificate Live Preview
+    function updateCertificate() {
+      const sel = document.getElementById('cert-service').value.split('|');
+      const rec = document.getElementById('cert-recipient').value.trim();
+      document.getElementById('cert-preview-title').textContent = sel[0];
+      document.getElementById('cert-preview-duration').textContent = sel[1];
+      document.getElementById('cert-preview-price').textContent = sel[2];
+      document.getElementById('cert-preview-recipient').textContent = rec || 'Дорогого гостя';
+    }
+
+    function setCertTheme(mode) {
+      const card = document.getElementById('cert-card');
+      const btnDark = document.getElementById('cert-btn-dark');
+      const btnLight = document.getElementById('cert-btn-light');
+      if (mode === 'light') {
+        card.className = 'relative rounded-3xl p-7 sm:p-10 bg-white text-ink border border-plum/40 shadow-xl overflow-hidden transition-colors duration-300';
+        btnLight.className = 'py-2.5 px-3 rounded-xl text-xs font-medium bg-charcoal text-white border border-charcoal transition-colors';
+        btnDark.className = 'py-2.5 px-3 rounded-xl text-xs font-medium bg-alabaster text-ink border border-ink/15 transition-colors';
+      } else {
+        card.className = 'relative rounded-3xl p-7 sm:p-10 bg-obsidian text-white border border-plum/40 shadow-2xl overflow-hidden transition-colors duration-300';
+        btnDark.className = 'py-2.5 px-3 rounded-xl text-xs font-medium bg-charcoal text-white border border-charcoal transition-colors';
+        btnLight.className = 'py-2.5 px-3 rounded-xl text-xs font-medium bg-alabaster text-ink border border-ink/15 transition-colors';
+      }
+    }
+
+    function orderCertificate() {
+      const sel = document.getElementById('cert-service').value.split('|');
+      const rec = document.getElementById('cert-recipient').value.trim();
+      const label = 'Подарочный сертификат: ' + sel[0] + ' (' + sel[2] + ')' + (rec ? ' для ' + rec : '');
+      openBookingModal(label);
+    }
+
+    // 5. Booking Modal
+    function populateBookingOptions() {
+      const select = document.getElementById('bm-service');
+      if (!select) return;
+      select.innerHTML = SERVICES.map((s) => {
+        const label = `${s.name} (${s.price} BYN)`;
+        return `<option value="${label}">${s.name} — ${s.duration} · ${s.price} BYN</option>`;
+      }).join('');
+    }
+
+    function openBookingModal(preselect) {
+      const modal = document.getElementById('booking-modal');
+      const select = document.getElementById('bm-service');
+      const success = document.getElementById('modal-success');
+      if (success) success.classList.add('hidden');
+      if (select && preselect) {
+        const exists = Array.from(select.options).some((o) => o.value === preselect);
+        if (!exists) {
+          const opt = document.createElement('option');
+          opt.value = preselect;
+          opt.textContent = preselect;
+          select.prepend(opt);
+        }
+        select.value = preselect;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 6. Demo Form Handler with Honeypot
+    function handleFormSubmit(event, formId, successId) {
+      event.preventDefault();
+      const form = document.getElementById(formId);
+      const hp = form.querySelector('input[name="website"]');
+      if (hp && hp.value.trim() !== '') return;
+      document.getElementById(successId).classList.remove('hidden');
+      form.reset();
+    }
+
+    // 7. Cookie Banner & Sticky Dock Coordination
+    function syncCookieUI() {
+      const saved = localStorage.getItem('linii_cookie_consent');
+      const banner = document.getElementById('cookie-banner');
+      const dock = document.getElementById('mobile-dock');
+      if (saved) {
+        banner.classList.add('hidden');
+        dock.classList.remove('hidden');
+      } else {
+        banner.classList.remove('hidden');
+        dock.classList.add('hidden');
+      }
+    }
+
+    function saveCookieChoice(acceptAll) {
+      localStorage.setItem('linii_cookie_consent', acceptAll ? 'all' : 'essential');
+      syncCookieUI();
+    }
+
+    function openCookieSettings() {
+      const banner = document.getElementById('cookie-banner');
+      const details = document.getElementById('cookie-details');
+      const dock = document.getElementById('mobile-dock');
+      banner.classList.remove('hidden');
+      details.classList.toggle('hidden');
+      dock.classList.add('hidden');
+    }
+
+    // 8. Legal Modals (Law 99-Z)
+    function openLegalModal(type) {
+      const modal = document.getElementById('legal-modal');
+      const title = document.getElementById('legal-title');
+      const body = document.getElementById('legal-body');
+      if (type === 'consent') {
+        title.textContent = 'Согласие на обработку персональных данных';
+        body.innerHTML = `
+          <p>В соответствии со статьями 9–15 Закона Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных» субъект персональных данных свободно, однозначно и информированно выражает согласие на обработку указанных в форме сведений (имя, контактный телефон, выбранная услуга) оператором: <strong>ИП Высоцкий Алексей Владимирович (УНП 290961554, г. Брест, ул. Гоголя, 65, пом. 109)</strong>.</p>
+          <p><strong>Цель обработки:</strong> обратная связь, согласование даты и времени сеанса массажа, оформление подарочного сертификата.</p>
+          <p><strong>Срок хранения и отзыв:</strong> данные хранятся не дольше срока, необходимого для достижения цели обработки. Вы вправе в любой момент отозвать согласие, позвонив по номеру +375 (33) 323-40-40 или направив уведомление в мессенджер.</p>
+        `;
+      } else {
+        title.textContent = 'Политика обработки персональных данных';
+        body.innerHTML = `
+          <p>Настоящая Политика разработана в соответствии с Законом Республики Беларусь № 99-З «О защите персональных данных» и определяет порядок обработки данных пользователей сайта мастерской массажа «Линии Тела» (ИП Высоцкий Алексей Владимирович, УНП 290961554).</p>
+          <p>Оператор обрабатывает исключительно те данные, которые пользователь добровольно передаёт через формы записи на сайте. Персональные данные не передаются третьим лицам и не используются для несогласованных рекламных рассылок.</p>
+          <p>Технические файлы cookie применяются для корректного отображения карты проезда, виджета отзывов и сохранения настроек пользователя.</p>
+        `;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLegalModal() {
+      const modal = document.getElementById('legal-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 9. Mobile Menu & Lightbox
+    function toggleMobileMenu(force) {
+      const menu = document.getElementById('mobile-menu');
+      if (typeof force === 'boolean') {
+        menu.classList.toggle('hidden', !force);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    function openLightbox(src, caption) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      populateBookingOptions();
+      selectGoal('stress');
+      filterPrices('all');
+      updateCertificate();
+      syncCookieUI();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Райнквэл — Клининговая компания в Пинске, Минске и по всей Беларуси</title>
+  <meta name="description" content="Ежедневная поддерживающая уборка гипермаркетов, торговых центров, универсамов, кинотеатров и частных домов. Офисы в Пинске и Минске, выезд по всей Беларуси." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              sky: '#5BC0DE',
+              ice: '#73C8E6',
+              deep: '#0284C7',
+              dark: '#0369A1',
+              tint: '#EFF8FC',
+              canvas: '#F6FAFC',
+              ink: '#0F172A',
+              slate: '#334155',
+              muted: '#64748B',
+              line: '#DCE8F0'
+            }
+          },
+          fontFamily: {
+            display: ['Unbounded', 'sans-serif'],
+            sans: ['Onest', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 14px 40px -16px rgba(15, 23, 42, 0.08)',
+            lift: '0 22px 54px -18px rgba(2, 132, 199, 0.16)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Onest', sans-serif;
+      background-color: #F6FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Unbounded', sans-serif;
+    }
+    .arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(91, 192, 222, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(91, 192, 222, 0.08) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .ba-container {
+      position: relative;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .ba-before-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.12), 0 4px 16px rgba(15, 23, 42, 0.25);
+      pointer-events: none;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 2px solid #0284C7;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: ew-resize;
+    }
+    .tab-active {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+    .tab-idle {
+      background-color: #FFFFFF;
+      color: #334155;
+      border-color: #DCE8F0;
+    }
+    .tab-idle:hover {
+      border-color: #5BC0DE;
+      color: #0284C7;
+    }
+    @media (max-width: 767px) {
+      .mobile-hero-fade {
+        background: linear-gradient(to bottom, rgba(246, 250, 252, 0) 50%, #F6FAFC 100%);
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-sky/30 selection:text-brand-ink">
+
+  <script>
+    const SITE_CONFIG = {
+      brandName: 'Райнквэл',
+      legalEntity: 'ООО «Райнквэл» · ООО «Бэквэм»',
+      unp: 'УНП 191682028 (Пинск) · УНП 291368778',
+      phoneMainDisplay: '+375 (29) 136-64-05',
+      phoneMainHref: 'tel:+375291366405',
+      phoneExtraDisplay: '+375 (29) 648-69-00',
+      phoneExtraHref: 'tel:+375296486900',
+      faxDisplay: '8 (0165) 65-15-40',
+      faxHref: 'tel:+375165651540',
+      addressPinsk: 'г. Пинск, ул. Иркутско-Пинской дивизии, 36, офис 27 (ТЦ «Москва»)',
+      addressMinsk: 'г. Минск, ул. Монтажников, 9, офис 27',
+      coords: { lat: 52.118850, lon: 26.117340 }
+    };
+  </script>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 border-b border-brand-line/90 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-[1320px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Brand -->
+      <a href="#top" class="flex shrink-0 items-center gap-2.5 whitespace-nowrap group">
+        <span class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-tint border border-brand-sky/40 text-brand-deep transition group-hover:bg-brand-sky/20">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L14.2 8.2L20.5 10.5L14.2 12.8L12 19L9.8 12.8L3.5 10.5L9.8 8.2L12 2Z" fill="#5BC0DE"/>
+            <path d="M18.5 15L19.4 17.6L22 18.5L19.4 19.4L18.5 22L17.6 19.4L15 18.5L17.6 17.6L18.5 15Z" fill="#0284C7"/>
+          </svg>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display text-sm sm:text-base font-bold tracking-tight text-brand-ink">РАЙНКВЭЛ</span>
+          <span class="text-[11px] font-medium text-brand-muted">клининговая компания</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav (original menu structure preserved) -->
+      <nav aria-label="Основное меню" class="hidden lg:flex items-center gap-6 text-sm font-medium text-brand-slate whitespace-nowrap">
+        <a href="#about" class="hover:text-brand-deep transition">О компании</a>
+        <a href="#services" class="hover:text-brand-deep transition">Услуги</a>
+        <a href="#before-after" class="hover:text-brand-deep transition">До / После</a>
+        <a href="#calculator" class="hover:text-brand-deep transition">Подбор смены</a>
+        <a href="#contacts" class="hover:text-brand-deep transition">Контакты</a>
+      </nav>
+
+      <!-- Desktop & Tablet Actions -->
+      <div class="flex items-center gap-2.5 sm:gap-4 shrink-0 whitespace-nowrap">
+        <div class="hidden xl:flex items-center gap-2 rounded-full border border-brand-line bg-brand-canvas px-3 py-1.5 text-xs font-medium text-brand-slate">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          <span>Пинск · Минск · Вся РБ</span>
+        </div>
+
+        <a href="tel:+375291366405" class="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink hover:text-brand-deep transition whitespace-nowrap">
+          <svg class="h-4 w-4 text-brand-deep shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>+375 (29) 136-64-05</span>
+        </a>
+
+        <a href="#contacts" class="hidden sm:inline-flex items-center justify-center rounded-xl bg-brand-deep px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-dark">
+          Заказать расчёт
+        </a>
+
+        <!-- Mobile quick call + burger -->
+        <a href="tel:+375291366405" aria-label="Позвонить" class="inline-flex sm:hidden h-9 w-9 items-center justify-center rounded-xl border border-brand-line bg-brand-canvas text-brand-deep">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </a>
+        <button type="button" id="mobileMenuBtn" aria-label="Открыть меню" class="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-xl border border-brand-line bg-white text-brand-ink">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-brand-line bg-white px-4 py-4 lg:hidden">
+      <div class="flex flex-col gap-3 text-sm font-medium text-brand-slate">
+        <a href="#about" class="mobile-nav-link py-1.5 border-b border-brand-line/60">О компании</a>
+        <a href="#services" class="mobile-nav-link py-1.5 border-b border-brand-line/60">Услуги (12 направлений)</a>
+        <a href="#before-after" class="mobile-nav-link py-1.5 border-b border-brand-line/60">Результат «До / После»</a>
+        <a href="#calculator" class="mobile-nav-link py-1.5 border-b border-brand-line/60">Подбор бригады</a>
+        <a href="#contacts" class="mobile-nav-link py-1.5">Контакты и офисы</a>
+        <div class="pt-2 flex flex-col gap-2">
+          <a href="tel:+375291366405" class="flex items-center justify-between rounded-xl bg-brand-tint px-3.5 py-2.5 font-semibold text-brand-ink">
+            <span>Основной мобильный</span>
+            <span class="text-brand-deep">+375 (29) 136-64-05</span>
+          </a>
+          <a href="tel:+375296486900" class="flex items-center justify-between rounded-xl border border-brand-line px-3.5 py-2.5 font-semibold text-brand-ink">
+            <span>Дополнительный</span>
+            <span class="text-brand-slate">+375 (29) 648-69-00</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: Mobile clean photo above text (min-h-[100svh]), Desktop editorial asymmetric showcase -->
+    <section class="relative arch-grid border-b border-brand-line bg-brand-canvas min-h-[calc(100vh-61px)] md:min-h-0 flex flex-col justify-between md:block">
+      <!-- MOBILE HERO PHOTO TOP (Clean, no text overlaid, 210px with soft fade) -->
+      <div class="relative block md:hidden w-full h-[210px] overflow-hidden bg-slate-200">
+        <img src="img/hero-atrium.jpg" alt="Ежедневная уборка торговых центров и коммерческих объектов" class="h-full w-full object-cover object-center" />
+        <div class="mobile-hero-fade pointer-events-none absolute inset-0"></div>
+      </div>
+
+      <div class="mx-auto flex-1 flex flex-col justify-between max-w-[1320px] px-4 pt-2 pb-44 sm:px-6 md:py-7 lg:px-8 lg:py-8">
+        <!-- Top Architectural Title Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-end">
+          <div class="lg:col-span-8">
+            <p class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em] text-brand-deep mb-2">
+              <span class="h-1.5 w-5 sm:w-6 rounded-full bg-brand-sky shrink-0"></span>
+              <span>Пинск · Минск · Выезд по всей Беларуси</span>
+            </p>
+            <h1 class="font-display text-[22px] leading-[1.2] sm:text-3xl lg:text-[36px] font-semibold tracking-tight text-brand-ink">
+              Клининг объектов высокой проходимости и частных домов
+            </h1>
+          </div>
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <p class="text-sm leading-relaxed text-brand-slate">
+              Ежедневная поддерживающая уборка гипермаркетов, универсамов, ТЦ и кинотеатров, а также генеральная уборка квартир и коттеджей.
+            </p>
+            <!-- Mobile CTA stack (full width) -->
+            <div class="flex flex-col gap-2 md:hidden pt-1">
+              <a href="#contacts" class="inline-flex w-full items-center justify-center rounded-xl bg-brand-deep px-5 py-3 text-sm font-semibold text-white shadow-lift">
+                Рассчитать уборку под объект
+              </a>
+              <div class="grid grid-cols-2 gap-2">
+                <a href="tel:+375291366405" class="inline-flex items-center justify-center rounded-xl border border-brand-line bg-white px-3 py-2.5 text-xs font-semibold text-brand-ink">
+                  Позвонить сейчас
+                </a>
+                <a href="#calculator" class="inline-flex items-center justify-center rounded-xl border border-brand-line bg-white px-3 py-2.5 text-xs font-semibold text-brand-deep">
+                  Подобрать смену
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESKTOP EDITORIAL PHOTO SHOWCASE (Constrained <= 1320px native sharpness, zero text over middle) -->
+        <div class="hidden md:block mt-6">
+          <div class="relative overflow-hidden rounded-3xl border border-brand-line bg-white shadow-card">
+            <div class="relative h-[360px] lg:h-[400px] w-full overflow-hidden">
+              <img src="img/hero-atrium.jpg" alt="Чистый торговый центр и коммерческий атриум после работы команды Райнквэл" class="h-full w-full object-cover object-center" />
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-slate-950/75 via-slate-950/25 to-transparent"></div>
+
+              <!-- Bottom clean action bar anchored at bottom edge only -->
+              <div class="absolute inset-x-0 bottom-0 p-6 lg:p-8 flex flex-wrap items-end justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-3 text-white">
+                  <div class="rounded-2xl bg-slate-950/65 backdrop-blur-md border border-white/15 px-4 py-2.5">
+                    <div class="text-[11px] uppercase tracking-wider text-brand-ice font-semibold">B2B-обслуживание</div>
+                    <div class="text-sm font-medium">Гипермаркеты · Универсамы · ТЦ · Кинотеатры</div>
+                  </div>
+                  <div class="rounded-2xl bg-slate-950/65 backdrop-blur-md border border-white/15 px-4 py-2.5">
+                    <div class="text-[11px] uppercase tracking-wider text-brand-ice font-semibold">Частный клининг</div>
+                    <div class="text-sm font-medium">Дома · Квартиры · Химчистка · Окна</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <a href="#calculator" class="inline-flex items-center gap-2 rounded-xl bg-white/95 px-5 py-3 text-sm font-semibold text-brand-ink transition hover:bg-white">
+                    Подобрать формат уборки
+                  </a>
+                  <a href="#contacts" class="inline-flex items-center gap-2 rounded-xl bg-brand-deep px-5 py-3 text-sm font-semibold text-white shadow-lift transition hover:bg-brand-dark">
+                    Заказать выезд
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial KPI / Trust Strip (Architectural 4-cell table, not generic pills) -->
+          <div class="mt-5 grid grid-cols-4 divide-x divide-brand-line rounded-2xl border border-brand-line bg-white">
+            <div class="p-4 lg:p-5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-muted">Специализация</div>
+              <div class="mt-1 text-sm font-semibold text-brand-ink">Объекты высокой проходимости</div>
+            </div>
+            <div class="p-4 lg:p-5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-muted">География выезда</div>
+              <div class="mt-1 text-sm font-semibold text-brand-ink">Пинск, Минск и вся Беларусь</div>
+            </div>
+            <div class="p-4 lg:p-5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-muted">Направления работ</div>
+              <div class="mt-1 text-sm font-semibold text-brand-ink">12 услуг для бизнеса и дома</div>
+            </div>
+            <div class="p-4 lg:p-5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-muted">Прямая связь</div>
+              <div class="mt-1 text-sm font-semibold text-brand-deep">
+                <a href="tel:+375291366405" class="hover:underline">+375 (29) 136-64-05</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT + GEOGRAPHY SECTION -->
+    <section id="about" class="py-14 sm:py-20 bg-white border-b border-brand-line">
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-6">
+            <span class="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep mb-3">О компании «Райнквэл»</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-brand-ink">
+              Ежедневная чистота торговых залов, офисов и частных интерьеров
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-brand-slate">
+              Главная специализация компании «Райнквэл» — системная ежедневная поддерживающая уборка помещений высокой проходимости: гипермаркетов, универсамов, торговых центров и кинотеатров на всей территории Республики Беларусь.
+            </p>
+            <p class="mt-3 text-base leading-relaxed text-brand-slate">
+              Помимо коммерческого обслуживания торговых сетей, наша команда выполняет генеральную, поддерживающую и послепраздничную уборку жилых домов, квартир и офисов в Пинске, Минске и регионах.
+            </p>
+
+            <!-- 3 Core Pillars (replaces old 3 Wix cards cleanly) -->
+            <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="rounded-2xl border border-brand-line bg-brand-canvas p-4">
+                <div class="h-8 w-8 rounded-lg bg-brand-sky/20 text-brand-deep flex items-center justify-center mb-3">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+                </div>
+                <div class="font-semibold text-sm text-brand-ink">Отличное качество</div>
+                <p class="mt-1 text-xs leading-relaxed text-brand-muted">Профессиональный инвентарь и чистые полы без разводов даже при высоком трафике.</p>
+              </div>
+              <div class="rounded-2xl border border-brand-line bg-brand-canvas p-4">
+                <div class="h-8 w-8 rounded-lg bg-brand-sky/20 text-brand-deep flex items-center justify-center mb-3">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div class="font-semibold text-sm text-brand-ink">Слаженная команда</div>
+                <p class="mt-1 text-xs leading-relaxed text-brand-muted">Подготовленный штат клинеров под смены в торговых залах и частные выезды.</p>
+              </div>
+              <div class="rounded-2xl border border-brand-line bg-brand-canvas p-4">
+                <div class="h-8 w-8 rounded-lg bg-brand-sky/20 text-brand-deep flex items-center justify-center mb-3">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+                </div>
+                <div class="font-semibold text-sm text-brand-ink">Прозрачные условия</div>
+                <p class="mt-1 text-xs leading-relaxed text-brand-muted">Официальный договор с ООО «Райнквэл» / ООО «Бэквэм», расчёт под объём объекта.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative overflow-hidden rounded-3xl border border-brand-line bg-brand-canvas p-3">
+              <img src="img/commercial-hall.jpg" alt="Поддерживающая уборка супермаркетов и гипермаркетов" loading="lazy" class="w-full h-[270px] sm:h-[360px] object-cover rounded-2xl cursor-zoom-in lightbox-trigger" data-caption="Ежедневный клининг торговых залов, холодильных витрин и проходов высокой проходимости" />
+              <!-- Geography Route Card -->
+              <div class="mt-3 rounded-2xl border border-brand-line bg-white p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-brand-deep">География присутствия по Беларуси</span>
+                  <span class="text-xs text-brand-muted">Офисы и выездные бригады</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div class="rounded-xl bg-brand-tint/80 border border-brand-sky/30 p-3">
+                    <div class="font-semibold text-brand-ink">Пинск (офис в ТЦ «Москва»)</div>
+                    <div class="mt-0.5 text-brand-slate">ул. Иркутско-Пинской дивизии, 36, оф. 27</div>
+                  </div>
+                  <div class="rounded-xl bg-brand-tint/80 border border-brand-sky/30 p-3">
+                    <div class="font-semibold text-brand-ink">Минск (представительство)</div>
+                    <div class="mt-0.5 text-brand-slate">ул. Монтажников, 9, офис 27</div>
+                  </div>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] font-medium text-brand-slate">
+                  <span class="rounded-lg bg-brand-canvas border border-brand-line px-2.5 py-1">Брестская область</span>
+                  <span class="rounded-lg bg-brand-canvas border border-brand-line px-2.5 py-1">Минск и область</span>
+                  <span class="rounded-lg bg-brand-canvas border border-brand-line px-2.5 py-1">Гродно</span>
+                  <span class="rounded-lg bg-brand-canvas border border-brand-line px-2.5 py-1">Гомель</span>
+                  <span class="rounded-lg bg-brand-canvas border border-brand-line px-2.5 py-1">Могилёв</span>
+                  <span class="rounded-lg bg-brand-canvas border border-brand-line px-2.5 py-1">Витебск</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE BEFORE / AFTER WOW-FEATURE -->
+    <section id="before-after" class="py-14 sm:py-20 bg-brand-canvas border-b border-brand-line">
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep mb-2">Интерактивное сравнение</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-brand-ink">
+              Потяните ползунок «До / После»
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-ba-preset="15" class="ba-preset rounded-lg border border-brand-line bg-white px-3 py-1.5 text-xs font-semibold text-brand-slate hover:border-brand-sky hover:text-brand-deep transition">До уборки</button>
+            <button type="button" data-ba-preset="50" class="ba-preset rounded-lg border border-brand-deep bg-brand-deep px-3 py-1.5 text-xs font-semibold text-white transition">50 / 50</button>
+            <button type="button" data-ba-preset="85" class="ba-preset rounded-lg border border-brand-line bg-white px-3 py-1.5 text-xs font-semibold text-brand-slate hover:border-brand-sky hover:text-brand-deep transition">После Райнквэл</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-8">
+            <div id="baContainer" class="ba-container overflow-hidden rounded-3xl border border-brand-line bg-white shadow-card aspect-[4/3]">
+              <!-- AFTER (bottom layer) -->
+              <img src="img/after-room.jpg" alt="Интерьер после комплексной уборки и химчистки" class="h-full w-full object-cover" draggable="false" />
+              <!-- BEFORE (clipped top layer) -->
+              <div id="baBeforeWrap" class="ba-before-wrap" style="clip-path: inset(0 50% 0 0);">
+                <img src="img/before-room.jpg" alt="Интерьер до приезда клининговой бригады" class="h-full w-full object-cover" draggable="false" />
+              </div>
+
+              <!-- Labels -->
+              <span class="pointer-events-none absolute left-4 top-4 rounded-lg bg-slate-950/75 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">До уборки</span>
+              <span class="pointer-events-none absolute right-4 top-4 rounded-lg bg-brand-deep/90 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">После уборки</span>
+
+              <!-- Vertical line & handle -->
+              <div id="baDivider" class="ba-divider" style="left: 50%;">
+                <div id="baHandle" class="ba-handle" aria-label="Ползунок сравнения До и После">
+                  <svg class="h-5 w-5 text-brand-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3M16 9l3 3-3 3"/>
+                  </svg>
+                </div>
+              </div>
+              <input id="baRange" type="range" min="5" max="95" value="50" aria-label="Сравнение До и После" class="sr-only" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col justify-between rounded-3xl border border-brand-line bg-white p-6 sm:p-7 shadow-card">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-brand-deep">Чек-лист результата</span>
+              <h3 class="mt-2 font-display text-lg font-semibold text-brand-ink">Комплексное восстановление чистоты</h3>
+              <p class="mt-2 text-sm leading-relaxed text-brand-slate">
+                Удаляем сложные следы после ремонта, переезда или праздников бережной химией без повреждения глянцевой плитки, обивки и стекла.
+              </p>
+
+              <ul class="mt-5 space-y-3 text-sm text-brand-slate">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-sky"></span>
+                  <span><strong class="text-brand-ink">Керамогранит и напольные покрытия:</strong> выводим следы обуви, пыль и разводы</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-sky"></span>
+                  <span><strong class="text-brand-ink">Мягкая мебель и ковры:</strong> локальное выведение пятен и глубокая чистка</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-sky"></span>
+                  <span><strong class="text-brand-ink">Панорамные окна и стекло:</strong> кристальная прозрачность без ореолов</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-sky"></span>
+                  <span><strong class="text-brand-ink">Кухонная зона и фасады:</strong> очистка столешниц, техники и шкафов</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-brand-line">
+              <a href="#calculator" class="inline-flex w-full items-center justify-center rounded-xl bg-brand-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-deep">
+                Подобрать перечень работ
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL 12 SERVICES + REAL PHOTOS GALLERY -->
+    <section id="services" class="py-14 sm:py-20 bg-white border-b border-brand-line">
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep mb-2">Направления клининга</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-brand-ink">
+              Услуги для бизнеса и частных клиентов
+            </h2>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Фильтр услуг">
+            <button type="button" data-service-tab="all" class="service-tab tab-active rounded-xl border px-4 py-2 text-xs sm:text-sm font-semibold transition">Все услуги</button>
+            <button type="button" data-service-tab="main" class="service-tab tab-idle rounded-xl border px-4 py-2 text-xs sm:text-sm font-semibold transition">Основные (6)</button>
+            <button type="button" data-service-tab="extra" class="service-tab tab-idle rounded-xl border px-4 py-2 text-xs sm:text-sm font-semibold transition">Дополнительные (6)</button>
+            <button type="button" data-service-tab="b2b" class="service-tab tab-idle rounded-xl border px-4 py-2 text-xs sm:text-sm font-semibold transition">Для торговых сетей</button>
+          </div>
+        </div>
+
+        <!-- Real Photo Cards Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+          <article class="group overflow-hidden rounded-2xl border border-brand-line bg-brand-canvas">
+            <div class="h-52 overflow-hidden">
+              <img src="img/kitchen-clean.jpg" alt="Уборка кухни, техники и шкафов" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105 cursor-zoom-in lightbox-trigger" data-caption="Кухня, духовка, холодильник и фасады шкафов после генеральной уборки" />
+            </div>
+            <div class="p-4">
+              <div class="text-xs font-semibold text-brand-deep">Кухня и бытовая техника</div>
+              <div class="mt-1 text-sm font-semibold text-brand-ink">Внутри шкафов, холодильника и духовки</div>
+            </div>
+          </article>
+
+          <article class="group overflow-hidden rounded-2xl border border-brand-line bg-brand-canvas">
+            <div class="h-52 overflow-hidden">
+              <img src="img/bath-clean.jpg" alt="Мойка душевых кабин, стекла и плитки" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105 cursor-zoom-in lightbox-trigger" data-caption="Дезинфекция санузлов, удаление налёта на стекле и хромированной сантехнике" />
+            </div>
+            <div class="p-4">
+              <div class="text-xs font-semibold text-brand-deep">Санузлы и душевые зоны</div>
+              <div class="mt-1 text-sm font-semibold text-brand-ink">Мытье стен, плитки и стеклянных перегородок</div>
+            </div>
+          </article>
+
+          <article class="group overflow-hidden rounded-2xl border border-brand-line bg-brand-canvas">
+            <div class="h-52 overflow-hidden">
+              <img src="img/hotel-clean.jpg" alt="Уборка спален, номеров и текстиля" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105 cursor-zoom-in lightbox-trigger" data-caption="Уборка дома, спален, чистка ковров и мягкой мебели" />
+            </div>
+            <div class="p-4">
+              <div class="text-xs font-semibold text-brand-deep">Жилые комнаты и текстиль</div>
+              <div class="mt-1 text-sm font-semibold text-brand-ink">Уборка дома, чистка ковров и мебели</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Services Matrix (All 12 real services from brief + B2B) -->
+        <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- B2B Featured Card -->
+          <div data-cat="b2b" class="service-card sm:col-span-2 lg:col-span-3 rounded-2xl border border-brand-sky/60 bg-brand-tint p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block rounded-md bg-brand-deep px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white">Ключевое направление</span>
+              <h3 class="mt-2 font-display text-lg sm:text-xl font-semibold text-brand-ink">Ежедневная поддерживающая уборка коммерческих объектов</h3>
+              <p class="mt-1 text-sm text-brand-slate">Гипермаркеты, универсамы, торговые центры и кинотеатры по всей Беларуси. Работаем по договору и согласованному графику смен.</p>
+            </div>
+            <button type="button" onclick="selectServiceForForm('Ежедневная уборка коммерческого объекта')" class="shrink-0 rounded-xl bg-brand-deep px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark">
+              Обсудить объект
+            </button>
+          </div>
+
+          <!-- 6 Main Services -->
+          <div data-cat="main" class="service-card rounded-2xl border border-brand-line bg-white p-5 hover:border-brand-sky transition flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep">Основная услуга</div>
+              <h3 class="mt-1.5 font-semibold text-base text-brand-ink">Уборка дома</h3>
+              <p class="mt-1.5 text-sm text-brand-slate">Регулярное поддержание порядка в жилых комнатах, кухне и санузлах.</p>
+            </div>
+            <button type="button" onclick="selectServiceForForm('Уборка дома')" class="mt-4 text-left text-xs font-semibold text-brand-deep hover:underline">Запросить расчёт →</button>
+          </div>
+
+          <div data-cat="main" class="service-card rounded-2xl border border-brand-line bg-white p-5 hover:border-brand-sky transition flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep">Основная услуга</div>
+              <h3 class="mt-1.5 font-semibold text-base text-brand-ink">Уборка после праздников</h3>
+              <p class="mt-1.5 text-sm text-brand-slate">Быстрое приведение помещений в порядок после торжеств, банкетов и приёма гостей.</p>
+            </div>
+            <button type="button" onclick="selectServiceForForm('Уборка после праздников')" class="mt-4 text-left text-xs font-semibold text-brand-deep hover:underline">Запросить расчёт →</button>
+          </div>
+
+          <div data-cat="main" class="service-card rounded-2xl border border-brand-line bg-white p-5 hover:border-brand-sky transition flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep">Основная услуга</div>
+              <h3 class="mt-1.5 font-semibold text-base text-brand-ink">Уборка при переезде</h3>
+              <p class="mt-1.5 text-sm text-brand-slate">Подготовка квартиры, дома или офиса к заселению или сдаче владельцу.</p>
+            </div>
+            <button type="button" onclick="selectServiceForForm('Уборка при переезде')" class="mt-4 text-left text-xs font-semibold text-brand-deep hover:underline">Запросить расчёт →</button>
+          </div>
+
+          <div data-cat="main" class="service-card rounded-2xl border border-brand-line bg-white p-5 hover:border-brand-sky transition flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep">Основная услуга</div>
+              <h3 class="mt-1.5 font-semibold text-base text-brand-ink">Чистка ковров</h3>
+              <p class="mt-1.5 text-sm text-brand-slate">Удаление въевшейся грязи, пыли и пятен с ворсовых и ковровых покрытий.</p>
+            </div>
+            <button type="button" onclick="selectServiceForForm('Чистка ковров')" class="mt-4 text-left text-xs font-semibold text-brand-deep hover:underline">Запросить расчёт →</button>
+          </div>
+
+          <div data-cat="main" class="service-card rounded-2xl border border-brand-line bg-white p-5 hover:border-brand-sky transition flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep">Основная услуга</div>
+              <h3 class="mt-1.5 font-semibold text-base text-brand-ink">Генеральная уборка</h3>
+              <p class="mt-1.5 text-sm text-brand-slate">Глубокая очистка всех поверхностей, труднодоступных зон, плинтусов и светильников.</p>
+            </div>
+            <button type="button" onclick="selectServiceForForm('Генеральная уборка')" class="mt-4 text-left text-xs font-semibold text-brand-deep hover:underline">Запросить расчёт →</button>
+          </div>
+
+          <div data-cat="main" class="service-card rounded-2xl border border-brand-line bg-white p-5 hover:border-brand-sky transition flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep">Основная услуга</div>
+              <h3 class="mt-1.5 font-semibold text-base text-brand-ink">Чистка мебели</h3>
+              <p class="mt-1.5 text-sm text-brand-slate">Глубокая чистка диванов, кресел и текстильной обивки с выведением сложных следов.</p>
+            </div>
+            <button type="button" onclick="selectServiceForForm('Чистка мебели')" class="mt-4 text-left text-xs font-semibold text-brand-deep hover:underline">Запросить расчёт →</button>
+          </div>
+
+          <!-- 6 Additional Services -->
+          <div data-cat="extra" class="service-card rounded-2xl border border-brand-line bg-brand-canvas p-5 hover:border-brand-sky transition flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-muted">Дополнительная услуга</div>
+              <h3 class="mt-1.5 font-semibold text-base text-brand-ink">Стирка и химчистка</h3>
+              <p class="mt-1.5 text-sm text-brand-slate">Деликатный уход за домашним и интерьерным текстилем.</p>
+            </div>
+            <button type="button" onclick="selectServiceForForm('Стирка и химчистка')" class="mt-4 text-left text-xs font-semibold text-brand-deep hover:underline">Добавить в заявку →</button>
+          </div>
+
+          <div data-cat="extra" class="service-card rounded-2xl border border-brand-line bg-brand-canvas p-5 hover:border-brand-sky transition flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-muted">Дополнительная услуга</div>
+              <h3 class="mt-1.5 font-semibold text-base text-brand-ink">Внутри шкафов</h3>
+              <p class="mt-1.5 text-sm text-brand-slate">Мойка полок, направляющих и внутренних секций кухонных и гардеробных шкафов.</p>
+            </div>
+            <button type="button" onclick="selectServiceForForm('Уборка внутри шкафов')" class="mt-4 text-left text-xs font-semibold text-brand-deep hover:underline">Добавить в заявку →</button>
+          </div>
+
+          <div data-cat="extra" class="service-card rounded-2xl border border-brand-line bg-brand-canvas p-5 hover:border-brand-sky transition flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-muted">Дополнительная услуга</div>
+              <h3 class="mt-1.5 font-semibold text-base text-brand-ink">Внутри холодильника</h3>
+              <p class="mt-1.5 text-sm text-brand-slate">Очистка камер, уплотнителей и полок с нейтрализацией запахов.</p>
+            </div>
+            <button type="button" onclick="selectServiceForForm('Мойка внутри холодильника')" class="mt-4 text-left text-xs font-semibold text-brand-deep hover:underline">Добавить в заявку →</button>
+          </div>
+
+          <div data-cat="extra" class="service-card rounded-2xl border border-brand-line bg-brand-canvas p-5 hover:border-brand-sky transition flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-muted">Дополнительная услуга</div>
+              <h3 class="mt-1.5 font-semibold text-base text-brand-ink">Чистка духовки</h3>
+              <p class="mt-1.5 text-sm text-brand-slate">Удаление нагара, жира и сложных загрязнений с решёток и стекла дверцы.</p>
+            </div>
+            <button type="button" onclick="selectServiceForForm('Чистка духовки')" class="mt-4 text-left text-xs font-semibold text-brand-deep hover:underline">Добавить в заявку →</button>
+          </div>
+
+          <div data-cat="extra" class="service-card rounded-2xl border border-brand-line bg-brand-canvas p-5 hover:border-brand-sky transition flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-muted">Дополнительная услуга</div>
+              <h3 class="mt-1.5 font-semibold text-base text-brand-ink">Мытье стен</h3>
+              <p class="mt-1.5 text-sm text-brand-slate">Бережная очистка моющихся поверхностей, плитки и декоративных панелей.</p>
+            </div>
+            <button type="button" onclick="selectServiceForForm('Мытье стен')" class="mt-4 text-left text-xs font-semibold text-brand-deep hover:underline">Добавить в заявку →</button>
+          </div>
+
+          <div data-cat="extra" class="service-card rounded-2xl border border-brand-line bg-brand-canvas p-5 hover:border-brand-sky transition flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-muted">Дополнительная услуга</div>
+              <h3 class="mt-1.5 font-semibold text-base text-brand-ink">Мытье окон</h3>
+              <p class="mt-1.5 text-sm text-brand-slate">Прозрачное мытье остекления, рам, откосов и витрин с двух сторон.</p>
+            </div>
+            <button type="button" onclick="selectServiceForForm('Мытье окон')" class="mt-4 text-left text-xs font-semibold text-brand-deep hover:underline">Добавить в заявку →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ESTIMATOR (ZERO INVENTED PRICES!) -->
+    <section id="calculator" class="py-14 sm:py-20 bg-brand-canvas border-b border-brand-line">
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 rounded-3xl border border-brand-line bg-white p-6 sm:p-8 shadow-card">
+            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">Подбор бригады под задачу</span>
+            <h2 class="mt-2 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-brand-ink">
+              Сформируйте перечень работ для сметы
+            </h2>
+            <p class="mt-2 text-sm text-brand-slate">
+              Выберите тип объекта, режим обслуживания и нужные опции. Точную стоимость рассчитываем индивидуально после короткого уточнения площади и графика.
+            </p>
+
+            <!-- Segment switcher -->
+            <div class="mt-6 grid grid-cols-2 gap-2.5">
+              <button type="button" id="segB2B" class="seg-btn tab-active rounded-xl border px-4 py-3 text-xs sm:text-sm font-semibold transition">
+                Коммерческий объект
+              </button>
+              <button type="button" id="segB2C" class="seg-btn tab-idle rounded-xl border px-4 py-3 text-xs sm:text-sm font-semibold transition">
+                Квартира или дом
+              </button>
+            </div>
+
+            <!-- Object Type Options -->
+            <div class="mt-6">
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-muted mb-2.5">1. Тип объекта</div>
+              <div id="calcObjects" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Frequency -->
+            <div class="mt-6">
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-muted mb-2.5">2. Периодичность</div>
+              <div id="calcFreqs" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" data-freq="Ежедневная поддерживающая" class="freq-btn tab-active rounded-xl border px-3 py-2.5 text-xs font-semibold transition">Ежедневно</button>
+                <button type="button" data-freq="Разовая генеральная" class="freq-btn tab-idle rounded-xl border px-3 py-2.5 text-xs font-semibold transition">Генеральная</button>
+                <button type="button" data-freq="После мероприятия / переезда" class="freq-btn tab-idle rounded-xl border px-3 py-2.5 text-xs font-semibold transition">После переезда / праздника</button>
+              </div>
+            </div>
+
+            <!-- Extra checkboxes -->
+            <div class="mt-6">
+              <div class="text-xs font-semibold uppercase tracking-wider text-brand-muted mb-2.5">3. Дополнительные работы (при необходимости)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                <label class="flex items-center gap-2.5 rounded-xl border border-brand-line bg-brand-canvas px-3.5 py-2.5 cursor-pointer hover:border-brand-sky">
+                  <input type="checkbox" value="Мытье окон и витрин" class="calc-extra h-4 w-4 accent-brand-deep" />
+                  <span class="text-brand-ink font-medium">Мытье окон и витрин</span>
+                </label>
+                <label class="flex items-center gap-2.5 rounded-xl border border-brand-line bg-brand-canvas px-3.5 py-2.5 cursor-pointer hover:border-brand-sky">
+                  <input type="checkbox" value="Чистка ковров и мягкой мебели" class="calc-extra h-4 w-4 accent-brand-deep" />
+                  <span class="text-brand-ink font-medium">Чистка ковров и мебели</span>
+                </label>
+                <label class="flex items-center gap-2.5 rounded-xl border border-brand-line bg-brand-canvas px-3.5 py-2.5 cursor-pointer hover:border-brand-sky">
+                  <input type="checkbox" value="Кухня: шкафы, холодильник, духовка" class="calc-extra h-4 w-4 accent-brand-deep" />
+                  <span class="text-brand-ink font-medium">Внутри шкафов, холодильника, духовки</span>
+                </label>
+                <label class="flex items-center gap-2.5 rounded-xl border border-brand-line bg-brand-canvas px-3.5 py-2.5 cursor-pointer hover:border-brand-sky">
+                  <input type="checkbox" value="Мытье стен и химчистка" class="calc-extra h-4 w-4 accent-brand-deep" />
+                  <span class="text-brand-ink font-medium">Мытье стен и химчистка</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Summary + Honest Quality Standards Card -->
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <div class="rounded-3xl border border-brand-sky/50 bg-brand-ink p-6 sm:p-8 text-white shadow-lift">
+              <div class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-ice">Сводка вашего запроса</div>
+              <h3 id="summaryTitle" class="mt-2 font-display text-xl font-semibold">Коммерческий объект · Гипермаркет / ТЦ</h3>
+              <dl class="mt-5 space-y-3 text-sm border-t border-white/15 pt-4">
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-300">Формат смены:</dt>
+                  <dd id="summaryFreq" class="font-semibold text-right">Ежедневная поддерживающая</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-300">Регион обслуживания:</dt>
+                  <dd class="font-semibold text-right">Пинск · Минск · Вся РБ</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-300">Доп. опции:</dt>
+                  <dd id="summaryExtras" class="font-semibold text-right text-brand-ice">Базовый комплекс</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-300">Расчёт стоимости:</dt>
+                  <dd class="font-semibold text-right">Индивидуально по площади и графику</dd>
+                </div>
+              </dl>
+              <button type="button" id="applyCalcBtn" class="mt-6 w-full rounded-xl bg-brand-sky px-5 py-3.5 text-sm font-semibold text-brand-ink transition hover:bg-brand-ice">
+                Отправить запрос с этими параметрами
+              </button>
+            </div>
+
+            <!-- Honest Standards / Guarantees Card (no fake reviews or invented rating) -->
+            <div class="rounded-3xl border border-brand-line bg-white p-6">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-brand-deep">Стандарты работы</span>
+                <a href="https://yandex.by/maps/?pt=26.117340,52.118850&z=16&l=map" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brand-muted hover:text-brand-deep transition">
+                  Карточка в Яндекс Картах ↗
+                </a>
+              </div>
+              <h3 class="mt-2 font-semibold text-base text-brand-ink">Почему торговые объекты и владельцы домов выбирают нас</h3>
+              <ul class="mt-3 space-y-2 text-sm text-brand-slate">
+                <li>• Официальный договор с юрлицом (ООО «Райнквэл», ООО «Бэквэм»)</li>
+                <li>• Собственный штат под регулярные смены в супермаркетах и ТЦ</li>
+                <li>• Консультация и точный расчёт напрямую по телефону без лишних посредников</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS & LIVE YANDEX MAP -->
+    <section id="contacts" class="py-14 sm:py-20 bg-white">
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Contact Form (Includes Phone Field + 99-З Unchecked Checkbox) -->
+          <div class="lg:col-span-6 rounded-3xl border border-brand-line bg-brand-canvas p-6 sm:p-8">
+            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">Прямая заявка</span>
+            <h2 class="mt-2 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-brand-ink">
+              Заказать расчёт уборки
+            </h2>
+            <p class="mt-2 text-sm text-brand-slate">
+              Оставьте номер телефона, и менеджер свяжется с вами для уточнения объёма работ и времени выезда.
+            </p>
+
+            <form id="leadForm" class="mt-6 space-y-4" novalidate>
+              <!-- Honeypot -->
+              <div class="hidden" aria-hidden="true">
+                <label>Не заполняйте это поле: <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="leadName" class="block text-xs font-semibold text-brand-ink mb-1.5">Ваше имя *</label>
+                  <input id="leadName" name="name" type="text" required placeholder="Например, Александр" class="w-full rounded-xl border border-brand-line bg-white px-4 py-3 text-sm text-brand-ink outline-none focus:border-brand-deep" />
+                </div>
+                <div>
+                  <label for="leadPhone" class="block text-xs font-semibold text-brand-ink mb-1.5">Телефон для связи *</label>
+                  <input id="leadPhone" name="phone" type="tel" required placeholder="+375 (29) 000-00-00" class="w-full rounded-xl border border-brand-line bg-white px-4 py-3 text-sm text-brand-ink outline-none focus:border-brand-deep" />
+                </div>
+              </div>
+
+              <div>
+                <label for="leadService" class="block text-xs font-semibold text-brand-ink mb-1.5">Услуга или объект</label>
+                <input id="leadService" name="service" type="text" placeholder="Ежедневная уборка ТЦ / Генеральная уборка дома" class="w-full rounded-xl border border-brand-line bg-white px-4 py-3 text-sm text-brand-ink outline-none focus:border-brand-deep" />
+              </div>
+
+              <div>
+                <label for="leadComment" class="block text-xs font-semibold text-brand-ink mb-1.5">Комментарий (город, примерная площадь)</label>
+                <textarea id="leadComment" name="comment" rows="3" placeholder="Пинск или Минск, удобное время звонка..." class="w-full rounded-xl border border-brand-line bg-white px-4 py-3 text-sm text-brand-ink outline-none focus:border-brand-deep"></textarea>
+              </div>
+
+              <!-- 99-З Required Unchecked Consent -->
+              <label class="flex items-start gap-2.5 text-xs leading-relaxed text-brand-slate cursor-pointer">
+                <input id="leadConsent" type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 accent-brand-deep" />
+                <span>
+                  Я даю <button type="button" data-open-modal="consentModal" class="font-semibold text-brand-deep underline">согласие на обработку персональных данных</button> в соответствии с Законом РБ № 99-З и ознакомлен(а) с <button type="button" data-open-modal="privacyModal" class="font-semibold text-brand-deep underline">Политикой конфиденциальности</button>.
+                </span>
+              </label>
+
+              <button type="submit" class="w-full rounded-xl bg-brand-deep px-6 py-3.5 text-sm font-semibold text-white shadow-lift transition hover:bg-brand-dark">
+                Отправить заявку
+              </button>
+
+              <div id="formFeedback" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-900"></div>
+              <div id="formError" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-900"></div>
+            </form>
+          </div>
+
+          <!-- Addresses, Clickable Phones & Live Yandex Map Widget -->
+          <div class="lg:col-span-6 flex flex-col gap-5">
+            <div class="rounded-3xl border border-brand-line bg-white p-6 shadow-card">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <div class="text-xs font-semibold uppercase tracking-wider text-brand-muted">Телефоны</div>
+                  <div class="mt-2 space-y-2">
+                    <a href="tel:+375291366405" class="block text-base font-bold text-brand-ink hover:text-brand-deep transition">+375 (29) 136-64-05</a>
+                    <a href="tel:+375296486900" class="block text-base font-bold text-brand-ink hover:text-brand-deep transition">+375 (29) 648-69-00</a>
+                    <a href="tel:+375165651540" class="block text-sm font-medium text-brand-slate hover:text-brand-deep transition">Факс: 8 (0165) 65-15-40</a>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold uppercase tracking-wider text-brand-muted">Адреса офисов</div>
+                  <div class="mt-2 space-y-2 text-sm text-brand-slate">
+                    <p><strong class="text-brand-ink">Пинск:</strong> ул. Иркутско-Пинской дивизии, 36, офис 27 (ТЦ «Москва»)</p>
+                    <p><strong class="text-brand-ink">Минск:</strong> ул. Монтажников, 9, офис 27</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Yandex Map strictly by coordinates -->
+            <div class="overflow-hidden rounded-3xl border border-brand-line bg-brand-canvas shadow-card">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-brand-line bg-white px-5 py-3">
+                <span class="text-xs font-semibold text-brand-ink">Офис в Пинске на карте (ТЦ «Москва»)</span>
+                <div class="flex items-center gap-3 text-xs font-semibold">
+                  <a href="https://yandex.by/maps/?pt=26.117340,52.118850&z=16&l=map" target="_blank" rel="noopener noreferrer" class="text-brand-deep hover:underline">Яндекс Карты ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=52.118850,26.117340" target="_blank" rel="noopener noreferrer" class="text-brand-slate hover:text-brand-ink hover:underline">Google Maps ↗</a>
+                </div>
+              </div>
+              <iframe
+                src="https://yandex.by/map-widget/v1/?ll=26.117340%2C52.118850&z=16&pt=26.117340,52.118850,pm2blm"
+                title="Офис клининговой компании Райнквэл в Пинске на Яндекс Картах"
+                class="h-[300px] sm:h-[320px] w-full border-0"
+                loading="lazy">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-brand-line bg-brand-canvas py-10 pb-24 md:pb-10 text-xs text-brand-muted">
+    <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between gap-6">
+      <div class="space-y-1.5">
+        <div class="font-display text-sm font-semibold text-brand-ink">Клининговая компания «Райнквэл»</div>
+        <p>ООО «Райнквэл» · ООО «Бэквэм» · УНП 191682028 (Пинск) · УНП 291368778</p>
+        <p>г. Пинск, ул. Иркутско-Пинской дивизии, 36, офис 27 (ТЦ «Москва») · г. Минск, ул. Монтажников, 9, офис 27</p>
+        <p class="pt-1">Информация на сайте носит справочный характер и не является публичной офертой в соответствии со ст. 407 Гражданского кодекса Республики Беларусь.</p>
+      </div>
+      <div class="flex flex-col sm:items-end justify-between gap-3 shrink-0">
+        <div class="flex flex-wrap gap-4 font-medium text-brand-slate">
+          <button type="button" data-open-modal="privacyModal" class="hover:text-brand-deep underline">Политика обработки ПД (99-З)</button>
+          <button type="button" data-open-modal="consentModal" class="hover:text-brand-deep underline">Согласие на обработку данных</button>
+          <button type="button" id="openCookieSettingsFooter" class="hover:text-brand-deep underline">Настройки cookie</button>
+        </div>
+        <div>© <span id="yearNow"></span> Райнквэл. Все права защищены.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COMPACT BALANCED COOKIE BANNER (NCZPD / 99-З) -->
+  <div id="cookieBanner" class="fixed bottom-3 left-3 right-3 md:left-auto md:right-5 md:bottom-5 z-50 mx-auto md:mx-0 max-w-xl md:max-w-[400px] rounded-2xl border border-brand-line bg-white/95 p-3 sm:p-4 shadow-lift backdrop-blur-md">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-xs sm:text-sm font-semibold text-brand-ink">Файлы cookie (Закон РБ № 99-З)</span>
+      <button type="button" id="cookieCustomizeBtn" class="text-xs font-semibold text-brand-deep hover:underline">Настроить</button>
+    </div>
+    <p class="mt-1 text-[11px] sm:text-xs leading-snug text-brand-slate">
+      Используем технические cookie для работы сайта и аналитические cookie с вашего согласия.
+    </p>
+    <div class="mt-2.5 grid grid-cols-2 gap-2">
+      <button type="button" id="cookieAcceptAll" class="flex items-center justify-center min-h-[38px] rounded-xl border border-brand-line bg-brand-canvas px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold leading-tight text-brand-ink transition hover:border-brand-deep">
+        Принять все
+      </button>
+      <button type="button" id="cookieRejectOptional" class="flex items-center justify-center min-h-[38px] rounded-xl border border-brand-line bg-brand-canvas px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold leading-tight text-brand-ink transition hover:border-brand-deep">
+        Отклонить необязательные
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE STICKY DOCK (<768px, hidden while cookie banner is open; ONLY verified channels) -->
+  <div id="mobileDock" class="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-brand-line bg-white/95 backdrop-blur-md px-3 py-2 transition-all duration-200 translate-y-full opacity-0 pointer-events-none">
+    <div class="grid grid-cols-3 gap-2">
+      <a href="tel:+375291366405" class="flex items-center justify-center gap-1.5 rounded-xl bg-brand-deep py-2.5 text-xs font-semibold text-white">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Позвонить</span>
+      </a>
+      <a href="#calculator" class="flex items-center justify-center rounded-xl border border-brand-line bg-brand-canvas py-2.5 text-xs font-semibold text-brand-ink">
+        Подбор смены
+      </a>
+      <a href="#contacts" class="flex items-center justify-center rounded-xl border border-brand-line bg-white py-2.5 text-xs font-semibold text-brand-deep">
+        Заявка
+      </a>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="relative max-w-4xl w-full rounded-2xl bg-white p-2 sm:p-3">
+      <button type="button" id="closeLightbox" aria-label="Закрыть фото" class="absolute right-4 top-4 z-10 h-9 w-9 rounded-full bg-slate-950/75 text-white flex items-center justify-center hover:bg-slate-950">✕</button>
+      <img id="lightboxImg" src="" alt="" class="max-h-[75vh] w-full object-contain rounded-xl bg-slate-100" />
+      <p id="lightboxCaption" class="px-2 py-2.5 text-xs sm:text-sm font-medium text-brand-slate"></p>
+    </div>
+  </div>
+
+  <!-- COOKIE SETTINGS MODAL -->
+  <div id="cookieModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="max-w-md w-full rounded-2xl bg-white p-6 shadow-lift">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="font-display text-base font-semibold text-brand-ink">Настройки cookie</h3>
+        <button type="button" class="close-modal text-brand-muted hover:text-brand-ink" data-close-modal="cookieModal">✕</button>
+      </div>
+      <div class="mt-4 space-y-3 text-sm">
+        <label class="flex items-center justify-between rounded-xl border border-brand-line bg-brand-canvas p-3">
+          <span>Технические (обязательные)</span>
+          <input type="checkbox" checked disabled class="h-4 w-4 accent-brand-deep" />
+        </label>
+        <label class="flex items-center justify-between rounded-xl border border-brand-line p-3 cursor-pointer">
+          <span>Аналитические cookie</span>
+          <input type="checkbox" id="cookieAnalyticsToggle" class="h-4 w-4 accent-brand-deep" />
+        </label>
+      </div>
+      <div class="mt-5 grid grid-cols-2 gap-2.5">
+        <button type="button" id="saveCookiePrefs" class="rounded-xl border border-brand-line bg-brand-canvas py-2.5 text-xs font-semibold text-brand-ink hover:border-brand-deep">Сохранить выбор</button>
+        <button type="button" id="acceptAllInModal" class="rounded-xl border border-brand-line bg-brand-canvas py-2.5 text-xs font-semibold text-brand-ink hover:border-brand-deep">Принять все</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 99-З PRIVACY MODAL -->
+  <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="max-w-lg w-full max-h-[82vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-lift">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-brand-line">
+        <h3 class="font-display text-base font-semibold text-brand-ink">Политика обработки персональных данных</h3>
+        <button type="button" class="close-modal text-brand-muted hover:text-brand-ink" data-close-modal="privacyModal">✕</button>
+      </div>
+      <div class="mt-4 space-y-3 text-xs sm:text-sm leading-relaxed text-brand-slate">
+        <p>Оператор: ООО «Райнквэл» / ООО «Бэквэм» (УНП 191682028, г. Пинск, ул. Иркутско-Пинской дивизии, 36, офис 27).</p>
+        <p>Обработка персональных данных осуществляется строго в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p>
+        <p>Цели обработки: обратная связь по заявке на расчёт стоимости клининговых услуг, согласование даты выезда и заключение договора обслуживания.</p>
+        <p>Срок хранения данных — до достижения целей обработки либо до отзыва согласия субъектом персональных данных.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 99-З CONSENT MODAL (ст. 9-15) -->
+  <div id="consentModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="max-w-lg w-full max-h-[82vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-lift">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-brand-line">
+        <h3 class="font-display text-base font-semibold text-brand-ink">Согласие на обработку ПД (ст. 9–15 Закона № 99-З)</h3>
+        <button type="button" class="close-modal text-brand-muted hover:text-brand-ink" data-close-modal="consentModal">✕</button>
+      </div>
+      <div class="mt-4 space-y-3 text-xs sm:text-sm leading-relaxed text-brand-slate">
+        <p>Отправляя заявку на сайте, вы свободно, однозначно и информированно выражаете согласие на обработку указанных персональных данных (имя, контактный телефон, сведения об объекте).</p>
+        <p>Согласно ст. 10–15 Закона РБ № 99-З вы вправе в любое время получить информацию об обработке своих данных, потребовать их изменения, блокирования или удаления, а также отозвать согласие по телефонам компании.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Year
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Cookie Banner & Mobile Dock synchronization
+    const cookieBanner = document.getElementById('cookieBanner');
+    const mobileDock = document.getElementById('mobileDock');
+    function showDock() {
+      mobileDock.classList.remove('translate-y-full', 'opacity-0', 'pointer-events-none');
+    }
+    function hideDock() {
+      mobileDock.classList.add('translate-y-full', 'opacity-0', 'pointer-events-none');
+    }
+    function setCookieChoice(mode) {
+      try { localStorage.setItem('rainkvel_cookie_consent', mode); } catch (e) {}
+      cookieBanner.classList.add('hidden');
+      showDock();
+    }
+    try {
+      if (localStorage.getItem('rainkvel_cookie_consent')) {
+        cookieBanner.classList.add('hidden');
+        showDock();
+      } else {
+        hideDock();
+      }
+    } catch (e) {
+      hideDock();
+    }
+    document.getElementById('cookieAcceptAll').addEventListener('click', () => setCookieChoice('all'));
+    document.getElementById('cookieRejectOptional').addEventListener('click', () => setCookieChoice('essential'));
+    document.getElementById('cookieCustomizeBtn').addEventListener('click', () => {
+      document.getElementById('cookieModal').classList.remove('hidden');
+    });
+    document.getElementById('openCookieSettingsFooter').addEventListener('click', () => {
+      document.getElementById('cookieModal').classList.remove('hidden');
+    });
+    document.getElementById('saveCookiePrefs').addEventListener('click', () => {
+      const analytics = document.getElementById('cookieAnalyticsToggle').checked;
+      document.getElementById('cookieModal').classList.add('hidden');
+      setCookieChoice(analytics ? 'all' : 'essential');
+    });
+    document.getElementById('acceptAllInModal').addEventListener('click', () => {
+      document.getElementById('cookieModal').classList.add('hidden');
+      setCookieChoice('all');
+    });
+
+    // Modals
+    document.querySelectorAll('[data-open-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById(btn.dataset.openModal).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById(btn.dataset.closeModal).classList.add('hidden');
+      });
+    });
+
+    // Lightbox
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    document.querySelectorAll('.lightbox-trigger').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = img.dataset.caption || img.alt;
+        lightboxModal.classList.remove('hidden');
+      });
+    });
+    document.getElementById('closeLightbox').addEventListener('click', () => lightboxModal.classList.add('hidden'));
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) lightboxModal.classList.add('hidden');
+    });
+
+    // Before / After Slider
+    const baContainer = document.getElementById('baContainer');
+    const baBeforeWrap = document.getElementById('baBeforeWrap');
+    const baDivider = document.getElementById('baDivider');
+    const baRange = document.getElementById('baRange');
+    function updateBA(pct) {
+      const clamped = Math.max(5, Math.min(95, pct));
+      baBeforeWrap.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+      baDivider.style.left = `${clamped}%`;
+      baRange.value = clamped;
+    }
+    let draggingBA = false;
+    function pointerMoveBA(clientX) {
+      const rect = baContainer.getBoundingClientRect();
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      updateBA(pct);
+    }
+    baContainer.addEventListener('pointerdown', (e) => {
+      draggingBA = true;
+      pointerMoveBA(e.clientX);
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (draggingBA) pointerMoveBA(e.clientX);
+    });
+    window.addEventListener('pointerup', () => { draggingBA = false; });
+    document.querySelectorAll('.ba-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        updateBA(Number(btn.dataset.baPreset));
+        document.querySelectorAll('.ba-preset').forEach(b => {
+          b.className = 'ba-preset rounded-lg border border-brand-line bg-white px-3 py-1.5 text-xs font-semibold text-brand-slate hover:border-brand-sky hover:text-brand-deep transition';
+        });
+        btn.className = 'ba-preset rounded-lg border border-brand-deep bg-brand-deep px-3 py-1.5 text-xs font-semibold text-white transition';
+      });
+    });
+
+    // Service Category Tabs
+    document.querySelectorAll('.service-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.serviceTab;
+        document.querySelectorAll('.service-tab').forEach(t => {
+          t.classList.remove('tab-active');
+          t.classList.add('tab-idle');
+        });
+        tab.classList.remove('tab-idle');
+        tab.classList.add('tab-active');
+        document.querySelectorAll('.service-card').forEach(card => {
+          card.classList.toggle('hidden', filter !== 'all' && card.dataset.cat !== filter);
+        });
+      });
+    });
+
+    // Estimator Logic (0 invented prices)
+    const OBJECTS_MAP = {
+      b2b: ['Гипермаркет / Универсам', 'Торговый центр', 'Кинотеатр', 'Офисное помещение'],
+      b2c: ['Частный дом / Коттедж', 'Квартира', 'После переезда', 'После праздников']
+    };
+    let currentSeg = 'b2b';
+    let currentObj = OBJECTS_MAP.b2b[0];
+    let currentFreq = 'Ежедневная поддерживающая';
+    const calcObjectsEl = document.getElementById('calcObjects');
+
+    function renderCalcObjects() {
+      calcObjectsEl.innerHTML = '';
+      OBJECTS_MAP[currentSeg].forEach((label, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = label;
+        const isActive = label === currentObj || (idx === 0 && !OBJECTS_MAP[currentSeg].includes(currentObj));
+        if (isActive) currentObj = label;
+        b.className = `rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${isActive ? 'tab-active' : 'tab-idle'}`;
+        b.addEventListener('click', () => {
+          currentObj = label;
+          renderCalcObjects();
+          updateSummary();
+        });
+        calcObjectsEl.appendChild(b);
+      });
+    }
+    function updateSummary() {
+      const segName = currentSeg === 'b2b' ? 'Коммерческий объект' : 'Частный клининг';
+      document.getElementById('summaryTitle').textContent = `${segName} · ${currentObj}`;
+      document.getElementById('summaryFreq').textContent = currentFreq;
+      const checked = Array.from(document.querySelectorAll('.calc-extra:checked')).map(c => c.value);
+      document.getElementById('summaryExtras').textContent = checked.length ? checked.join(', ') : 'Базовый комплекс';
+    }
+    document.getElementById('segB2B').addEventListener('click', (e) => {
+      currentSeg = 'b2b';
+      currentObj = OBJECTS_MAP.b2b[0];
+      e.target.classList.replace('tab-idle', 'tab-active');
+      document.getElementById('segB2C').classList.replace('tab-active', 'tab-idle');
+      renderCalcObjects();
+      updateSummary();
+    });
+    document.getElementById('segB2C').addEventListener('click', (e) => {
+      currentSeg = 'b2c';
+      currentObj = OBJECTS_MAP.b2c[0];
+      e.target.classList.replace('tab-idle', 'tab-active');
+      document.getElementById('segB2B').classList.replace('tab-active', 'tab-idle');
+      renderCalcObjects();
+      updateSummary();
+    });
+    document.querySelectorAll('.freq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFreq = btn.dataset.freq;
+        document.querySelectorAll('.freq-btn').forEach(f => {
+          f.classList.remove('tab-active');
+          f.classList.add('tab-idle');
+        });
+        btn.classList.remove('tab-idle');
+        btn.classList.add('tab-active');
+        updateSummary();
+      });
+    });
+    document.querySelectorAll('.calc-extra').forEach(cb => cb.addEventListener('change', updateSummary));
+    renderCalcObjects();
+    updateSummary();
+
+    window.selectServiceForForm = function(serviceText) {
+      document.getElementById('leadService').value = serviceText;
+      document.getElementById('contacts').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('leadPhone').focus();
+    };
+    document.getElementById('applyCalcBtn').addEventListener('click', () => {
+      const checked = Array.from(document.querySelectorAll('.calc-extra:checked')).map(c => c.value);
+      const text = `${currentObj} (${currentFreq})${checked.length ? ' + ' + checked.join(', ') : ''}`;
+      selectServiceForForm(text);
+    });
+
+    // Demo Form Validation
+    document.getElementById('leadForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const errBox = document.getElementById('formError');
+      const okBox = document.getElementById('formFeedback');
+      errBox.classList.add('hidden');
+      okBox.classList.add('hidden');
+
+      if (form.website.value) return;
+      const name = form.name.value.trim();
+      const phone = form.phone.value.trim();
+      const consent = document.getElementById('leadConsent').checked;
+
+      if (!name || phone.replace(/\D/g, '').length < 7) {
+        errBox.textContent = 'Пожалуйста, укажите имя и корректный номер телефона для обратной связи.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!consent) {
+        errBox.textContent = 'Для отправки заявки необходимо отметить согласие на обработку персональных данных (Закон РБ № 99-З).';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      okBox.textContent = `Спасибо, ${name}! Заявка сформирована (демо-режим макета). Для оперативного расчёта наберите +375 (29) 136-64-05.`;
+      okBox.classList.remove('hidden');
+      form.reset();
+    });
+  </script>
+</body>
+</html>

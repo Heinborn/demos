@@ -1,0 +1,1400 @@
+<!doctype html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PodoToriya — Кабинет подологии в Гомеле | Козыро Виктория</title>
+  <meta name="description" content="Медицинский педикюр, обработка вросшего ногтя, установка титановой нити, удаление стержневых мозолей и работа со сложной стопой в Гомеле. Приём ведёт подолог с высшим медицинским образованием Козыро Виктория Васильевна." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            skyBg: '#EFF8FD',
+            skyTint: '#D8F2FF',
+            aqua: '#0088C6',
+            aquaSoft: '#0096D6',
+            indigoBrand: '#4C4C93',
+            indigoDark: '#3A3A75',
+            sage: '#C2E0BF',
+            sageSoft: '#EAF5E8',
+            ink: '#162235',
+            inkMuted: '#4E5D73'
+          },
+          fontFamily: {
+            display: ['"Tenor Sans"', 'Georgia', 'serif'],
+            sans: ['"Onest"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+      font-family: 'Onest', system-ui, -apple-system, sans-serif;
+      color: #162235;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display {
+      font-family: 'Tenor Sans', Georgia, serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom range slider for Before/After */
+    .ba-range {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: ew-resize;
+    }
+    .ba-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      cursor: ew-resize;
+    }
+    .ba-range::-moz-range-thumb {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: transparent;
+      cursor: ew-resize;
+    }
+    /* Subtle architectural grid background */
+    .clinical-grid {
+      background-image:
+        linear-gradient(to right, rgba(76, 76, 147, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(76, 76, 147, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    /* Smooth view transitions */
+    .fade-in {
+      animation: fadeSlide 0.28s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-white text-ink antialiased selection:bg-skyTint selection:text-ink">
+
+<script>
+  const SITE_CONFIG = {
+    brand: 'PodoToriya',
+    subtitle: 'Территория здоровых стоп',
+    city: 'Гомель',
+    address: 'г. Гомель, ул. Барыкина, 153, 2 этаж',
+    phoneDisplay: '+375 (33) 633-55-73',
+    phoneHref: 'tel:+375336335573',
+    email: 'vika.kozyro@mail.ru',
+    instagram: 'https://www.instagram.com/podotoriya_',
+    legalName: 'ИП Козыро Виктория Васильевна',
+    unp: '491704393',
+    schedule: 'Пн–Вс 09:00–20:00 (по предварительной записи)',
+    coords: { lon: 30.965762, lat: 52.419977 },
+    yandexOrgId: '238115396600',
+    ymId: '102336157'
+  };
+</script>
+
+<!-- Header -->
+<header id="site-header" class="sticky top-0 z-40 border-b border-indigoBrand/10 bg-white/95 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <!-- Brand -->
+    <a href="#hero" class="flex shrink-0 items-center gap-3 group" aria-label="PodoToriya — на главную">
+      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-sageSoft border border-sage text-indigoBrand transition-colors group-hover:bg-sage/70">
+        <span class="font-display text-lg font-semibold tracking-tight">PT</span>
+      </div>
+      <div class="leading-tight">
+        <span class="block font-display text-lg tracking-tight text-ink whitespace-nowrap">PodoToriya</span>
+        <span class="hidden sm:block text-[11px] font-medium tracking-wide text-inkMuted whitespace-nowrap">Подология · Гомель</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-inkMuted whitespace-nowrap" aria-label="Основная навигация">
+      <a href="#triage" class="hover:text-indigoBrand transition-colors">Услуги</a>
+      <a href="#results" class="hover:text-indigoBrand transition-colors">Мои работы</a>
+      <a href="#prices" class="hover:text-indigoBrand transition-colors">Цены</a>
+      <a href="#specialist" class="hover:text-indigoBrand transition-colors">О враче</a>
+      <a href="#advice" class="hover:text-indigoBrand transition-colors">Советы</a>
+      <a href="#contacts" class="hover:text-indigoBrand transition-colors">Контакты</a>
+    </nav>
+
+    <!-- Right Actions -->
+    <div class="flex shrink-0 items-center gap-2.5 sm:gap-3 whitespace-nowrap">
+      <!-- Live status (desktop) -->
+      <div id="live-status" class="hidden xl:inline-flex items-center gap-1.5 rounded-full bg-sageSoft/80 px-3 py-1 text-xs font-medium text-ink">
+        <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+        <span id="live-status-text">Приём по записи · до 20:00</span>
+      </div>
+
+      <!-- Instagram (strictly from original) -->
+      <a href="https://www.instagram.com/podotoriya_" target="_blank" rel="noopener noreferrer" aria-label="Instagram PodoToriya"
+         class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-indigoBrand/15 text-inkMuted hover:border-indigoBrand hover:text-indigoBrand transition-colors">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+
+      <!-- Phone (never wraps, no target="_blank") -->
+      <a href="tel:+375336335573" class="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-indigoBrand transition-colors tabular-nums whitespace-nowrap">
+        <svg class="h-4 w-4 text-aqua shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        +375 (33) 633-55-73
+      </a>
+
+      <!-- Primary Header CTA -->
+      <a href="#booking" class="hidden md:inline-flex items-center justify-center rounded-xl bg-indigoBrand px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigoDark transition-colors whitespace-nowrap">
+        Записаться
+      </a>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false"
+              class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border border-indigoBrand/15 text-ink hover:bg-skyBg transition-colors">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Nav -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-indigoBrand/10 bg-white px-4 py-4 shadow-lg">
+    <nav class="flex flex-col gap-3 text-base font-medium text-ink">
+      <a href="#triage" class="mobile-nav-link py-1 hover:text-indigoBrand">Услуги и подбор</a>
+      <a href="#results" class="mobile-nav-link py-1 hover:text-indigoBrand">Мои работы (До / После)</a>
+      <a href="#prices" class="mobile-nav-link py-1 hover:text-indigoBrand">Цены</a>
+      <a href="#specialist" class="mobile-nav-link py-1 hover:text-indigoBrand">О специалисте</a>
+      <a href="#advice" class="mobile-nav-link py-1 hover:text-indigoBrand">Советы подолога</a>
+      <a href="#contacts" class="mobile-nav-link py-1 hover:text-indigoBrand">Контакты и карта</a>
+      <div class="pt-2 border-t border-indigoBrand/10 flex flex-col gap-2">
+        <a href="tel:+375336335573" class="inline-flex items-center justify-center gap-2 rounded-xl border border-indigoBrand/20 px-4 py-2.5 text-sm font-semibold text-ink">
+          Позвонить +375 (33) 633-55-73
+        </a>
+        <a href="#booking" class="mobile-nav-link inline-flex items-center justify-center rounded-xl bg-indigoBrand px-4 py-2.5 text-sm font-medium text-white">
+          Записаться на приём
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO: Mobile clean top photo (no text overlay!) + Desktop Editorial Split -->
+  <section id="hero" class="relative min-h-[calc(100svh-4rem)] lg:min-h-[680px] bg-gradient-to-b from-skyBg via-[#F6FBFE] to-white overflow-hidden">
+    <div class="clinical-grid absolute inset-0 pointer-events-none"></div>
+    <div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-skyTint/60 blur-3xl"></div>
+    <div class="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-sageSoft/80 blur-3xl"></div>
+
+    <!-- Mobile clean top photo (strictly NO white text over the photo!) -->
+    <div class="relative block lg:hidden w-full h-[196px] overflow-hidden">
+      <img src="img/vika.jpg" alt="Подолог Козыро Виктория Васильевна — кабинет подологии PodoToriya"
+           class="h-full w-full object-cover object-[50%_14%]" />
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-skyBg via-skyBg/75 to-transparent"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-4 pb-10 pt-1.5 sm:px-6 lg:px-8 lg:py-16">
+      <div class="grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
+
+        <!-- Left Editorial Column -->
+        <div class="lg:col-span-7 flex flex-col justify-between">
+          <div>
+            <p class="text-[11px] sm:text-sm font-medium tracking-wide text-indigoBrand uppercase">
+              Кабинет подологии в Гомеле · ул. Барыкина, 153
+            </p>
+
+            <h1 class="mt-2 sm:mt-3 font-display text-[30px] leading-[1.12] sm:text-5xl lg:text-[54px] tracking-tight text-ink">
+              Здоровые стопы без боли и стеснения
+            </h1>
+
+            <p class="mt-2.5 sm:mt-3.5 max-w-xl text-[14px] sm:text-lg leading-relaxed text-inkMuted">
+              Помогаем при вросшем ногте, грибке, трещинах, стержневых мозолях и сложной стопе. Приём ведёт подолог с высшим медицинским образованием и стерильностью по стандартам СанПиН.
+            </p>
+
+            <!-- Primary CTA + Quiet secondary action -->
+            <div class="mt-4 sm:mt-6 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-5">
+              <a href="#booking"
+                 class="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-indigoBrand px-7 py-3 sm:py-3.5 text-sm sm:text-base font-medium text-white shadow-md shadow-indigoBrand/15 hover:bg-indigoDark transition-colors">
+                Записаться на приём
+              </a>
+              <a href="#triage"
+                 class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-indigoBrand/20 bg-white/90 px-5 py-3 sm:py-3.5 text-sm font-semibold text-ink hover:border-indigoBrand hover:text-indigoBrand transition-colors">
+                Подобрать процедуру по симптому
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Clean Typographic Proof Bar -->
+          <div class="mt-5 sm:mt-10 grid grid-cols-3 gap-3 border-t border-indigoBrand/12 pt-4 sm:pt-5 max-w-xl">
+            <div>
+              <p class="font-display text-lg sm:text-2xl text-ink tabular-nums">4.6 ★</p>
+              <p class="mt-0.5 text-[11px] sm:text-xs text-inkMuted">Яндекс Карты · Гомель</p>
+            </div>
+            <div class="border-l border-indigoBrand/12 pl-3">
+              <p class="font-display text-lg sm:text-2xl text-ink">ГГМУ</p>
+              <p class="mt-0.5 text-[11px] sm:text-xs text-inkMuted">Высшее медобразование</p>
+            </div>
+            <div class="border-l border-indigoBrand/12 pl-3">
+              <p class="font-display text-lg sm:text-2xl text-ink">СанПиН</p>
+              <p class="mt-0.5 text-[11px] sm:text-xs text-inkMuted">Крафт-пакет при вас</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Photo Column (Desktop only, native 1100x1400 rendered <= 490px = >2.2x 2K sharp!) -->
+        <div class="hidden lg:block lg:col-span-5">
+          <div class="relative mx-auto max-w-[470px]">
+            <div class="absolute -inset-3 rounded-[32px] bg-gradient-to-tr from-skyTint via-sageSoft/70 to-transparent opacity-80"></div>
+            <div class="relative overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-xl shadow-indigoBrand/10">
+              <img src="img/hero_bg.jpg" alt="Подолог Козыро Виктория Васильевна за работой в кабинете PodoToriya"
+                   class="aspect-[11/13] w-full object-cover object-top" />
+              <div class="absolute inset-x-4 bottom-4 rounded-2xl border border-indigoBrand/10 bg-white/95 p-4 backdrop-blur-md shadow-md">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <p class="text-sm font-semibold text-ink">Козыро Виктория Васильевна</p>
+                    <p class="text-xs text-inkMuted">Подолог, врач общей практики (выпуск 2018)</p>
+                  </div>
+                  <span class="shrink-0 rounded-lg bg-sageSoft px-2.5 py-1 text-xs font-semibold text-ink">
+                    09:00–20:00
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE WOW-FEATURE #1: Symptom & Procedure Navigator -->
+  <section id="triage" class="py-16 sm:py-20 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-aqua">Интерактивный подбор решения</p>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Что беспокоит вас сейчас?</h2>
+        <p class="mt-2 text-base text-inkMuted">Выберите симптом — покажем, какая процедура поможет, что входит в приём и точную стоимость по прайсу кабинета.</p>
+      </div>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-12">
+        <!-- Symptom Tabs (left 5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-2.5" role="tablist" aria-label="Выбор симптома">
+          <button type="button" data-symptom="ingrown" class="symptom-tab active text-left rounded-2xl border border-indigoBrand bg-skyBg px-5 py-4 transition-all">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-semibold text-ink">Болит угол ногтя или ноготь врастает</span>
+              <span class="text-indigoBrand text-sm font-semibold tabular-nums">от 60 BYN</span>
+            </div>
+            <p class="mt-1 text-xs text-inkMuted">Покраснение валика, острая боль при ходьбе, скручивание пластины</p>
+          </button>
+
+          <button type="button" data-symptom="mycosis" class="symptom-tab text-left rounded-2xl border border-indigoBrand/15 bg-white hover:border-indigoBrand/40 px-5 py-4 transition-all">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-semibold text-ink">Ноготь пожелтел, утолщился или отслоился</span>
+              <span class="text-inkMuted text-sm font-semibold tabular-nums">от 87 BYN</span>
+            </div>
+            <p class="mt-1 text-xs text-inkMuted">Грибковая инфекция (онихомикоз), онихолизис, последствия травмы</p>
+          </button>
+
+          <button type="button" data-symptom="corn" class="symptom-tab text-left rounded-2xl border border-indigoBrand/15 bg-white hover:border-indigoBrand/40 px-5 py-4 transition-all">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-semibold text-ink">Резкая точечная боль, мозоль или натоптыш</span>
+              <span class="text-inkMuted text-sm font-semibold tabular-nums">от 50 BYN</span>
+            </div>
+            <p class="mt-1 text-xs text-inkMuted">Стержневые мозоли, локальный гиперкератоз, подошвенные образования</p>
+          </button>
+
+          <button type="button" data-symptom="heels" class="symptom-tab text-left rounded-2xl border border-indigoBrand/15 bg-white hover:border-indigoBrand/40 px-5 py-4 transition-all">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-semibold text-ink">Трещины на пятках, сухость или потливость</span>
+              <span class="text-inkMuted text-sm font-semibold tabular-nums">65–85 BYN</span>
+            </div>
+            <p class="mt-1 text-xs text-inkMuted">Сложная стопа, гипергидроз, потребность в деликатном гигиеническом уходе</p>
+          </button>
+
+          <button type="button" data-symptom="hematoma" class="symptom-tab text-left rounded-2xl border border-indigoBrand/15 bg-white hover:border-indigoBrand/40 px-5 py-4 transition-all">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-semibold text-ink">Травма ногтя, синяк или удар пальца</span>
+              <span class="text-inkMuted text-sm font-semibold tabular-nums">55 BYN</span>
+            </div>
+            <p class="mt-1 text-xs text-inkMuted">Подногтевая гематома после тесной обуви, спорта или ушиба</p>
+          </button>
+
+          <button type="button" data-symptom="home" class="symptom-tab text-left rounded-2xl border border-indigoBrand/15 bg-white hover:border-indigoBrand/40 px-5 py-4 transition-all">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-semibold text-ink">Нужен выезд к пожилому или маломобильному</span>
+              <span class="text-inkMuted text-sm font-semibold tabular-nums">прайс + 90 BYN</span>
+            </div>
+            <p class="mt-1 text-xs text-inkMuted">Консультация и полноценная обработка на дому в Гомеле</p>
+          </button>
+        </div>
+
+        <!-- Dynamic Recommendation Card (right 7 cols) -->
+        <div class="lg:col-span-7">
+          <div id="symptom-panel" class="h-full rounded-3xl border border-indigoBrand/15 bg-gradient-to-br from-skyBg/70 via-white to-sageSoft/40 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span id="sp-tag" class="inline-flex items-center rounded-lg bg-white px-3 py-1 text-xs font-semibold text-indigoBrand border border-indigoBrand/15">
+                  Без хирургического удаления ногтя
+                </span>
+                <span id="sp-price" class="font-display text-2xl sm:text-3xl text-indigoBrand tabular-nums">60–115 BYN</span>
+              </div>
+
+              <h3 id="sp-title" class="mt-4 font-display text-2xl sm:text-3xl text-ink">
+                Обработка вросшего ногтя и коррекция титановой нитью
+              </h3>
+
+              <p id="sp-desc" class="mt-3 text-base leading-relaxed text-inkMuted">
+                Аккуратно убираем вросший сегмент без срыва всей ногтевой пластины, снимаем давление на кожу и при необходимости ставим перевязку или корректирующую титановую нить, чтобы ноготь рос ровно.
+              </p>
+
+              <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                <div class="rounded-2xl bg-white/90 p-4 border border-indigoBrand/10">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-aqua">Что входит</p>
+                  <ul id="sp-steps" class="mt-2.5 space-y-2 text-sm text-ink">
+                    <li class="flex items-start gap-2"><span class="text-aqua font-bold">·</span><span>Осмотр с врачебной оценкой состояния валика</span></li>
+                    <li class="flex items-start gap-2"><span class="text-aqua font-bold">·</span><span>Щадящая обработка вросшего угла (60–115 BYN, +2 перевязки)</span></li>
+                    <li class="flex items-start gap-2"><span class="text-aqua font-bold">·</span><span>Установка титановой нити при скручивании (75 BYN / 1 ноготь)</span></li>
+                  </ul>
+                </div>
+
+                <div class="rounded-2xl bg-white/90 p-4 border border-indigoBrand/10">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-indigoBrand">Рекомендация врача</p>
+                  <p id="sp-advice" class="mt-2.5 text-sm leading-relaxed text-inkMuted">
+                    Не распаривайте палец и не вырезайте угол самостоятельно — это усиливает отёк. Возьмите на приём свободную обувь с широким мысом.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-t border-indigoBrand/10 pt-5">
+              <div class="text-xs text-inkMuted">
+                Если не уверены в услуге — начните с первичной консультации (<span class="font-semibold text-ink">35–50 BYN</span>).
+              </div>
+              <button type="button" id="sp-cta"
+                      class="shrink-0 inline-flex items-center justify-center rounded-xl bg-indigoBrand px-6 py-3 text-sm font-medium text-white hover:bg-indigoDark transition-colors">
+                Записаться с этим вопросом
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE WOW-FEATURE #2: Before / After Clinical Slider + Real Gallery -->
+  <section id="results" class="py-16 sm:py-20 bg-skyBg/55 border-y border-indigoBrand/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-widest text-aqua">Реальные результаты кабинета</p>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Мои работы: До и После</h2>
+          <p class="mt-2 text-base text-inkMuted">Потяните ползунок влево и вправо, чтобы сравнить состояние до приёма и после обработки. Нажмите на кейс, чтобы переключить пример.</p>
+        </div>
+
+        <!-- Case Switcher -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Примеры работ До и После">
+          <button type="button" data-case="heel" class="case-btn active rounded-xl border border-indigoBrand bg-indigoBrand px-4 py-2 text-xs sm:text-sm font-medium text-white transition-colors">
+            Трещины и гиперкератоз
+          </button>
+          <button type="button" data-case="ingrown" class="case-btn rounded-xl border border-indigoBrand/20 bg-white px-4 py-2 text-xs sm:text-sm font-medium text-ink hover:border-indigoBrand transition-colors">
+            Вросший ноготь
+          </button>
+          <button type="button" data-case="nail" class="case-btn rounded-xl border border-indigoBrand/20 bg-white px-4 py-2 text-xs sm:text-sm font-medium text-ink hover:border-indigoBrand transition-colors">
+            Утолщение ногтя
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-8 grid gap-8 lg:grid-cols-12 items-center">
+        <!-- Interactive Slider Box -->
+        <div class="lg:col-span-7">
+          <div id="ba-container" class="relative mx-auto max-w-[640px] aspect-[720/560] overflow-hidden rounded-3xl border border-white bg-slate-100 shadow-lg select-none">
+            <!-- After (Full base layer) -->
+            <img id="ba-after-img" src="img/case_heel_after.jpg" alt="После обработки у подолога" class="absolute inset-0 h-full w-full object-cover" />
+            <span class="pointer-events-none absolute right-4 top-4 z-10 rounded-lg bg-white/90 px-3 py-1 text-xs font-semibold text-ink shadow-sm backdrop-blur-sm">
+              После
+            </span>
+
+            <!-- Before (Clipped overlay layer) -->
+            <div id="ba-before-wrap" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+              <img id="ba-before-img" src="img/case_heel_before.jpg" alt="До обращения к подологу" class="h-full w-full object-cover" />
+              <span class="pointer-events-none absolute left-4 top-4 z-10 rounded-lg bg-ink/80 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                До
+              </span>
+            </div>
+
+            <!-- Divider Line & Handle -->
+            <div id="ba-divider" class="pointer-events-none absolute inset-y-0 z-20 w-0.5 bg-white shadow-[0_0_8px_rgba(0,0,0,0.45)]" style="left: 50%;">
+              <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-indigoBrand text-white shadow-lg">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Accessible Range Input -->
+            <input id="ba-slider" type="range" min="5" max="95" value="50" aria-label="Сравнение До и После"
+                   class="ba-range absolute inset-0 z-30 h-full w-full opacity-0" />
+          </div>
+        </div>
+
+        <!-- Case Explanation & Secondary Real Work Thumbnails -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="rounded-3xl bg-white p-6 sm:p-7 border border-indigoBrand/12 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-aqua">Разбор случая</p>
+            <h3 id="case-title" class="mt-2 font-display text-2xl text-ink">Глубокие трещины и сухость пяток</h3>
+            <p id="case-desc" class="mt-3 text-sm sm:text-base leading-relaxed text-inkMuted">
+              Деликатная аппаратная обработка гиперкератоза без травмирования живой кожи. Убираем ороговевший слой, снимаем натяжение трещин и подбираем домашний уход.
+            </p>
+            <div class="mt-5 flex items-center justify-between border-t border-indigoBrand/10 pt-4 text-sm">
+              <span class="text-inkMuted">Услуга по прайсу:</span>
+              <span id="case-price" class="font-semibold text-indigoBrand tabular-nums">65–85 BYN</span>
+            </div>
+          </div>
+
+          <!-- Additional Real Photo Strip (with Lightbox) -->
+          <div class="grid grid-cols-3 gap-3">
+            <button type="button" class="lightbox-trigger group relative aspect-[4/3] overflow-hidden rounded-2xl border border-white shadow-sm" data-src="img/sterility.jpg" data-caption="Стерильные инструменты в индивидуальном крафт-пакете по СанПиН">
+              <img src="img/sterility.jpg" alt="Крафт-пакет со стерильным инструментом" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/75 to-transparent px-2.5 py-1.5 text-[11px] font-medium text-white text-left">Стерильность</span>
+            </button>
+            <button type="button" class="lightbox-trigger group relative aspect-[4/3] overflow-hidden rounded-2xl border border-white shadow-sm" data-src="img/titan.jpg" data-caption="Коррекция вросшего ногтя титановой нитью">
+              <img src="img/titan.jpg" alt="Установка титановой нити на ногтевую пластину" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/75 to-transparent px-2.5 py-1.5 text-[11px] font-medium text-white text-left">Титановая нить</span>
+            </button>
+            <button type="button" class="lightbox-trigger group relative aspect-[4/3] overflow-hidden rounded-2xl border border-white shadow-sm" data-src="img/master1.jpg" data-caption="Приём в кабинете PodoToriya на современном оборудовании">
+              <img src="img/master1.jpg" alt="Аппаратная обработка стоп в кабинете" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
+              <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/75 to-transparent px-2.5 py-1.5 text-[11px] font-medium text-white text-left">Кабинет</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES: Complete authentic price list, 100% responsive on 390px! -->
+  <section id="prices" class="py-16 sm:py-20 bg-white">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-aqua">Прозрачный прайс</p>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Цены на услуги подолога</h2>
+        </div>
+        <p class="text-sm text-inkMuted">Нажмите на услугу, чтобы сразу подставить её в запись.</p>
+      </div>
+
+      <div class="mt-8 divide-y divide-indigoBrand/10 rounded-3xl border border-indigoBrand/12 bg-white shadow-sm overflow-hidden">
+        <div class="price-row flex items-center justify-between gap-3 px-4 py-4 sm:px-6 hover:bg-skyBg/40 transition-colors cursor-pointer" data-service="Первичная консультация (35–50 BYN)">
+          <div class="min-w-0">
+            <p class="text-sm sm:text-base font-medium text-ink">Первичная консультация</p>
+            <p class="text-xs text-inkMuted mt-0.5">Осмотр стоп и ногтей, разбор причины, план восстановления</p>
+          </div>
+          <div class="shrink-0 flex items-center gap-3">
+            <span class="text-sm sm:text-base font-semibold text-indigoBrand tabular-nums whitespace-nowrap">35–50 BYN</span>
+          </div>
+        </div>
+
+        <div class="price-row flex items-center justify-between gap-3 px-4 py-4 sm:px-6 hover:bg-skyBg/40 transition-colors cursor-pointer" data-service="Гигиеническая обработка стоп (65 BYN)">
+          <div class="min-w-0">
+            <p class="text-sm sm:text-base font-medium text-ink">Гигиеническая обработка стоп</p>
+            <p class="text-xs text-inkMuted mt-0.5">Работа со стопами, огрубевшей кожей и трещинами</p>
+          </div>
+          <span class="shrink-0 text-sm sm:text-base font-semibold text-indigoBrand tabular-nums whitespace-nowrap">65 BYN</span>
+        </div>
+
+        <div class="price-row flex items-center justify-between gap-3 px-4 py-4 sm:px-6 hover:bg-skyBg/40 transition-colors cursor-pointer" data-service="Комплексный гигиенический педикюр (85 BYN)">
+          <div class="min-w-0">
+            <p class="text-sm sm:text-base font-medium text-ink">Комплексный гигиенический педикюр (подологический)</p>
+            <p class="text-xs text-inkMuted mt-0.5">Обработка стоп и всех ногтевых пластин с учётом особенностей кожи</p>
+          </div>
+          <span class="shrink-0 text-sm sm:text-base font-semibold text-indigoBrand tabular-nums whitespace-nowrap">85 BYN</span>
+        </div>
+
+        <div class="price-row flex items-center justify-between gap-3 px-4 py-4 sm:px-6 hover:bg-skyBg/40 transition-colors cursor-pointer" data-service="Гигиеническая обработка вросшего сегмента ногтя (60–115 BYN)">
+          <div class="min-w-0">
+            <p class="text-sm sm:text-base font-medium text-ink">Гигиеническая обработка вросшего сегмента ногтя (+2 перевязки)</p>
+            <p class="text-xs text-inkMuted mt-0.5">Снятие болевого синдрома без удаления всей пластины</p>
+          </div>
+          <span class="shrink-0 text-sm sm:text-base font-semibold text-indigoBrand tabular-nums whitespace-nowrap">60–115 BYN</span>
+        </div>
+
+        <div class="price-row flex items-center justify-between gap-3 px-4 py-4 sm:px-6 hover:bg-skyBg/40 transition-colors cursor-pointer" data-service="Установка титановой нити (75 BYN)">
+          <div class="min-w-0">
+            <p class="text-sm sm:text-base font-medium text-ink">Установка титановой нити (1 ноготь)</p>
+            <p class="text-xs text-inkMuted mt-0.5">Коррекционная система для выравнивания скрученных и вросших ногтей</p>
+          </div>
+          <span class="shrink-0 text-sm sm:text-base font-semibold text-indigoBrand tabular-nums whitespace-nowrap">75 BYN</span>
+        </div>
+
+        <div class="price-row flex items-center justify-between gap-3 px-4 py-4 sm:px-6 hover:bg-skyBg/40 transition-colors cursor-pointer" data-service="Обработка измененных ногтевых пластин / онихомикоз (95–160 BYN)">
+          <div class="min-w-0">
+            <p class="text-sm sm:text-base font-medium text-ink">Обработка изменённых ногтевых пластин (онихомикоз)</p>
+            <p class="text-xs text-inkMuted mt-0.5">Аппаратная зачистка при грибковой инфекции и утолщении</p>
+          </div>
+          <span class="shrink-0 text-sm sm:text-base font-semibold text-indigoBrand tabular-nums whitespace-nowrap">95–160 BYN</span>
+        </div>
+
+        <div class="price-row flex items-center justify-between gap-3 px-4 py-4 sm:px-6 hover:bg-skyBg/40 transition-colors cursor-pointer" data-service="Работа с посттравматическим изменением ногтевой пластины (87 BYN)">
+          <div class="min-w-0">
+            <p class="text-sm sm:text-base font-medium text-ink">Работа с посттравматическим изменением ногтевой пластины</p>
+          </div>
+          <span class="shrink-0 text-sm sm:text-base font-semibold text-indigoBrand tabular-nums whitespace-nowrap">87 BYN</span>
+        </div>
+
+        <div class="price-row flex items-center justify-between gap-3 px-4 py-4 sm:px-6 hover:bg-skyBg/40 transition-colors cursor-pointer" data-service="Разгрузка ногтевой пластины при подногтевой гематоме (55 BYN)">
+          <div class="min-w-0">
+            <p class="text-sm sm:text-base font-medium text-ink">Разгрузка ногтевой пластины при подногтевой гематоме</p>
+          </div>
+          <span class="shrink-0 text-sm sm:text-base font-semibold text-indigoBrand tabular-nums whitespace-nowrap">55 BYN</span>
+        </div>
+
+        <div class="price-row flex items-center justify-between gap-3 px-4 py-4 sm:px-6 hover:bg-skyBg/40 transition-colors cursor-pointer" data-service="Обработка локальных гиперкератозов / стержневые мозоли (50–60 BYN)">
+          <div class="min-w-0">
+            <p class="text-sm sm:text-base font-medium text-ink">Обработка локальных гиперкератозов (стержневые мозоли)</p>
+          </div>
+          <span class="shrink-0 text-sm sm:text-base font-semibold text-indigoBrand tabular-nums whitespace-nowrap">50–60 BYN</span>
+        </div>
+
+        <div class="price-row flex items-center justify-between gap-3 px-4 py-4 sm:px-6 hover:bg-skyBg/40 transition-colors cursor-pointer" data-service="Обработка подошвенного образования (50–70 BYN)">
+          <div class="min-w-0">
+            <p class="text-sm sm:text-base font-medium text-ink">Обработка подошвенного образования</p>
+          </div>
+          <span class="shrink-0 text-sm sm:text-base font-semibold text-indigoBrand tabular-nums whitespace-nowrap">50–70 BYN</span>
+        </div>
+
+        <div class="price-row flex items-center justify-between gap-3 px-4 py-4 sm:px-6 hover:bg-skyBg/40 transition-colors cursor-pointer" data-service="Выездная консультация и услуга на дому (прайс + 90 BYN)">
+          <div class="min-w-0">
+            <p class="text-sm sm:text-base font-medium text-ink">Выездная консультация и оказание услуги на дому</p>
+          </div>
+          <span class="shrink-0 text-sm sm:text-base font-semibold text-indigoBrand tabular-nums whitespace-nowrap">прайс + 90 BYN</span>
+        </div>
+      </div>
+
+      <p class="mt-3 text-xs text-inkMuted">
+        Информация о стоимости носит ознакомительный характер и не является публичной офертой (ст. 407 ГК РБ). Итоговая стоимость зависит от объёма обработки и согласовывается до начала процедуры.
+      </p>
+    </div>
+  </section>
+
+  <!-- SPECIALIST & APPROACH -->
+  <section id="specialist" class="py-16 sm:py-20 bg-skyBg/45 border-y border-indigoBrand/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12 items-center">
+        <!-- Portrait -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-[440px]">
+            <div class="overflow-hidden rounded-3xl border border-white bg-white shadow-lg">
+              <img src="img/vika.jpg" alt="Козыро Виктория Васильевна — специалист по подологии в Гомеле"
+                   class="aspect-[3/4] w-full object-cover object-top" />
+            </div>
+            <div class="mt-3 grid grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-white p-3.5 border border-indigoBrand/10 shadow-sm">
+                <p class="text-xs text-inkMuted">Образование</p>
+                <p class="mt-0.5 text-sm font-semibold text-ink">ГГМУ, выпуск 2018</p>
+              </div>
+              <div class="rounded-2xl bg-white p-3.5 border border-indigoBrand/10 shadow-sm">
+                <p class="text-xs text-inkMuted">Опыт в медицине</p>
+                <p class="mt-0.5 text-sm font-semibold text-ink">Врач общей практики</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bio & 3 Clinical Pillars -->
+        <div class="lg:col-span-7">
+          <p class="text-xs font-semibold uppercase tracking-widest text-aqua">О специалисте</p>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Здравствуйте! Меня зовут Козыро Виктория Васильевна</h2>
+          <div class="mt-4 space-y-3 text-base leading-relaxed text-inkMuted">
+            <p>
+              Я специалист по гигиеническому уходу за стопой, подолог с высшим медицинским образованием. В 2018 году окончила Гомельский государственный медицинский университет и работала врачом общей практики.
+            </p>
+            <p>
+              В своей профессии я уделяю большое внимание не только аккуратной обработке, но и спокойному разбору причины проблемы: подробно объясняю, почему возник дискомфорт, как правильно ухаживать за стопами дома и при необходимости подсказываю, к какому профильному врачу обратиться.
+            </p>
+          </div>
+
+          <div class="mt-8 grid gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl bg-white p-5 border border-indigoBrand/12">
+              <p class="text-sm font-semibold text-indigoBrand">Медицинский взгляд</p>
+              <p class="mt-2 text-xs sm:text-sm leading-relaxed text-inkMuted">Работаем деликатно и без боли, учитывая сопутствующие состояния кожи и ногтей.</p>
+            </div>
+            <div class="rounded-2xl bg-white p-5 border border-indigoBrand/12">
+              <p class="text-sm font-semibold text-indigoBrand">Стерильность СанПиН</p>
+              <p class="mt-2 text-xs sm:text-sm leading-relaxed text-inkMuted">Все инструменты проходят полную стерилизацию и вскрываются в крафт-пакете при вас.</p>
+            </div>
+            <div class="rounded-2xl bg-white p-5 border border-indigoBrand/12">
+              <p class="text-sm font-semibold text-indigoBrand">Удобный проезд</p>
+              <p class="mt-2 text-xs sm:text-sm leading-relaxed text-inkMuted">Кабинет на ул. Барыкина, 153 (2 этаж) — удобно добраться из любого района Гомеля.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVICE SECTION (replaces the empty blog.html stub with real interactive reading drawer!) -->
+  <section id="advice" class="py-16 sm:py-20 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-aqua">Памятка от врача-подолога</p>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Советы по уходу за стопами</h2>
+        <p class="mt-2 text-base text-inkMuted">Короткие рекомендации, которые помогают не усугубить проблему до визита в кабинет.</p>
+      </div>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <article class="rounded-3xl border border-indigoBrand/12 bg-skyBg/35 p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold text-indigoBrand">01 · Вросший ноготь</span>
+            <h3 class="mt-2 font-display text-xl text-ink">Почему нельзя вырезать угол ногтя самостоятельно</h3>
+            <p class="mt-2 text-sm leading-relaxed text-inkMuted">Глубокое вырезание уголка создаёт острый шип внутри валика, который при отрастании ещё сильнее травмирует кожу.</p>
+          </div>
+          <button type="button" data-article="a1" class="article-open mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-indigoBrand hover:text-indigoDark">
+            Читать памятку <span>→</span>
+          </button>
+        </article>
+
+        <article class="rounded-3xl border border-indigoBrand/12 bg-skyBg/35 p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold text-indigoBrand">02 · Псориаз и изменения ногтей</span>
+            <h3 class="mt-2 font-display text-xl text-ink">Подолог или эстетический мастер: в чём разница</h3>
+            <p class="mt-2 text-sm leading-relaxed text-inkMuted">При утолщении, онихолизисе или псориазе ногтей нельзя маскировать пластину гель-лаком — сначала нужна медицинская зачистка.</p>
+          </div>
+          <button type="button" data-article="a2" class="article-open mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-indigoBrand hover:text-indigoDark">
+            Читать памятку <span>→</span>
+          </button>
+        </article>
+
+        <article class="rounded-3xl border border-indigoBrand/12 bg-skyBg/35 p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold text-indigoBrand">03 · Потливость и обувь</span>
+            <h3 class="mt-2 font-display text-xl text-ink">Когда потливость ног требует консультации</h3>
+            <p class="mt-2 text-sm leading-relaxed text-inkMuted">Гипергидроз не всегда связан только с обувью. Иногда причина глубже — на консультации помогаем выстроить и уход, и обследование.</p>
+          </div>
+          <button type="button" data-article="a3" class="article-open mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-indigoBrand hover:text-indigoDark">
+            Читать памятку <span>→</span>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS: Live Yandex Maps Reviews Widget (ORG_ID 238115396600, 4.6★) + Real Original Testimonials -->
+  <section id="reviews" class="py-16 sm:py-20 bg-skyBg/40 border-y border-indigoBrand/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-aqua">Честная репутация</p>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Отзывы клиентов</h2>
+        </div>
+        <a href="https://yandex.by/maps/org/territoriya_zdorovykh_stop/238115396600/reviews/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigoBrand hover:underline">
+          Все отзывы на Яндекс Картах (4.6 ★) ↗
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-12 items-start">
+        <!-- Live Yandex Maps Reviews Widget -->
+        <div class="lg:col-span-6 overflow-hidden rounded-3xl border border-indigoBrand/12 bg-white shadow-sm">
+          <iframe src="https://yandex.by/maps-reviews-widget/238115396600?comments"
+                  loading="lazy"
+                  title="Отзывы о кабинете PodoToriya на Яндекс Картах"
+                  class="w-full h-[580px] border-0"></iframe>
+        </div>
+
+        <!-- Original Verified Testimonials (typos fixed!) -->
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <div class="rounded-3xl bg-white p-6 border border-indigoBrand/12 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-semibold text-ink">Александр Балмаков</p>
+              <span class="text-xs font-medium text-aqua">Вросший ноготь</span>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-inkMuted">
+              «Обратился за помощью по поводу врастающего ногтя. Виктория помогла справиться с этой проблемой.»
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-white p-6 border border-indigoBrand/12 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-semibold text-ink">Тамара Ждан</p>
+              <span class="text-xs font-medium text-aqua">Сложные ногти</span>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-inkMuted">
+              «Давно страдаю псориазом ногтей и мастера по маникюру боятся работать с моими ногтями. Наконец-то нашла человека, который не отказал. За время регулярного посещения кабинета ногти привели в порядок, не стыдно руки показать.»
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-white p-6 border border-indigoBrand/12 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-semibold text-ink">Мария</p>
+              <span class="text-xs font-medium text-aqua">Консультация по гипергидрозу</span>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-inkMuted">
+              «Беспокоила проблема потливости ног. После консультации записалась к эндокринологу для обследования, потому что думала, что ноги потеют из-за плохой обуви, а проблема оказалась гораздо глубже.»
+            </p>
+          </div>
+
+          <!-- Certificate Proof Card -->
+          <div class="rounded-3xl bg-sageSoft/60 p-5 border border-sage flex items-center gap-4">
+            <button type="button" class="lightbox-trigger shrink-0 h-20 w-16 overflow-hidden rounded-xl border border-white shadow-sm" data-src="img/study1.jpg" data-caption="Повышение квалификации по коррекционным системам (PodoMama 2025)">
+              <img src="img/study1.jpg" alt="Сертификаты повышения квалификации Козыро Виктории" class="h-full w-full object-cover" />
+            </button>
+            <div>
+              <p class="text-sm font-semibold text-ink">Регулярное обучение и практика</p>
+              <p class="mt-1 text-xs leading-relaxed text-inkMuted">Постоянное повышение квалификации по подологии и коррекционным системам (дипломы PodoMama 2025 и медицинская база).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING FORM + CONTACTS & YANDEX MAP -->
+  <section id="booking" class="py-16 sm:py-20 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12 items-start">
+
+        <!-- Booking Form (left 6 cols) -->
+        <div class="lg:col-span-6 rounded-3xl border border-indigoBrand/15 bg-skyBg/40 p-6 sm:p-8 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-widest text-aqua">Предварительная запись</p>
+          <h2 class="mt-2 font-display text-3xl text-ink">Записаться на приём</h2>
+          <p class="mt-2 text-sm text-inkMuted">Оставьте контакт — перезвоним, уточним удобное время и ответим на вопросы до визита.</p>
+
+          <form id="booking-form" class="mt-6 space-y-4" novalidate>
+            <!-- Honeypot -->
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+            <div>
+              <label for="f-name" class="block text-xs font-semibold text-ink mb-1.5">Ваше имя</label>
+              <input id="f-name" name="name" type="text" required placeholder="Например, Ольга"
+                     class="w-full rounded-xl border border-indigoBrand/20 bg-white px-4 py-3 text-sm text-ink placeholder:text-inkMuted/60 focus:border-indigoBrand focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="f-phone" class="block text-xs font-semibold text-ink mb-1.5">Телефон для связи</label>
+              <input id="f-phone" name="phone" type="tel" required placeholder="+375 (__) ___-__-__"
+                     class="w-full rounded-xl border border-indigoBrand/20 bg-white px-4 py-3 text-sm text-ink placeholder:text-inkMuted/60 focus:border-indigoBrand focus:outline-none tabular-nums" />
+            </div>
+
+            <div>
+              <label for="f-service" class="block text-xs font-semibold text-ink mb-1.5">Услуга или вопрос</label>
+              <select id="f-service" name="service"
+                      class="w-full rounded-xl border border-indigoBrand/20 bg-white px-4 py-3 text-sm text-ink focus:border-indigoBrand focus:outline-none">
+                <option value="Первичная консультация (35–50 BYN)">Первичная консультация (35–50 BYN)</option>
+                <option value="Гигиеническая обработка вросшего сегмента ногтя (60–115 BYN)">Обработка вросшего ногтя (60–115 BYN)</option>
+                <option value="Установка титановой нити (75 BYN)">Установка титановой нити (75 BYN)</option>
+                <option value="Гигиеническая обработка стоп (65 BYN)">Гигиеническая обработка стоп (65 BYN)</option>
+                <option value="Комплексный гигиенический педикюр (85 BYN)">Комплексный гигиенический педикюр (85 BYN)</option>
+                <option value="Обработка измененных ногтевых пластин / онихомикоз (95–160 BYN)">Обработка ногтей при онихомикозе (95–160 BYN)</option>
+                <option value="Обработка локальных гиперкератозов / стержневые мозоли (50–60 BYN)">Удаление стержневой мозоли (50–60 BYN)</option>
+                <option value="Обработка подошвенного образования (50–70 BYN)">Обработка подошвенного образования (50–70 BYN)</option>
+                <option value="Разгрузка ногтевой пластины при подногтевой гематоме (55 BYN)">Подногтевая гематома — разгрузка (55 BYN)</option>
+                <option value="Работа с посттравматическим изменением ногтевой пластины (87 BYN)">Посттравматическое изменение ногтя (87 BYN)</option>
+                <option value="Выездная консультация и услуга на дому (прайс + 90 BYN)">Выезд специалиста на дом (прайс + 90 BYN)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="f-comment" class="block text-xs font-semibold text-ink mb-1.5">Удобный день или комментарий (необязательно)</label>
+              <textarea id="f-comment" name="comment" rows="2" placeholder="Например: будни после 17:00 или суббота"
+                        class="w-full rounded-xl border border-indigoBrand/20 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-inkMuted/60 focus:border-indigoBrand focus:outline-none"></textarea>
+            </div>
+
+            <!-- RB Law 99-Z Checkbox (strictly UNCHECKED by default!) -->
+            <div class="pt-1">
+              <label class="flex items-start gap-2.5 cursor-pointer text-xs leading-relaxed text-inkMuted">
+                <input id="f-consent" type="checkbox" required class="mt-0.5 h-4 w-4 rounded border-indigoBrand/30 text-indigoBrand focus:ring-indigoBrand" />
+                <span>
+                  Я ознакомлен(а) с <button type="button" data-legal="policy" class="underline hover:text-indigoBrand">Политикой обработки персональных данных</button> и даю <button type="button" data-legal="consent" class="underline hover:text-indigoBrand">Согласие на обработку моих персональных данных</button> (Закон РБ № 99-З).
+                </span>
+              </label>
+            </div>
+
+            <button type="submit"
+                    class="w-full rounded-xl bg-indigoBrand px-6 py-3.5 text-base font-medium text-white shadow-sm hover:bg-indigoDark transition-colors">
+              Отправить заявку на запись
+            </button>
+
+            <div id="form-feedback" class="hidden rounded-xl border px-4 py-3 text-sm"></div>
+          </form>
+        </div>
+
+        <!-- Contacts & Live Yandex Map (right 6 cols) -->
+        <div id="contacts" class="lg:col-span-6 space-y-5">
+          <div class="rounded-3xl border border-indigoBrand/12 bg-white p-6 sm:p-7 shadow-sm">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-aqua">Контакты кабинета</p>
+                <h3 class="mt-1.5 font-display text-2xl text-ink">г. Гомель, ул. Барыкина, 153, 2 этаж</h3>
+                <p class="mt-1 text-sm text-inkMuted">Пн–Вс 09:00–20:00 (по предварительной записи)</p>
+              </div>
+              <button type="button" class="lightbox-trigger hidden sm:block shrink-0 h-16 w-20 overflow-hidden rounded-xl border border-indigoBrand/15" data-src="img/rasp.jpg" data-caption="Здание на ул. Барыкина, 153 в Гомеле — вход и ориентир">
+                <img src="img/rasp.jpg" alt="Здание кабинета подологии на ул. Барыкина, 153" class="h-full w-full object-cover" />
+              </button>
+            </div>
+
+            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+              <a href="tel:+375336335573" class="flex items-center gap-3 rounded-2xl border border-indigoBrand/12 bg-skyBg/35 px-4 py-3 hover:border-indigoBrand transition-colors">
+                <svg class="h-5 w-5 text-aqua shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <div>
+                  <span class="block text-[11px] text-inkMuted">Телефон для записи</span>
+                  <span class="block text-sm font-semibold text-ink tabular-nums">+375 (33) 633-55-73</span>
+                </div>
+              </a>
+
+              <a href="https://www.instagram.com/podotoriya_" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 rounded-2xl border border-indigoBrand/12 bg-skyBg/35 px-4 py-3 hover:border-indigoBrand transition-colors">
+                <svg class="h-5 w-5 text-indigoBrand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <div>
+                  <span class="block text-[11px] text-inkMuted">Instagram</span>
+                  <span class="block text-sm font-semibold text-ink">@podotoriya_</span>
+                </div>
+              </a>
+            </div>
+
+            <p class="mt-3 text-xs text-inkMuted">
+              Почта: <a href="mailto:vika.kozyro@mail.ru" class="font-medium text-ink hover:text-indigoBrand underline">vika.kozyro@mail.ru</a>
+            </p>
+          </div>
+
+          <!-- Live Yandex Map strictly by coordinates -->
+          <div class="overflow-hidden rounded-3xl border border-indigoBrand/12 bg-white shadow-sm">
+            <iframe src="https://yandex.by/map-widget/v1/?ll=30.965762%2C52.419977&z=16&pt=30.965762,52.419977,pm2blm"
+                    loading="lazy"
+                    title="Карта проезда: PodoToriya, г. Гомель, ул. Барыкина, 153"
+                    class="w-full h-[300px] border-0"></iframe>
+            <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 bg-skyBg/40 border-t border-indigoBrand/10 text-xs">
+              <span class="text-inkMuted">Постройте маршрут до двери:</span>
+              <div class="flex items-center gap-4 font-semibold">
+                <a href="https://yandex.by/maps/?pt=30.965762,52.419977&z=16&l=map" target="_blank" rel="noopener noreferrer" class="text-indigoBrand hover:underline">Яндекс Карты ↗</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=52.419977,30.965762" target="_blank" rel="noopener noreferrer" class="text-indigoBrand hover:underline">Google Maps ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-indigoBrand/12 bg-skyBg/35 pb-24 md:pb-10 pt-10">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row justify-between gap-6">
+      <div class="space-y-1.5">
+        <p class="font-display text-lg text-ink">PodoToriya — Территория здоровых стоп</p>
+        <p class="text-xs text-inkMuted">ИП Козыро Виктория Васильевна · УНП 491704393</p>
+        <p class="text-xs text-inkMuted">г. Гомель, ул. Барыкина, 153, 2 этаж · Пн–Вс 09:00–20:00</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-inkMuted">
+        <button type="button" data-legal="policy" class="hover:text-indigoBrand underline">Политика конфиденциальности</button>
+        <button type="button" data-legal="consent" class="hover:text-indigoBrand underline">Согласие 99-З</button>
+        <button type="button" id="open-cookie-settings-footer" class="hover:text-indigoBrand underline">Настройки cookie</button>
+      </div>
+    </div>
+
+    <div class="mt-6 border-t border-indigoBrand/10 pt-4 text-[11px] text-inkMuted flex flex-col sm:flex-row justify-between gap-2">
+      <span>© 2026 PodoToriya. Все права защищены.</span>
+      <span>Информация на сайте не является публичной офертой (ст. 407 ГК РБ).</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile Sticky Dock (automatically hidden while cookie banner is open!) -->
+<div id="mobile-dock" class="hidden md:hidden fixed inset-x-3 bottom-3 z-40 rounded-2xl border border-indigoBrand/15 bg-white/95 px-2 py-2 shadow-xl backdrop-blur-md">
+  <div class="grid grid-cols-3 gap-2">
+    <a href="tel:+375336335573" class="flex items-center justify-center gap-1.5 rounded-xl bg-skyBg px-2 py-2.5 text-xs font-semibold text-ink">
+      <svg class="h-4 w-4 text-aqua shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Позвонить
+    </a>
+    <a href="https://www.instagram.com/podotoriya_" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 rounded-xl bg-skyBg px-2 py-2.5 text-xs font-semibold text-ink">
+      <svg class="h-4 w-4 text-indigoBrand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      Instagram
+    </a>
+    <a href="#booking" class="flex items-center justify-center rounded-xl bg-indigoBrand px-2 py-2.5 text-xs font-semibold text-white">
+      Запись
+    </a>
+  </div>
+</div>
+
+<!-- Compact Equal-Weight Cookie Banner (НЦЗПД / Закон РБ № 99-З) -->
+<div id="cookie-banner" class="hidden fixed inset-x-3 bottom-3 md:left-auto md:right-6 md:bottom-6 md:max-w-md z-50 rounded-2xl border border-indigoBrand/20 bg-white p-3 sm:p-4 shadow-2xl">
+  <div class="flex items-center justify-between gap-2">
+    <p class="text-xs sm:text-sm font-semibold text-ink">Файлы cookie (Закон РБ № 99-З)</p>
+    <button type="button" id="cookie-settings-toggle" class="text-xs font-medium text-indigoBrand underline shrink-0">Настроить</button>
+  </div>
+  <p class="mt-1 text-[11px] sm:text-xs leading-snug text-inkMuted">
+    Технические cookie нужны для работы сайта. Аналитика включается только с вашего согласия.
+  </p>
+
+  <div id="cookie-settings-panel" class="hidden mt-2.5 space-y-2 border-t border-indigoBrand/10 pt-2.5 text-xs">
+    <label class="flex items-center justify-between text-inkMuted">
+      <span>Технические cookie (обязательные)</span>
+      <input type="checkbox" checked disabled class="h-4 w-4" />
+    </label>
+    <label class="flex items-center justify-between text-ink cursor-pointer">
+      <span>Аналитические cookie</span>
+      <input id="cookie-analytics" type="checkbox" class="h-4 w-4" />
+    </label>
+    <button type="button" id="cookie-save-custom" class="w-full min-h-[38px] rounded-xl border border-indigoBrand/25 bg-skyBg px-3 py-1.5 text-xs font-semibold text-ink hover:bg-skyTint transition-colors">
+      Сохранить выбор
+    </button>
+  </div>
+
+  <!-- Equal-weight buttons (identical style, size, border, fill!) -->
+  <div class="mt-2.5 grid grid-cols-2 gap-2">
+    <button type="button" id="cookie-accept-all" class="min-h-[38px] rounded-xl border border-indigoBrand/25 bg-skyBg px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold text-ink hover:bg-skyTint transition-colors">
+      Принять все
+    </button>
+    <button type="button" id="cookie-reject-optional" class="min-h-[38px] rounded-xl border border-indigoBrand/25 bg-skyBg px-2 py-1.5 text-[11px] sm:text-xs leading-tight font-semibold text-ink hover:bg-skyTint transition-colors">
+      Отклонить необязательные
+    </button>
+  </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div id="lightbox-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-ink/85 p-4 backdrop-blur-sm">
+  <div class="relative max-w-2xl w-full rounded-3xl bg-white p-3 sm:p-4 shadow-2xl">
+    <button type="button" id="lightbox-close" aria-label="Закрыть фото"
+            class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow hover:bg-skyBg">
+      ✕
+    </button>
+    <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-full rounded-2xl object-contain bg-slate-50" />
+    <p id="lightbox-caption" class="mt-3 text-center text-sm font-medium text-ink"></p>
+  </div>
+</div>
+
+<!-- Article / Advice Modal -->
+<div id="article-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-ink/70 p-4 backdrop-blur-sm">
+  <div class="relative max-w-xl w-full rounded-3xl bg-white p-6 sm:p-8 shadow-2xl max-h-[85vh] overflow-y-auto">
+    <button type="button" id="article-close" class="inline-flex items-center gap-1 text-xs font-semibold text-indigoBrand hover:underline">
+      ← Назад к сайту
+    </button>
+    <h3 id="article-title" class="mt-4 font-display text-2xl text-ink"></h3>
+    <div id="article-body" class="mt-4 space-y-3 text-sm sm:text-base leading-relaxed text-inkMuted"></div>
+    <div class="mt-6 pt-4 border-t border-indigoBrand/10 flex justify-end">
+      <a href="#booking" id="article-book" class="rounded-xl bg-indigoBrand px-5 py-2.5 text-sm font-medium text-white hover:bg-indigoDark">
+        Записаться на консультацию
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Legal Modal (99-Z Policy & Consent) -->
+<div id="legal-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-ink/70 p-4 backdrop-blur-sm">
+  <div class="relative max-w-xl w-full rounded-3xl bg-white p-6 sm:p-8 shadow-2xl max-h-[85vh] overflow-y-auto">
+    <div class="flex items-center justify-between gap-4">
+      <h3 id="legal-title" class="font-display text-xl text-ink"></h3>
+      <button type="button" id="legal-close" class="h-8 w-8 rounded-full bg-skyBg text-ink font-semibold hover:bg-skyTint">✕</button>
+    </div>
+    <div id="legal-body" class="mt-4 space-y-3 text-xs sm:text-sm leading-relaxed text-inkMuted"></div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // 1. Live Minsk Working Hours Status
+    function updateStatus() {
+      const el = document.getElementById('live-status-text');
+      if (!el) return;
+      try {
+        const nowStr = new Date().toLocaleString('en-US', { timeZone: 'Europe/Minsk', hour: '2-digit', hour12: false });
+        const h = parseInt(nowStr, 10);
+        if (h >= 9 && h < 20) {
+          el.textContent = 'Приём по записи · открыты до 20:00';
+        } else {
+          el.textContent = 'Приём по записи · Пн–Вс 09:00–20:00';
+        }
+      } catch (e) {
+        el.textContent = 'Приём по записи · Пн–Вс 09:00–20:00';
+      }
+    }
+    updateStatus();
+
+    // 2. Mobile Menu
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn?.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((a) => {
+      a.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBtn?.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // 3. Symptom Navigator (100% real data from many.html)
+    const SYMPTOMS = {
+      ingrown: {
+        tag: 'Без хирургического удаления ногтя',
+        price: '60–115 BYN',
+        title: 'Обработка вросшего ногтя и коррекция титановой нитью',
+        desc: 'Аккуратно убираем вросший сегмент без срыва всей ногтевой пластины, снимаем давление на кожу и при необходимости ставим перевязку или корректирующую титановую нить, чтобы ноготь рос ровно.',
+        steps: [
+          'Осмотр с врачебной оценкой состояния валика',
+          'Щадящая обработка вросшего угла (60–115 BYN, +2 перевязки)',
+          'Установка титановой нити при скручивании (75 BYN / 1 ноготь)'
+        ],
+        advice: 'Не распаривайте палец и не вырезайте угол самостоятельно — это усиливает отёк. Возьмите на приём свободную обувь с широким мысом.',
+        selectValue: 'Гигиеническая обработка вросшего сегмента ногтя (60–115 BYN)'
+      },
+      mycosis: {
+        tag: 'Медицинская аппаратная зачистка',
+        price: '95–160 BYN',
+        title: 'Обработка изменённых ногтей и зачистка онихолизиса',
+        desc: 'Деликатно удаляем поражённые, утолщённые или отслоившиеся участки ногтя, чтобы снять нагрузку при ходьбе, улучшить доступ средств и ускорить здоровый рост пластины.',
+        steps: [
+          'Оценка состояния пластин и рекомендации по обследованию',
+          'Аппаратная зачистка при онихомикозе (95–160 BYN)',
+          'Работа с посттравматическим изменением ногтя (87 BYN)'
+        ],
+        advice: 'Не перекрывайте изменённые ногти гель-лаком перед визитом. На приём желательно принести чистые носки.',
+        selectValue: 'Обработка измененных ногтевых пластин / онихомикоз (95–160 BYN)'
+      },
+      corn: {
+        tag: 'Без боли и долгого восстановления',
+        price: '50–70 BYN',
+        title: 'Удаление стержневых мозолей и подошвенных образований',
+        desc: 'Аккуратно высверливаем корень стержневой мозоли или обрабатываем подошвенное образование специальными фрезами, возвращая комфорт при ходьбе уже после первого визита.',
+        steps: [
+          'Определение вида образования (мозоль или подошвенное образование)',
+          'Обработка локальных гиперкератозов / стержневые мозоли (50–60 BYN)',
+          'Обработка подошвенного образования (50–70 BYN) и разгрузка зоны'
+        ],
+        advice: 'Откажитесь от кислотных пластырей из аптеки — они часто обжигают здоровую кожу вокруг мозоли и затрудняют обработку.',
+        selectValue: 'Обработка локальных гиперкератозов / стержневые мозоли (50–60 BYN)'
+      },
+      heels: {
+        tag: 'Комплексный уход за стопой',
+        price: '65–85 BYN',
+        title: 'Гигиеническая обработка стоп и работа со сложной стопой',
+        desc: 'Мягко убираем ороговения и трещины, приводим в порядок ногти и подбираем домашний уход с учётом причин сухости или повышенной потливости.',
+        steps: [
+          'Гигиеническая обработка стоп при трещинах и сухости (65 BYN)',
+          'Комплексный подологический педикюр (85 BYN)',
+          'Подбор домашнего ухода и рекомендации при гипергидрозе'
+        ],
+        advice: 'При трещинах не используйте агрессивные тёрки с лезвиями — лучше прийти на бережную аппаратную шлифовку.',
+        selectValue: 'Комплексный гигиенический педикюр (85 BYN)'
+      },
+      hematoma: {
+        tag: 'Срочная помощь после травмы',
+        price: '55 BYN',
+        title: 'Разгрузка ногтевой пластины при подногтевой гематоме',
+        desc: 'Снимаем давление под ногтем после ушиба или тесной обуви, обрабатываем зону и предотвращаем грубую деформацию ногтевой пластины в будущем.',
+        steps: [
+          'Осмотр после травмы или сдавливания обувью',
+          'Бережная разгрузка пластины при подногтевой гематоме (55 BYN)',
+          'Контроль отрастания здорового ногтя'
+        ],
+        advice: 'Чем раньше после травмы обратиться за разгрузкой, тем легче сохранить ровную форму ногтя.',
+        selectValue: 'Разгрузка ногтевой пластины при подногтевой гематоме (55 BYN)'
+      },
+      home: {
+        tag: 'Выезд по Гомелю',
+        price: 'прайс + 90 BYN',
+        title: 'Выездная консультация и оказание услуги на дому',
+        desc: 'Если пожилому или маломобильному человеку трудно добраться в кабинет, подолог приезжает со стерильным инструментом и оборудованием на дом.',
+        steps: [
+          'Осмотр и консультация на дому в удобное время',
+          'Выполнение необходимой обработки по прайсу кабинета',
+          'Доплата за выезд по городу (+90 BYN к стоимости услуги)'
+        ],
+        advice: 'При записи укажите адрес в Гомеле и опишите, какая помощь нужна, чтобы взять все необходимые материалы.',
+        selectValue: 'Выездная консультация и услуга на дому (прайс + 90 BYN)'
+      }
+    };
+
+    let activeServiceValue = SYMPTOMS.ingrown.selectValue;
+    const symptomTabs = document.querySelectorAll('.symptom-tab');
+    symptomTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-symptom');
+        const data = SYMPTOMS[key];
+        if (!data) return;
+
+        symptomTabs.forEach((b) => {
+          b.classList.remove('active', 'border-indigoBrand', 'bg-skyBg');
+          b.classList.add('border-indigoBrand/15', 'bg-white');
+        });
+        btn.classList.add('active', 'border-indigoBrand', 'bg-skyBg');
+        btn.classList.remove('border-indigoBrand/15', 'bg-white');
+
+        document.getElementById('sp-tag').textContent = data.tag;
+        document.getElementById('sp-price').textContent = data.price;
+        document.getElementById('sp-title').textContent = data.title;
+        document.getElementById('sp-desc').textContent = data.desc;
+        document.getElementById('sp-advice').textContent = data.advice;
+        document.getElementById('sp-steps').innerHTML = data.steps
+          .map((s) => `<li class="flex items-start gap-2"><span class="text-aqua font-bold">·</span><span>${s}</span></li>`)
+          .join('');
+        activeServiceValue = data.selectValue;
+      });
+    });
+
+    document.getElementById('sp-cta')?.addEventListener('click', () => {
+      const sel = document.getElementById('f-service');
+      if (sel) sel.value = activeServiceValue;
+      document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Click price row -> prefill booking form
+    document.querySelectorAll('.price-row').forEach((row) => {
+      row.addEventListener('click', () => {
+        const val = row.getAttribute('data-service');
+        const sel = document.getElementById('f-service');
+        if (sel && val) sel.value = val;
+        document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // 4. Before / After Interactive Slider
+    const CASES = {
+      heel: {
+        before: 'img/case_heel_before.jpg',
+        after: 'img/case_heel_after.jpg',
+        title: 'Глубокие трещины и сухость пяток',
+        desc: 'Деликатная аппаратная обработка гиперкератоза без травмирования живой кожи. Убираем ороговевший слой, снимаем натяжение трещин и подбираем домашний уход.',
+        price: '65–85 BYN'
+      },
+      ingrown: {
+        before: 'img/case_ingrown_before.jpg',
+        after: 'img/case_ingrown_after.jpg',
+        title: 'Вросший сегмент ногтя с воспалением',
+        desc: 'Щадящее освобождение бокового края ногтевой пластины без хирургического удаления. Боль уходит сразу после процедуры, а валик спокойно заживает.',
+        price: '60–115 BYN'
+      },
+      nail: {
+        before: 'img/case_nail_before.jpg',
+        after: 'img/case_nail_after.jpg',
+        title: 'Зачистка изменённой ногтевой пластины',
+        desc: 'Аккуратная обработка утолщённого ногтя с возвращением естественной толщины и аккуратного вида. Создаём чистую базу для дальнейшего восстановления.',
+        price: '95–160 BYN'
+      }
+    };
+
+    const baSlider = document.getElementById('ba-slider');
+    const baBeforeWrap = document.getElementById('ba-before-wrap');
+    const baDivider = document.getElementById('ba-divider');
+    function setSplit(pct) {
+      const clamped = Math.max(5, Math.min(95, pct));
+      baBeforeWrap.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+      baDivider.style.left = `${clamped}%`;
+    }
+    baSlider?.addEventListener('input', (e) => setSplit(Number(e.target.value)));
+
+    document.querySelectorAll('.case-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-case');
+        const c = CASES[key];
+        if (!c) return;
+        document.querySelectorAll('.case-btn').forEach((b) => {
+          b.classList.remove('active', 'bg-indigoBrand', 'text-white', 'border-indigoBrand');
+          b.classList.add('bg-white', 'text-ink', 'border-indigoBrand/20');
+        });
+        btn.classList.add('active', 'bg-indigoBrand', 'text-white', 'border-indigoBrand');
+        btn.classList.remove('bg-white', 'text-ink', 'border-indigoBrand/20');
+
+        document.getElementById('ba-before-img').src = c.before;
+        document.getElementById('ba-after-img').src = c.after;
+        document.getElementById('case-title').textContent = c.title;
+        document.getElementById('case-desc').textContent = c.desc;
+        document.getElementById('case-price').textContent = c.price;
+        if (baSlider) { baSlider.value = '50'; setSplit(50); }
+      });
+    });
+
+    // 5. Lightbox
+    const lbModal = document.getElementById('lightbox-modal');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-caption');
+    document.querySelectorAll('.lightbox-trigger').forEach((el) => {
+      el.addEventListener('click', () => {
+        lbImg.src = el.getAttribute('data-src') || '';
+        lbCap.textContent = el.getAttribute('data-caption') || '';
+        lbModal.classList.remove('hidden');
+        lbModal.classList.add('flex');
+      });
+    });
+    document.getElementById('lightbox-close')?.addEventListener('click', () => {
+      lbModal.classList.add('hidden');
+      lbModal.classList.remove('flex');
+    });
+    lbModal?.addEventListener('click', (e) => {
+      if (e.target === lbModal) {
+        lbModal.classList.add('hidden');
+        lbModal.classList.remove('flex');
+      }
+    });
+
+    // 6. Articles Modal (replaces empty blog.html stub)
+    const ARTICLES = {
+      a1: {
+        title: 'Почему нельзя вырезать угол вросшего ногтя самостоятельно',
+        paragraphs: [
+          'Когда угол ногтя начинает давить на кожу, первая реакция — вырезать его как можно глубже маникюрными ножницами. Но глубоко внутри остаётся острый незаметный край («шип»).',
+          'По мере роста ноготь проталкивает этот край в мягкие ткани, появляется отёк и воспаление. В кабинете подолог убирает вросший сегмент специальным инструментом, освобождает валик, а при склонности к скручиванию устанавливает титановую нить.'
+        ]
+      },
+      a2: {
+        title: 'Подолог или эстетический мастер: как действовать при изменении ногтей',
+        paragraphs: [
+          'Если ногтевая пластина изменила цвет, утолщилась, отошла от ложа (онихолизис) или затронута псориазом, стандартное покрытие гель-лаком создаёт «парниковый эффект» и маскирует проблему.',
+          'Подолог с медицинским образованием работает именно с восстановлением здоровья: бережно зачищает поражённую часть, не повреждая живые ткани, и помогает вернуть ногтям аккуратный вид без отказа в обслуживании.'
+        ]
+      },
+      a3: {
+        title: 'Повышенная потливость ног (гипергидроз): на что обратить внимание',
+        paragraphs: [
+          'Многие клиенты годами меняют стельки и обувь, но проблема не уходит. Повышенная потливость может быть связана не только с обувью, но и с работой эндокринной или нервной системы.',
+          'На первичной консультации мы оцениваем состояние кожи стоп, подбираем корректный домашний уход и при необходимости рекомендуем профильное обследование у врача.'
+        ]
+      }
+    };
+    const artModal = document.getElementById('article-modal');
+    document.querySelectorAll('.article-open').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const a = ARTICLES[btn.getAttribute('data-article')];
+        if (!a) return;
+        document.getElementById('article-title').textContent = a.title;
+        document.getElementById('article-body').innerHTML = a.paragraphs.map((p) => `<p>${p}</p>`).join('');
+        artModal.classList.remove('hidden');
+        artModal.classList.add('flex');
+      });
+    });
+    document.getElementById('article-close')?.addEventListener('click', () => {
+      artModal.classList.add('hidden');
+      artModal.classList.remove('flex');
+    });
+    document.getElementById('article-book')?.addEventListener('click', () => {
+      artModal.classList.add('hidden');
+      artModal.classList.remove('flex');
+    });
+
+    // 7. Legal Modals (RB Law 99-Z)
+    const LEGAL = {
+      policy: {
+        title: 'Политика обработки персональных данных',
+        html: `<p>Настоящая Политика разработана в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p>
+               <p><strong>Оператор:</strong> ИП Козыро Виктория Васильевна (УНП 491704393, г. Гомель, ул. Барыкина, 153, 2 этаж).</p>
+               <p><strong>Цели обработки:</strong> предварительная запись на приём в кабинет подологии, обратная связь по телефону и уточнение времени визита.</p>
+               <p>Персональные данные не передаются третьим лицам и хранятся только в течение срока, необходимого для оказания услуги или до отзыва согласия субъектом персональных данных.</p>`
+      },
+      consent: {
+        title: 'Согласие на обработку персональных данных',
+        html: `<p>Заполняя форму записи на сайте и проставляя отметку в чекбоксе, я даю свободное, однозначное и информированное согласие ИП Козыро Виктории Васильевне (УНП 491704393) на обработку моих персональных данных (имя, номер телефона, комментарий к записи).</p>
+               <p><strong>Перечень действий:</strong> сбор, систематизация, хранение, использование для звонка и записи на приём, удаление после достижения цели обработки.</p>
+               <p><strong>Права субъекта (ст. 10–15 Закона № 99-З):</strong> я вправе в любой момент отозвать согласие, запросить информацию об обработке или потребовать удаления данных по адресу vika.kozyro@mail.ru.</p>`
+      }
+    };
+    const legalModal = document.getElementById('legal-modal');
+    document.querySelectorAll('[data-legal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const d = LEGAL[btn.getAttribute('data-legal')];
+        if (!d) return;
+        document.getElementById('legal-title').textContent = d.title;
+        document.getElementById('legal-body').innerHTML = d.html;
+        legalModal.classList.remove('hidden');
+        legalModal.classList.add('flex');
+      });
+    });
+    document.getElementById('legal-close')?.addEventListener('click', () => {
+      legalModal.classList.add('hidden');
+      legalModal.classList.remove('flex');
+    });
+
+    // 8. Cookie Banner + Mobile Sticky Dock Sync (strictly hide mobile dock while cookie banner open!)
+    const COOKIE_KEY = 'podotoriya_cookie_v1';
+    const cookieBanner = document.getElementById('cookie-banner');
+    const mobileDock = document.getElementById('mobile-dock');
+    const settingsPanel = document.getElementById('cookie-settings-panel');
+
+    function syncCookieUI() {
+      const saved = localStorage.getItem(COOKIE_KEY);
+      if (saved) {
+        cookieBanner.classList.add('hidden');
+        mobileDock.classList.remove('hidden');
+      } else {
+        cookieBanner.classList.remove('hidden');
+        mobileDock.classList.add('hidden');
+      }
+    }
+    syncCookieUI();
+
+    function saveCookieChoice(analyticsEnabled) {
+      localStorage.setItem(COOKIE_KEY, JSON.stringify({ essential: true, analytics: analyticsEnabled, ts: Date.now() }));
+      syncCookieUI();
+    }
+
+    document.getElementById('cookie-accept-all')?.addEventListener('click', () => saveCookieChoice(true));
+    document.getElementById('cookie-reject-optional')?.addEventListener('click', () => saveCookieChoice(false));
+    document.getElementById('cookie-save-custom')?.addEventListener('click', () => {
+      const checked = document.getElementById('cookie-analytics')?.checked || false;
+      saveCookieChoice(checked);
+    });
+    document.getElementById('cookie-settings-toggle')?.addEventListener('click', () => {
+      settingsPanel.classList.toggle('hidden');
+    });
+    document.getElementById('open-cookie-settings-footer')?.addEventListener('click', () => {
+      localStorage.removeItem(COOKIE_KEY);
+      settingsPanel.classList.remove('hidden');
+      syncCookieUI();
+    });
+
+    // 9. Demo Booking Form Submission (with honeypot + 99-Z validation)
+    const form = document.getElementById('booking-form');
+    const feedback = document.getElementById('form-feedback');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const hp = form.querySelector('input[name="website"]')?.value;
+      if (hp) return;
+
+      const name = document.getElementById('f-name').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const consent = document.getElementById('f-consent').checked;
+
+      feedback.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'text-red-700', 'bg-sageSoft', 'border-sage', 'text-ink');
+
+      if (!name || phone.replace(/\D/g, '').length < 9) {
+        feedback.textContent = 'Пожалуйста, укажите имя и корректный номер телефона для связи.';
+        feedback.classList.add('bg-red-50', 'border-red-200', 'text-red-700');
+        return;
+      }
+      if (!consent) {
+        feedback.textContent = 'Для отправки заявки подтвердите согласие на обработку персональных данных.';
+        feedback.classList.add('bg-red-50', 'border-red-200', 'text-red-700');
+        return;
+      }
+
+      const service = document.getElementById('f-service').value;
+      feedback.innerHTML = `<strong>Заявка принята (демо-режим)!</strong><br/>${name}, выбранная услуга: «${service}». На боевом сайте заявка мгновенно поступает Виктории для подтверждения времени.`;
+      feedback.classList.add('bg-sageSoft', 'border-sage', 'text-ink');
+      form.reset();
+    });
+  })();
+</script>
+</body>
+</html>

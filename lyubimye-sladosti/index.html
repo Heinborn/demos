@@ -461,21 +461,32 @@
 
     .hero-copy {
       max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
     }
 
     .hero-title {
       margin-top: 14px;
       font-size: clamp(38px, 4.4vw, 60px);
-      line-height: 1.04;
+      line-height: 1.08;
+      text-align: center;
       color: var(--ivory);
+    }
+
+    .hero-title-line,
+    .hero-title-brand {
+      display: block;
     }
 
     .hero-title em {
       color: var(--gold-hero);
+      white-space: nowrap;
     }
 
     .hero-mission {
-      margin: 18px 0 0;
+      margin: 18px auto 0;
       max-width: 46ch;
       font-size: 16px;
       font-weight: 500;
@@ -488,6 +499,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       gap: 12px;
     }
 
@@ -1699,8 +1711,8 @@
 
       .hero-title {
         margin-top: 8px;
-        font-size: 31px;
-        line-height: 1.05;
+        font-size: clamp(28px, 8.2vw, 34px);
+        line-height: 1.08;
       }
 
       .hero-mission {
@@ -1711,6 +1723,7 @@
 
       .hero-cta-row {
         margin-top: 16px;
+        width: 100%;
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 10px;
@@ -1876,7 +1889,7 @@
       <div class="hero-bg">
         <img
           src="img/hero-boutique.jpg"
-          alt="Золотисто-бордовая подарочная шляпная коробка, шоколадные трюфели, мармелад и зефир на белом мраморе"
+          alt="Шоколадные конфеты, трюфели, мармелад и зефир в бордово-золотой коробке на белом мраморе"
           width="1344"
           height="756"
           loading="eager"
@@ -1890,10 +1903,11 @@
           <div class="hero-copy">
             <div class="kicker kicker--gold">✦ ЯКУТСК · ТЦ «ЯКУТЯНОЧКА» · БОЛЕЕ 20 ЛЕТ ✦</div>
             <h1 class="heading-display hero-title">
-              Конфетная лавка <em>«Любимые сладости»</em>
+              <span class="hero-title-line">Конфетная лавка</span>
+              <em class="hero-title-brand">«Любимые сладости»</em>
             </h1>
             <p class="hero-mission">
-              Наша главная цель — помочь клиентам выбрать вкусные и полезные сладости. Свежие конфеты, шоколад, мармелад, чай, кофе и подарочное оформление.
+              Наша главная цель — помочь клиентам выбрать вкусные и полезные сладости. Свежие конфеты, шоколад, мармелад, зефир, листовой чай и зерновой кофе.
             </p>
             <div class="hero-cta-row">
               <a href="#assortment" class="btn btn-gold">
@@ -1918,9 +1932,6 @@
           <h2 class="heading-display section-title">
             Сладости на <em>любой вкус</em>
           </h2>
-          <p class="section-subtitle">
-            Выберите интересующую категорию, чтобы увидеть её в витрине или уточнить наличие перед визитом в лавку.
-          </p>
           <div class="ornamental-rule" aria-hidden="true">
             <span class="line"></span>
             <span class="mark">✦</span>
@@ -2155,7 +2166,7 @@
             </li>
             <li>
               <span class="diamond" aria-hidden="true">✦</span>
-              <span><strong>Помощь с выбором на месте</strong> — подберём сладости к чаю, продукцию без сахара, зерновой кофе и подарочные наборы.</span>
+              <span><strong>Помощь с выбором на месте</strong> — подберём сладости к чаю, продукцию без сахара, листовой чай и зерновой кофе.</span>
             </li>
             <li>
               <span class="diamond" aria-hidden="true">✦</span>
@@ -2207,7 +2218,7 @@
             Как нас <em>найти</em>
           </h2>
           <p class="section-subtitle">
-            Заходите за свежими конфетами, зефиром, мармеладом, ароматным чаем или сладким подарком в любой день недели.
+            Заходите за свежими конфетами, зефиром, мармеладом, листовым чаем и зерновым кофе в любой день недели.
           </p>
         </div>
 
@@ -2413,7 +2424,7 @@
       const CATEGORY_META = {
         chocolates: {
           title: 'Конфеты шоколадные',
-          desc: 'Классические трюфели, пралине, ореховые и сливочные конфеты проверенных фабрик на каждый день и в подарок.',
+          desc: 'Классические трюфели, пралине, ореховые и сливочные конфеты проверенных фабрик на каждый день и к чаю.',
         },
         caramel: {
           title: 'Карамель',
@@ -2473,7 +2484,7 @@
         },
         tea: {
           title: 'Чай листовой',
-          desc: 'Ароматный чёрный, зелёный и травяной листовой чай, прекрасно дополняющий сладости и подарочные наборы.',
+          desc: 'Ароматный чёрный, зелёный и травяной листовой чай, прекрасно дополняющий любимые сладости.',
         },
         coffee: {
           title: 'Кофе зерновой',

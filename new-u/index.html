@@ -1,905 +1,1302 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Podology NEW U — Центр подологии и ногтевой эстетики в Бресте</title>
-  <meta name="description" content="Подолог в Бресте с 2014 года: аппаратный медицинский педикюр, коррекция вросших ногтей, фотодинамическая обработка PACT MED, SPA-уход. Ул. Гоголя, 12-2." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podology NEW U — Подология и уход за стопами и ногтями в Бресте</title>
+  <meta name="description" content="Центр ногтевой эстетики и подологии в Бресте (ул. Гоголя, 12-2). Работаем с 2014 года: коррекция вросших ногтей, аппарат PACT MED, медицинский педикюр, восстановление стопы и SPA-уход.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            ink: '#141414',
-            slateink: '#48504D',
-            alabaster: '#F8F9F8',
+            canvas: '#FAFBF9',
+            surface: '#FFFFFF',
+            soft: '#F1F5F2',
             sage: {
-              50: '#EEF3F1',
-              100: '#DCE7E2',
-              600: '#245C52',
-              700: '#1B473F',
+              DEFAULT: '#236B58',
+              hover: '#1A5344',
+              soft: '#E3EFEA',
+              muted: '#1D5B4B'
             },
+            ink: {
+              DEFAULT: '#141716',
+              secondary: '#45514D',
+              muted: '#64716C'
+            },
+            hairline: {
+              DEFAULT: '#DCE5E0',
+              strong: '#C2D0C9'
+            }
           },
           fontFamily: {
-            sans: ['"Golos Text"', 'system-ui', 'sans-serif'],
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-          },
-        },
-      },
+            display: ['Manrope', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
     };
   </script>
   <style>
-    body {
-      background-color: #F8F9F8;
-      color: #141414;
-      font-family: "Golos Text", system-ui, sans-serif;
+    :root {
+      --bg-canvas: #FAFBF9;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #F1F5F2;
+      --ink-primary: #141716;
+      --ink-secondary: #45514D;
+      --ink-muted: #64716C;
+      --accent: #236B58;
+      --accent-hover: #1A5344;
+      --accent-soft: #E3EFEA;
+      --hairline: #DCE5E0;
+      --hairline-strong: #C2D0C9;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    .brand-u-box {
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    }
+
+    h1, h2 {
+      text-wrap: balance;
+    }
+
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* Editorial-block button system (radius 6px, crisp tracking, tactile hover) */
+    .btn-editorial {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 1.5em;
-      height: 1.5em;
-      line-height: 1;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-weight: 700;
+      gap: 0.625rem;
+      min-height: 44px;
+      padding: 0.75rem 1.25rem;
+      border-radius: 6px;
+      font-family: 'Manrope', system-ui, sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      touch-action: manipulation;
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 160ms ease;
     }
-    /* Custom range slider for Before/After comparison */
+
+    .btn-editorial:active {
+      transform: scale(0.985);
+    }
+
+    .btn-editorial-primary {
+      background-color: #141716;
+      color: #FFFFFF;
+      border: 1px solid #141716;
+    }
+
+    .btn-editorial-primary:hover {
+      background-color: #236B58;
+      border-color: #236B58;
+    }
+
+    .btn-editorial-accent {
+      background-color: #236B58;
+      color: #FFFFFF;
+      border: 1px solid #236B58;
+    }
+
+    .btn-editorial-accent:hover {
+      background-color: #1A5344;
+      border-color: #1A5344;
+    }
+
+    .btn-editorial-outline {
+      background-color: #FFFFFF;
+      color: #141716;
+      border: 1px solid #C2D0C9;
+    }
+
+    .btn-editorial-outline:hover {
+      background-color: #F1F5F2;
+      border-color: #236B58;
+      color: #1A5344;
+    }
+
+    .btn-arrow {
+      transition: transform 180ms ease;
+    }
+
+    .btn-editorial:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
+    /* Explicit property transitions (no wildcard) */
+    .card-lift {
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .card-lift:hover {
+      transform: translateY(-2px);
+      border-color: #A7BCB2;
+      box-shadow: 0 8px 24px rgba(20, 23, 22, 0.05);
+    }
+
+    .img-zoom {
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .group:hover .img-zoom {
+      transform: scale(1.02);
+    }
+
+    .hairline-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(20, 23, 22, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 23, 22, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .modal-panel {
+      overscroll-behavior: contain;
+    }
+
     .ba-range {
       -webkit-appearance: none;
       appearance: none;
       background: transparent;
       cursor: ew-resize;
+      margin: 0;
     }
+
     .ba-range::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 9999px;
+      width: 36px;
+      height: 44px;
       background: transparent;
       cursor: ew-resize;
     }
+
     .ba-range::-moz-range-thumb {
-      width: 40px;
-      height: 40px;
-      border: 0;
+      width: 36px;
+      height: 44px;
       background: transparent;
+      border: 0;
       cursor: ew-resize;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn-editorial, .btn-arrow, .card-lift, .img-zoom {
+        transition: none !important;
+      }
+      .card-lift:hover, .group:hover .img-zoom, .btn-editorial:active {
+        transform: none !important;
+      }
     }
   </style>
 </head>
-<body class="bg-alabaster text-ink selection:bg-sage-100 selection:text-ink pb-20 md:pb-0">
+<body class="font-sans text-ink bg-canvas selection:bg-sage-soft selection:text-ink pb-20 md:pb-0">
+
   <script>
     const SITE_CONFIG = {
-      brandName: "Podology NEW U",
-      city: "Брест",
-      address: "г. Брест, ул. Гоголя, 12-2",
-      phoneDisplay: "+375 29 891-14-46",
-      phoneHref: "tel:+375298911446",
-      scheduleText: "Пн–Сб 10:00–18:00",
-      instagramUrl: "https://www.instagram.com/podologynewu/",
-      instagramHandle: "@podologynewu",
-      legalEntity: "ИП Войтковская В.Г.",
-      unp: "291338849",
-      coords: { lat: 52.090257, lon: 23.680444 },
-      yandexOrgUrl: "https://yandex.by/maps/org/120815118708/",
+      brand: 'Podology NEW U',
+      city: 'Брест',
+      address: 'г. Брест, ул. Гоголя, 12-2',
+      phoneDisplay: '+375 29 891-14-46',
+      phoneHref: 'tel:+375298911446',
+      instagramUrl: 'https://www.instagram.com/podologynewu/',
+      instagramHandle: '@podologynewu',
+      yandexOrgId: '120815118708',
+      yandexOrgUrl: 'https://yandex.by/maps/org/120815118708/',
+      yandexMapWidget: 'https://yandex.by/map-widget/v1/?ll=23.680444%2C52.090257&z=16&pt=23.680444,52.090257,pm2blm',
+      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=52.090257,23.680444',
+      legalEntity: 'ИП Войтковская В.Г.',
+      unp: 'УНП 291338849',
+      scheduleShort: 'Пн-Сб 10:00-18:00',
+      sinceYear: 2014
     };
   </script>
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-40 bg-ink/95 backdrop-blur-md text-white border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand Logo (cleanly aligned inside header) -->
-      <a href="#home" class="flex items-center gap-1.5 whitespace-nowrap shrink-0 group">
-        <span class="text-sm sm:text-base font-normal tracking-tight text-white/90">podology</span>
-        <span class="font-serif text-lg sm:text-xl font-bold tracking-wide text-white">NEW</span>
-        <span class="brand-u-box bg-white text-ink text-base sm:text-lg rounded-[3px] shadow-sm transition-transform group-hover:scale-105">U</span>
+  <header class="sticky top-0 z-40 bg-canvas/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Wordmark (fixed protruding [U] bug) -->
+      <a href="#home" class="inline-flex items-center gap-1.5 min-w-0 shrink-0 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-sage rounded-[6px]" aria-label="Podology NEW U — на главную">
+        <span class="font-display text-[15.5px] sm:text-[18px] font-medium tracking-[-0.02em] text-ink whitespace-nowrap">podology <strong class="font-extrabold">NEW</strong></span>
+        <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-[4px] bg-ink text-white font-display font-extrabold text-[13.5px] sm:text-[15px] leading-none shrink-0">U</span>
       </a>
 
-      <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium tracking-wide text-white/80 whitespace-nowrap">
-        <a href="#home" class="hover:text-white transition-colors">Главная</a>
-        <a href="#about" class="hover:text-white transition-colors">О нас</a>
-        <a href="#features" class="hover:text-white transition-colors">Услуги</a>
-        <a href="#showcase" class="hover:text-white transition-colors">Наши работы</a>
-        <a href="#contact" class="hover:text-white transition-colors">Контакты</a>
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-[14px] font-medium text-ink-secondary whitespace-nowrap" aria-label="Основное меню">
+        <a href="#home" class="py-2 hover:text-sage transition-colors duration-150">Главная</a>
+        <a href="#about" class="py-2 hover:text-sage transition-colors duration-150">О нас</a>
+        <a href="#features" class="py-2 hover:text-sage transition-colors duration-150">Услуги</a>
+        <a href="#showcase" class="py-2 hover:text-sage transition-colors duration-150">Наши работы</a>
+        <a href="#contact" class="py-2 hover:text-sage transition-colors duration-150">Контакты</a>
       </nav>
 
-      <!-- Desktop Actions -->
-      <div class="hidden md:flex items-center gap-4 whitespace-nowrap shrink-0">
-        <div class="hidden xl:flex items-center gap-2 text-xs text-white/75 border-r border-white/15 pr-4">
-          <span id="live-status-dot" class="h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
-          <span id="live-status-text">Пн–Сб 10:00–18:00</span>
+      <!-- Desktop Right Controls -->
+      <div class="hidden md:flex items-center gap-3 shrink-0">
+        <div class="hidden xl:inline-flex items-center gap-2 text-[13px] text-ink-secondary tabular-nums whitespace-nowrap pr-2 border-r border-hairline" id="live-status-wrap">
+          <span class="w-2 h-2 rounded-full bg-sage shrink-0" id="live-status-dot" aria-hidden="true"></span>
+          <span id="live-status-text">Пн-Сб 10:00-18:00</span>
         </div>
-        <a href="tel:+375298911446" class="text-sm font-semibold text-white hover:text-sage-100 transition-colors">
-          +375 29 891-14-46
+        <a href="tel:+375298911446" class="inline-flex items-center gap-1.5 min-h-[40px] px-2 text-[14px] font-semibold text-ink hover:text-sage tabular-nums whitespace-nowrap transition-colors duration-150" style="touch-action: manipulation;">
+          <svg class="w-4 h-4 text-sage shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+375 29 891-14-46</span>
         </a>
-        <a href="https://www.instagram.com/podologynewu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @podologynewu" class="p-2 rounded-lg border border-white/15 text-white/85 hover:text-white hover:border-white/40 transition-colors">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
+        <a href="https://www.instagram.com/podologynewu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @podologynewu" class="inline-flex items-center justify-center w-10 h-10 rounded-[6px] border border-hairline bg-white text-ink hover:border-sage hover:text-sage transition-colors duration-150 shrink-0" style="touch-action: manipulation;">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
         </a>
-        <button type="button" onclick="openBookingModal()" class="px-4 py-2 rounded-lg bg-white text-ink text-xs font-semibold hover:bg-sage-50 transition-colors">
-          Записаться
+        <button type="button" data-open-booking="Приём подолога" class="btn-editorial btn-editorial-primary !min-h-[40px] !py-2 !px-4 text-[14px] whitespace-nowrap">
+          <span>Записаться</span>
+          <svg class="w-3.5 h-3.5 btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </button>
       </div>
 
-      <!-- Mobile Header Quick Controls -->
-      <div class="flex md:hidden items-center gap-2 shrink-0">
-        <a href="tel:+375298911446" class="px-2.5 py-1.5 rounded-lg bg-white/10 text-xs font-medium text-white whitespace-nowrap">
+      <!-- Mobile Controls -->
+      <div class="flex md:hidden items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="tel:+375298911446" class="inline-flex items-center justify-center min-h-[42px] px-2.5 sm:px-3 rounded-[6px] border border-hairline bg-white text-[12.5px] sm:text-[13px] font-semibold text-ink tabular-nums whitespace-nowrap" style="touch-action: manipulation;">
           Позвонить
         </a>
-        <button type="button" id="mobile-menu-btn" aria-label="Открыть меню" class="p-2 rounded-lg border border-white/15 text-white">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
+        <button type="button" id="mobile-menu-open" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-drawer" class="inline-flex items-center justify-center w-[42px] h-[42px] rounded-[6px] border border-hairline bg-white text-ink" style="touch-action: manipulation;">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
-      </div>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-ink border-t border-white/10 px-4 py-4 space-y-3 text-sm">
-      <a href="#home" class="block py-1.5 text-white/90 hover:text-white mobile-nav-link">Главная</a>
-      <a href="#about" class="block py-1.5 text-white/90 hover:text-white mobile-nav-link">О нас</a>
-      <a href="#features" class="block py-1.5 text-white/90 hover:text-white mobile-nav-link">Услуги</a>
-      <a href="#showcase" class="block py-1.5 text-white/90 hover:text-white mobile-nav-link">Наши работы</a>
-      <a href="#contact" class="block py-1.5 text-white/90 hover:text-white mobile-nav-link">Контакты</a>
-      <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-white/70">
-        <span>г. Брест, ул. Гоголя, 12-2</span>
-        <span>Пн–Сб 10:00–18:00</span>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- HERO SECTION (Mobile: clean top photo + fade + content below, min-h-[100svh]; Desktop: architectural editorial split) -->
-    <section id="home" class="relative min-h-[calc(100svh-4rem)] flex flex-col justify-between bg-alabaster overflow-hidden pb-32 md:pb-0">
-      <!-- Mobile Hero Photo (strictly NO white title over photo!) -->
-      <div class="relative md:hidden h-[195px] w-full shrink-0 overflow-hidden bg-sage-50">
-        <img
-          src="img/hero-studio.jpg"
-          alt="Кабинет центра подологии Podology NEW U в Бресте"
-          class="w-full h-full object-cover object-center"
-        />
-        <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-alabaster via-alabaster/70 to-transparent"></div>
+  <!-- MOBILE DRAWER -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Мобильная навигация">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-ink/40 backdrop-blur-sm"></div>
+    <div class="modal-panel relative ml-auto w-full max-w-[320px] h-full bg-white border-l border-hairline flex flex-col justify-between p-5">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-hairline">
+          <span class="font-display font-bold text-[16px] text-ink">Podology NEW U</span>
+          <button type="button" id="mobile-menu-close" aria-label="Закрыть меню" class="inline-flex items-center justify-center w-11 h-11 rounded-[6px] border border-hairline text-ink hover:bg-soft" style="touch-action: manipulation;">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <nav class="mt-4 flex flex-col gap-1" aria-label="Мобильное меню">
+          <a href="#home" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-[6px] text-[15px] font-medium text-ink hover:bg-soft">Главная</a>
+          <a href="#triage" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-[6px] text-[15px] font-medium text-ink hover:bg-soft">Подбор процедуры</a>
+          <a href="#about" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-[6px] text-[15px] font-medium text-ink hover:bg-soft">О нас</a>
+          <a href="#features" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-[6px] text-[15px] font-medium text-ink hover:bg-soft">Услуги</a>
+          <a href="#showcase" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-[6px] text-[15px] font-medium text-ink hover:bg-soft">Наши работы</a>
+          <a href="#contact" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-[6px] text-[15px] font-medium text-ink hover:bg-soft">Контакты</a>
+        </nav>
       </div>
+      <div class="pt-4 border-t border-hairline space-y-3">
+        <div class="text-[13px] text-ink-secondary space-y-1 tabular-nums">
+          <div class="font-semibold text-ink">г. Брест, ул. Гоголя, 12-2</div>
+          <div>Пн-Сб 10:00-18:00 · Вс выходной</div>
+        </div>
+        <a href="tel:+375298911446" class="btn-editorial btn-editorial-outline w-full tabular-nums">+375 29 891-14-46</a>
+        <button type="button" data-open-booking="Приём подолога" class="btn-editorial btn-editorial-accent w-full">Записаться на приём</button>
+      </div>
+    </div>
+  </div>
 
-      <!-- Desktop Full-Width Layered Container -->
-      <div class="relative flex-1 flex items-center">
-        <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 md:py-14 lg:py-16">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-12 items-center">
-            <!-- Left Content -->
-            <div class="md:col-span-6 lg:col-span-6 space-y-3.5 md:space-y-6">
-              <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-medium uppercase tracking-[0.14em] text-sage-600">
-                <span class="h-1.5 w-1.5 rounded-full bg-sage-600"></span>
-                <span>Брест · ул. Гоголя, 12-2 · С 2014 года</span>
-              </div>
+  <!-- HERO: TRIPTYCH-SHOWCASE -->
+  <section id="home" class="relative hairline-grid-bg border-b border-hairline min-h-[calc(100svh-64px)] sm:min-h-0 flex flex-col justify-between sm:block">
+    <div class="relative max-w-[1200px] mx-auto px-0 sm:px-6 pt-0 sm:pt-10 pb-36 sm:pb-20 flex-1 flex flex-col justify-between sm:block">
+      <!-- Flex container so on <640px clean photo renders FIRST at top without text overlay, and offer renders below -->
+      <div class="flex flex-col">
 
-              <h1 class="font-serif text-[29px] leading-[1.08] sm:text-5xl lg:text-[56px] font-semibold text-ink tracking-tight">
-                Профессиональная подология и здоровье стоп
+        <!-- TOP OFFER BLOCK (order-2 on <640px, order-1 on >=640px) -->
+        <div class="order-2 sm:order-1 px-4 sm:px-0 pt-2.5 sm:pt-0">
+          <div class="flex items-center gap-2 text-[12px] sm:text-[13px] font-medium text-ink-secondary tabular-nums mb-1.5 sm:mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-sage shrink-0" aria-hidden="true"></span>
+            <span class="truncate">Брест · ул.&nbsp;Гоголя, 12-2 · С&nbsp;2014&nbsp;года</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 items-end">
+            <div class="lg:col-span-7 min-w-0">
+              <h1 class="font-display text-[26px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.03em] leading-[1.1] sm:leading-[1.08] text-ink">
+                Профессиональный уход за&nbsp;стопами и&nbsp;ногтями без&nbsp;боли
               </h1>
-
-              <p class="text-sm sm:text-lg text-slateink leading-relaxed max-w-xl">
-                Деликатное решение проблем ногтей и кожи стоп без боли и хирургии: аппаратный медицинский уход, коррекция вросших ногтей и терапия PACT MED.
+            </div>
+            <div class="lg:col-span-5 min-w-0 flex flex-col gap-2.5 sm:gap-3.5">
+              <p class="text-[14.5px] sm:text-[15.5px] leading-[1.45] sm:leading-[1.5] text-ink-secondary">
+                Коррекция вросшего ногтя, фотодинамическая обработка аппаратом PACT&nbsp;MED и&nbsp;медицинский аппаратный педикюр по&nbsp;предварительной записи.
               </p>
-
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
-                <button
-                  type="button"
-                  onclick="openBookingModal()"
-                  class="w-full sm:w-auto px-6 py-3 md:py-3.5 rounded-xl bg-ink text-white text-sm font-semibold hover:bg-sage-600 transition-colors shadow-sm text-center"
-                >
-                  Записаться на приём
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5">
+                <button type="button" data-open-booking="Приём подолога" class="btn-editorial btn-editorial-primary w-full sm:w-auto">
+                  <span>Записаться на приём</span>
+                  <svg class="w-4 h-4 btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
                 </button>
-                <a
-                  href="#showcase"
-                  class="w-full sm:w-auto px-6 py-3 md:py-3.5 rounded-xl bg-white border border-ink/15 text-ink text-sm font-semibold hover:border-ink/40 transition-colors text-center"
-                >
-                  Работы до и после
+                <a href="#triage" class="btn-editorial btn-editorial-outline w-full sm:w-auto">
+                  <span>Подобрать процедуру</span>
                 </a>
               </div>
-
-              <!-- Subtle Contact & Hours Line -->
-              <div class="pt-2.5 border-t border-ink/10 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm text-slateink">
-                <a href="tel:+375298911446" class="font-semibold text-ink hover:text-sage-600 transition-colors">
-                  +375 29 891-14-46
-                </a>
-                <span>Пн–Сб: 10:00–18:00</span>
-                <span class="hidden sm:inline">Предварительная запись</span>
-              </div>
-
-              <!-- Desktop Clean Key Facts (inline, unobstructed by cookie banner) -->
-              <div class="hidden md:grid grid-cols-3 gap-4 pt-3">
-                <div>
-                  <div class="font-serif text-2xl font-bold text-sage-600">2014</div>
-                  <div class="text-xs text-slateink leading-snug">год основания центра</div>
-                </div>
-                <div>
-                  <div class="font-serif text-2xl font-bold text-sage-600">10</div>
-                  <div class="text-xs text-slateink leading-snug">направлений ухода</div>
-                </div>
-                <div>
-                  <div class="font-serif text-2xl font-bold text-sage-600">PACT</div>
-                  <div class="text-xs text-slateink leading-snug">фотодинамическая терапия</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Desktop Architectural Studio Visual -->
-            <div class="hidden md:block md:col-span-6 lg:col-span-6">
-              <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-ink/10 border border-ink/10 bg-white">
-                <img
-                  src="img/hero-studio.jpg"
-                  alt="Стерильный кабинет подологии Podology NEW U в Бресте"
-                  class="w-full h-[480px] lg:h-[540px] object-cover object-center"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent pointer-events-none"></div>
-                <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-                  <div class="bg-white/95 backdrop-blur-md rounded-2xl px-4 py-3 shadow-lg border border-white/60">
-                    <div class="text-[11px] uppercase tracking-wider text-sage-600 font-semibold">Центр ногтевой эстетики</div>
-                    <div class="text-sm font-semibold text-ink mt-0.5">Немецкие протоколы Gehwol &amp; PACT MED</div>
-                  </div>
-                  <a href="https://www.instagram.com/podologynewu/" target="_blank" rel="noopener noreferrer" class="bg-ink/90 text-white backdrop-blur-md rounded-2xl px-4 py-3 text-xs font-medium hover:bg-sage-600 transition-colors shrink-0">
-                    @podologynewu ↗
-                  </a>
-                </div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-ink-muted tabular-nums">
+                <span>Пн-Сб 10:00-18:00</span>
+                <span aria-hidden="true">·</span>
+                <a href="tel:+375298911446" class="inline-flex items-center min-h-[40px] text-ink font-medium hover:text-sage transition-colors duration-150" style="touch-action: manipulation;">+375 29 891-14-46</a>
               </div>
             </div>
           </div>
         </div>
+
+        <!-- ASYMMETRIC TRIPTYCH (order-1 on <640px: pure top photo without white text over subject; order-2 on >=640px: 3-photo asymmetric triptych) -->
+        <div class="order-1 sm:order-2 sm:mt-8 grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
+          <!-- Large Lead Frame (Cabinet) -->
+          <figure class="sm:col-span-6 lg:col-span-6 sm:rounded-[12px] overflow-hidden sm:border sm:border-hairline bg-white flex flex-col">
+            <div class="relative h-[192px] sm:h-[320px] lg:h-[385px] overflow-hidden bg-soft">
+              <img
+                src="img/hero-studio.jpg"
+                alt="Светлый кабинет подологии Podology NEW U в Бресте: кресло, инструментальный столик и стерильное оснащение"
+                width="2200"
+                height="1238"
+                fetchpriority="high"
+                loading="eager"
+                class="w-full h-full object-cover object-center"
+              >
+              <!-- Soft mobile fade into canvas, no text overlaid on subject -->
+              <div class="sm:hidden absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-canvas to-transparent pointer-events-none"></div>
+            </div>
+            <figcaption class="hidden sm:flex items-center justify-between gap-3 px-4 py-2.5 bg-white border-t border-hairline text-[13px] text-ink-secondary">
+              <span class="font-medium text-ink">Кабинет на ул. Гоголя, 12-2</span>
+              <span class="text-ink-muted tabular-nums">Стерильный приём</span>
+            </figcaption>
+          </figure>
+
+          <!-- Detail Frame 1 (Care & Dermatological Recovery) — visible on tablet/desktop -->
+          <figure class="hidden sm:flex sm:col-span-3 lg:col-span-3 rounded-[12px] overflow-hidden border border-hairline bg-white flex-col">
+            <div class="h-[320px] lg:h-[385px] overflow-hidden bg-soft">
+              <img
+                src="img/o-nas.jpg"
+                alt="Бережный уход за кожей стоп и ногтями рук с профессиональной косметикой"
+                width="484"
+                height="586"
+                loading="eager"
+                class="w-full h-full object-cover object-center"
+              >
+            </div>
+            <figcaption class="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-white border-t border-hairline text-[13px] text-ink-secondary">
+              <span class="font-medium text-ink truncate">Восстановление кожи</span>
+              <span class="text-ink-muted shrink-0">Gehwol</span>
+            </figcaption>
+          </figure>
+
+          <!-- Detail Frame 2 (PACT MED Photodynamic Apparatus) — visible on tablet/desktop -->
+          <figure class="hidden sm:flex sm:col-span-3 lg:col-span-3 rounded-[12px] overflow-hidden border border-hairline bg-white flex-col">
+            <div class="h-[320px] lg:h-[385px] overflow-hidden bg-soft">
+              <img
+                src="img/usl/lechenie-gribka-nogtey-i-stopy.jpg"
+                alt="Фотодинамическая обработка ногтевых пластин аппаратом PACT MED"
+                width="600"
+                height="780"
+                loading="eager"
+                class="w-full h-full object-cover object-center"
+              >
+            </div>
+            <figcaption class="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-white border-t border-hairline text-[13px] text-ink-secondary">
+              <span class="font-medium text-ink truncate">Аппарат PACT MED</span>
+              <span class="text-ink-muted shrink-0">Фотодинамика</span>
+            </figcaption>
+          </figure>
+        </div>
+
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- INTERACTIVE WOW-FEATURE #1 + ABOUT SECTION: ПОДОЛОГИЧЕСКИЙ НАВИГАТОР -->
-    <section id="about" class="py-16 lg:py-24 bg-white border-t border-ink/5">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <!-- Left Story & Real Photo -->
-          <div class="lg:col-span-5 space-y-6">
-            <div>
-              <div class="text-xs font-semibold uppercase tracking-[0.16em] text-sage-600 mb-2">О центре Podology NEW U</div>
-              <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">
-                Здоровье и эстетика ваших стоп и рук с 2014 года
-              </h2>
-            </div>
-            <p class="text-sm sm:text-base text-slateink leading-relaxed">
-              Подология объединяет медицинскую диагностику, деликатное устранение сложных проблем и бережный уход. Мы применяем профессиональные средства и сертифицированное оборудование мировых производителей, помогая даже в непростых случаях.
-            </p>
-            <div class="rounded-2xl overflow-hidden border border-ink/10 bg-alabaster">
-              <img src="img/o-nas.jpg" alt="Профессиональный уход за стопами и руками в Podology NEW U" class="w-full h-72 object-cover object-center" />
-            </div>
-          </div>
+  <!-- NICHE FEATURE: INTERACTIVE PROCEDURE TRIAGE BY PROBLEM -->
+  <section id="triage" class="py-16 sm:py-20 bg-white border-b border-hairline">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <div class="text-[12px] font-semibold uppercase tracking-[0.08em] text-sage mb-2">Интерактивный подбор</div>
+        <h2 class="font-display text-[28px] sm:text-[36px] font-bold tracking-[-0.025em] leading-[1.14] text-ink">
+          Подбор процедуры по&nbsp;ситуации со&nbsp;стопой или&nbsp;ногтями
+        </h2>
+        <p class="mt-3 text-[15px] sm:text-[16px] leading-[1.55] text-ink-secondary">
+          Отметьте, что именно беспокоит: система сразу покажет подходящую методику, этапы приёма и удобный формат записи.
+        </p>
+      </div>
 
-          <!-- Right Interactive Symptom Navigator -->
-          <div class="lg:col-span-7 bg-alabaster rounded-3xl p-6 sm:p-8 border border-ink/10">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Selector Column (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-2.5 min-w-0" role="tablist" aria-label="Выбор проблемы стопы или ногтей">
+          <button type="button" role="tab" aria-selected="true" data-triage-id="ingrown" class="triage-tab w-full text-left px-4 py-3.5 rounded-[8px] border border-sage bg-sage-soft/55 transition-[background-color,border-color] duration-150 min-h-[56px] flex items-center justify-between gap-3 cursor-pointer" style="touch-action: manipulation;">
+            <div class="min-w-0">
+              <div class="font-display font-bold text-[15px] text-ink">Вросший ноготь и боль у валика</div>
+              <div class="text-[13px] text-ink-secondary mt-0.5">Коррекция скобами без удаления пластины</div>
+            </div>
+            <span class="triage-indicator w-2 h-2 rounded-full bg-sage shrink-0" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-triage-id="cracks" class="triage-tab w-full text-left px-4 py-3.5 rounded-[8px] border border-hairline bg-canvas hover:border-hairline-strong transition-[background-color,border-color] duration-150 min-h-[56px] flex items-center justify-between gap-3 cursor-pointer" style="touch-action: manipulation;">
+            <div class="min-w-0">
+              <div class="font-display font-bold text-[15px] text-ink">Трещины на пятках и натоптыши</div>
+              <div class="text-[13px] text-ink-secondary mt-0.5">Обработка гиперкератоза и восстановление дермы</div>
+            </div>
+            <span class="triage-indicator w-2 h-2 rounded-full bg-hairline-strong shrink-0" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-triage-id="pact" class="triage-tab w-full text-left px-4 py-3.5 rounded-[8px] border border-hairline bg-canvas hover:border-hairline-strong transition-[background-color,border-color] duration-150 min-h-[56px] flex items-center justify-between gap-3 cursor-pointer" style="touch-action: manipulation;">
+            <div class="min-w-0">
+              <div class="font-display font-bold text-[15px] text-ink">Изменение цвета или отслоение ногтя</div>
+              <div class="text-[13px] text-ink-secondary mt-0.5">Фотодинамическая обработка аппаратом PACT&nbsp;MED</div>
+            </div>
+            <span class="triage-indicator w-2 h-2 rounded-full bg-hairline-strong shrink-0" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-triage-id="medical" class="triage-tab w-full text-left px-4 py-3.5 rounded-[8px] border border-hairline bg-canvas hover:border-hairline-strong transition-[background-color,border-color] duration-150 min-h-[56px] flex items-center justify-between gap-3 cursor-pointer" style="touch-action: manipulation;">
+            <div class="min-w-0">
+              <div class="font-display font-bold text-[15px] text-ink">Безопасный регулярный уход за стопами</div>
+              <div class="text-[13px] text-ink-secondary mt-0.5">Аппаратный медицинский необрезной педикюр</div>
+            </div>
+            <span class="triage-indicator w-2 h-2 rounded-full bg-hairline-strong shrink-0" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-triage-id="spa" class="triage-tab w-full text-left px-4 py-3.5 rounded-[8px] border border-hairline bg-canvas hover:border-hairline-strong transition-[background-color,border-color] duration-150 min-h-[56px] flex items-center justify-between gap-3 cursor-pointer" style="touch-action: manipulation;">
+            <div class="min-w-0">
+              <div class="font-display font-bold text-[15px] text-ink">Усталость ног, сухость кожи рук и стоп</div>
+              <div class="text-[13px] text-ink-secondary mt-0.5">SPA-уход, рефлексотерапия и массаж стоп</div>
+            </div>
+            <span class="triage-indicator w-2 h-2 rounded-full bg-hairline-strong shrink-0" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <!-- Readout Panel (7 cols, max 2 nesting levels) -->
+        <div class="lg:col-span-7 min-w-0 rounded-[12px] border border-hairline bg-canvas overflow-hidden" role="tabpanel" id="triage-panel">
+          <div class="grid grid-cols-1 md:grid-cols-12">
+            <div class="md:col-span-5 bg-soft border-b md:border-b-0 md:border-r border-hairline">
+              <img
+                id="triage-img"
+                src="img/usl/lechenie-vrosshego-nogtya.jpg"
+                alt="Коррекция вросших ногтей корректирующей скобой"
+                width="600"
+                height="624"
+                loading="lazy"
+                class="w-full h-[220px] md:h-full md:min-h-[340px] object-cover object-center"
+              >
+            </div>
+            <div class="md:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0 bg-white">
               <div>
-                <span class="text-xs font-semibold uppercase tracking-[0.14em] text-sage-600">Интерактивный подбор</span>
-                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-1">Что вас беспокоит сейчас?</h3>
-              </div>
-              <span class="text-xs text-slateink bg-white px-3 py-1 rounded-full border border-ink/10">Выберите ситуацию</span>
-            </div>
-
-            <!-- Problem Selector Buttons -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6" id="symptom-tabs">
-              <button type="button" data-symptom="ingrown" class="symptom-btn text-left px-4 py-3 rounded-xl border border-ink bg-ink text-white text-sm font-medium transition-all">
-                Вросший ноготь и дискомфорт при ходьбе
-              </button>
-              <button type="button" data-symptom="pact" class="symptom-btn text-left px-4 py-3 rounded-xl border border-ink/15 bg-white text-ink hover:border-sage-600 text-sm font-medium transition-all">
-                Изменение цвета или структуры ногтя (PACT)
-              </button>
-              <button type="button" data-symptom="skin" class="symptom-btn text-left px-4 py-3 rounded-xl border border-ink/15 bg-white text-ink hover:border-sage-600 text-sm font-medium transition-all">
-                Мозоли, натоптыши, трещины и гиперкератоз
-              </button>
-              <button type="button" data-symptom="spa" class="symptom-btn text-left px-4 py-3 rounded-xl border border-ink/15 bg-white text-ink hover:border-sage-600 text-sm font-medium transition-all">
-                Регулярный медицинский, детский или SPA-уход
-              </button>
-            </div>
-
-            <!-- Dynamic Result Card -->
-            <div id="symptom-panel" class="bg-white rounded-2xl p-5 sm:p-6 border border-ink/10 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-              <div class="sm:col-span-5 rounded-xl overflow-hidden bg-sage-50 h-48 sm:h-52">
-                <img id="symptom-img" src="img/usl/lechenie-vrosshego-nogtya.jpg" alt="Коррекция вросших ногтей" class="w-full h-full object-cover" />
-              </div>
-              <div class="sm:col-span-7 space-y-3">
-                <div id="symptom-tag" class="text-[11px] font-semibold uppercase tracking-wider text-sage-600">Рекомендуемое решение</div>
-                <h4 id="symptom-title" class="font-serif text-2xl font-semibold text-ink">Коррекция вросших ногтей</h4>
-                <p id="symptom-desc" class="text-sm text-slateink leading-relaxed">
-                  Бережное снятие давления на боковой валик и установка корректирующей системы, которая постепенно выравнивает рост ногтевой пластины без хирургического удаления.
-                </p>
-                <div class="pt-1 flex flex-wrap items-center gap-3">
-                  <button type="button" id="symptom-book-btn" onclick="openBookingWithService('Коррекция вросших ногтей')" class="px-5 py-2.5 rounded-xl bg-sage-600 text-white text-xs sm:text-sm font-semibold hover:bg-sage-700 transition-colors">
-                    Записаться на эту процедуру
-                  </button>
-                  <span class="text-xs text-slateink">Стоимость уточняется при записи</span>
+                <div class="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-sage" id="triage-kicker">
+                  Ортониксия · Вросший ноготь
                 </div>
+                <h3 class="mt-1.5 font-display text-[22px] font-bold tracking-[-0.02em] text-ink" id="triage-title">
+                  Коррекция вросших ногтей
+                </h3>
+                <p class="mt-2.5 text-[14.5px] leading-[1.55] text-ink-secondary" id="triage-desc">
+                  Щадящее выравнивание формы ногтевой пластины с помощью корректирующей системы без хирургического вмешательства. Снимает острое давление на боковой валик и позволяет спокойно носить обычную обувь.
+                </p>
+
+                <dl class="mt-4 pt-4 border-t border-hairline space-y-2.5 text-[13.5px]">
+                  <div class="flex items-start gap-2.5">
+                    <dt class="font-display font-bold text-sage tabular-nums shrink-0">01</dt>
+                    <dd class="text-ink" id="triage-step-1">Осмотр состояния пластины и бережная обработка края без боли</dd>
+                  </div>
+                  <div class="flex items-start gap-2.5">
+                    <dt class="font-display font-bold text-sage tabular-nums shrink-0">02</dt>
+                    <dd class="text-ink" id="triage-step-2">Подбор и установка корректирующей скобы или нити по форме ногтя</dd>
+                  </div>
+                  <div class="flex items-start gap-2.5">
+                    <dt class="font-display font-bold text-sage tabular-nums shrink-0">03</dt>
+                    <dd class="text-ink" id="triage-step-3">План контрольных коррекций и рекомендации по уходу дома</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="pt-4 border-t border-hairline space-y-3">
+                <div class="text-[12.5px] text-ink-muted leading-[1.45]" id="triage-note">
+                  Стоимость зависит от стадии и подбирается после осмотра. Сориентируем по объёму ухода при записи.
+                </div>
+                <button type="button" id="triage-cta" data-open-booking="Коррекция вросших ногтей" class="btn-editorial btn-editorial-accent w-full">
+                  <span id="triage-cta-text">Записаться: Коррекция вросших ногтей</span>
+                  <svg class="w-4 h-4 btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                </button>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SERVICES CATALOG (ALL 10 REAL SERVICES, ZERO INVENTED PRICES) -->
-    <section id="features" class="py-16 lg:py-24 bg-alabaster border-t border-ink/5">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div class="max-w-2xl">
-            <div class="text-xs font-semibold uppercase tracking-[0.16em] text-sage-600 mb-2">Направления работы</div>
-            <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-ink leading-tight">
-              Все 10 услуг центра Podology NEW U
-            </h2>
-            <p class="text-sm sm:text-base text-slateink mt-2">
-              Применяем сертифицированные инструменты и современные методики, подбирая индивидуальное решение для каждого гостя.
-            </p>
-          </div>
+  <!-- ABOUT SECTION -->
+  <section id="about" class="py-16 sm:py-20 bg-canvas border-b border-hairline">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div class="lg:col-span-6 min-w-0">
+          <div class="text-[12px] font-semibold uppercase tracking-[0.08em] text-sage mb-2">О центре · О нас</div>
+          <h2 class="font-display text-[28px] sm:text-[36px] font-bold tracking-[-0.025em] leading-[1.14] text-ink">
+            Практикуем подологию в&nbsp;Бресте с&nbsp;2014&nbsp;года
+          </h2>
+          <p class="mt-4 text-[15.5px] leading-[1.6] text-ink-secondary">
+            <strong class="text-ink font-semibold">Podology NEW U</strong> работает с диагностикой и решением задач кожи стоп и ногтевых пластин. В сложных ситуациях обычного эстетического педикюра недостаточно: нужен бережный аппаратный подход, точные методики и проверенные европейские препараты.
+          </p>
+          <p class="mt-3 text-[15.5px] leading-[1.6] text-ink-secondary">
+            Правильный уход возвращает стопам не только аккуратный вид, но и комфорт при каждом шаге без боли и стеснения.
+          </p>
 
-          <!-- Category Filter -->
-          <div class="flex flex-wrap gap-2" id="service-filters">
-            <button type="button" data-filter="all" class="svc-filter px-4 py-2 rounded-xl text-xs font-semibold bg-ink text-white transition-colors">Все (10)</button>
-            <button type="button" data-filter="podology" class="svc-filter px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-ink/15 text-ink hover:border-ink transition-colors">Подология (4)</button>
-            <button type="button" data-filter="care" class="svc-filter px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-ink/15 text-ink hover:border-ink transition-colors">Уход и семья (4)</button>
-            <button type="button" data-filter="spa" class="svc-filter px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-ink/15 text-ink hover:border-ink transition-colors">SPA (2)</button>
+          <!-- Clean Stripe hairline focus list (not 3 pills, not fake stats) -->
+          <div class="mt-7 border-t border-hairline divide-y divide-hairline">
+            <div class="py-3.5 flex items-baseline justify-between gap-4">
+              <span class="font-display font-semibold text-[15px] text-ink">Мозоли и натоптыши</span>
+              <span class="text-[13.5px] text-ink-secondary text-right">Точечное аппаратное снятие без ожогов и лезвий</span>
+            </div>
+            <div class="py-3.5 flex items-baseline justify-between gap-4">
+              <span class="font-display font-semibold text-[15px] text-ink">Гиперкератоз и трещины</span>
+              <span class="text-[13.5px] text-ink-secondary text-right">Восстановление эластичности кожи стопы</span>
+            </div>
+            <div class="py-3.5 flex items-baseline justify-between gap-4">
+              <span class="font-display font-semibold text-[15px] text-ink">Вросшие ногти</span>
+              <span class="text-[13.5px] text-ink-secondary text-right">Ортониксия, установка систем коррекции</span>
+            </div>
+            <div class="py-3.5 flex items-baseline justify-between gap-4">
+              <span class="font-display font-semibold text-[15px] text-ink">Восстановление пластин</span>
+              <span class="text-[13.5px] text-ink-secondary text-right">Аппарат PACT MED, протезирование и защита</span>
+            </div>
           </div>
         </div>
 
-        <!-- Services Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="services-grid">
-          <!-- 1 -->
-          <article data-cat="podology" class="svc-card bg-white rounded-2xl border border-ink/10 overflow-hidden flex flex-col justify-between hover:shadow-lg hover:border-sage-600/40 transition-all">
+        <div class="lg:col-span-6 min-w-0 grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
+          <div class="sm:col-span-7 rounded-[12px] overflow-hidden border border-hairline bg-white flex flex-col">
+            <img
+              src="img/usl/refleksoterapiya-stop.jpg"
+              alt="Бережная работа с кожей ног и стоп в кабинете Podology NEW U"
+              width="980"
+              height="653"
+              loading="lazy"
+              class="w-full h-[220px] sm:h-[260px] object-cover object-center"
+            >
+            <div class="p-4 border-t border-hairline">
+              <div class="font-display font-bold text-[15px] text-ink">Деликатная методика</div>
+              <p class="mt-1 text-[13.5px] text-ink-secondary leading-[1.5]">
+                Приём подходит женщинам, мужчинам, детям и людям с повышенной чувствительностью кожи.
+              </p>
+            </div>
+          </div>
+          <div class="sm:col-span-5 rounded-[12px] overflow-hidden border border-hairline bg-soft p-5 flex flex-col justify-between">
             <div>
-              <div class="h-44 overflow-hidden bg-sage-50">
-                <img src="img/o-nas.jpg" alt="Аппаратный медицинский необрезной педикюр" class="w-full h-full object-cover" />
-              </div>
-              <div class="p-5 space-y-2">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-sage-600">Подология</div>
-                <h3 class="font-serif text-xl font-semibold text-ink leading-snug">Аппаратный (медицинский) необрезной педикюр</h3>
-                <p class="text-sm text-slateink leading-relaxed">Деликатная обработка стопы и ногтей профессиональными фрезами без травматичного распаривания и порезов.</p>
-              </div>
+              <div class="text-[12px] font-semibold uppercase tracking-[0.06em] text-sage">Стандарт приёма</div>
+              <div class="mt-2 font-display text-[19px] font-bold leading-[1.25] text-ink">Предварительная запись без очереди</div>
+              <p class="mt-2.5 text-[13.5px] leading-[1.55] text-ink-secondary">
+                Перед процедурой обязательно обсуждаем задачу, чтобы выделить достаточно времени под спокойную обработку.
+              </p>
             </div>
-            <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-ink/5">
-              <span class="text-xs text-slateink">По предварительной записи</span>
-              <button type="button" onclick="openBookingWithService('Аппаратный (медицинский) необрезной педикюр')" class="text-xs font-semibold text-sage-600 hover:text-ink transition-colors">Записаться →</button>
-            </div>
-          </article>
-
-          <!-- 2 -->
-          <article data-cat="podology" class="svc-card bg-white rounded-2xl border border-ink/10 overflow-hidden flex flex-col justify-between hover:shadow-lg hover:border-sage-600/40 transition-all">
-            <div>
-              <div class="h-44 overflow-hidden bg-sage-50">
-                <img src="img/usl/lechenie-vrosshego-nogtya.jpg" alt="Коррекция вросших ногтей" class="w-full h-full object-cover" />
-              </div>
-              <div class="p-5 space-y-2">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-sage-600">Подология</div>
-                <h3 class="font-serif text-xl font-semibold text-ink leading-snug">Коррекция вросших ногтей</h3>
-                <p class="text-sm text-slateink leading-relaxed">Быстрое облегчение боли и установка современных корректирующих систем для правильного роста ногтя.</p>
-              </div>
-            </div>
-            <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-ink/5">
-              <span class="text-xs text-slateink">По предварительной записи</span>
-              <button type="button" onclick="openBookingWithService('Коррекция вросших ногтей')" class="text-xs font-semibold text-sage-600 hover:text-ink transition-colors">Записаться →</button>
-            </div>
-          </article>
-
-          <!-- 3 -->
-          <article data-cat="podology" class="svc-card bg-white rounded-2xl border border-ink/10 overflow-hidden flex flex-col justify-between hover:shadow-lg hover:border-sage-600/40 transition-all">
-            <div>
-              <div class="h-44 overflow-hidden bg-sage-50">
-                <img src="img/usl/lechenie-gribka-nogtey-i-stopy.jpg" alt="Фотодинамическая обработка PACT-Nagelpilz-Therapie" class="w-full h-full object-cover" />
-              </div>
-              <div class="p-5 space-y-2">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-sage-600">Немецкая методика PACT MED</div>
-                <h3 class="font-serif text-xl font-semibold text-ink leading-snug">Устранение проблем со стопой и ногтями</h3>
-                <p class="text-sm text-slateink leading-relaxed">Фотодинамическая обработка на аппарате PACT-Nagelpilz-Therapie. Безопасная процедура, подходящая всем категориям людей.</p>
-              </div>
-            </div>
-            <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-ink/5">
-              <span class="text-xs text-slateink">По предварительной записи</span>
-              <button type="button" onclick="openBookingWithService('Устранение проблем со стопой и ногтями (PACT MED)')" class="text-xs font-semibold text-sage-600 hover:text-ink transition-colors">Записаться →</button>
-            </div>
-          </article>
-
-          <!-- 4 -->
-          <article data-cat="podology" class="svc-card bg-white rounded-2xl border border-ink/10 overflow-hidden flex flex-col justify-between hover:shadow-lg hover:border-sage-600/40 transition-all">
-            <div>
-              <div class="h-44 overflow-hidden bg-sage-50">
-                <img src="img/usl/lechenie-treschin-vosstanovlenie-dermy-stopy.jpg" alt="Обработка трещин, восстановление дермы стопы" class="w-full h-full object-cover" />
-              </div>
-              <div class="p-5 space-y-2">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-sage-600">Подология</div>
-                <h3 class="font-serif text-xl font-semibold text-ink leading-snug">Обработка трещин, восстановление дермы стопы</h3>
-                <p class="text-sm text-slateink leading-relaxed">Аккуратное снятие ороговения, глубокое восстановление эластичности кожи и подбор домашнего ухода.</p>
-              </div>
-            </div>
-            <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-ink/5">
-              <span class="text-xs text-slateink">По предварительной записи</span>
-              <button type="button" onclick="openBookingWithService('Обработка трещин, восстановление дермы стопы')" class="text-xs font-semibold text-sage-600 hover:text-ink transition-colors">Записаться →</button>
-            </div>
-          </article>
-
-          <!-- 5 -->
-          <article data-cat="spa" class="svc-card bg-white rounded-2xl border border-ink/10 overflow-hidden flex flex-col justify-between hover:shadow-lg hover:border-sage-600/40 transition-all">
-            <div>
-              <div class="h-44 overflow-hidden bg-sage-50">
-                <img src="img/usl/SPA-pedicure.jpg" alt="SPA pedicure" class="w-full h-full object-cover" />
-              </div>
-              <div class="p-5 space-y-2">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-sage-600">SPA-ритуалы</div>
-                <h3 class="font-serif text-xl font-semibold text-ink leading-snug">SPA Pedicure</h3>
-                <p class="text-sm text-slateink leading-relaxed">Расслабляющий уход за стопами с питательными масками, мягким пилингом и восстановлением мягкости кожи.</p>
-              </div>
-            </div>
-            <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-ink/5">
-              <span class="text-xs text-slateink">По предварительной записи</span>
-              <button type="button" onclick="openBookingWithService('SPA Pedicure')" class="text-xs font-semibold text-sage-600 hover:text-ink transition-colors">Записаться →</button>
-            </div>
-          </article>
-
-          <!-- 6 -->
-          <article data-cat="spa" class="svc-card bg-white rounded-2xl border border-ink/10 overflow-hidden flex flex-col justify-between hover:shadow-lg hover:border-sage-600/40 transition-all">
-            <div>
-              <div class="h-44 overflow-hidden bg-sage-50">
-                <img src="img/usl/SPA-manicure.png" alt="SPA manicure" class="w-full h-full object-cover" />
-              </div>
-              <div class="p-5 space-y-2">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-sage-600">SPA-ритуалы</div>
-                <h3 class="font-serif text-xl font-semibold text-ink leading-snug">SPA Manicure</h3>
-                <p class="text-sm text-slateink leading-relaxed">Комплексное увлажнение и питание кожи рук, бережный уход за кутикулой и восстановление блеска ногтей.</p>
-              </div>
-            </div>
-            <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-ink/5">
-              <span class="text-xs text-slateink">По предварительной записи</span>
-              <button type="button" onclick="openBookingWithService('SPA Manicure')" class="text-xs font-semibold text-sage-600 hover:text-ink transition-colors">Записаться →</button>
-            </div>
-          </article>
-
-          <!-- 7 -->
-          <article data-cat="care" class="svc-card bg-white rounded-2xl border border-ink/10 overflow-hidden flex flex-col justify-between hover:shadow-lg hover:border-sage-600/40 transition-all">
-            <div>
-              <div class="h-44 overflow-hidden bg-sage-50">
-                <img src="img/usl/refleksoterapiya-stop.jpg" alt="Массаж стоп" class="w-full h-full object-cover" />
-              </div>
-              <div class="p-5 space-y-2">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-sage-600">Уход и восстановление</div>
-                <h3 class="font-serif text-xl font-semibold text-ink leading-snug">Массаж стоп</h3>
-                <p class="text-sm text-slateink leading-relaxed">Снятие напряжения и усталости ног после нагрузок, улучшение микроциркуляции и ощущения лёгкости.</p>
-              </div>
-            </div>
-            <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-ink/5">
-              <span class="text-xs text-slateink">По предварительной записи</span>
-              <button type="button" onclick="openBookingWithService('Массаж стоп')" class="text-xs font-semibold text-sage-600 hover:text-ink transition-colors">Записаться →</button>
-            </div>
-          </article>
-
-          <!-- 8 -->
-          <article data-cat="care" class="svc-card bg-white rounded-2xl border border-ink/10 p-5 flex flex-col justify-between hover:shadow-lg hover:border-sage-600/40 transition-all">
-            <div class="space-y-2">
-              <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sage-50 text-sage-600 mb-1">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              </div>
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-sage-600">Эстетический уход</div>
-              <h3 class="font-serif text-xl font-semibold text-ink leading-snug">Маникюр необрезной</h3>
-              <p class="text-sm text-slateink leading-relaxed">Атравматичная обработка кутикулы и придание аккуратной формы ногтям без повреждения защитного валика.</p>
-            </div>
-            <div class="pt-4 mt-4 flex items-center justify-between border-t border-ink/5">
-              <span class="text-xs text-slateink">По предварительной записи</span>
-              <button type="button" onclick="openBookingWithService('Маникюр необрезной')" class="text-xs font-semibold text-sage-600 hover:text-ink transition-colors">Записаться →</button>
-            </div>
-          </article>
-
-          <!-- 9 -->
-          <article data-cat="care" class="svc-card bg-white rounded-2xl border border-ink/10 p-5 flex flex-col justify-between hover:shadow-lg hover:border-sage-600/40 transition-all">
-            <div class="space-y-2">
-              <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sage-50 text-sage-600 mb-1">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>
-              </div>
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-sage-600">Для всей семьи</div>
-              <h3 class="font-serif text-xl font-semibold text-ink leading-snug">Детский уход</h3>
-              <p class="text-sm text-slateink leading-relaxed">Бережный осмотр и щадящий уход за детскими ногтями и стопами, профилактика врастания при росте и спорте.</p>
-            </div>
-            <div class="pt-4 mt-4 flex items-center justify-between border-t border-ink/5">
-              <span class="text-xs text-slateink">По предварительной записи</span>
-              <button type="button" onclick="openBookingWithService('Детский уход')" class="text-xs font-semibold text-sage-600 hover:text-ink transition-colors">Записаться →</button>
-            </div>
-          </article>
-
-          <!-- 10 -->
-          <article data-cat="care" class="svc-card bg-white rounded-2xl border border-ink/10 p-5 flex flex-col justify-between hover:shadow-lg hover:border-sage-600/40 transition-all lg:col-span-3">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div class="space-y-1.5 max-w-2xl">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-sage-600">Гигиена и комфорт</div>
-                <h3 class="font-serif text-2xl font-semibold text-ink">Мужской педикюр и маникюр</h3>
-                <p class="text-sm text-slateink leading-relaxed">Гигиеническая аппаратная обработка стоп и рук без декоративного покрытия: комфорт в повседневной обуви и при занятиях спортом.</p>
-              </div>
-              <button type="button" onclick="openBookingWithService('Мужской педикюр и маникюр')" class="shrink-0 px-5 py-3 rounded-xl bg-ink text-white text-xs sm:text-sm font-semibold hover:bg-sage-600 transition-colors">
-                Записаться на мужской уход
+            <div class="mt-6 pt-4 border-t border-hairline-strong space-y-2 text-[13px] tabular-nums text-ink">
+              <div>г. Брест, ул. Гоголя, 12-2</div>
+              <div class="text-ink-secondary">Пн-Сб 10:00-18:00</div>
+              <button type="button" data-open-booking="Консультация подолога" class="btn-editorial btn-editorial-outline w-full mt-2 !min-h-[40px] text-[13.5px]">
+                Записаться на осмотр
               </button>
             </div>
-          </article>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- INTERACTIVE WOW-FEATURE #2: REAL BEFORE / AFTER SLIDER -->
-    <section id="showcase" class="py-16 lg:py-24 bg-ink text-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-[0.16em] text-sage-100 mb-2">Реальная практика центра</div>
-            <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-white">
-              Наши работы: до и после
-            </h2>
-            <p class="text-sm sm:text-base text-white/70 mt-2">
-              Потяните ползунок влево или вправо, чтобы сравнить исходную ситуацию и результат работы специалиста.
-            </p>
-          </div>
-          <a href="https://www.instagram.com/podologynewu/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/20 text-xs sm:text-sm font-medium text-white hover:bg-white hover:text-ink transition-colors self-start md:self-auto">
-            <span>Следите за нашими последними работами в Instagram</span>
-            <span>↗</span>
-          </a>
+  <!-- SERVICES CATALOG (ALL 10 ORIGINAL SERVICES, FILTERABLE) -->
+  <section id="features" class="py-16 sm:py-20 bg-white border-b border-hairline">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div class="max-w-xl">
+          <div class="text-[12px] font-semibold uppercase tracking-[0.08em] text-sage mb-2">Направления работы</div>
+          <h2 class="font-display text-[28px] sm:text-[36px] font-bold tracking-[-0.025em] leading-[1.14] text-ink">
+            Услуги кабинета подологии и&nbsp;ногтевой эстетики
+          </h2>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <!-- Interactive Drag Comparison -->
-          <div class="lg:col-span-6">
-            <div class="relative max-w-[440px] mx-auto aspect-[3/4] rounded-3xl overflow-hidden border border-white/15 bg-black select-none shadow-2xl" id="ba-container">
-              <!-- After Image (Bottom layer) -->
-              <img id="ba-after-img" src="img/portfolio/case-1-after.jpg" alt="Результат после процедуры" class="absolute inset-0 w-full h-full object-cover" />
-              <!-- Before Image (Top clipped layer) -->
+        <!-- Category Filter (all buttons >=40px height, single row on lg) -->
+        <div class="flex flex-wrap lg:flex-nowrap gap-2 shrink-0" role="group" aria-label="Фильтр услуг по направлению">
+          <button type="button" data-service-filter="all" class="service-filter-btn min-h-[40px] px-3 rounded-[6px] border border-ink bg-ink text-white text-[13px] font-medium whitespace-nowrap cursor-pointer transition-colors duration-150" style="touch-action: manipulation;">Все (10)</button>
+          <button type="button" data-service-filter="podology" class="service-filter-btn min-h-[40px] px-3 rounded-[6px] border border-hairline bg-canvas text-ink-secondary hover:border-sage text-[13px] font-medium whitespace-nowrap cursor-pointer transition-colors duration-150" style="touch-action: manipulation;">Подология (4)</button>
+          <button type="button" data-service-filter="pedicure" class="service-filter-btn min-h-[40px] px-3 rounded-[6px] border border-hairline bg-canvas text-ink-secondary hover:border-sage text-[13px] font-medium whitespace-nowrap cursor-pointer transition-colors duration-150" style="touch-action: manipulation;">Уход и педикюр (3)</button>
+          <button type="button" data-service-filter="spa" class="service-filter-btn min-h-[40px] px-3 rounded-[6px] border border-hairline bg-canvas text-ink-secondary hover:border-sage text-[13px] font-medium whitespace-nowrap cursor-pointer transition-colors duration-150" style="touch-action: manipulation;">Маникюр и SPA (3)</button>
+        </div>
+      </div>
+
+      <!-- Services Grid (max 2 levels: card -> media + content) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="services-grid">
+        <!-- 1 -->
+        <article data-category="podology" class="service-card group rounded-[12px] border border-hairline bg-canvas overflow-hidden flex flex-col card-lift">
+          <div class="aspect-[4/3] overflow-hidden bg-soft border-b border-hairline">
+            <img src="img/usl/lechenie-vrosshego-nogtya.jpg" alt="Коррекция вросших ногтей" width="600" height="624" loading="lazy" class="w-full h-full object-cover object-center img-zoom">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[12px] font-semibold text-sage">Подология</div>
+              <h3 class="mt-1 font-display text-[17px] font-bold leading-[1.3] text-ink">Коррекция вросших ногтей</h3>
+              <p class="mt-2 text-[14px] leading-[1.5] text-ink-secondary">Ортониксия и бережная работа с боковым валиком для снятия боли и правильного роста пластины.</p>
+            </div>
+            <div class="pt-3 border-t border-hairline flex items-center justify-between gap-3">
+              <span class="text-[12.5px] text-ink-muted">По записи</span>
+              <button type="button" data-open-booking="Коррекция вросших ногтей" class="min-h-[40px] px-3 rounded-[6px] border border-hairline bg-white hover:border-sage hover:text-sage text-[13.5px] font-semibold text-ink transition-colors duration-150 cursor-pointer" style="touch-action: manipulation;">Записаться →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article data-category="podology" class="service-card group rounded-[12px] border border-hairline bg-canvas overflow-hidden flex flex-col card-lift">
+          <div class="aspect-[4/3] overflow-hidden bg-soft border-b border-hairline">
+            <img src="img/usl/lechenie-gribka-nogtey-i-stopy.jpg" alt="Устранение проблем со стопой и ногтями на аппарате PACT MED" width="600" height="780" loading="lazy" class="w-full h-full object-cover object-center img-zoom">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[12px] font-semibold text-sage">Фотодинамика · PACT&nbsp;MED</div>
+              <h3 class="mt-1 font-display text-[17px] font-bold leading-[1.3] text-ink">Устранение проблем со стопой и ногтями</h3>
+              <p class="mt-2 text-[14px] leading-[1.5] text-ink-secondary">Обработка аппаратом фотодинамической терапии PACT-Nagelpilz-Therapie: безопасный метод для любых возрастных групп.</p>
+            </div>
+            <div class="pt-3 border-t border-hairline flex items-center justify-between gap-3">
+              <span class="text-[12.5px] text-ink-muted">По записи</span>
+              <button type="button" data-open-booking="Обработка на аппарате PACT MED" class="min-h-[40px] px-3 rounded-[6px] border border-hairline bg-white hover:border-sage hover:text-sage text-[13.5px] font-semibold text-ink transition-colors duration-150 cursor-pointer" style="touch-action: manipulation;">Записаться →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article data-category="podology" class="service-card group rounded-[12px] border border-hairline bg-canvas overflow-hidden flex flex-col card-lift">
+          <div class="aspect-[4/3] overflow-hidden bg-soft border-b border-hairline">
+            <img src="img/usl/lechenie-treschin-vosstanovlenie-dermy-stopy.jpg" alt="Обработка трещин и восстановление дермы стопы" width="400" height="286" loading="lazy" class="w-full h-full object-cover object-center img-zoom">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[12px] font-semibold text-sage">Подология</div>
+              <h3 class="mt-1 font-display text-[17px] font-bold leading-[1.3] text-ink">Обработка трещин, восстановление дермы стопы</h3>
+              <p class="mt-2 text-[14px] leading-[1.5] text-ink-secondary">Щадящая обработка гиперкератоза и глубоких трещин пяток с подбором заживляющего ухода.</p>
+            </div>
+            <div class="pt-3 border-t border-hairline flex items-center justify-between gap-3">
+              <span class="text-[12.5px] text-ink-muted">По записи</span>
+              <button type="button" data-open-booking="Обработка трещин стопы" class="min-h-[40px] px-3 rounded-[6px] border border-hairline bg-white hover:border-sage hover:text-sage text-[13.5px] font-semibold text-ink transition-colors duration-150 cursor-pointer" style="touch-action: manipulation;">Записаться →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article data-category="podology" class="service-card group rounded-[12px] border border-hairline bg-canvas overflow-hidden flex flex-col card-lift">
+          <div class="aspect-[4/3] overflow-hidden bg-soft border-b border-hairline">
+            <img src="img/usl/apparatnyy-meditsinskiy-neobreznoy-pedikyur.jpg" alt="Аппаратный медицинский необрезной педикюр" width="500" height="500" loading="lazy" class="w-full h-full object-cover object-center img-zoom">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[12px] font-semibold text-sage">Медицинский уход</div>
+              <h3 class="mt-1 font-display text-[17px] font-bold leading-[1.3] text-ink">Аппаратный (медицинский) необрезной педикюр</h3>
+              <p class="mt-2 text-[14px] leading-[1.5] text-ink-secondary">Гигиеническая обработка стопы и ногтей без воды и режущих инструментов: стерильно и безопасно.</p>
+            </div>
+            <div class="pt-3 border-t border-hairline flex items-center justify-between gap-3">
+              <span class="text-[12.5px] text-ink-muted">По записи</span>
+              <button type="button" data-open-booking="Аппаратный медицинский педикюр" class="min-h-[40px] px-3 rounded-[6px] border border-hairline bg-white hover:border-sage hover:text-sage text-[13.5px] font-semibold text-ink transition-colors duration-150 cursor-pointer" style="touch-action: manipulation;">Записаться →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article data-category="pedicure" class="service-card group rounded-[12px] border border-hairline bg-canvas overflow-hidden flex flex-col card-lift">
+          <div class="aspect-[4/3] overflow-hidden bg-soft border-b border-hairline">
+            <img src="img/usl/muzhskoy-pedikyur-i-manikyur.jpg" alt="Мужской педикюр и маникюр" width="400" height="600" loading="lazy" class="w-full h-full object-cover object-center img-zoom">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[12px] font-semibold text-sage">Мужской уход</div>
+              <h3 class="mt-1 font-display text-[17px] font-bold leading-[1.3] text-ink">Мужской педикюр и маникюр</h3>
+              <p class="mt-2 text-[14px] leading-[1.5] text-ink-secondary">Комфортная аппаратная обработка при нагрузках и спорте: снятие огрубелостей, аккуратная форма ногтей.</p>
+            </div>
+            <div class="pt-3 border-t border-hairline flex items-center justify-between gap-3">
+              <span class="text-[12.5px] text-ink-muted">По записи</span>
+              <button type="button" data-open-booking="Мужской педикюр и маникюр" class="min-h-[40px] px-3 rounded-[6px] border border-hairline bg-white hover:border-sage hover:text-sage text-[13.5px] font-semibold text-ink transition-colors duration-150 cursor-pointer" style="touch-action: manipulation;">Записаться →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article data-category="pedicure" class="service-card group rounded-[12px] border border-hairline bg-canvas overflow-hidden flex flex-col card-lift">
+          <div class="aspect-[4/3] overflow-hidden bg-soft border-b border-hairline">
+            <img src="img/usl/detskoe-lechenie-i-ukhod.jpg" alt="Детский уход за ногтями и стопами" width="604" height="402" loading="lazy" class="w-full h-full object-cover object-top img-zoom">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[12px] font-semibold text-sage">Для детей</div>
+              <h3 class="mt-1 font-display text-[17px] font-bold leading-[1.3] text-ink">Детский уход</h3>
+              <p class="mt-2 text-[14px] leading-[1.5] text-ink-secondary">Деликатный подологический уход, правильное подстригание и профилактика врастания у детей и подростков.</p>
+            </div>
+            <div class="pt-3 border-t border-hairline flex items-center justify-between gap-3">
+              <span class="text-[12.5px] text-ink-muted">По записи</span>
+              <button type="button" data-open-booking="Детский уход" class="min-h-[40px] px-3 rounded-[6px] border border-hairline bg-white hover:border-sage hover:text-sage text-[13.5px] font-semibold text-ink transition-colors duration-150 cursor-pointer" style="touch-action: manipulation;">Записаться →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article data-category="pedicure" class="service-card group rounded-[12px] border border-hairline bg-canvas overflow-hidden flex flex-col card-lift">
+          <div class="aspect-[4/3] overflow-hidden bg-soft border-b border-hairline">
+            <img src="img/usl/manikyur-neobreznoy.png" alt="Маникюр необрезной" width="751" height="501" loading="lazy" class="w-full h-full object-cover object-center img-zoom">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[12px] font-semibold text-sage">Ногтевая эстетика</div>
+              <h3 class="mt-1 font-display text-[17px] font-bold leading-[1.3] text-ink">Маникюр необрезной</h3>
+              <p class="mt-2 text-[14px] leading-[1.5] text-ink-secondary">Щадящая обработка кутикулы и ногтевой пластины без травматичного обрезания.</p>
+            </div>
+            <div class="pt-3 border-t border-hairline flex items-center justify-between gap-3">
+              <span class="text-[12.5px] text-ink-muted">По записи</span>
+              <button type="button" data-open-booking="Маникюр необрезной" class="min-h-[40px] px-3 rounded-[6px] border border-hairline bg-white hover:border-sage hover:text-sage text-[13.5px] font-semibold text-ink transition-colors duration-150 cursor-pointer" style="touch-action: manipulation;">Записаться →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article data-category="spa" class="service-card group rounded-[12px] border border-hairline bg-canvas overflow-hidden flex flex-col card-lift">
+          <div class="aspect-[4/3] overflow-hidden bg-soft border-b border-hairline">
+            <img src="img/usl/refleksoterapiya-stop.jpg" alt="Массаж стоп и рефлексотерапия" width="980" height="653" loading="lazy" class="w-full h-full object-cover object-center img-zoom">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[12px] font-semibold text-sage">Восстановление</div>
+              <h3 class="mt-1 font-display text-[17px] font-bold leading-[1.3] text-ink">Массаж стоп</h3>
+              <p class="mt-2 text-[14px] leading-[1.5] text-ink-secondary">Проработка мышц стопы и голени для снятия тяжести, напряжения и улучшения тонуса.</p>
+            </div>
+            <div class="pt-3 border-t border-hairline flex items-center justify-between gap-3">
+              <span class="text-[12.5px] text-ink-muted">По записи</span>
+              <button type="button" data-open-booking="Массаж стоп" class="min-h-[40px] px-3 rounded-[6px] border border-hairline bg-white hover:border-sage hover:text-sage text-[13.5px] font-semibold text-ink transition-colors duration-150 cursor-pointer" style="touch-action: manipulation;">Записаться →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9 -->
+        <article data-category="spa" class="service-card group rounded-[12px] border border-hairline bg-canvas overflow-hidden flex flex-col card-lift">
+          <div class="aspect-[4/3] overflow-hidden bg-soft border-b border-hairline">
+            <img src="img/usl/SPA-pedicure.jpg" alt="SPA Pedicure — ритуал ухода за стопами" width="900" height="600" loading="lazy" class="w-full h-full object-cover object-center img-zoom">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[12px] font-semibold text-sage">SPA-уход</div>
+              <h3 class="mt-1 font-display text-[17px] font-bold leading-[1.3] text-ink">SPA Pedicure</h3>
+              <p class="mt-2 text-[14px] leading-[1.5] text-ink-secondary">Комплексный уход за стопами с мягким скрабом, питательной маской и увлажнением кожи.</p>
+            </div>
+            <div class="pt-3 border-t border-hairline flex items-center justify-between gap-3">
+              <span class="text-[12.5px] text-ink-muted">По записи</span>
+              <button type="button" data-open-booking="SPA Pedicure" class="min-h-[40px] px-3 rounded-[6px] border border-hairline bg-white hover:border-sage hover:text-sage text-[13.5px] font-semibold text-ink transition-colors duration-150 cursor-pointer" style="touch-action: manipulation;">Записаться →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10 -->
+        <article data-category="spa" class="service-card group rounded-[12px] border border-hairline bg-canvas overflow-hidden flex flex-col card-lift">
+          <div class="aspect-[4/3] overflow-hidden bg-soft border-b border-hairline">
+            <img src="img/usl/SPA-manicure.png" alt="SPA Manicure — мягкий уход за кожей рук" width="632" height="571" loading="lazy" class="w-full h-full object-cover object-center img-zoom">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[12px] font-semibold text-sage">SPA-уход</div>
+              <h3 class="mt-1 font-display text-[17px] font-bold leading-[1.3] text-ink">SPA Manicure</h3>
+              <p class="mt-2 text-[14px] leading-[1.5] text-ink-secondary">Уходовая программа для кожи рук и кутикулы на профессиональных составах BCL, OPI и ORLY.</p>
+            </div>
+            <div class="pt-3 border-t border-hairline flex items-center justify-between gap-3">
+              <span class="text-[12.5px] text-ink-muted">По записи</span>
+              <button type="button" data-open-booking="SPA Manicure" class="min-h-[40px] px-3 rounded-[6px] border border-hairline bg-white hover:border-sage hover:text-sage text-[13.5px] font-semibold text-ink transition-colors duration-150 cursor-pointer" style="touch-action: manipulation;">Записаться →</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER CASE SHOWCASE -->
+  <section id="showcase" class="py-16 sm:py-20 bg-canvas border-b border-hairline">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div class="max-w-2xl">
+          <div class="text-[12px] font-semibold uppercase tracking-[0.08em] text-sage mb-2">Наши работы · До и После</div>
+          <h2 class="font-display text-[28px] sm:text-[36px] font-bold tracking-[-0.025em] leading-[1.14] text-ink">
+            Реальные результаты восстановления в&nbsp;кабинете
+          </h2>
+          <p class="mt-2.5 text-[15px] text-ink-secondary">
+            Сдвиньте ползунок на фото или переключайте режимы «До» и «После», чтобы спокойно оценить результат работы.
+          </p>
+        </div>
+        <a href="https://www.instagram.com/podologynewu/" target="_blank" rel="noopener noreferrer" class="btn-editorial btn-editorial-outline shrink-0">
+          <span>Следить за работами в Instagram</span>
+          <svg class="w-4 h-4 btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <div class="rounded-[12px] border border-hairline bg-white overflow-hidden">
+        <!-- Case Tabs -->
+        <div class="flex flex-wrap border-b border-hairline bg-soft/60 p-2 gap-2" role="tablist" aria-label="Примеры работ до и после">
+          <button type="button" role="tab" aria-selected="true" data-case-id="case1" class="case-tab min-h-[40px] px-4 rounded-[6px] bg-white border border-hairline-strong text-ink font-display font-semibold text-[13.5px] cursor-pointer transition-colors duration-150" style="touch-action: manipulation;">Кейс 1 · Ноготь стопы</button>
+          <button type="button" role="tab" aria-selected="false" data-case-id="case2" class="case-tab min-h-[40px] px-4 rounded-[6px] bg-transparent border border-transparent text-ink-secondary hover:text-ink font-display font-semibold text-[13.5px] cursor-pointer transition-colors duration-150" style="touch-action: manipulation;">Кейс 2 · Пластины кистей</button>
+          <button type="button" role="tab" aria-selected="false" data-case-id="case3" class="case-tab min-h-[40px] px-4 rounded-[6px] bg-transparent border border-transparent text-ink-secondary hover:text-ink font-display font-semibold text-[13.5px] cursor-pointer transition-colors duration-150" style="touch-action: manipulation;">Кейс 3 · Сложное врастание</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Interactive Before/After Comparator (vertical clinical crop matching native 286x530) -->
+          <div class="lg:col-span-6 p-5 sm:p-8 bg-soft/40 border-b lg:border-b-0 lg:border-r border-hairline flex flex-col items-center justify-center">
+            <div class="relative w-full max-w-[290px] aspect-[286/480] rounded-[10px] overflow-hidden border border-hairline bg-ink select-none" id="ba-stage">
+              <img id="ba-after-img" src="img/portfolio/case-1-after.jpg" alt="Результат работы после посещения подолога" width="284" height="530" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center">
               <div id="ba-before-wrap" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
-                <img id="ba-before-img" src="img/portfolio/case-1-before.jpg" alt="Состояние до процедуры" class="w-full h-full object-cover" />
+                <img id="ba-before-img" src="img/portfolio/case-1-before.jpg" alt="Состояние до начала подологического ухода" width="286" height="530" loading="lazy" class="w-full h-full object-cover object-center">
+              </div>
+
+              <!-- Divider Handle -->
+              <div id="ba-divider" class="absolute inset-y-0 w-0.5 bg-white shadow-[0_0_8px_rgba(0,0,0,0.4)] pointer-events-none" style="left: 50%;">
+                <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white text-ink border border-hairline shadow flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8 9-4 3 4 3m8-6 4 3-4 3"/></svg>
+                </div>
               </div>
 
               <!-- Labels -->
-              <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-ink/80 backdrop-blur-sm text-[11px] font-semibold tracking-wider uppercase text-white pointer-events-none">До</span>
-              <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-sage-600/90 backdrop-blur-sm text-[11px] font-semibold tracking-wider uppercase text-white pointer-events-none">После</span>
+              <span class="absolute top-3 left-3 px-2 py-1 rounded-[4px] bg-ink/80 text-white text-[11px] font-semibold uppercase tracking-[0.06em] pointer-events-none">До</span>
+              <span class="absolute top-3 right-3 px-2 py-1 rounded-[4px] bg-white/90 text-ink text-[11px] font-semibold uppercase tracking-[0.06em] pointer-events-none">После</span>
 
-              <!-- Vertical Divider Line & Handle -->
-              <div id="ba-line" class="absolute inset-y-0 w-0.5 bg-white shadow-[0_0_12px_rgba(0,0,0,0.6)] pointer-events-none z-10" style="left: 50%;">
-                <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white text-ink shadow-xl flex items-center justify-center font-bold text-xs">
-                  ↔
-                </div>
-              </div>
+              <!-- Accessible Range Input -->
+              <input id="ba-slider" type="range" min="0" max="100" value="50" aria-label="Сравнение фото до и после" class="ba-range absolute inset-0 w-full h-full z-10">
+            </div>
 
-              <!-- Invisible Range Input -->
-              <input id="ba-slider" type="range" min="5" max="95" value="50" aria-label="Сравнение До и После" class="ba-range absolute inset-0 w-full h-full z-20 opacity-0" />
+            <!-- Quick view toggles (>=40px) -->
+            <div class="mt-4 flex items-center gap-2">
+              <button type="button" data-ba-pos="100" class="ba-preset min-h-[40px] px-3.5 rounded-[6px] border border-hairline bg-white text-[13px] font-medium text-ink hover:border-sage cursor-pointer transition-colors duration-150" style="touch-action: manipulation;">Показать «До»</button>
+              <button type="button" data-ba-pos="50" class="ba-preset min-h-[40px] px-3.5 rounded-[6px] border border-hairline bg-white text-[13px] font-medium text-ink hover:border-sage cursor-pointer transition-colors duration-150" style="touch-action: manipulation;">Сравнение</button>
+              <button type="button" data-ba-pos="0" class="ba-preset min-h-[40px] px-3.5 rounded-[6px] border border-hairline bg-white text-[13px] font-medium text-ink hover:border-sage cursor-pointer transition-colors duration-150" style="touch-action: manipulation;">Показать «После»</button>
             </div>
           </div>
 
-          <!-- Case Switcher & Details -->
-          <div class="lg:col-span-6 space-y-4">
-            <div class="text-xs uppercase tracking-widest text-white/50">Выберите клинический случай</div>
+          <!-- Case Clinical Breakdown -->
+          <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6 min-w-0">
+            <div>
+              <div class="text-[12px] font-semibold uppercase tracking-[0.08em] text-sage" id="case-tag">Реальный случай из практики</div>
+              <h3 class="mt-2 font-display text-[24px] sm:text-[26px] font-bold tracking-[-0.02em] text-ink" id="case-title">
+                Восстановление повреждённой ногтевой пластины стопы
+              </h3>
+              <p class="mt-3 text-[15px] leading-[1.6] text-ink-secondary" id="case-summary">
+                После травмы и частичного разрушения края ногтя проведена бережная аппаратная обработка поражённой зоны, антисептическая защита и восстановление аккуратной анатомической формы.
+              </p>
 
-            <div class="space-y-3" id="case-list">
-              <button type="button" data-case="0" class="case-btn w-full text-left p-5 rounded-2xl border border-sage-100/50 bg-white/10 transition-all">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-serif text-xl font-semibold text-white">1. Восстановление формы ногтевой пластины</span>
-                  <span class="text-xs text-sage-100 shrink-0">Активно</span>
+              <div class="mt-6 border-t border-hairline divide-y divide-hairline text-[14px]">
+                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                  <span class="font-medium text-ink-muted">Задача на старте</span>
+                  <span class="sm:col-span-2 text-ink" id="case-before-note">Нарушение целостности края, болезненность и риск дальнейшего врастания</span>
                 </div>
-                <p class="text-sm text-white/75 mt-1.5">Аккуратная обработка повреждённой части ногтя и эстетическое восстановление ровного контура.</p>
-              </button>
-
-              <button type="button" data-case="1" class="case-btn w-full text-left p-5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-serif text-xl font-semibold text-white">2. Восстановление ногтевых пластин рук</span>
-                  <span class="text-xs text-white/50 shrink-0">Смотреть</span>
+                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                  <span class="font-medium text-ink-muted">Применённый уход</span>
+                  <span class="sm:col-span-2 text-ink" id="case-method-note">Атравматичная аппаратная зачистка, обработка и защитное восстановление</span>
                 </div>
-                <p class="text-sm text-white/70 mt-1.5">Комплексная работа с деформированными и травмированными ногтями кистей до здорового естественного вида.</p>
-              </button>
-
-              <button type="button" data-case="2" class="case-btn w-full text-left p-5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-serif text-xl font-semibold text-white">3. Коррекция вросшего ногтя</span>
-                  <span class="text-xs text-white/50 shrink-0">Смотреть</span>
+                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                  <span class="font-medium text-ink-muted">Итог</span>
+                  <span class="sm:col-span-2 text-ink" id="case-after-note">Ровный здоровый край и защита ногтевого ложа при ходьбе</span>
                 </div>
-                <p class="text-sm text-white/70 mt-1.5">Устранение воспаления и снятие бокового давления на валик с полным восстановлением комфорта при ходьбе.</p>
-              </button>
+              </div>
             </div>
 
-            <div class="pt-2 flex flex-wrap items-center gap-3">
-              <button type="button" onclick="openLightboxCase()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium text-white transition-colors">
-                Открыть полный коллаж крупно
-              </button>
-              <button type="button" onclick="openBookingModal()" class="px-5 py-2.5 rounded-xl bg-white text-ink text-xs font-semibold hover:bg-sage-50 transition-colors">
-                Записаться на консультацию
+            <div class="pt-4 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span class="text-[13px] text-ink-muted">Свежие кейсы публикуем в <a href="https://www.instagram.com/podologynewu/" target="_blank" rel="noopener noreferrer" class="text-sage font-medium hover:underline">@podologynewu</a></span>
+              <button type="button" id="case-book-btn" data-open-booking="Восстановление ногтевой пластины" class="btn-editorial btn-editorial-primary shrink-0">
+                <span>Записаться на осмотр</span>
+                <svg class="w-4 h-4 btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
               </button>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- BRANDS SECTION -->
-    <section id="brands" class="py-14 lg:py-16 bg-white border-b border-ink/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-[0.16em] text-sage-600 mb-1">Профессиональные бренды</div>
-            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
-              Проверенные средства и оборудование мировых производителей
-            </h2>
-          </div>
-          <p class="text-xs sm:text-sm text-slateink max-w-md">
-            Работаем на профессиональной подологической косметике и оборудовании из Германии, Польши и США.
+  <!-- BRANDS & TRUSTED EQUIPMENT -->
+  <section class="py-14 sm:py-16 bg-white border-b border-hairline">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="text-[12px] font-semibold uppercase tracking-[0.08em] text-sage mb-1.5">Оборудование и космецевтика</div>
+          <h2 class="font-display text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] text-ink">
+            Проверенные европейские бренды в&nbsp;работе
+          </h2>
+        </div>
+        <p class="text-[14px] text-ink-secondary max-w-md">
+          Используем сертифицированные препараты и профессиональное подологическое оборудование мировых производителей.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-3">
+        <div class="h-16 rounded-[8px] border border-hairline bg-white px-3 flex items-center justify-center">
+          <img src="img/partners/gehwol.png" alt="Gehwol" width="400" height="123" loading="lazy" class="max-h-9 w-auto object-contain">
+        </div>
+        <div class="h-16 rounded-[8px] border border-hairline bg-white px-3 flex items-center justify-center">
+          <img src="img/partners/podofarm.png" alt="Podopharm" width="400" height="123" loading="lazy" class="max-h-8 w-auto object-contain">
+        </div>
+        <div class="h-16 rounded-[8px] border border-hairline bg-white px-3 flex items-center justify-center">
+          <img src="img/partners/gerlach.png" alt="Gerlach Technik" width="400" height="123" loading="lazy" class="max-h-9 w-auto object-contain">
+        </div>
+        <div class="h-16 rounded-[8px] border border-hairline bg-white px-3 flex items-center justify-center">
+          <img src="img/partners/pact.png" alt="PACT" width="400" height="123" loading="lazy" class="max-h-8 w-auto rounded-[4px] object-contain">
+        </div>
+        <div class="h-16 rounded-[8px] border border-hairline bg-white px-3 flex items-center justify-center">
+          <img src="img/partners/unguisan.png" alt="Unguisan" width="400" height="123" loading="lazy" class="max-h-9 w-auto object-contain">
+        </div>
+        <div class="h-16 rounded-[8px] border border-hairline bg-white px-3 flex items-center justify-center">
+          <img src="img/partners/padicare.png" alt="Pedicare" width="400" height="123" loading="lazy" class="max-h-9 w-auto object-contain">
+        </div>
+        <div class="h-16 rounded-[8px] border border-hairline bg-white px-3 flex items-center justify-center">
+          <img src="img/partners/opi.png" alt="OPI" width="400" height="123" loading="lazy" class="max-h-7 w-auto object-contain">
+        </div>
+        <div class="h-16 rounded-[8px] border border-hairline bg-white px-3 flex items-center justify-center">
+          <img src="img/partners/orly.png" alt="ORLY" width="400" height="123" loading="lazy" class="max-h-7 w-auto object-contain">
+        </div>
+        <div class="h-16 rounded-[8px] border border-hairline bg-white px-3 flex items-center justify-center col-span-2 sm:col-span-1">
+          <img src="img/partners/bcl.png" alt="BCL" width="400" height="123" loading="lazy" class="max-h-9 w-auto object-contain">
+        </div>
+      </div>
+
+      <!-- Honest Reviews & Profile Card (no fake stars or empty grey widget) -->
+      <div class="mt-8 rounded-[12px] border border-hairline bg-soft/60 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="min-w-0">
+          <div class="text-[12px] font-semibold uppercase tracking-[0.06em] text-sage">Профиль кабинета и живые работы</div>
+          <h3 class="mt-1 font-display text-[19px] sm:text-[21px] font-bold text-ink">
+            Опыт в Бресте с 2014 года и открытая лента результатов
+          </h3>
+          <p class="mt-1.5 text-[14px] text-ink-secondary max-w-2xl">
+            Мы не размещаем выдуманных оценок: актуальные фото приёмов, разборы сложных случаев и обратную связь клиентов можно посмотреть в нашем Instagram и карточке на Яндекс Картах.
           </p>
         </div>
-
-        <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3">
-          <div class="h-20 rounded-xl bg-alabaster border border-ink/5 flex items-center justify-center p-3">
-            <img src="img/partners/gehwol.png" alt="Gehwol" class="max-h-10 w-auto object-contain grayscale hover:grayscale-0 transition" />
-          </div>
-          <div class="h-20 rounded-xl bg-alabaster border border-ink/5 flex items-center justify-center p-3">
-            <img src="img/partners/pact.png" alt="PACT" class="max-h-10 w-auto object-contain grayscale hover:grayscale-0 transition" />
-          </div>
-          <div class="h-20 rounded-xl bg-alabaster border border-ink/5 flex items-center justify-center p-3">
-            <img src="img/partners/podofarm.png" alt="Podopharm" class="max-h-10 w-auto object-contain grayscale hover:grayscale-0 transition" />
-          </div>
-          <div class="h-20 rounded-xl bg-alabaster border border-ink/5 flex items-center justify-center p-3">
-            <img src="img/partners/gerlach.png" alt="Gerlach" class="max-h-10 w-auto object-contain grayscale hover:grayscale-0 transition" />
-          </div>
-          <div class="h-20 rounded-xl bg-alabaster border border-ink/5 flex items-center justify-center p-3">
-            <img src="img/partners/unguisan.png" alt="Unguisan" class="max-h-10 w-auto object-contain grayscale hover:grayscale-0 transition" />
-          </div>
-          <div class="h-20 rounded-xl bg-alabaster border border-ink/5 flex items-center justify-center p-3">
-            <img src="img/partners/padicare.png" alt="Pedicare" class="max-h-10 w-auto object-contain grayscale hover:grayscale-0 transition" />
-          </div>
-          <div class="h-20 rounded-xl bg-alabaster border border-ink/5 flex items-center justify-center p-3">
-            <img src="img/partners/orly.png" alt="ORLY" class="max-h-10 w-auto object-contain grayscale hover:grayscale-0 transition" />
-          </div>
-          <div class="h-20 rounded-xl bg-alabaster border border-ink/5 flex items-center justify-center p-3">
-            <img src="img/partners/opi.png" alt="OPI" class="max-h-10 w-auto object-contain grayscale hover:grayscale-0 transition" />
-          </div>
-          <div class="h-20 rounded-xl bg-alabaster border border-ink/5 flex items-center justify-center p-3">
-            <img src="img/partners/bcl.png" alt="BCL" class="max-h-10 w-auto object-contain grayscale hover:grayscale-0 transition" />
-          </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+          <a href="https://www.instagram.com/podologynewu/" target="_blank" rel="noopener noreferrer" class="btn-editorial btn-editorial-outline">
+            <span>Instagram @podologynewu</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a href="https://yandex.by/maps/org/120815118708/" target="_blank" rel="noopener noreferrer" class="btn-editorial btn-editorial-outline">
+            <span>Профиль на Яндекс Картах</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- BOOKING FORM + CONTACTS + LIVE YANDEX MAP -->
-    <section id="contact" class="py-16 lg:py-24 bg-alabaster">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-          <!-- Booking Form (solves the missing booking form bug!) -->
-          <div id="booking" class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-ink/10 shadow-sm">
-            <div class="text-xs font-semibold uppercase tracking-[0.16em] text-sage-600 mb-2">Предварительная запись обязательна</div>
-            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Записаться на приём</h2>
-            <p class="text-sm text-slateink mt-2 mb-6">
-              Оставьте телефон и выберите процедуру. Специалист свяжется с вами в рабочее время, уточнит детали, стоимость и подберёт удобное окно.
+  <!-- CONTACTS + INLINE APPOINTMENT FORM + LIVE YANDEX MAP -->
+  <section id="contact" class="py-16 sm:py-20 bg-canvas border-b border-hairline">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <div class="text-[12px] font-semibold uppercase tracking-[0.08em] text-sage mb-2">Контакты и запись</div>
+        <h2 class="font-display text-[28px] sm:text-[36px] font-bold tracking-[-0.025em] leading-[1.14] text-ink">
+          Предварительная запись в&nbsp;Бресте
+        </h2>
+        <p class="mt-2.5 text-[15px] text-ink-secondary">
+          Приём ведётся строго по предварительной записи. Оставьте заявку на сайте или позвоните по телефону, чтобы согласовать удобное время.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left: Direct Contacts & Live Yandex Map (7 cols) -->
+        <div class="lg:col-span-7 min-w-0 flex flex-col gap-5">
+          <div class="rounded-[12px] border border-hairline bg-white p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="min-w-0">
+              <div class="text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-muted">Телефон</div>
+              <a href="tel:+375298911446" class="mt-1.5 inline-flex items-center min-h-[44px] font-display text-[20px] font-bold text-ink hover:text-sage tabular-nums transition-colors duration-150" style="touch-action: manipulation;">
+                +375 29 891-14-46
+              </a>
+              <p class="mt-1 text-[13px] text-ink-secondary">Звонки в рабочие часы кабинета</p>
+            </div>
+
+            <div class="min-w-0">
+              <div class="text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-muted">Адрес</div>
+              <div class="mt-2 font-display text-[17px] font-bold text-ink">г. Брест, ул.&nbsp;Гоголя, 12-2</div>
+              <div class="mt-1.5 text-[13.5px] text-ink-secondary tabular-nums">Пн-Сб: 10:00-18:00 · Вс: выходной</div>
+            </div>
+
+            <div class="sm:col-span-2 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+              <div class="text-[13.5px] text-ink-secondary">
+                Instagram: <a href="https://www.instagram.com/podologynewu/" target="_blank" rel="noopener noreferrer" class="font-semibold text-ink hover:text-sage">@podologynewu</a>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <a href="https://yandex.by/maps/org/120815118708/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[40px] px-3 rounded-[6px] border border-hairline bg-canvas text-[13px] font-medium text-ink hover:border-sage transition-colors duration-150" style="touch-action: manipulation;">Яндекс Карты ↗</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=52.090257,23.680444" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[40px] px-3 rounded-[6px] border border-hairline bg-canvas text-[13px] font-medium text-ink hover:border-sage transition-colors duration-150" style="touch-action: manipulation;">Google Maps ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Yandex Map Widget (exact verified coordinates) -->
+          <div class="rounded-[12px] border border-hairline bg-white overflow-hidden flex-1 flex flex-col">
+            <iframe
+              src="https://yandex.by/map-widget/v1/?ll=23.680444%2C52.090257&z=16&pt=23.680444,52.090257,pm2blm"
+              title="Карта проезда к Podology NEW U, г. Брест, ул. Гоголя, 12-2"
+              loading="lazy"
+              class="w-full h-[300px] sm:h-[340px] border-0 flex-1"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Right: Inline Appointment Form with Law 99-З (5 cols) -->
+        <div class="lg:col-span-5 min-w-0 rounded-[12px] border border-hairline bg-white p-5 sm:p-7 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-[22px] font-bold tracking-[-0.02em] text-ink">Заявка на запись</h3>
+            <p class="mt-1.5 text-[14px] text-ink-secondary">
+              Выберите процедуру и оставьте номер телефона: перезвоним для согласования свободного времени.
             </p>
 
-            <form id="booking-form" class="space-y-4" novalidate>
+            <form id="inline-booking-form" class="mt-5 space-y-4" novalidate>
               <!-- Honeypot -->
-              <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="client-name" class="block text-xs font-semibold text-ink mb-1.5">Ваше имя *</label>
-                  <input id="client-name" name="name" type="text" required placeholder="Например, Ольга" class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-alabaster text-sm focus:outline-none focus:border-sage-600 focus:bg-white transition-colors" />
-                </div>
-                <div>
-                  <label for="client-phone" class="block text-xs font-semibold text-ink mb-1.5">Телефон *</label>
-                  <input id="client-phone" name="phone" type="tel" required placeholder="+375 (29) ___-__-__" class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-alabaster text-sm focus:outline-none focus:border-sage-600 focus:bg-white transition-colors" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="client-service" class="block text-xs font-semibold text-ink mb-1.5">Услуга</label>
-                  <select id="client-service" name="service" class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-alabaster text-sm focus:outline-none focus:border-sage-600 focus:bg-white transition-colors">
-                    <option value="Консультация подолога">Консультация подолога</option>
-                    <option value="Аппаратный (медицинский) необрезной педикюр">Аппаратный (медицинский) необрезной педикюр</option>
-                    <option value="Коррекция вросших ногтей">Коррекция вросших ногтей</option>
-                    <option value="Устранение проблем со стопой и ногтями (PACT MED)">Устранение проблем со стопой и ногтями (PACT MED)</option>
-                    <option value="Обработка трещин, восстановление дермы стопы">Обработка трещин, восстановление дермы стопы</option>
-                    <option value="Маникюр необрезной">Маникюр необрезной</option>
-                    <option value="SPA Pedicure">SPA Pedicure</option>
-                    <option value="SPA Manicure">SPA Manicure</option>
-                    <option value="Массаж стоп">Массаж стоп</option>
-                    <option value="Детский уход">Детский уход</option>
-                    <option value="Мужской педикюр и маникюр">Мужской педикюр и маникюр</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="client-time" class="block text-xs font-semibold text-ink mb-1.5">Удобное время</label>
-                  <select id="client-time" name="time" class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-alabaster text-sm focus:outline-none focus:border-sage-600 focus:bg-white transition-colors">
-                    <option value="Любое время (Пн–Сб 10:00–18:00)">Любое время (Пн–Сб 10:00–18:00)</option>
-                    <option value="Первая половина дня (10:00–14:00)">Первая половина дня (10:00–14:00)</option>
-                    <option value="Вторая половина дня (14:00–18:00)">Вторая половина дня (14:00–18:00)</option>
-                    <option value="Суббота (10:00–18:00)">Суббота (10:00–18:00)</option>
-                  </select>
-                </div>
+              <div class="hidden" aria-hidden="true">
+                <label for="inline-website">Сайт</label>
+                <input type="text" id="inline-website" name="company_website" tabindex="-1" autocomplete="off">
               </div>
 
               <div>
-                <label for="client-note" class="block text-xs font-semibold text-ink mb-1.5">Комментарий (по желанию)</label>
-                <textarea id="client-note" name="note" rows="2" placeholder="Коротко опишите задачу или вопрос" class="w-full px-4 py-3 rounded-xl border border-ink/15 bg-alabaster text-sm focus:outline-none focus:border-sage-600 focus:bg-white transition-colors"></textarea>
+                <label for="inline-name" class="block text-[13px] font-medium text-ink mb-1.5">Ваше имя</label>
+                <input type="text" id="inline-name" name="name" required placeholder="Например, Ольга" autocomplete="name" class="w-full min-h-[44px] px-3.5 rounded-[6px] border border-hairline-strong bg-canvas text-[15px] text-ink placeholder:text-ink-muted focus:outline-none focus:border-sage">
               </div>
 
-              <!-- Law 99-З RB Unchecked Required Checkbox -->
-              <label class="flex items-start gap-3 text-xs text-slateink cursor-pointer">
-                <input type="checkbox" id="consent-check" required class="mt-0.5 h-4 w-4 rounded border-ink/30 text-sage-600 focus:ring-sage-600 shrink-0" />
+              <div>
+                <label for="inline-phone" class="block text-[13px] font-medium text-ink mb-1.5">Телефон для связи</label>
+                <input type="tel" inputmode="tel" id="inline-phone" name="phone" required placeholder="+375 29 ..." autocomplete="tel" class="w-full min-h-[44px] px-3.5 rounded-[6px] border border-hairline-strong bg-canvas text-[15px] text-ink tabular-nums placeholder:text-ink-muted focus:outline-none focus:border-sage">
+              </div>
+
+              <div>
+                <label for="inline-service" class="block text-[13px] font-medium text-ink mb-1.5">Интересующая услуга</label>
+                <select id="inline-service" name="service" class="w-full min-h-[44px] px-3.5 rounded-[6px] border border-hairline-strong bg-canvas text-[15px] text-ink focus:outline-none focus:border-sage">
+                  <option value="Приём подолога / консультация">Приём подолога / консультация</option>
+                  <option value="Коррекция вросших ногтей">Коррекция вросших ногтей</option>
+                  <option value="Обработка на аппарате PACT MED">Обработка на аппарате PACT MED</option>
+                  <option value="Обработка трещин стопы">Обработка трещин, восстановление дермы</option>
+                  <option value="Аппаратный медицинский педикюр">Аппаратный медицинский необрезной педикюр</option>
+                  <option value="Детский уход">Детский уход</option>
+                  <option value="Мужской педикюр и маникюр">Мужской педикюр и маникюр</option>
+                  <option value="Массаж стоп">Массаж стоп</option>
+                  <option value="SPA Pedicure / SPA Manicure">SPA Pedicure / SPA Manicure</option>
+                  <option value="Маникюр необрезной">Маникюр необрезной</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="inline-note" class="block text-[13px] font-medium text-ink mb-1.5">Комментарий (необязательно)</label>
+                <textarea id="inline-note" name="note" rows="2" placeholder="Удобные дни или коротко о вопросе" class="w-full px-3.5 py-2.5 rounded-[6px] border border-hairline-strong bg-canvas text-[14.5px] text-ink placeholder:text-ink-muted focus:outline-none focus:border-sage resize-none"></textarea>
+              </div>
+
+              <!-- Law 99-З single clickable label -->
+              <label class="flex items-start gap-3 cursor-pointer select-none py-1 text-[12.5px] leading-[1.45] text-ink-secondary">
+                <input type="checkbox" name="consent" required class="mt-0.5 w-4 h-4 rounded border-hairline-strong text-sage focus:ring-sage shrink-0">
                 <span>
-                  Я даю <button type="button" onclick="openLegalModal('consent')" class="underline text-ink hover:text-sage-600">согласие на обработку персональных данных</button> и ознакомлен(а) с <button type="button" onclick="openLegalModal('policy')" class="underline text-ink hover:text-sage-600">Политикой конфиденциальности</button> (Закон РБ № 99-З).
+                  Я даю <a href="#legal-consent" data-open-legal="consent" class="text-sage underline hover:text-sage-hover font-medium">согласие на обработку персональных данных</a> в&nbsp;соответствии с&nbsp;Законом РБ №&nbsp;99-З и&nbsp;ознакомлен(а) с&nbsp;<a href="#legal-policy" data-open-legal="policy" class="text-sage underline hover:text-sage-hover font-medium">Политикой</a>.
                 </span>
               </label>
 
-              <div id="form-feedback" class="hidden rounded-xl p-3.5 text-sm"></div>
+              <div id="inline-form-status" class="hidden rounded-[8px] p-3.5 text-[13.5px] leading-[1.5]"></div>
 
-              <button type="submit" class="w-full py-3.5 rounded-xl bg-ink text-white text-sm font-semibold hover:bg-sage-600 transition-colors">
-                Отправить заявку на запись
+              <button type="submit" class="btn-editorial btn-editorial-primary w-full">
+                <span>Отправить заявку на запись</span>
+                <svg class="w-4 h-4 btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
               </button>
             </form>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <!-- Contacts & Honest Cards + Yandex Map -->
-          <div class="lg:col-span-6 space-y-6">
-            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-ink/10 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <div class="text-xs font-semibold uppercase tracking-wider text-sage-600 mb-1">Телефон для записи</div>
-                <a href="tel:+375298911446" class="text-xl font-bold text-ink hover:text-sage-600 transition-colors block">
-                  +375 29 891-14-46
-                </a>
-                <p class="text-xs text-slateink mt-1">Пн–Сб: 10:00–18:00 · Вс: выходной</p>
-              </div>
+  <!-- FOOTER -->
+  <footer class="bg-white py-12 sm:py-16">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-hairline">
+        <div class="md:col-span-5 space-y-3 min-w-0">
+          <div class="inline-flex items-center gap-1.5">
+            <span class="font-display text-[17px] font-medium tracking-[-0.02em] text-ink">podology <strong class="font-extrabold">NEW</strong></span>
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-[4px] bg-ink text-white font-display font-extrabold text-[13px] leading-none">U</span>
+          </div>
+          <p class="text-[13.5px] leading-[1.6] text-ink-secondary max-w-sm">
+            Центр ногтевой эстетики и подологии в Бресте. Работаем с 2014 года: аппаратный уход, коррекция вросших ногтей и восстановление стоп.
+          </p>
+        </div>
 
-              <div>
-                <div class="text-xs font-semibold uppercase tracking-wider text-sage-600 mb-1">Адрес в Бресте</div>
-                <div class="text-base font-semibold text-ink">ул. Гоголя, 12-2</div>
-                <p class="text-xs text-slateink mt-1">Центральная часть города</p>
-              </div>
+        <div class="md:col-span-3 space-y-2 text-[13.5px] text-ink-secondary">
+          <div class="font-display font-bold text-ink mb-2.5">Навигация</div>
+          <div><a href="#home" class="hover:text-sage">Главная</a></div>
+          <div><a href="#triage" class="hover:text-sage">Подбор процедуры</a></div>
+          <div><a href="#about" class="hover:text-sage">О нас</a></div>
+          <div><a href="#features" class="hover:text-sage">Услуги</a></div>
+          <div><a href="#showcase" class="hover:text-sage">Наши работы</a></div>
+          <div><a href="#contact" class="hover:text-sage">Контакты</a></div>
+        </div>
 
-              <div class="sm:col-span-2 pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <div class="text-xs font-semibold uppercase tracking-wider text-sage-600">Свежие работы и профиль</div>
-                  <div class="text-sm text-ink font-medium mt-0.5">Instagram @podologynewu и карточка на Яндекс Картах</div>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                  <a href="https://www.instagram.com/podologynewu/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-alabaster border border-ink/15 text-xs font-semibold text-ink hover:border-ink transition-colors">
-                    Instagram ↗
-                  </a>
-                  <a href="https://yandex.by/maps/org/120815118708/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-alabaster border border-ink/15 text-xs font-semibold text-ink hover:border-ink transition-colors">
-                    Яндекс Карты ↗
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Live Yandex Map Widget by Verified Coordinates -->
-            <div class="bg-white rounded-3xl overflow-hidden border border-ink/10 shadow-sm">
-              <iframe
-                src="https://yandex.by/map-widget/v1/?ll=23.680444%2C52.090257&z=16&pt=23.680444,52.090257,pm2blm"
-                title="Карта проезда Podology NEW U в Бресте"
-                loading="lazy"
-                class="w-full h-[290px] border-0"
-              ></iframe>
-              <div class="px-5 py-3.5 bg-white border-t border-ink/10 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span class="font-medium text-ink">г. Брест, ул. Гоголя, 12-2</span>
-                <div class="flex items-center gap-3">
-                  <a href="https://yandex.by/maps/?pt=23.680444,52.090257&z=16&l=map" target="_blank" rel="noopener noreferrer" class="text-sage-600 font-semibold hover:underline">Яндекс Карты ↗</a>
-                  <a href="https://www.google.com/maps/search/?api=1&query=52.090257,23.680444" target="_blank" rel="noopener noreferrer" class="text-slateink font-semibold hover:underline">Google Maps ↗</a>
-                </div>
-              </div>
-            </div>
+        <div class="md:col-span-4 space-y-2 text-[13.5px] text-ink-secondary tabular-nums">
+          <div class="font-display font-bold text-ink mb-2.5">Реквизиты и график</div>
+          <div class="text-ink font-medium">ИП Войтковская В.Г., УНП 291338849</div>
+          <div>г. Брест, ул. Гоголя, 12-2</div>
+          <div>Пн-Сб 10:00-18:00 · Вс выходной</div>
+          <div>
+            Тел.: <a href="tel:+375298911446" class="inline-flex items-center min-h-[40px] text-ink font-medium hover:text-sage" style="touch-action: manipulation;">+375 29 891-14-46</a>
+          </div>
+          <div>
+            Instagram: <a href="https://www.instagram.com/podologynewu/" target="_blank" rel="noopener noreferrer" class="text-ink font-medium hover:text-sage">@podologynewu</a>
           </div>
         </div>
       </div>
-    </section>
-  </main>
 
-  <!-- FOOTER (Fixed year 2026, fixed typo "защищены", NO third-party studio links) -->
-  <footer class="bg-ink text-white border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
-        <div class="flex items-center gap-2">
-          <span class="text-base text-white/90">podology</span>
-          <span class="font-serif text-xl font-bold text-white">NEW</span>
-          <span class="brand-u-box bg-white text-ink text-lg rounded-[3px]">U</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-white/75">
-          <span>г. Брест, ул. Гоголя, 12-2</span>
-          <a href="tel:+375298911446" class="text-white hover:text-sage-100 font-medium">+375 29 891-14-46</a>
-          <span>Пн–Сб: 10:00–18:00</span>
-          <a href="https://www.instagram.com/podologynewu/" target="_blank" rel="noopener noreferrer" class="hover:text-white">Instagram @podologynewu</a>
-        </div>
-      </div>
-
-      <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-white/55">
+      <div class="pt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-[12.5px] text-ink-muted">
         <div class="space-y-1">
-          <div>г. Брест © 2014 – 2026. Все права защищены. ИП Войтковская В.Г., УНП 291338849.</div>
-          <div>Информация на сайте не является публичной офертой (ст. 407 ГК РБ).</div>
+          <div>© 2014–2026 Podology NEW U · ИП Войтковская В.Г., УНП 291338849. Все права защищены.</div>
+          <div>Информация на сайте носит ознакомительный характер и не является публичной офертой в&nbsp;соответствии со&nbsp;ст.&nbsp;407 Гражданского кодекса Республики Беларусь.</div>
         </div>
-        <div class="flex flex-wrap gap-4 shrink-0">
-          <button type="button" onclick="openLegalModal('policy')" class="hover:text-white transition-colors">Политика ПД (99-З)</button>
-          <button type="button" onclick="openLegalModal('consent')" class="hover:text-white transition-colors">Согласие на обработку</button>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button type="button" data-open-legal="policy" class="min-h-[40px] px-2 text-ink-secondary hover:text-ink underline cursor-pointer" style="touch-action: manipulation;">Политика ПД (99-З)</button>
+          <button type="button" data-open-legal="consent" class="min-h-[40px] px-2 text-ink-secondary hover:text-ink underline cursor-pointer" style="touch-action: manipulation;">Согласие на обработку</button>
+          <button type="button" id="footer-cookie-settings" class="min-h-[40px] px-2 text-ink-secondary hover:text-ink underline cursor-pointer" style="touch-action: manipulation;">Настройки cookie</button>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- MOBILE STICKY DOCK (Hides automatically while cookie banner is open) -->
-  <div id="mobile-sticky-dock" class="hidden md:hidden fixed bottom-0 inset-x-0 z-40 bg-ink/95 backdrop-blur-md border-t border-white/15 px-3 py-2">
+  <!-- MOBILE APP-LIKE STICKY DOCK (<768px; auto-hidden while cookie banner is open) -->
+  <div id="mobile-sticky-dock" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-hairline px-3 py-2 hidden" aria-label="Быстрые действия">
     <div class="grid grid-cols-3 gap-2">
-      <a href="tel:+375298911446" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/10 text-white text-xs font-semibold">
+      <a href="tel:+375298911446" class="min-h-[44px] px-2 rounded-[6px] border border-hairline bg-canvas text-ink text-[13px] font-semibold flex items-center justify-center gap-1.5 tabular-nums" style="touch-action: manipulation;">
+        <svg class="w-4 h-4 text-sage shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         <span>Позвонить</span>
       </a>
-      <a href="https://www.instagram.com/podologynewu/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/10 text-white text-xs font-semibold">
+      <a href="https://www.instagram.com/podologynewu/" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-2 rounded-[6px] border border-hairline bg-canvas text-ink text-[13px] font-semibold flex items-center justify-center gap-1.5" style="touch-action: manipulation;">
+        <svg class="w-4 h-4 text-sage shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
         <span>Instagram</span>
       </a>
-      <button type="button" onclick="openBookingModal()" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white text-ink text-xs font-semibold">
-        <span>Записаться</span>
+      <button type="button" data-open-booking="Приём подолога" class="min-h-[44px] px-2 rounded-[6px] bg-ink text-white text-[13px] font-semibold flex items-center justify-center gap-1" style="touch-action: manipulation;">
+        <span>Запись</span>
       </button>
     </div>
   </div>
 
-  <!-- COMPACT BALANCED COOKIE BANNER (НЦЗПД РБ) -->
-  <div id="cookie-banner" class="hidden fixed bottom-3 left-3 right-3 md:left-auto md:right-6 md:bottom-6 md:max-w-[410px] z-50 bg-white/95 backdrop-blur-md border border-ink/15 rounded-2xl shadow-xl p-3">
-    <div class="flex items-center justify-between gap-2 mb-1">
-      <span class="text-xs font-semibold text-ink">Файлы cookie</span>
-      <button type="button" onclick="toggleCookieSettings()" class="text-[11px] font-medium text-sage-600 hover:underline">Настроить</button>
+  <!-- COMPACT EQUAL-BUTTON COOKIE BANNER (НЦЗПД) -->
+  <div id="cookie-banner" class="fixed bottom-3 inset-x-3 sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-[430px] z-50 rounded-[10px] border border-hairline-strong bg-white shadow-[0_12px_32px_rgba(20,23,22,0.12)] p-3 sm:p-4 hidden" role="region" aria-label="Уведомление о cookie">
+    <div class="flex items-center justify-between gap-2">
+      <div class="font-display font-bold text-[13.5px] text-ink">Файлы cookie</div>
+      <button type="button" id="cookie-open-settings" class="min-h-[38px] px-2.5 rounded-[6px] text-[12.5px] font-medium text-ink-secondary hover:text-ink underline cursor-pointer shrink-0" style="touch-action: manipulation;">Настроить</button>
     </div>
-    <p class="text-[11px] text-slateink leading-snug mb-2">
-      Cookie для работы формы записи и карты (Закон РБ № 99-З).
+    <p class="mt-0.5 text-[12px] leading-[1.4] text-ink-secondary">
+      Необходимые cookie обеспечивают работу сайта, аналитические помогают улучшать сервис.
     </p>
-    <div id="cookie-settings-box" class="hidden mb-2 pt-2 border-t border-ink/10 space-y-1.5 text-[11px] text-slateink">
-      <label class="flex items-center justify-between">
-        <span>Необходимые для работы сайта</span>
-        <input type="checkbox" checked disabled class="h-3.5 w-3.5" />
-      </label>
-      <label class="flex items-center justify-between">
-        <span>Аналитика посещаемости</span>
-        <input type="checkbox" id="cookie-analytics" class="h-3.5 w-3.5" />
-      </label>
-    </div>
-    <!-- Visually balanced buttons (identical style, weight, border, bg) -->
-    <div class="grid grid-cols-2 gap-2">
-      <button type="button" onclick="saveCookies(true)" class="min-h-[38px] px-2 py-1.5 rounded-xl bg-alabaster border border-ink/20 text-ink text-[10.5px] sm:text-xs font-semibold hover:bg-sage-50 transition-colors whitespace-nowrap">
-        Принять все
-      </button>
-      <button type="button" onclick="saveCookies(false)" class="min-h-[38px] px-2 py-1.5 rounded-xl bg-alabaster border border-ink/20 text-ink text-[10.5px] sm:text-xs font-semibold hover:bg-sage-50 transition-colors whitespace-nowrap">
-        Отклонить необязательные
-      </button>
+    <!-- Two visually EQUAL buttons per RB NCPD rules -->
+    <div class="mt-2.5 grid grid-cols-2 gap-2">
+      <button type="button" id="cookie-accept-all" class="min-h-[40px] px-2.5 rounded-[6px] border border-hairline-strong bg-soft hover:bg-sage-soft text-ink text-[12.5px] font-semibold cursor-pointer transition-colors duration-150" style="touch-action: manipulation;">Принять все</button>
+      <button type="button" id="cookie-reject-optional" class="min-h-[40px] px-2.5 rounded-[6px] border border-hairline-strong bg-soft hover:bg-sage-soft text-ink text-[12.5px] font-semibold cursor-pointer transition-colors duration-150" style="touch-action: manipulation;">Отклонить лишние</button>
     </div>
   </div>
 
-  <!-- LIGHTBOX MODAL FOR FULL PORTFOLIO COLLAGE -->
-  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-ink/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeLightbox()">
-    <div class="relative max-w-lg w-full bg-white rounded-2xl overflow-hidden shadow-2xl">
-      <button type="button" onclick="closeLightbox()" aria-label="Закрыть" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-ink/80 text-white flex items-center justify-center text-sm hover:bg-ink">✕</button>
-      <img id="lightbox-img" src="img/portfolio/portf-1.jpg" alt="Работа до и после" class="w-full h-auto block" />
-    </div>
-  </div>
-
-  <!-- LEGAL MODAL (Law 99-З RB) -->
-  <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-ink/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeLegalModal()">
-    <div class="max-w-lg w-full bg-white rounded-3xl p-6 sm:p-7 shadow-2xl max-h-[85vh] overflow-y-auto space-y-4">
-      <div class="flex items-center justify-between gap-4">
-        <h3 id="legal-title" class="font-serif text-2xl font-semibold text-ink">Политика обработки данных</h3>
-        <button type="button" onclick="closeLegalModal()" class="w-8 h-8 rounded-full bg-alabaster text-ink flex items-center justify-center text-sm">✕</button>
+  <!-- BOOKING MODAL -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div data-close-modal="booking-modal" class="absolute inset-0 bg-ink/45 backdrop-blur-sm"></div>
+    <div class="modal-panel relative w-full max-w-[480px] max-h-[90svh] overflow-y-auto rounded-[12px] border border-hairline bg-white p-5 sm:p-6 shadow-xl">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-hairline">
+        <div>
+          <div class="text-[12px] font-semibold uppercase tracking-[0.06em] text-sage">Podology NEW U · Брест</div>
+          <h3 id="booking-modal-title" class="mt-1 font-display text-[21px] font-bold text-ink">Запись на приём</h3>
+        </div>
+        <button type="button" data-close-modal="booking-modal" aria-label="Закрыть окно записи" class="inline-flex items-center justify-center w-11 h-11 rounded-[6px] border border-hairline text-ink hover:bg-soft shrink-0 cursor-pointer" style="touch-action: manipulation;">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
-      <div id="legal-body" class="text-xs sm:text-sm text-slateink leading-relaxed space-y-2.5"></div>
+
+      <form id="modal-booking-form" class="mt-4 space-y-4" novalidate>
+        <div class="hidden" aria-hidden="true">
+          <label for="modal-website">Сайт</label>
+          <input type="text" id="modal-website" name="company_website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div>
+          <label for="modal-service" class="block text-[13px] font-medium text-ink mb-1.5">Выбранная процедура</label>
+          <input type="text" id="modal-service" name="service" class="w-full min-h-[44px] px-3.5 rounded-[6px] border border-hairline-strong bg-soft text-[14.5px] font-medium text-ink focus:outline-none focus:border-sage">
+        </div>
+
+        <div>
+          <label for="modal-name" class="block text-[13px] font-medium text-ink mb-1.5">Ваше имя</label>
+          <input type="text" id="modal-name" name="name" required placeholder="Как к вам обращаться" autocomplete="name" class="w-full min-h-[44px] px-3.5 rounded-[6px] border border-hairline-strong bg-canvas text-[15px] text-ink focus:outline-none focus:border-sage">
+        </div>
+
+        <div>
+          <label for="modal-phone" class="block text-[13px] font-medium text-ink mb-1.5">Номер телефона</label>
+          <input type="tel" inputmode="tel" id="modal-phone" name="phone" required placeholder="+375 29 ..." autocomplete="tel" class="w-full min-h-[44px] px-3.5 rounded-[6px] border border-hairline-strong bg-canvas text-[15px] text-ink tabular-nums focus:outline-none focus:border-sage">
+        </div>
+
+        <label class="flex items-start gap-3 cursor-pointer select-none py-1 text-[12.5px] leading-[1.45] text-ink-secondary">
+          <input type="checkbox" name="consent" required class="mt-0.5 w-4 h-4 rounded border-hairline-strong text-sage focus:ring-sage shrink-0">
+          <span>
+            Даю <a href="#legal-consent" data-open-legal="consent" class="text-sage underline font-medium">согласие на обработку персональных данных</a> по&nbsp;Закону РБ №&nbsp;99-З и&nbsp;принимаю <a href="#legal-policy" data-open-legal="policy" class="text-sage underline font-medium">Политику</a>.
+          </span>
+        </label>
+
+        <div id="modal-form-status" class="hidden rounded-[8px] p-3.5 text-[13.5px] leading-[1.5]"></div>
+
+        <button type="submit" class="btn-editorial btn-editorial-accent w-full">
+          <span>Подтвердить заявку</span>
+          <svg class="w-4 h-4 btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LEGAL MODAL (Law 99-З Policy & Consent) -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div data-close-modal="legal-modal" class="absolute inset-0 bg-ink/45 backdrop-blur-sm"></div>
+    <div class="modal-panel relative w-full max-w-[620px] max-h-[88svh] overflow-y-auto rounded-[12px] border border-hairline bg-white p-5 sm:p-6 shadow-xl">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-hairline">
+        <h3 id="legal-modal-title" class="font-display text-[20px] font-bold text-ink">Документ</h3>
+        <button type="button" data-close-modal="legal-modal" aria-label="Закрыть документ" class="inline-flex items-center justify-center w-11 h-11 rounded-[6px] border border-hairline text-ink hover:bg-soft shrink-0 cursor-pointer" style="touch-action: manipulation;">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div id="legal-modal-body" class="mt-4 space-y-3 text-[14px] leading-[1.6] text-ink-secondary"></div>
+    </div>
+  </div>
+
+  <!-- COOKIE SETTINGS MODAL -->
+  <div id="cookie-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cookie-modal-title">
+    <div data-close-modal="cookie-modal" class="absolute inset-0 bg-ink/45 backdrop-blur-sm"></div>
+    <div class="modal-panel relative w-full max-w-[460px] max-h-[90svh] overflow-y-auto rounded-[12px] border border-hairline bg-white p-5 sm:p-6 shadow-xl">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-hairline">
+        <h3 id="cookie-modal-title" class="font-display text-[19px] font-bold text-ink">Настройки файлов cookie</h3>
+        <button type="button" data-close-modal="cookie-modal" aria-label="Закрыть настройки cookie" class="inline-flex items-center justify-center w-11 h-11 rounded-[6px] border border-hairline text-ink hover:bg-soft shrink-0 cursor-pointer" style="touch-action: manipulation;">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="mt-4 space-y-4 text-[14px]">
+        <div class="p-3.5 rounded-[8px] border border-hairline bg-soft/60">
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-display font-bold text-ink">Необходимые cookie</span>
+            <span class="text-[12px] font-semibold text-sage">Всегда активны</span>
+          </div>
+          <p class="mt-1 text-[13px] text-ink-secondary">Обеспечивают работу форм записи, подборщика и сохранение вашего выбора приватности.</p>
+        </div>
+        <label class="block p-3.5 rounded-[8px] border border-hairline bg-white cursor-pointer">
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-display font-bold text-ink">Аналитические cookie</span>
+            <input type="checkbox" id="cookie-analytics-toggle" class="w-4 h-4 rounded border-hairline-strong text-sage focus:ring-sage">
+          </div>
+          <p class="mt-1 text-[13px] text-ink-secondary">Помогают оценивать посещаемость страниц и улучшать навигацию.</p>
+        </label>
+        <div class="grid grid-cols-2 gap-2 pt-2">
+          <button type="button" id="cookie-save-prefs" class="min-h-[42px] px-3 rounded-[6px] border border-hairline-strong bg-soft hover:bg-sage-soft text-ink text-[13.5px] font-semibold cursor-pointer" style="touch-action: manipulation;">Сохранить выбор</button>
+          <button type="button" id="cookie-modal-accept-all" class="min-h-[42px] px-3 rounded-[6px] border border-hairline-strong bg-soft hover:bg-sage-soft text-ink text-[13.5px] font-semibold cursor-pointer" style="touch-action: manipulation;">Принять все</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
-    // Mobile menu
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    // Live Europe/Minsk working hours status
-    (function updateLiveStatus() {
+    (() => {
+      // 1. Live working status (Europe/Minsk: Mon-Sat 10:00-18:00)
       try {
         const now = new Date();
         const parts = new Intl.DateTimeFormat('en-GB', {
@@ -907,208 +1304,419 @@
           weekday: 'short',
           hour: '2-digit',
           minute: '2-digit',
-          hour12: false,
+          hour12: false
         }).formatToParts(now);
-        const day = parts.find((p) => p.type === 'weekday')?.value || '';
-        const hour = parseInt(parts.find((p) => p.type === 'hour')?.value || '12', 10);
-        const isOpen = day !== 'Sun' && hour >= 10 && hour < 18;
+        const wd = parts.find(p => p.type === 'weekday')?.value || '';
+        const hh = parseInt(parts.find(p => p.type === 'hour')?.value || '12', 10);
+        const mm = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+        const mins = hh * 60 + mm;
+        const isOpen = wd !== 'Sun' && mins >= 600 && mins < 1080;
         const dot = document.getElementById('live-status-dot');
         const txt = document.getElementById('live-status-text');
         if (dot && txt) {
-          dot.className = isOpen ? 'h-2 w-2 rounded-full bg-emerald-400 shrink-0' : 'h-2 w-2 rounded-full bg-amber-300 shrink-0';
-          txt.textContent = isOpen ? 'Сейчас открыто · до 18:00' : 'Пн–Сб 10:00–18:00';
+          dot.className = `w-2 h-2 rounded-full shrink-0 ${isOpen ? 'bg-sage' : 'bg-ink-muted'}`;
+          txt.textContent = isOpen ? 'Открыты сейчас · до 18:00' : 'Пн-Сб 10:00-18:00';
         }
       } catch (e) {}
-    })();
 
-    // Symptom Navigator Data
-    const SYMPTOMS = {
-      ingrown: {
-        img: 'img/usl/lechenie-vrosshego-nogtya.jpg',
-        title: 'Коррекция вросших ногтей',
-        desc: 'Бережное снятие давления на боковой валик и установка корректирующей системы, которая постепенно выравнивает рост ногтевой пластины без хирургического удаления.',
-        service: 'Коррекция вросших ногтей',
-      },
-      pact: {
-        img: 'img/usl/lechenie-gribka-nogtey-i-stopy.jpg',
-        title: 'Фотодинамическая обработка PACT MED',
-        desc: 'Немецкая технология PACT-Nagelpilz-Therapie бережно воздействует на проблемную ногтевую пластину и кожу стопы. Безболезненно и подходит всем категориям гостей.',
-        service: 'Устранение проблем со стопой и ногтями (PACT MED)',
-      },
-      skin: {
-        img: 'img/usl/lechenie-treschin-vosstanovlenie-dermy-stopy.jpg',
-        title: 'Обработка трещин и восстановление стопы',
-        desc: 'Аппаратное устранение мозолей, натоптышей и гиперкератоза без травмирования живых тканей плюс подбор профессиональных средств для восстановления дермы.',
-        service: 'Обработка трещин, восстановление дермы стопы',
-      },
-      spa: {
-        img: 'img/usl/SPA-pedicure.jpg',
-        title: 'Медицинский и SPA-уход для всей семьи',
-        desc: 'Необрезной маникюр и аппаратный педикюр, детский и мужской уход, массаж стоп и расслабляющие SPA-программы на косметике Gehwol, Podopharm и OPI.',
-        service: 'Аппаратный (медицинский) необрезной педикюр',
-      },
-    };
+      // 2. Interactive Procedure Triage
+      const TRIAGE_DATA = {
+        ingrown: {
+          kicker: 'Ортониксия · Вросший ноготь',
+          title: 'Коррекция вросших ногтей',
+          img: 'img/usl/lechenie-vrosshego-nogtya.jpg',
+          alt: 'Коррекция вросшего ногтя корректирующей скобой',
+          desc: 'Щадящее выравнивание формы ногтевой пластины с помощью корректирующей системы без хирургического вмешательства. Снимает острое давление на боковой валик и позволяет спокойно носить обычную обувь.',
+          steps: [
+            'Осмотр состояния пластины и бережная обработка края без боли',
+            'Подбор и установка корректирующей скобы или нити по форме ногтя',
+            'План контрольных коррекций и рекомендации по уходу дома'
+          ],
+          note: 'Стоимость зависит от стадии и подбирается после осмотра. Сориентируем по объёму ухода при записи.',
+          booking: 'Коррекция вросших ногтей'
+        },
+        cracks: {
+          kicker: 'Подология · Восстановление дермы',
+          title: 'Обработка трещин и гиперкератоза',
+          img: 'img/usl/lechenie-treschin-vosstanovlenie-dermy-stopy.jpg',
+          alt: 'Обработка трещин и восстановление кожи стопы',
+          desc: 'Деликатное послойное снятие огрубевших участков аппаратными фрезами без травмы живой кожи. Восстанавливаем гидролипидный барьер и снимаем дискомфорт при ходьбе.',
+          steps: [
+            'Диагностика зон нагрузки и мягкое размягчение кератолитиком',
+            'Атравматичная аппаратная шлифовка краёв трещин и мозолей',
+            'Нанесение защитного состава Gehwol / Podopharm и план домашнего ухода'
+          ],
+          note: 'Длительность и объём обработки зависят от глубины трещин. Подскажем ориентир при записи.',
+          booking: 'Обработка трещин стопы'
+        },
+        pact: {
+          kicker: 'Фотодинамическая методика · PACT MED',
+          title: 'Обработка ногтей аппаратом PACT MED',
+          img: 'img/usl/lechenie-gribka-nogtey-i-stopy.jpg',
+          alt: 'Обработка ногтей фотодинамическим аппаратом PACT MED',
+          desc: 'Немецкая система PACT-Nagelpilz-Therapie прицельно воздействует световой волной на повреждённую поверхность ногтя с помощью безопасного геля-фотосенсибилизатора без нагрузки на организм.',
+          steps: [
+            'Аппаратная зачистка изменённого участка ногтевой пластины',
+            'Нанесение фотосенсибилизирующего геля на зону обработки',
+            'Световое воздействие излучателем PACT MED с контролем таймера'
+          ],
+          note: 'Подходит для взрослых и детей. График повторных сеансов подбирается индивидуально на приёме.',
+          booking: 'Обработка на аппарате PACT MED'
+        },
+        medical: {
+          kicker: 'Регулярный уход · Гигиена',
+          title: 'Аппаратный (медицинский) необрезной педикюр',
+          img: 'img/o-nas.jpg',
+          alt: 'Медицинский аппаратный педикюр и бережный уход за стопами',
+          desc: 'Комплексная сухая аппаратная обработка стоп и ногтей без распаривания и режущих лезвий. Профилактика врастания, мозолей и сухости кожи в стерильных условиях кабинета.',
+          steps: [
+            'Оценка состояния кожи, ногтевых валиков и пластин',
+            'Тщательная обработка пальцев, кутикулы и всей поверхности стопы',
+            'Питательный уход и рекомендации по регулярности визитов'
+          ],
+          note: 'Доступен также специализированный мужской и деликатный детский уход.',
+          booking: 'Аппаратный медицинский педикюр'
+        },
+        spa: {
+          kicker: 'Релаксация и эстетика',
+          title: 'SPA-уход и массаж стоп',
+          img: 'img/usl/SPA-pedicure.jpg',
+          alt: 'SPA Pedicure и расслабляющий уход с натуральными маслами',
+          desc: 'Восстанавливающие ритуалы для кожи рук и стоп с мягким пилингом, питательными масками BCL / OPI / ORLY и расслабляющим массажем для снятия усталости ног.',
+          steps: [
+            'Необрезной гигиенический уход за ногтями и кожей',
+            'Мягкое обновление скрабом и глубоко питающая маска',
+            'Расслабляющий массаж стоп и голени с тёплыми маслами'
+          ],
+          note: 'Можно записаться на отдельную процедуру или совместить с медицинским педикюром.',
+          booking: 'SPA Pedicure'
+        }
+      };
 
-    document.querySelectorAll('.symptom-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.symptom-btn').forEach((b) => {
-          b.className = 'symptom-btn text-left px-4 py-3 rounded-xl border border-ink/15 bg-white text-ink hover:border-sage-600 text-sm font-medium transition-all';
+      const triageTabs = document.querySelectorAll('.triage-tab');
+      triageTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const id = tab.dataset.triageId;
+          const item = TRIAGE_DATA[id];
+          if (!item) return;
+
+          triageTabs.forEach(t => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('border-sage', active);
+            t.classList.toggle('bg-sage-soft/55', active);
+            t.classList.toggle('border-hairline', !active);
+            t.classList.toggle('bg-canvas', !active);
+            const dot = t.querySelector('.triage-indicator');
+            if (dot) {
+              dot.classList.toggle('bg-sage', active);
+              dot.classList.toggle('bg-hairline-strong', !active);
+            }
+          });
+
+          const img = document.getElementById('triage-img');
+          img.src = item.img;
+          img.alt = item.alt;
+          document.getElementById('triage-kicker').textContent = item.kicker;
+          document.getElementById('triage-title').textContent = item.title;
+          document.getElementById('triage-desc').textContent = item.desc;
+          document.getElementById('triage-step-1').textContent = item.steps[0];
+          document.getElementById('triage-step-2').textContent = item.steps[1];
+          document.getElementById('triage-step-3').textContent = item.steps[2];
+          document.getElementById('triage-note').textContent = item.note;
+          document.getElementById('triage-cta').dataset.openBooking = item.booking;
+          document.getElementById('triage-cta-text').textContent = `Записаться: ${item.booking}`;
         });
-        btn.className = 'symptom-btn text-left px-4 py-3 rounded-xl border border-ink bg-ink text-white text-sm font-medium transition-all';
-        const data = SYMPTOMS[btn.dataset.symptom];
-        document.getElementById('symptom-img').src = data.img;
-        document.getElementById('symptom-img').alt = data.title;
-        document.getElementById('symptom-title').textContent = data.title;
-        document.getElementById('symptom-desc').textContent = data.desc;
-        document.getElementById('symptom-book-btn').setAttribute('onclick', `openBookingWithService('${data.service}')`);
       });
-    });
 
-    // Services Category Filter
-    document.querySelectorAll('.svc-filter').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.svc-filter').forEach((b) => {
-          b.className = 'svc-filter px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-ink/15 text-ink hover:border-ink transition-colors';
-        });
-        btn.className = 'svc-filter px-4 py-2 rounded-xl text-xs font-semibold bg-ink text-white transition-colors';
-        const cat = btn.dataset.filter;
-        document.querySelectorAll('.svc-card').forEach((card) => {
-          card.style.display = cat === 'all' || card.dataset.cat === cat ? 'flex' : 'none';
-        });
-      });
-    });
-
-    // Before/After Slider + Case Switcher
-    const CASES = [
-      { before: 'img/portfolio/case-1-before.jpg', after: 'img/portfolio/case-1-after.jpg', full: 'img/portfolio/portf-1.jpg' },
-      { before: 'img/portfolio/case-2-before.jpg', after: 'img/portfolio/case-2-after.jpg', full: 'img/portfolio/portf-2.jpg' },
-      { before: 'img/portfolio/case-3-before.jpg', after: 'img/portfolio/case-3-after.jpg', full: 'img/portfolio/portf-3.jpg' },
-    ];
-    let activeCaseIndex = 0;
-    const baSlider = document.getElementById('ba-slider');
-    const baWrap = document.getElementById('ba-before-wrap');
-    const baLine = document.getElementById('ba-line');
-
-    function updateSlider(val) {
-      baWrap.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
-      baLine.style.left = `${val}%`;
-    }
-    baSlider.addEventListener('input', (e) => updateSlider(e.target.value));
-
-    document.querySelectorAll('.case-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeCaseIndex = parseInt(btn.dataset.case, 10);
-        const item = CASES[activeCaseIndex];
-        document.getElementById('ba-before-img').src = item.before;
-        document.getElementById('ba-after-img').src = item.after;
-        baSlider.value = 50;
-        updateSlider(50);
-
-        document.querySelectorAll('.case-btn').forEach((b, idx) => {
-          const badge = b.querySelector('span:last-child');
-          if (idx === activeCaseIndex) {
-            b.className = 'case-btn w-full text-left p-5 rounded-2xl border border-sage-100/50 bg-white/10 transition-all';
-            badge.textContent = 'Активно';
-            badge.className = 'text-xs text-sage-100 shrink-0';
-          } else {
-            b.className = 'case-btn w-full text-left p-5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all';
-            badge.textContent = 'Смотреть';
-            badge.className = 'text-xs text-white/50 shrink-0';
-          }
+      // 3. Services Category Filter
+      const filterBtns = document.querySelectorAll('.service-filter-btn');
+      const serviceCards = document.querySelectorAll('.service-card');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.serviceFilter;
+          filterBtns.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-ink', active);
+            b.classList.toggle('border-ink', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('bg-canvas', !active);
+            b.classList.toggle('border-hairline', !active);
+            b.classList.toggle('text-ink-secondary', !active);
+          });
+          serviceCards.forEach(card => {
+            const show = cat === 'all' || card.dataset.category === cat;
+            card.classList.toggle('hidden', !show);
+          });
         });
       });
-    });
 
-    function openLightboxCase() {
-      document.getElementById('lightbox-img').src = CASES[activeCaseIndex].full;
-      document.getElementById('lightbox-modal').classList.remove('hidden');
-    }
-    function closeLightbox() {
-      document.getElementById('lightbox-modal').classList.add('hidden');
-    }
+      // 4. Before / After Interactive Slider & Cases
+      const CASES = {
+        case1: {
+          before: 'img/portfolio/case-1-before.jpg',
+          after: 'img/portfolio/case-1-after.jpg',
+          tag: 'Реальный случай из практики · Стопа',
+          title: 'Восстановление повреждённой ногтевой пластины стопы',
+          summary: 'После травмы и частичного разрушения края ногтя проведена бережная аппаратная обработка поражённой зоны, антисептическая защита и восстановление аккуратной анатомической формы.',
+          beforeNote: 'Нарушение целостности края, болезненность и риск дальнейшего врастания',
+          methodNote: 'Атравматичная аппаратная зачистка, обработка и защитное восстановление',
+          afterNote: 'Ровный здоровый край и защита ногтевого ложа при ходьбе',
+          booking: 'Восстановление ногтевой пластины'
+        },
+        case2: {
+          before: 'img/portfolio/case-2-before.jpg',
+          after: 'img/portfolio/case-2-after.jpg',
+          tag: 'Реальный случай из практики · Кисти',
+          title: 'Комплексное восстановление ногтей на руках',
+          summary: 'Последовательная поэтапная работа по очищению и восстановлению повреждённых ногтевых пластин с поддержкой роста здорового ногтя.',
+          beforeNote: 'Выраженное повреждение и отслоение пластины на нескольких пальцах',
+          methodNote: 'Аккуратная обработка, препаратная терапия и регулярный подологический контроль',
+          afterNote: 'Восстановление ровной структуры ногтевого ложа и аккуратного вида',
+          booking: 'Восстановление ногтей (PACT / уход)'
+        },
+        case3: {
+          before: 'img/portfolio/case-3-before.jpg',
+          after: 'img/portfolio/case-3-after.jpg',
+          tag: 'Реальный случай из практики · Ортониксия',
+          title: 'Помощь при выраженном врастании и воспалении валика',
+          summary: 'Щадящее освобождение врастающего края ногтя с санацией, разгрузкой боковых валиков и выравниванием направления дальнейшего роста пластины.',
+          beforeNote: 'Острая боль, отёчность и травматизация мягких тканей по краям ногтя',
+          methodNote: 'Бережное удаление раздражающего сегмента, обработка и сопровождение до заживления',
+          afterNote: 'Снято воспаление, ноготь растёт ровно без давления на кожу',
+          booking: 'Коррекция вросших ногтей'
+        }
+      };
 
-    // Booking Scroll / Preselect Helper
-    function openBookingModal() {
-      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => document.getElementById('client-name').focus(), 450);
-    }
-    function openBookingWithService(serviceName) {
-      const sel = document.getElementById('client-service');
-      for (let i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].value === serviceName) {
-          sel.selectedIndex = i;
-          break;
+      const baSlider = document.getElementById('ba-slider');
+      const baBeforeWrap = document.getElementById('ba-before-wrap');
+      const baDivider = document.getElementById('ba-divider');
+
+      function setBaPosition(val) {
+        const clamped = Math.max(0, Math.min(100, Number(val)));
+        baSlider.value = clamped;
+        baBeforeWrap.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+        baDivider.style.left = `${clamped}%`;
+      }
+
+      baSlider.addEventListener('input', e => setBaPosition(e.target.value));
+      document.querySelectorAll('.ba-preset').forEach(btn => {
+        btn.addEventListener('click', () => setBaPosition(btn.dataset.baPos));
+      });
+
+      const caseTabs = document.querySelectorAll('.case-tab');
+      caseTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const data = CASES[tab.dataset.caseId];
+          if (!data) return;
+          caseTabs.forEach(t => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-white', active);
+            t.classList.toggle('border-hairline-strong', active);
+            t.classList.toggle('text-ink', active);
+            t.classList.toggle('bg-transparent', !active);
+            t.classList.toggle('border-transparent', !active);
+            t.classList.toggle('text-ink-secondary', !active);
+          });
+          document.getElementById('ba-before-img').src = data.before;
+          document.getElementById('ba-after-img').src = data.after;
+          document.getElementById('case-tag').textContent = data.tag;
+          document.getElementById('case-title').textContent = data.title;
+          document.getElementById('case-summary').textContent = data.summary;
+          document.getElementById('case-before-note').textContent = data.beforeNote;
+          document.getElementById('case-method-note').textContent = data.methodNote;
+          document.getElementById('case-after-note').textContent = data.afterNote;
+          document.getElementById('case-book-btn').dataset.openBooking = data.booking;
+          setBaPosition(50);
+        });
+      });
+
+      // 5. Modals & Mobile Drawer
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        if (document.querySelectorAll('.fixed.z-50:not(.hidden):not(#cookie-banner)').length === 0) {
+          document.body.style.overflow = '';
         }
       }
-      openBookingModal();
-    }
 
-    // Booking Form Demo Handler
-    document.getElementById('booking-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const form = e.target;
-      const fb = document.getElementById('form-feedback');
-      if (form.website_url.value) return;
-      const name = form.name.value.trim();
-      const phone = form.phone.value.trim();
-      const consent = document.getElementById('consent-check').checked;
-      if (!name || !phone) {
-        fb.className = 'rounded-xl p-3.5 text-sm bg-red-50 text-red-700 border border-red-200';
-        fb.textContent = 'Пожалуйста, укажите имя и номер телефона для обратной связи.';
-        fb.classList.remove('hidden');
-        return;
-      }
-      if (!consent) {
-        fb.className = 'rounded-xl p-3.5 text-sm bg-red-50 text-red-700 border border-red-200';
-        fb.textContent = 'Подтвердите согласие на обработку персональных данных (Закон РБ № 99-З).';
-        fb.classList.remove('hidden');
-        return;
-      }
-      fb.className = 'rounded-xl p-3.5 text-sm bg-sage-50 text-sage-700 border border-sage-100';
-      fb.textContent = `Заявка принята, ${name}! В рабочем режиме мы свяжемся с вами по номеру ${phone} для подтверждения записи.`;
-      fb.classList.remove('hidden');
-      form.reset();
-    });
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
 
-    // Cookie Banner & Sticky Dock Sync
-    const cookieBanner = document.getElementById('cookie-banner');
-    const stickyDock = document.getElementById('mobile-sticky-dock');
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          ['booking-modal', 'legal-modal', 'cookie-modal', 'mobile-drawer'].forEach(closeModal);
+          document.getElementById('mobile-menu-open')?.setAttribute('aria-expanded', 'false');
+        }
+      });
 
-    function syncDockWithCookie() {
-      const hasConsent = localStorage.getItem('newu_cookie_choice');
-      if (!hasConsent) {
-        cookieBanner.classList.remove('hidden');
-        stickyDock.classList.add('hidden');
-      } else {
-        cookieBanner.classList.add('hidden');
-        stickyDock.classList.remove('hidden');
-      }
-    }
-    function toggleCookieSettings() {
-      document.getElementById('cookie-settings-box').classList.toggle('hidden');
-    }
-    function saveCookies(acceptAll) {
-      localStorage.setItem('newu_cookie_choice', acceptAll ? 'all' : 'necessary');
-      syncDockWithCookie();
-    }
-    syncDockWithCookie();
+      // Mobile drawer controls
+      const drawerOpenBtn = document.getElementById('mobile-menu-open');
+      const drawerCloseBtn = document.getElementById('mobile-menu-close');
+      const drawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+      drawerOpenBtn?.addEventListener('click', () => {
+        openModal('mobile-drawer');
+        drawerOpenBtn.setAttribute('aria-expanded', 'true');
+      });
+      [drawerCloseBtn, drawerBackdrop].forEach(el => {
+        el?.addEventListener('click', () => {
+          closeModal('mobile-drawer');
+          drawerOpenBtn?.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          closeModal('mobile-drawer');
+          drawerOpenBtn?.setAttribute('aria-expanded', 'false');
+        });
+      });
 
-    // Legal Modals (99-З)
-    function openLegalModal(type) {
-      const title = document.getElementById('legal-title');
-      const body = document.getElementById('legal-body');
-      if (type === 'policy') {
-        title.textContent = 'Политика обработки персональных данных';
-        body.innerHTML = `<p>Настоящая политика определяет порядок обработки персональных данных пользователей сайта центра <strong>${SITE_CONFIG.brandName}</strong> (${SITE_CONFIG.legalEntity}, УНП ${SITE_CONFIG.unp}, ${SITE_CONFIG.address}) в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p><p>Собираются только сведения, добровольно указанные пользователем в форме записи (имя, телефон, выбранная услуга и комментарий), исключительно с целью обратной связи и согласования времени визита.</p><p>Вы вправе в любой момент отозвать согласие, позвонив по телефону ${SITE_CONFIG.phoneDisplay}.</p>`;
-      } else {
-        title.textContent = 'Согласие на обработку персональных данных';
-        body.innerHTML = `<p>Заполняя форму записи на сайте, я свободно, своей волей и в своём интересе даю согласие ${SITE_CONFIG.legalEntity} (УНП ${SITE_CONFIG.unp}) на обработку указанных мной контактных данных (имя, номер телефона, комментарий) для записи на консультацию или процедуру согласно ст. 9–15 Закона РБ № 99-З.</p><p>Согласие действует до момента достижения цели обработки либо до его отзыва субъектом персональных данных.</p>`;
+      // Open Booking Modal with prefilled procedure
+      document.addEventListener('click', e => {
+        const trigger = e.target.closest('[data-open-booking]');
+        if (!trigger) return;
+        closeModal('mobile-drawer');
+        const svc = trigger.getAttribute('data-open-booking') || 'Приём подолога';
+        const svcInput = document.getElementById('modal-service');
+        if (svcInput) svcInput.value = svc;
+        const status = document.getElementById('modal-form-status');
+        if (status) status.classList.add('hidden');
+        openModal('booking-modal');
+      });
+
+      // Legal Modals (Law 99-З)
+      const LEGAL_DOCS = {
+        policy: {
+          title: 'Политика обработки персональных данных (Закон РБ № 99-З)',
+          html: `
+            <p><strong>Оператор персональных данных:</strong> Индивидуальный предприниматель Войтковская В.Г., УНП 291338849, адрес кабинета: г. Брест, ул. Гоголя, 12-2.</p>
+            <p><strong>Цели обработки:</strong> обратная связь с субъектом персональных данных, предварительная запись на подологические и эстетические услуги, уточнение удобного времени визита.</p>
+            <p><strong>Перечень обрабатываемых данных:</strong> имя, номер телефона и добровольно указанный комментарий к заявке.</p>
+            <p><strong>Срок и порядок хранения:</strong> данные обрабатываются в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных» исключительно для согласования записи и не передаются третьим лицам без законных оснований.</p>
+            <p><strong>Права субъекта:</strong> вы вправе в любой момент запросить информацию о своих данных, потребовать их изменения, блокирования или удаления по телефону +375 29 891-14-46.</p>
+          `
+        },
+        consent: {
+          title: 'Согласие на обработку персональных данных (ст. 9–15 Закона РБ № 99-З)',
+          html: `
+            <p>Отмечая соответствующий чекбокс и отправляя форму записи на данном сайте, я свободно, однозначно и информированно выражаю согласие ИП Войтковской В.Г. (УНП 291338849, г. Брест, ул. Гоголя, 12-2) на обработку моих персональных данных (имя, телефон, выбранная процедура, комментарий).</p>
+            <p>Обработка включает сбор, систематизацию, хранение и использование сведений для обратного звонка и записи на приём в соответствии со статьями 9–15 Закона Республики Беларусь от 07.05.2021 № 99-З.</p>
+            <p>Согласие действует до достижения цели обработки либо до его отзыва. Отзыв согласия осуществляется в простой устной или письменной форме при обращении по контактному номеру +375 29 891-14-46.</p>
+          `
+        }
+      };
+
+      document.addEventListener('click', e => {
+        const trigger = e.target.closest('[data-open-legal]');
+        if (!trigger) return;
+        e.preventDefault();
+        const key = trigger.getAttribute('data-open-legal');
+        const doc = LEGAL_DOCS[key];
+        if (!doc) return;
+        document.getElementById('legal-modal-title').textContent = doc.title;
+        document.getElementById('legal-modal-body').innerHTML = doc.html;
+        openModal('legal-modal');
+      });
+
+      // 6. Demo Form Handling with Honeypot & 99-З validation
+      function attachFormHandler(formId, statusId) {
+        const form = document.getElementById(formId);
+        const statusEl = document.getElementById(statusId);
+        if (!form || !statusEl) return;
+
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          const hp = form.querySelector('input[name="company_website"]');
+          if (hp && hp.value.trim() !== '') return;
+
+          const name = form.querySelector('input[name="name"]')?.value.trim() || '';
+          const phone = form.querySelector('input[name="phone"]')?.value.trim() || '';
+          const consent = form.querySelector('input[name="consent"]')?.checked;
+          const service = form.querySelector('[name="service"]')?.value || 'Приём подолога';
+
+          statusEl.classList.remove('hidden', 'bg-red-50', 'text-red-800', 'border', 'border-red-200', 'bg-sage-soft', 'text-ink', 'border-sage/30');
+
+          if (!name || phone.replace(/\D/g, '').length < 7) {
+            statusEl.className = 'rounded-[8px] p-3.5 text-[13.5px] leading-[1.5] bg-red-50 text-red-800 border border-red-200';
+            statusEl.textContent = 'Пожалуйста, укажите имя и корректный номер телефона для связи.';
+            return;
+          }
+
+          if (!consent) {
+            statusEl.className = 'rounded-[8px] p-3.5 text-[13.5px] leading-[1.5] bg-red-50 text-red-800 border border-red-200';
+            statusEl.textContent = 'Необходимо отметить согласие на обработку персональных данных (Закон № 99-З).';
+            return;
+          }
+
+          statusEl.className = 'rounded-[8px] p-3.5 text-[13.5px] leading-[1.5] bg-sage-soft text-ink border border-sage/30';
+          statusEl.innerHTML = `<strong>Демо-заявка принята!</strong> Услуга: «${service.replace(/</g, '&lt;')}». На боевом сайте заявка сразу уходит администратору; для записи сейчас можно позвонить на <a href="tel:+375298911446" class="font-semibold underline">+375 29 891-14-46</a>.`;
+          form.reset();
+        });
       }
-      document.getElementById('legal-modal').classList.remove('hidden');
-    }
-    function closeLegalModal() {
-      document.getElementById('legal-modal').classList.add('hidden');
-    }
+
+      attachFormHandler('inline-booking-form', 'inline-form-status');
+      attachFormHandler('modal-booking-form', 'modal-form-status');
+
+      // 7. Cookie Consent & Mobile Sticky Dock Coordination
+      const COOKIE_KEY = 'newu_cookie_consent_v2';
+      const banner = document.getElementById('cookie-banner');
+      const stickyDock = document.getElementById('mobile-sticky-dock');
+
+      function updateDockAndBanner() {
+        let saved = null;
+        try { saved = localStorage.getItem(COOKIE_KEY); } catch (e) {}
+        if (saved) {
+          banner.classList.add('hidden');
+          stickyDock.classList.remove('hidden');
+        } else {
+          banner.classList.remove('hidden');
+          stickyDock.classList.add('hidden');
+        }
+      }
+
+      function saveCookieChoice(analyticsAccepted) {
+        try {
+          localStorage.setItem(COOKIE_KEY, JSON.stringify({
+            necessary: true,
+            analytics: Boolean(analyticsAccepted),
+            ts: Date.now()
+          }));
+        } catch (e) {}
+        closeModal('cookie-modal');
+        updateDockAndBanner();
+      }
+
+      document.getElementById('cookie-accept-all')?.addEventListener('click', () => saveCookieChoice(true));
+      document.getElementById('cookie-reject-optional')?.addEventListener('click', () => saveCookieChoice(false));
+      document.getElementById('cookie-modal-accept-all')?.addEventListener('click', () => saveCookieChoice(true));
+      document.getElementById('cookie-save-prefs')?.addEventListener('click', () => {
+        const analytics = document.getElementById('cookie-analytics-toggle')?.checked;
+        saveCookieChoice(analytics);
+      });
+
+      [document.getElementById('cookie-open-settings'), document.getElementById('footer-cookie-settings')].forEach(btn => {
+        btn?.addEventListener('click', () => {
+          try {
+            const parsed = JSON.parse(localStorage.getItem(COOKIE_KEY) || '{}');
+            const toggle = document.getElementById('cookie-analytics-toggle');
+            if (toggle) toggle.checked = Boolean(parsed.analytics);
+          } catch (e) {}
+          openModal('cookie-modal');
+        });
+      });
+
+      updateDockAndBanner();
+    })();
   </script>
 </body>
 </html>

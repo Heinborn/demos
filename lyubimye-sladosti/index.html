@@ -7,10 +7,12 @@
   <meta name="description" content="Конфетная лавка «Любимые сладости» в Якутске: более 20 лет с вами. Наша главная цель — помочь клиентам выбрать вкусные и полезные сладости. Конфеты шоколадные, карамель, зефир, мармелад, пастила, халва, продукция без сахара, чай и кофе. ТЦ «Якутяночка», ул. Рыдзинского, 24." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
+  <meta property="og:url" content="https://xn----8sbbocrereh1a6aeo0kwb.xn--p1ai/" />
   <meta property="og:title" content="Конфетная лавка «Любимые сладости» · Якутск" />
   <meta property="og:description" content="Наша главная цель — помочь клиентам выбрать вкусные и полезные сладости. Более 20 лет в Якутске, ТЦ «Якутяночка», 1 этаж, правое крыло." />
-  <meta property="og:image" content="https://heinborn.github.io/demos/lyubimye-sladosti/img/hero-boutique.jpg" />
+  <meta property="og:image" content="https://xn----8sbbocrereh1a6aeo0kwb.xn--p1ai/img/hero-boutique.jpg" />
   <meta name="theme-color" content="#530B17" />
+  <link rel="canonical" href="https://xn----8sbbocrereh1a6aeo0kwb.xn--p1ai/" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23530B17'/%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%23E5C38B' stroke-width='1.5'/%3E%3Crect x='9' y='9' width='46' height='46' fill='none' stroke='%23E5C38B' stroke-opacity='0.45' stroke-width='0.8'/%3E%3Cpath d='M32 18 L36 28 L46 32 L36 36 L32 46 L28 36 L18 32 L28 28 Z' fill='%23E5C38B'/%3E%3C/svg%3E" />
 
@@ -933,17 +935,41 @@
       color: var(--ink);
     }
 
-    .reviews-stars {
+    .reviews-rating-row {
       margin-top: 16px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
+    }
+
+    .reviews-score {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 40px;
+      line-height: 0.9;
+      color: var(--claret-top);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reviews-stars {
+      margin-top: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .reviews-stars svg {
       width: 22px;
       height: 22px;
       fill: var(--gold);
+    }
+
+    .reviews-rating-meta {
+      margin: 6px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--gold-ink);
     }
 
     .reviews-title {
@@ -970,6 +996,95 @@
     .reviews-cta {
       margin-top: 26px;
       width: 100%;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .reviews-grid {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .review-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 26px 24px;
+      background-color: var(--card-bg);
+      border: 1px solid rgba(199, 158, 94, 0.52);
+      border-radius: 2px;
+      box-shadow: 0 18px 40px -28px rgba(52, 23, 26, 0.16);
+    }
+
+    .review-card::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(199, 158, 94, 0.20);
+      pointer-events: none;
+    }
+
+    .review-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .review-card-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .review-card-stars svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--gold);
+    }
+
+    .review-card-source {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-ink);
+    }
+
+    .review-card-quote {
+      margin: 16px 0 0;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+
+    .review-card-foot {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(199, 158, 94, 0.26);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-card-author {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 1.15;
+      color: var(--claret-top);
+    }
+
+    .review-card-date {
+      font-size: 12px;
+      color: var(--ink-muted);
     }
 
     /* ============================================================
@@ -1119,13 +1234,17 @@
 
     .map-viewport {
       width: 100%;
-      min-height: 450px;
+      height: 100%;
+      min-height: 470px;
       background-color: var(--factories-bg);
       overflow: hidden;
+      display: flex;
     }
 
     .map-viewport iframe {
+      flex: 1 1 auto;
       width: 100%;
+      min-height: 470px;
       height: 100%;
       border: 0;
       display: block;
@@ -1779,9 +1898,19 @@
         gap: 24px;
       }
 
+      .reviews-grid {
+        margin-top: 22px;
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
       .plaque,
       .visit-card {
         padding: 28px 20px;
+      }
+
+      .review-card {
+        padding: 24px 20px 20px;
       }
 
       .visit-phone {
@@ -1789,7 +1918,13 @@
       }
 
       .map-viewport {
-        min-height: 340px;
+        height: 440px;
+        min-height: 440px;
+      }
+
+      .map-viewport iframe {
+        height: 440px;
+        min-height: 440px;
       }
 
       .site-footer {
@@ -1843,8 +1978,35 @@
       }
     }
   </style>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function () {
+      var consent = null;
+      try { consent = localStorage.getItem('ls_cookie_consent_v2'); } catch (e) {}
+      window.initYandexMetrika = function () {
+        if (window.__ymInitialized) return;
+        window.__ymInitialized = true;
+        window['disableYaCounter115106409'] = false;
+        (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115106409', 'ym');
+
+        ym(115106409, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+      };
+      if (consent === 'essential') {
+        window['disableYaCounter115106409'] = true;
+      } else {
+        window.initYandexMetrika();
+      }
+    })();
+  </script>
+  <!-- /Yandex.Metrika counter -->
 </head>
 <body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115106409" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- ВЕРХНЯЯ БОРДОВАЯ ПОЛОСА (#530B17) -->
@@ -2137,73 +2299,155 @@
 
     <!-- 4. О ЛАВКЕ · СВЕТЛЫЙ #FAF1EA + 2ГИС (как на образце COCOA VAULT) -->
     <section id="about" class="about">
-      <div class="container about-grid">
-        <div class="plaque reveal">
-          <svg class="heritage-crest" viewBox="0 0 100 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M50 5C52 10 53.5 13 50 16C46.5 13 48 10 50 5Z" fill="currentColor" stroke="none" />
-            <circle cx="50" cy="2.5" r="1.4" fill="currentColor" stroke="none" />
-            <path d="M50 16C43 7 34 8 32 14C30 19 37 21 40 17.5C42 15 39.5 13 37 14.5" stroke-width="1.35" />
-            <path d="M50 16C57 7 66 8 68 14C70 19 63 21 60 17.5C58 15 60.5 13 63 14.5" stroke-width="1.35" />
-            <path d="M33 17C26 13 18 15 15 20C13 23 17.5 25.5 21 23.5" stroke-width="1.15" />
-            <path d="M67 17C74 13 82 15 85 20C87 23 82.5 25.5 79 23.5" stroke-width="1.15" />
-          </svg>
+      <div class="container">
+        <div class="about-grid">
+          <div class="plaque reveal">
+            <svg class="heritage-crest" viewBox="0 0 100 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M50 5C52 10 53.5 13 50 16C46.5 13 48 10 50 5Z" fill="currentColor" stroke="none" />
+              <circle cx="50" cy="2.5" r="1.4" fill="currentColor" stroke="none" />
+              <path d="M50 16C43 7 34 8 32 14C30 19 37 21 40 17.5C42 15 39.5 13 37 14.5" stroke-width="1.35" />
+              <path d="M50 16C57 7 66 8 68 14C70 19 63 21 60 17.5C58 15 60.5 13 63 14.5" stroke-width="1.35" />
+              <path d="M33 17C26 13 18 15 15 20C13 23 17.5 25.5 21 23.5" stroke-width="1.15" />
+              <path d="M67 17C74 13 82 15 85 20C87 23 82.5 25.5 79 23.5" stroke-width="1.15" />
+            </svg>
 
-          <div class="kicker kicker--gold-ink">✦ О КОНФЕТНОЙ ЛАВКЕ ✦</div>
+            <div class="kicker kicker--gold-ink">✦ О КОНФЕТНОЙ ЛАВКЕ ✦</div>
 
-          <div class="heritage-stat">
-            <span class="heritage-num">20+</span>
-            <span class="heritage-label">лет в Якутске</span>
-          </div>
-
-          <div class="about-mission-box">
-            Наша главная цель — помочь клиентам выбрать вкусные и полезные сладости.
-          </div>
-
-          <ul class="heritage-list">
-            <li>
-              <span class="diamond" aria-hidden="true">✦</span>
-              <span><strong>Регулярные свежие поставки</strong> — следим за сроками и отбираем любимые коллекции ведущих фабрик.</span>
-            </li>
-            <li>
-              <span class="diamond" aria-hidden="true">✦</span>
-              <span><strong>Помощь с выбором на месте</strong> — подберём сладости к чаю, продукцию без сахара, листовой чай и зерновой кофе.</span>
-            </li>
-            <li>
-              <span class="diamond" aria-hidden="true">✦</span>
-              <span><strong>Удобная точка в ТЦ «Якутяночка»</strong> — 1 этаж, правое крыло, открыты каждый день с утра до вечера.</span>
-            </li>
-          </ul>
-        </div>
-
-        <aside class="plaque plaque--reviews reveal" aria-label="Отзывы о лавке в 2ГИС">
-          <div>
-            <div class="kicker kicker--gold-ink">✦ ОТЗЫВЫ В 2ГИС ✦</div>
-
-            <div class="reviews-stars" aria-label="Оценка пять звёзд">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+            <div class="heritage-stat">
+              <span class="heritage-num">20+</span>
+              <span class="heritage-label">лет в Якутске</span>
             </div>
 
-            <h3 class="heading-display reviews-title">
-              Понравились наши <em>сладости?</em>
-            </h3>
-            <p class="reviews-copy">
-              Тёплые слова гостей в 2ГИС помогают другим сладкоежкам найти нашу лавку в ТЦ «Якутяночка».
-            </p>
+            <div class="about-mission-box">
+              Наша главная цель — помочь клиентам выбрать вкусные и полезные сладости.
+            </div>
+
+            <ul class="heritage-list">
+              <li>
+                <span class="diamond" aria-hidden="true">✦</span>
+                <span><strong>Регулярные свежие поставки</strong> — следим за сроками и отбираем любимые коллекции ведущих фабрик.</span>
+              </li>
+              <li>
+                <span class="diamond" aria-hidden="true">✦</span>
+                <span><strong>Помощь с выбором на месте</strong> — подберём сладости к чаю, продукцию без сахара, листовой чай и зерновой кофе.</span>
+              </li>
+              <li>
+                <span class="diamond" aria-hidden="true">✦</span>
+                <span><strong>Удобная точка в ТЦ «Якутяночка»</strong> — 1 этаж, правое крыло, открыты каждый день с утра до вечера.</span>
+              </li>
+            </ul>
           </div>
 
-          <a
-            href="https://2gis.ru/yakutsk/firm/70000001030713332/tab/reviews"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-claret reviews-cta"
-          >
-            Смотреть и оставить отзыв в 2ГИС ↗
-          </a>
-        </aside>
+          <aside class="plaque plaque--reviews reveal" aria-label="Отзывы о лавке в 2ГИС">
+            <div>
+              <div class="kicker kicker--gold-ink">✦ ОТЗЫВЫ В 2ГИС ✦</div>
+
+              <div class="reviews-rating-row" aria-label="Рейтинг 4,5 из 5 в 2ГИС">
+                <span class="reviews-score">4,5</span>
+                <div class="reviews-stars" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24">
+                    <defs>
+                      <linearGradient id="star-half" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="50%" stop-color="#D4A84E" />
+                        <stop offset="50%" stop-color="rgba(199, 158, 94, 0.28)" />
+                      </linearGradient>
+                    </defs>
+                    <path fill="url(#star-half)" d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/>
+                  </svg>
+                </div>
+              </div>
+              <p class="reviews-rating-meta">29 оценок · 18 отзывов в 2ГИС</p>
+
+              <h3 class="heading-display reviews-title">
+                Понравились наши <em>сладости?</em>
+              </h3>
+              <p class="reviews-copy">
+                Тёплые слова гостей в 2ГИС помогают другим сладкоежкам найти нашу лавку в ТЦ «Якутяночка».
+              </p>
+            </div>
+
+            <a
+              href="https://2gis.ru/yakutsk/firm/70000001030713332/tab/reviews"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-claret reviews-cta"
+            >
+              Смотреть все отзывы в 2ГИС ↗
+            </a>
+          </aside>
+        </div>
+
+        <div class="reviews-grid" aria-label="Избранные отзывы покупателей из 2ГИС">
+          <article class="review-card reveal">
+            <div>
+              <div class="review-card-top">
+                <div class="review-card-stars" aria-label="Оценка 5 из 5">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                </div>
+                <span class="review-card-source">2ГИС</span>
+              </div>
+              <p class="review-card-quote">
+                «Отличный магазин. Конфеты свежие. Есть и чай и кофе. Персонал улыбчивый и знающий своё дело. Всегда подскажут какая начинка у конфет.»
+              </p>
+            </div>
+            <div class="review-card-foot">
+              <span class="review-card-author">Ольга Андреевна</span>
+              <span class="review-card-date">17 марта 2025</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div>
+              <div class="review-card-top">
+                <div class="review-card-stars" aria-label="Оценка 5 из 5">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                </div>
+                <span class="review-card-source">2ГИС</span>
+              </div>
+              <p class="review-card-quote">
+                «Мой любимый сладкий и вкусный магазинчик. Я постоянный покупатель уже много лет. Все конфетки свеженькие, вкусненькие. Обожаю Питерский зефир! Спасибо вам за такие вкусности.»
+              </p>
+            </div>
+            <div class="review-card-foot">
+              <span class="review-card-author">Кристина Сармаева</span>
+              <span class="review-card-date">11 декабря 2026</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div>
+              <div class="review-card-top">
+                <div class="review-card-stars" aria-label="Оценка 5 из 5">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
+                </div>
+                <span class="review-card-source">2ГИС</span>
+              </div>
+              <p class="review-card-quote">
+                «Мой любимый магазин сладостей, много выбора и всегда все свежие.»
+              </p>
+            </div>
+            <div class="review-card-foot">
+              <span class="review-card-author">Яна Винокурова</span>
+              <span class="review-card-date">12 декабря 2026</span>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -2274,8 +2518,8 @@
           <div class="map-frame reveal">
             <div class="map-viewport">
               <iframe
-                src="https://yandex.ru/map-widget/v1/?ll=129.718800%2C62.047897&z=16&pt=129.718800,62.047897,pm2rdm"
-                title="Карта проезда: Конфетная лавка «Любимые сладости», г. Якутск, ул. Рыдзинского, 24"
+                src="https://widgets.2gis.com/widget?type=firmsonmap&options=%7B%22pos%22%3A%7B%22lat%22%3A62.047897%2C%22lon%22%3A129.7188%2C%22zoom%22%3A16%7D%2C%22opt%22%3A%7B%22city%22%3A%22yakutsk%22%7D%2C%22org%22%3A%2270000001030713332%22%7D"
+                title="Карта 2ГИС: Конфетная лавка «Любимые сладости», г. Якутск, ул. Рыдзинского, 24"
                 loading="eager"
                 allowfullscreen="true"
               ></iframe>
@@ -2385,7 +2629,7 @@
           <strong>Отсутствие сбора персональных данных на сайте:</strong> на страницах сайта нет форм регистрации, корзин, квизов или заявок. Переход по кнопкам телефона, WhatsApp и 2ГИС осуществляется напрямую в выбранный вами сервис.
         </p>
         <p>
-          <strong>Технические файлы cookie:</strong> сайт использует только технические cookie-файлы и локальное хранилище браузера для сохранения вашего выбора в уведомлении о cookie и корректного отображения встроенного виджета Яндекс Карты.
+          <strong>Файлы cookie и веб-аналитика:</strong> сайт использует технические cookie-файлы и локальное хранилище браузера для сохранения вашего выбора и работы интерактивной карты 2ГИС (ООО «ДубльГИС»), а также обезличенную статистику посещаемости «Яндекс.Метрика» (ООО «Яндекс», серверы расположены на территории РФ). Вы можете отключить аналитические cookie в любой момент через пункт «Настройки cookie» → «Только нужные».
         </p>
         <p>
           По любым вопросам, связанным с работой лавки и обработкой обращений, вы можете связаться по телефону <strong>+7 (914) 272-72-60</strong>.
@@ -2397,7 +2641,7 @@
   <!-- Компактный светлый cookie-баннер (152-ФЗ РФ, равновесные кнопки) -->
   <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Уведомление о файлах cookie">
     <p class="cookie-text">
-      Используем только технические cookie для работы карты и сохранения настроек (152-ФЗ РФ).
+      Используем cookie для работы карты 2ГИС и статистики посещений Яндекс.Метрика (152-ФЗ РФ).
       <button id="cookie-more-btn" type="button" class="cookie-more-btn">Подробнее</button>
     </p>
     <div class="cookie-actions">
@@ -2729,7 +2973,25 @@
         if (e.target === lightbox) closeLightbox();
       });
 
-      // 8. Копирование адреса + toast
+      // 8. Копирование адреса + цели Яндекс.Метрики + toast
+      function trackGoal(goal) {
+        try {
+          if (typeof window.ym === 'function') {
+            window.ym(115106409, 'reachGoal', goal);
+          }
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+        link.addEventListener('click', () => trackGoal('click_whatsapp'));
+      });
+      document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+        link.addEventListener('click', () => trackGoal('click_phone'));
+      });
+      document.querySelectorAll('a[href*="2gis.ru"]').forEach(link => {
+        link.addEventListener('click', () => trackGoal('click_2gis'));
+      });
+
       const copyBtn = document.getElementById('copy-address-btn');
       const toast = document.getElementById('toast');
       let toastTimer = null;
@@ -2745,6 +3007,7 @@
       }
 
       copyBtn?.addEventListener('click', async () => {
+        trackGoal('copy_address');
         try {
           await navigator.clipboard.writeText(SITE_CONFIG.addressCopy);
           showToast('Адрес скопирован: ул. Рыдзинского, 24');
@@ -2767,6 +3030,14 @@
         try {
           localStorage.setItem(COOKIE_KEY, level);
         } catch (e) {}
+        if (level === 'essential') {
+          window['disableYaCounter115106409'] = true;
+        } else {
+          window['disableYaCounter115106409'] = false;
+          if (typeof window.initYandexMetrika === 'function') {
+            window.initYandexMetrika();
+          }
+        }
         showCookieBanner(false);
       }
 

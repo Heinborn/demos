@@ -829,7 +829,7 @@
 
     .about-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
       gap: 34px;
       align-items: stretch;
     }
@@ -857,6 +857,7 @@
       justify-content: space-between;
       text-align: center;
       align-items: center;
+      padding: 28px 24px 24px;
     }
 
     .heritage-crest {
@@ -935,156 +936,32 @@
       color: var(--ink);
     }
 
-    .reviews-rating-row {
-      margin-top: 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
+    .dgis-reviews-wrap {
+      width: 100%;
+      margin-top: 14px;
+      flex: 1 1 auto;
+      display: flex;
+      border: 1px solid rgba(199, 158, 94, 0.28);
+      border-radius: 2px;
+      overflow: hidden;
+      background-color: #FFFFFF;
     }
 
-    .reviews-score {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 40px;
-      line-height: 0.9;
-      color: var(--claret-top);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .reviews-stars {
-      margin-top: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .reviews-stars svg {
-      width: 22px;
-      height: 22px;
-      fill: var(--gold);
-    }
-
-    .reviews-rating-meta {
-      margin: 6px 0 0;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--gold-ink);
-    }
-
-    .reviews-title {
-      margin: 16px 0 0;
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: clamp(30px, 3vw, 38px);
-      line-height: 1.12;
-      color: var(--ink);
-    }
-
-    .reviews-title em {
-      color: var(--claret-top);
-    }
-
-    .reviews-copy {
-      margin: 12px 0 0;
-      max-width: 34ch;
-      font-size: 14.5px;
-      line-height: 1.62;
-      color: var(--ink-muted);
+    .dgis-reviews-iframe {
+      display: block;
+      width: 100%;
+      height: 470px;
+      min-height: 470px;
+      border: 0;
+      background-color: #FFFFFF;
     }
 
     .reviews-cta {
-      margin-top: 26px;
+      margin-top: 16px;
       width: 100%;
       white-space: normal;
       text-align: center;
       line-height: 1.3;
-    }
-
-    .reviews-grid {
-      margin-top: 30px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-      align-items: stretch;
-    }
-
-    .review-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 28px 26px 24px;
-      background-color: var(--card-bg);
-      border: 1px solid rgba(199, 158, 94, 0.52);
-      border-radius: 2px;
-      box-shadow: 0 18px 40px -28px rgba(52, 23, 26, 0.16);
-    }
-
-    .review-card::before {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: 1px solid rgba(199, 158, 94, 0.20);
-      pointer-events: none;
-    }
-
-    .review-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .review-card-stars {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .review-card-stars svg {
-      width: 14px;
-      height: 14px;
-      fill: var(--gold);
-    }
-
-    .review-card-source {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold-ink);
-    }
-
-    .review-card-quote {
-      margin: 16px 0 0;
-      font-size: 14.5px;
-      line-height: 1.62;
-      color: var(--ink);
-    }
-
-    .review-card-foot {
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(199, 158, 94, 0.26);
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .review-card-author {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 20px;
-      line-height: 1.15;
-      color: var(--claret-top);
-    }
-
-    .review-card-date {
-      font-size: 12px;
-      color: var(--ink-muted);
     }
 
     /* ============================================================
@@ -1898,19 +1775,18 @@
         gap: 24px;
       }
 
-      .reviews-grid {
-        margin-top: 22px;
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-
       .plaque,
       .visit-card {
         padding: 28px 20px;
       }
 
-      .review-card {
-        padding: 24px 20px 20px;
+      .plaque--reviews {
+        padding: 22px 14px 18px;
+      }
+
+      .dgis-reviews-iframe {
+        height: 460px;
+        min-height: 460px;
       }
 
       .visit-phone {
@@ -2163,7 +2039,7 @@
 
           <article class="cat-card reveal" data-cats="zephyr marmalade pastila">
             <button type="button" class="cat-photo-btn" data-lightbox-index="2" aria-label="Увеличить фото: Зефир, мармелад и пастила">
-              <img src="img/cat-marmalade.jpg" alt="Зефир, ягодный и цитрусовый мармелад и нежная пастила на хрустале" width="1152" height="864" loading="lazy" />
+              <img src="img/cat-marmalade.jpg" alt="Зефир, фруктовый и цитрусовый мармелад и нежная пастила на хрустале" width="1152" height="864" loading="lazy" />
             </button>
             <div class="cat-card-body">
               <h3 class="cat-card-title">Зефир, мармелад и пастила</h3>
@@ -2339,36 +2215,18 @@
           </div>
 
           <aside class="plaque plaque--reviews reveal" aria-label="Отзывы о лавке в 2ГИС">
-            <div>
-              <div class="kicker kicker--gold-ink">✦ ОТЗЫВЫ В 2ГИС ✦</div>
+            <div class="kicker kicker--gold-ink">✦ ОТЗЫВЫ В 2ГИС ✦</div>
 
-              <div class="reviews-rating-row" aria-label="Рейтинг 4,5 из 5 в 2ГИС">
-                <span class="reviews-score">4,5</span>
-                <div class="reviews-stars" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                  <svg viewBox="0 0 24 24">
-                    <defs>
-                      <linearGradient id="star-half" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="50%" stop-color="#D4A84E" />
-                        <stop offset="50%" stop-color="rgba(199, 158, 94, 0.28)" />
-                      </linearGradient>
-                    </defs>
-                    <path fill="url(#star-half)" d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/>
-                  </svg>
-                </div>
-              </div>
-              <p class="reviews-rating-meta">29 оценок · 18 отзывов в 2ГИС</p>
-
-              <h3 class="heading-display reviews-title">
-                Понравились наши <em>сладости?</em>
-              </h3>
-              <p class="reviews-copy">
-                Тёплые слова гостей в 2ГИС помогают другим сладкоежкам найти нашу лавку в ТЦ «Якутяночка».
-              </p>
+            <div class="dgis-reviews-wrap">
+              <iframe
+                id="big_light_70000001030713332"
+                class="dgis-reviews-iframe"
+                frameborder="0"
+                title="Отзывы о конфетной лавке «Любимые сладости» в 2ГИС"
+                sandbox="allow-modals allow-forms allow-scripts allow-same-origin allow-popups allow-top-navigation-by-user-activation"
+              ></iframe>
             </div>
+            <script type="text/javascript">((r,u)=>{const l=document.getElementById(r);l.contentWindow.document.open(),l.contentWindow.document.write(decodeURIComponent(escape(atob(u)))),l.contentWindow.document.close()})("big_light_70000001030713332", "PGhlYWQ+PHNjcmlwdCB0eXBlPSJ0ZXh0L2phdmFzY3JpcHQiPgogICAgd2luZG93Ll9fc2l6ZV9fPSdiaWcnOwogICAgd2luZG93Ll9fdGhlbWVfXz0nbGlnaHQnOwogICAgd2luZG93Ll9fYnJhbmNoSWRfXz0nNzAwMDAwMDEwMzA3MTMzMzInCiAgICB3aW5kb3cuX19vcmdJZF9fPSc3MDAwMDAwMTAzMDcxMzMzMScKICAgPC9zY3JpcHQ+PHNjcmlwdCBjcm9zc29yaWdpbj0iYW5vbnltb3VzIiB0eXBlPSJtb2R1bGUiIHNyYz0iaHR0cHM6Ly9kaXNrLjJnaXMuY29tL3dpZGdldC1jb25zdHJ1Y3Rvci9hc3NldHMvaWZyYW1lLmpzIj48L3NjcmlwdD48bGluayByZWw9Im1vZHVsZXByZWxvYWQiIGNyb3Nzb3JpZ2luPSJhbm9ueW1vdXMiIGhyZWY9Imh0dHBzOi8vZGlzay4yZ2lzLmNvbS93aWRnZXQtY29uc3RydWN0b3IvYXNzZXRzL2RlZmF1bHRzLmpzIj48bGluayByZWw9InN0eWxlc2hlZXQiIGNyb3Nzb3JpZ2luPSJhbm9ueW1vdXMiIGhyZWY9Imh0dHBzOi8vZGlzay4yZ2lzLmNvbS93aWRnZXQtY29uc3RydWN0b3IvYXNzZXRzL2RlZmF1bHRzLmNzcyI+PC9oZWFkPjxib2R5PjxkaXYgaWQ9ImlmcmFtZSI+PC9kaXY+PC9ib2R5Pg==")</script>
 
             <a
               href="https://2gis.ru/yakutsk/firm/70000001030713332/tab/reviews"
@@ -2376,77 +2234,9 @@
               rel="noopener noreferrer"
               class="btn btn-claret reviews-cta"
             >
-              Смотреть все отзывы в 2ГИС ↗
+              Оставить отзыв в 2ГИС ↗
             </a>
           </aside>
-        </div>
-
-        <div class="reviews-grid" aria-label="Избранные отзывы покупателей из 2ГИС">
-          <article class="review-card reveal">
-            <div>
-              <div class="review-card-top">
-                <div class="review-card-stars" aria-label="Оценка 5 из 5">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                </div>
-                <span class="review-card-source">2ГИС</span>
-              </div>
-              <p class="review-card-quote">
-                «Отличный магазин. Конфеты свежие. Есть и чай и кофе. Персонал улыбчивый и знающий своё дело. Всегда подскажут какая начинка у конфет.»
-              </p>
-            </div>
-            <div class="review-card-foot">
-              <span class="review-card-author">Ольга Андреевна</span>
-              <span class="review-card-date">17 марта 2025</span>
-            </div>
-          </article>
-
-          <article class="review-card reveal">
-            <div>
-              <div class="review-card-top">
-                <div class="review-card-stars" aria-label="Оценка 5 из 5">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                </div>
-                <span class="review-card-source">2ГИС</span>
-              </div>
-              <p class="review-card-quote">
-                «Мой любимый сладкий и вкусный магазинчик. Я постоянный покупатель уже много лет. Все конфетки свеженькие, вкусненькие. Обожаю Питерский зефир! Спасибо вам за такие вкусности.»
-              </p>
-            </div>
-            <div class="review-card-foot">
-              <span class="review-card-author">Кристина Сармаева</span>
-              <span class="review-card-date">11 декабря 2026</span>
-            </div>
-          </article>
-
-          <article class="review-card reveal">
-            <div>
-              <div class="review-card-top">
-                <div class="review-card-stars" aria-label="Оценка 5 из 5">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.08-1.01L12 2z"/></svg>
-                </div>
-                <span class="review-card-source">2ГИС</span>
-              </div>
-              <p class="review-card-quote">
-                «Мой любимый магазин сладостей, много выбора и всегда все свежие.»
-              </p>
-            </div>
-            <div class="review-card-foot">
-              <span class="review-card-author">Яна Винокурова</span>
-              <span class="review-card-date">12 декабря 2026</span>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -2688,7 +2478,7 @@
         },
         marmalade: {
           title: 'Мармелад',
-          desc: 'Ягодный и цитрусовый желейный и фруктовый мармелад к чаю и красивой сервировке.',
+          desc: 'Фруктовый и цитрусовый мармелад к чаю и красивой сервировке.',
         },
         pastila: {
           title: 'Пастила',

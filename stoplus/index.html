@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СТО У Вадима (СТО Плюс) — Автосервис и шиномонтаж в Гродно, Озёрское шоссе, 16д</title>
+  <meta name="description" content="Автосервис и шиномонтаж СТО У Вадима в Гродно (Озёрское шоссе, 16д). Компьютерная диагностика, вибростенд подвески, ремонт двигателя, ходовой, тормозов, ГРМ, автоэлектрика и подбор автозапчастей.">
+  <meta property="og:title" content="СТО У Вадима — Автосервис и шиномонтаж в Гродно">
+  <meta property="og:description" content="Диагностика на вибростенде, ремонт двигателя, подвески, тормозной системы, замена масла и шиномонтаж на Озёрском шоссе, 16д.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Tenor Sans"', 'Georgia', 'serif'],
+            sans: ['"Golos Text"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            graphite: {
+              950: '#111317',
+              900: '#16191E',
+              800: '#20242C',
+              700: '#2D333E'
+            },
+            brand: {
+              yellow: '#F5C332',
+              yellowHover: '#E5B222',
+              yellowSoft: '#FDF6DF',
+              ochre: '#8C6400'
+            },
+            surface: {
+              canvas: '#FFFFFF',
+              soft: '#F6F8FA',
+              cream: '#FBF6E8',
+              line: '#E2E6EC'
+            },
+            ink: {
+              primary: '#14181F',
+              secondary: '#374151',
+              muted: '#5F6B7A'
+            }
+          },
+          boxShadow: {
+            card: '0 1px 3px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.04)',
+            elevated: '0 14px 36px rgba(17, 24, 39, 0.12), 0 4px 12px rgba(17, 24, 39, 0.06)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      background-color: #FFFFFF;
+      color: #14181F;
+      font-family: "Golos Text", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2 {
+      font-family: "Tenor Sans", Georgia, serif;
+      text-wrap: balance;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    section[id], div[id="selector"] {
+      scroll-margin-top: 96px;
+    }
+
+    button, a {
+      touch-action: manipulation;
+    }
+
+    .modal-scroll {
+      overscroll-behavior: contain;
+    }
+
+    /* Engineering subtle grid lines in upper contrast band (Stripe precision) */
+    .band-grid {
+      background-color: #14171C;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Pill button clean micro-interactions with explicit animated properties */
+    .pill-primary {
+      background-color: #F5C332;
+      color: #14171C;
+      border-radius: 9999px;
+      transition: background-color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
+    }
+    .pill-primary:hover {
+      background-color: #E5B222;
+    }
+    .pill-primary:active {
+      transform: scale(0.98);
+    }
+
+    .link-arrow {
+      transition: color 0.18s ease, opacity 0.18s ease;
+    }
+    .link-arrow .arrow-ico {
+      transition: transform 0.18s ease;
+    }
+    .link-arrow:hover .arrow-ico {
+      transform: translateX(4px);
+    }
+
+    .card-lift {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+      border-color: #CBD3DE;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.07);
+    }
+
+    .photo-zoom img {
+      transition: transform 0.35s ease;
+    }
+    .photo-zoom:hover img {
+      transform: scale(1.02);
+    }
+
+    .symptom-btn {
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .tab-btn {
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .modal-backdrop {
+      transition: opacity 0.18s ease;
+    }
+
+    /* Equal-weight legal cookie buttons (NCPD / 99-Z RB) */
+    .cookie-eq-btn {
+      background-color: #16191E;
+      color: #FFFFFF;
+      border: 1px solid #16191E;
+      border-radius: 9999px;
+      font-weight: 500;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+    .cookie-eq-btn:hover {
+      background-color: #2A303B;
+    }
+    .cookie-eq-btn:active {
+      transform: scale(0.98);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-ink-primary selection:bg-brand-yellow selection:text-graphite-950">
+
+  <!-- Sticky Single-Row Header -->
+  <header class="sticky top-0 z-40 bg-[#14171C]/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-[68px] lg:h-[74px] flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 min-w-0 min-h-[40px] shrink-0 group focus:outline-none">
+        <span class="w-8 h-8 rounded-[8px] bg-brand-yellow text-graphite-950 flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none">
+            <path d="M8 2.5V13.5M2.5 8H13.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="min-w-0 flex flex-col">
+          <span class="font-display text-[19px] sm:text-[21px] leading-none tracking-[-0.01em] text-white whitespace-nowrap">СТО У Вадима</span>
+          <span class="text-[11px] text-neutral-400 leading-tight whitespace-nowrap mt-0.5 hidden sm:inline">Автосервис СТО Плюс · Гродно</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-[14px] text-neutral-300" aria-label="Основная навигация">
+        <a href="#services" class="hover:text-white whitespace-nowrap transition-colors">Услуги</a>
+        <a href="#selector" class="hover:text-white whitespace-nowrap transition-colors">Подбор работ</a>
+        <a href="#parts" class="hover:text-white whitespace-nowrap transition-colors">Автозапчасти</a>
+        <a href="#about" class="hover:text-white whitespace-nowrap transition-colors">О нас</a>
+        <a href="#reviews" class="hover:text-white whitespace-nowrap transition-colors">Отзывы</a>
+        <a href="#contacts" class="hover:text-white whitespace-nowrap transition-colors">Контакты</a>
+      </nav>
+
+      <!-- Desktop Right Controls -->
+      <div class="hidden lg:flex items-center gap-4 shrink-0">
+        <div class="flex flex-col items-end">
+          <a href="tel:+375295866681" class="text-[14px] font-medium text-white hover:text-brand-yellow tabular whitespace-nowrap transition-colors">+375 (29) 586-66-81</a>
+          <span id="headerStatusDesktop" class="inline-flex items-center gap-1.5 text-[11px] text-neutral-400 whitespace-nowrap tabular">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span>Пн–Пт 08:30–17:30 · Сб до 14:00</span>
+          </span>
+        </div>
+        <button type="button" onclick="openBookingModal()" class="pill-primary px-5 py-2.5 text-[14px] font-medium whitespace-nowrap">
+          Записаться
+        </button>
+      </div>
+
+      <!-- Mobile Right Controls: ALWAYS clickable tel: + menu burger -->
+      <div class="flex lg:hidden items-center gap-2 shrink-0">
+        <a href="tel:+375295866681" class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-full bg-brand-yellow text-graphite-950 text-[13px] font-medium whitespace-nowrap tabular" aria-label="Позвонить в СТО У Вадима">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Позвонить</span>
+        </a>
+        <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" class="w-10 h-10 rounded-full border border-white/15 text-white flex items-center justify-center hover:bg-white/10 transition-colors" aria-label="Открыть меню" aria-expanded="false">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-[#14171C] border-t border-white/10 modal-scroll">
+      <div class="max-w-[1200px] mx-auto px-4 py-5 flex flex-col gap-1">
+        <a href="#services" onclick="closeMobileMenu()" class="py-3 px-3 rounded-lg text-[16px] text-neutral-200 hover:bg-white/5 transition-colors">Услуги автосервиса</a>
+        <a href="#selector" onclick="closeMobileMenu()" class="py-3 px-3 rounded-lg text-[16px] text-neutral-200 hover:bg-white/5 transition-colors">Подбор работ по симптомам</a>
+        <a href="#parts" onclick="closeMobileMenu()" class="py-3 px-3 rounded-lg text-[16px] text-neutral-200 hover:bg-white/5 transition-colors">Автозапчасти и акции</a>
+        <a href="#about" onclick="closeMobileMenu()" class="py-3 px-3 rounded-lg text-[16px] text-neutral-200 hover:bg-white/5 transition-colors">О сервисе и фото бокса</a>
+        <a href="#reviews" onclick="closeMobileMenu()" class="py-3 px-3 rounded-lg text-[16px] text-neutral-200 hover:bg-white/5 transition-colors">Отзывы клиентов</a>
+        <a href="#contacts" onclick="closeMobileMenu()" class="py-3 px-3 rounded-lg text-[16px] text-neutral-200 hover:bg-white/5 transition-colors">Контакты и карта</a>
+        <div class="mt-3 pt-4 border-t border-white/10 flex flex-col gap-2.5 px-3">
+          <a href="tel:+375295866681" class="text-[16px] font-medium text-brand-yellow tabular">+375 (29) 586-66-81</a>
+          <a href="tel:+375292658103" class="text-[15px] text-neutral-300 tabular">+375 (29) 265-81-03</a>
+          <p class="text-[13px] text-neutral-400">Гродно, Озёрское шоссе, 16д · Пн–Пт 08:30–17:30, Сб 09:00–14:00</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO: editorial-band-contrast -->
+    <!-- Mobile (<640px): clean photo on top without overlaid text + headline/CTA below filling 100svh cleanly -->
+    <!-- Desktop (>=640px): contrasting graphite top band holding headline & CTA + wide hero photo crossing the seam into white section below -->
+    <section class="relative">
+      <!-- MOBILE HERO (390px): strict editorial flow, photo above text, min-h-[calc(100svh-68px)] so 2nd section never peeks under cookie banner -->
+      <div class="sm:hidden band-grid min-h-[calc(100svh-68px)] flex flex-col justify-start pb-40">
+        <!-- Clean crisp photo on top with gentle bottom fade into dark graphite band -->
+        <div class="relative w-full h-[196px] overflow-hidden bg-graphite-900">
+          <img
+            src="img/hero_service.jpg"
+            alt="Обслуживание колёс и подвески автомобиля на подъёмнике в автосервисе СТО У Вадима в Гродно"
+            width="2200"
+            height="1467"
+            fetchpriority="high"
+            class="w-full h-full object-cover object-center"
+          >
+          <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#14171C] via-[#14171C]/65 to-transparent pointer-events-none"></div>
+        </div>
+
+        <div class="px-4 pt-2.5">
+          <p class="text-[11.5px] tracking-[0.05em] uppercase text-brand-yellow font-medium mb-2">
+            Гродно · Озёрское шоссе, 16д
+          </p>
+          <h1 class="font-display text-[28px] leading-[1.12] tracking-[-0.02em] text-white">
+            Ремонт и техобслуживание автомобилей в Гродно
+          </h1>
+          <p class="mt-2.5 text-[14px] leading-[1.48] text-neutral-300">
+            Компьютерная диагностика, вибростенд подвески, ремонт двигателя, ходовой, тормозов и шиномонтаж. При ремонте у нас диагностика бесплатная.
+          </p>
+
+          <div class="mt-4 flex flex-col gap-2">
+            <button type="button" onclick="openBookingModal()" class="pill-primary w-full min-h-[46px] py-3 px-6 text-[15px] font-medium text-center">
+              Записаться на диагностику
+            </button>
+            <a href="#selector" class="link-arrow inline-flex items-center justify-center gap-1.5 min-h-[40px] py-1.5 text-[14px] text-neutral-200 hover:text-brand-yellow">
+              <span>Подобрать работы по симптомам</span>
+              <span class="arrow-ico" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-[12px] text-neutral-400 tabular">
+            <span id="heroStatusMobile" class="inline-flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>Пн–Пт 08:30–17:30</span>
+            </span>
+            <span>Сб 09:00–14:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESKTOP / TABLET HERO: editorial-band-contrast -->
+      <div class="hidden sm:block relative">
+        <!-- Upper Deep Graphite Band -->
+        <div class="band-grid pt-14 lg:pt-16 pb-48 lg:pb-60">
+          <div class="max-w-[1200px] mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+              <div class="lg:col-span-8 min-w-0">
+                <p class="text-[12px] tracking-[0.08em] uppercase text-brand-yellow font-medium mb-4">
+                  Гродно, Озёрское шоссе, 16д · Автосервис «СТО Плюс»
+                </p>
+                <h1 class="font-display text-[42px] lg:text-[54px] leading-[1.06] tracking-[-0.025em] text-white">
+                  Ремонт и техобслуживание автомобилей в Гродно
+                </h1>
+              </div>
+              <div class="lg:col-span-4 min-w-0 lg:pb-1">
+                <p class="text-[15px] lg:text-[16px] leading-[1.55] text-neutral-300">
+                  Компьютерная диагностика, вибростенд подвески, ремонт двигателя, ходовой, тормозной системы, замена ГРМ и шиномонтаж. При ремонте на СТО диагностика бесплатная.
+                </p>
+              </div>
+            </div>
+
+            <!-- Action Row (pill-clean: 1 filled pill + calm text link with arrow) -->
+            <div class="mt-8 pt-7 border-t border-white/10 flex flex-wrap items-center justify-between gap-6">
+              <div class="flex flex-wrap items-center gap-6">
+                <button type="button" onclick="openBookingModal()" class="pill-primary px-7 py-3.5 text-[15px] font-medium">
+                  Записаться на диагностику
+                </button>
+                <a href="#selector" class="link-arrow inline-flex items-center gap-2 text-[15px] text-neutral-200 hover:text-brand-yellow">
+                  <span>Подобрать работы по симптомам</span>
+                  <span class="arrow-ico" aria-hidden="true">→</span>
+                </a>
+              </div>
+
+              <div class="flex items-center gap-6 text-[13px] text-neutral-400 tabular">
+                <a href="tel:+375295866681" class="hover:text-white transition-colors">+375 (29) 586-66-81</a>
+                <span class="text-white/20" aria-hidden="true">|</span>
+                <a href="tel:+375292658103" class="hover:text-white transition-colors">+375 (29) 265-81-03</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlapping Hero Frame Crossing Seam into Clean Light Surface -->
+        <div class="relative -mt-36 lg:-mt-48 pb-10 lg:pb-14">
+          <div class="max-w-[1200px] mx-auto px-6">
+            <div class="relative rounded-[16px] overflow-hidden border border-white/15 shadow-elevated bg-graphite-900">
+              <img
+                src="img/hero_service.jpg"
+                alt="Проверка колеса и подвески автомобиля на подъёмнике в СТО У Вадима"
+                width="2200"
+                height="1467"
+                fetchpriority="high"
+                class="w-full h-[360px] lg:h-[470px] object-cover object-center"
+              >
+              <!-- Subtle bottom strip on light seam for clear engineering context -->
+              <div class="bg-white border-t border-surface-line px-6 py-4 grid sm:grid-cols-4 gap-4 text-[13.5px]">
+                <div class="min-w-0">
+                  <span class="block text-[11px] uppercase tracking-[0.06em] text-ink-muted">Диагностика</span>
+                  <span class="font-medium text-ink-primary">Вибростенд и сканер</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-[11px] uppercase tracking-[0.06em] text-ink-muted">Все виды работ</span>
+                  <span class="font-medium text-ink-primary">Двигатель, КПП, ходовая</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-[11px] uppercase tracking-[0.06em] text-ink-muted">Автозапчасти</span>
+                  <span class="font-medium text-ink-primary">Стол заказов прямо на СТО</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-[11px] uppercase tracking-[0.06em] text-ink-muted">Условие для клиентов</span>
+                  <span class="font-medium text-brand-ochre">Бесплатная диагностика при ремонте</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE NICHE WOW-FEATURE: Symptom & Work Sheet Selector (Stripe Engineering Console) -->
+    <section id="selector" class="py-16 lg:py-24 bg-surface-soft border-y border-surface-line">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div class="max-w-[680px]">
+          <p class="text-[12px] uppercase tracking-[0.08em] text-brand-ochre font-semibold mb-2.5">Быстрая подготовка к визиту</p>
+          <h2 class="font-display text-[30px] sm:text-[38px] lg:text-[42px] leading-[1.12] tracking-[-0.02em] text-ink-primary">
+            Подберите перечень проверок по симптомам автомобиля
+          </h2>
+          <p class="mt-3 text-[15px] sm:text-[16px] leading-[1.55] text-ink-secondary">
+            Отметьте, что беспокоит в поведении машины или какое плановое обслуживание подошло. Сразу сформируем предварительный лист осмотра, который можно передать мастеру при записи.
+          </p>
+        </div>
+
+        <div class="mt-8 lg:mt-10 grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <!-- Left Interactive Picker (7 cols) -->
+          <div class="lg:col-span-7 min-w-0 bg-white border border-surface-line rounded-[14px] p-5 sm:p-7 shadow-card">
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap gap-2 pb-5 border-b border-surface-line" role="tablist" aria-label="Группы узлов автомобиля">
+              <button type="button" role="tab" aria-selected="true" data-tab="chassis" onclick="setSymptomTab('chassis')" class="tab-btn min-h-[40px] px-3.5 py-2 rounded-full text-[13px] font-medium bg-graphite-900 text-white whitespace-nowrap">
+                Подвеска и тормоза
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-tab="engine" onclick="setSymptomTab('engine')" class="tab-btn min-h-[40px] px-3.5 py-2 rounded-full text-[13px] font-medium bg-surface-soft text-ink-secondary hover:bg-neutral-200/70 whitespace-nowrap">
+                Двигатель и ТО
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-tab="electric" onclick="setSymptomTab('electric')" class="tab-btn min-h-[40px] px-3.5 py-2 rounded-full text-[13px] font-medium bg-surface-soft text-ink-secondary hover:bg-neutral-200/70 whitespace-nowrap">
+                Электрика и запуск
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-tab="tires" onclick="setSymptomTab('tires')" class="tab-btn min-h-[40px] px-3.5 py-2 rounded-full text-[13px] font-medium bg-surface-soft text-ink-secondary hover:bg-neutral-200/70 whitespace-nowrap">
+                Шины и допы
+              </button>
+            </div>
+
+            <!-- Symptom Cards Container -->
+            <div id="symptomGrid" class="mt-5 grid sm:grid-cols-2 gap-3"></div>
+
+            <!-- Spare Parts Add-on Switch (Real Service: Стол заказов) -->
+            <div class="mt-6 pt-5 border-t border-surface-line flex items-start justify-between gap-4">
+              <label for="needPartsCheck" class="flex items-start gap-3 cursor-pointer select-none min-w-0">
+                <input id="needPartsCheck" type="checkbox" onchange="renderInspectionSheet()" class="mt-1 h-4 w-4 rounded border-neutral-300 text-graphite-900 focus:ring-brand-yellow shrink-0">
+                <span class="min-w-0">
+                  <span class="block text-[14.5px] font-medium text-ink-primary">Нужен подбор и заказ запчастей на СТО</span>
+                  <span class="block text-[13px] text-ink-muted mt-0.5">На сервисе работает стол заказов — можно купить любые автозапчасти под ваш ремонт</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Right Dynamic Summary Console (5 cols — Stripe dark featured panel) -->
+          <div class="lg:col-span-5 min-w-0 bg-[#14171C] text-white rounded-[14px] p-6 sm:p-7 shadow-elevated border border-white/10">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-white/10">
+              <span class="text-[12px] uppercase tracking-[0.08em] text-brand-yellow font-medium">Лист осмотра</span>
+              <span id="selectedCountBadge" class="text-[12px] text-neutral-400 tabular">Выбрано: 1</span>
+            </div>
+
+            <div id="inspectionList" class="mt-5 space-y-3 min-h-[156px]"></div>
+
+            <div id="partsNoticeRow" class="hidden mt-4 pt-3.5 border-t border-white/10 flex items-center gap-2 text-[13px] text-brand-yellow">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Подбор автозапчастей через стол заказов СТО</span>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-white/10 space-y-2 text-[13px] text-neutral-300">
+              <div class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-yellow mt-1.5 shrink-0"></span>
+                <span>При условии ремонта на СТО диагностику проводим бесплатно</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-neutral-500 mt-1.5 shrink-0"></span>
+                <span>Стоимость работ согласуем с вами после осмотра до начала ремонта</span>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-col gap-2">
+              <button type="button" onclick="openBookingWithSelection()" class="pill-primary w-full min-h-[46px] py-3.5 px-6 text-[14.5px] font-medium text-center">
+                Записаться с этим списком
+              </button>
+              <a href="tel:+375295866681" class="link-arrow inline-flex flex-wrap items-center justify-center gap-x-1.5 min-h-[44px] py-2 text-[13.5px] text-neutral-300 hover:text-white tabular">
+                <span>Позвонить:</span>
+                <span class="whitespace-nowrap">+375 (29) 586-66-81</span>
+                <span class="arrow-ico" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL SERVICES DIRECTORY (All 17 real services from stoplus.by) -->
+    <section id="services" class="py-16 lg:py-24 bg-white">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-surface-line">
+          <div class="max-w-[640px]">
+            <p class="text-[12px] uppercase tracking-[0.08em] text-brand-ochre font-semibold mb-2.5">Направления автосервиса</p>
+            <h2 class="font-display text-[30px] sm:text-[38px] lg:text-[42px] leading-[1.12] tracking-[-0.02em] text-ink-primary">
+              Полный перечень ремонтных работ и техобслуживания
+            </h2>
+          </div>
+          <p class="text-[14.5px] text-ink-muted max-w-[340px]">
+            Нажмите на нужную услугу, чтобы сразу оставить заявку на удобный день.
+          </p>
+        </div>
+
+        <div class="mt-10 grid md:grid-cols-2 gap-6">
+          <!-- Group 1: Диагностика и ходовая -->
+          <div class="card-lift bg-white border border-surface-line rounded-[12px] p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 pb-4 border-b border-surface-line">
+                <h3 class="font-display text-[23px] leading-[1.2] text-ink-primary">Диагностика, подвеска и тормоза</h3>
+                <span class="text-[12px] font-medium text-ink-muted tabular">01</span>
+              </div>
+              <ul class="mt-4 divide-y divide-surface-line/80 text-[15px] text-ink-secondary">
+                <li>
+                  <button type="button" onclick="openBookingModal('Компьютерная диагностика автомобиля')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Компьютерная диагностика автомобилей</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="openBookingModal('Вибростенд для диагностики подвески и проверка амортизаторов')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Вибростенд для диагностики подвески и проверка амортизаторов</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="openBookingModal('Ремонт подвески (гидравлической и пневматической) и ходовой части')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Ремонт подвески (гидравлической и пневматической) и ходовой части</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="openBookingModal('Ремонт тормозной системы, замена колодок и дисков')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Ремонт тормозной системы, замена тормозных колодок и дисков</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="openBookingModal('Ремонт выхлопной системы')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Ремонт выхлопной системы</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Group 2: Двигатель, КПП и плановое ТО -->
+          <div class="card-lift bg-white border border-surface-line rounded-[12px] p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 pb-4 border-b border-surface-line">
+                <h3 class="font-display text-[23px] leading-[1.2] text-ink-primary">Двигатель, трансмиссия и ТО</h3>
+                <span class="text-[12px] font-medium text-ink-muted tabular">02</span>
+              </div>
+              <ul class="mt-4 divide-y divide-surface-line/80 text-[15px] text-ink-secondary">
+                <li>
+                  <button type="button" onclick="openBookingModal('Ремонт двигателя')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Ремонт двигателя</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="openBookingModal('Замена ГРМ и сцепления')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Замена ГРМ и сцепления</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="openBookingModal('Ремонт трансмиссии и коробки передач')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Ремонт трансмиссии и коробки передач</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="openBookingModal('Замена масла и фильтров')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Замена масла и фильтров (масляный, воздушный, топливный, салонный)</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="openBookingModal('Ремонт систем охлаждения (радиатор, термостат, помпа)')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Ремонт систем охлаждения (радиатор, термостат, помпа)</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Group 3: Топливная система и автоэлектрика -->
+          <div class="card-lift bg-white border border-surface-line rounded-[12px] p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 pb-4 border-b border-surface-line">
+                <h3 class="font-display text-[23px] leading-[1.2] text-ink-primary">Топливная система и автоэлектрика</h3>
+                <span class="text-[12px] font-medium text-ink-muted tabular">03</span>
+              </div>
+              <ul class="mt-4 divide-y divide-surface-line/80 text-[15px] text-ink-secondary">
+                <li>
+                  <button type="button" onclick="openBookingModal('Услуги автоэлектрика, ремонт стартеров и генераторов')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Услуги автоэлектрика, ремонт стартеров и генераторов</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="openBookingModal('Промывка инжектора и ремонт топливной системы')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Промывка инжектора и ремонт топливной системы</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="openBookingModal('Чистка дроссельной заслонки')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Чистка дроссельной заслонки</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="openBookingModal('Установка и ремонт аккумуляторов')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Установка и ремонт аккумуляторов</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Group 4: Шиномонтаж, доп. оборудование, ДТП -->
+          <div class="card-lift bg-white border border-surface-line rounded-[12px] p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 pb-4 border-b border-surface-line">
+                <h3 class="font-display text-[23px] leading-[1.2] text-ink-primary">Шиномонтаж и доп. оборудование</h3>
+                <span class="text-[12px] font-medium text-ink-muted tabular">04</span>
+              </div>
+              <ul class="mt-4 divide-y divide-surface-line/80 text-[15px] text-ink-secondary">
+                <li>
+                  <button type="button" onclick="openBookingModal('Шиномонтаж и техобслуживание')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Шиномонтаж и сезонное техобслуживание</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="openBookingModal('Установка сигнализации, парктроников, камер заднего вида')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Установка доп. оборудования (сигнализация, парктроники, камеры заднего вида)</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="openBookingModal('Восстановление автомобиля после ДТП')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Восстановление автомобиля после ДТП</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="openBookingModal('Подбор и покупка автозапчастей')" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:text-ink-primary group transition-colors">
+                    <span>Подбор и продажа автозапчастей (стол заказов)</span>
+                    <span class="text-ink-muted group-hover:text-brand-ochre text-[13px] shrink-0">Запись →</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WARM CREAM INTERLUDE BAND (Stripe card-cream-band adapted to brand yellow/cream): Auto Parts & Free Diagnostics Offer -->
+    <section id="parts" class="py-14 lg:py-20 bg-surface-cream border-y border-[#ECE1C5]">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7 min-w-0">
+            <p class="text-[12px] uppercase tracking-[0.08em] text-brand-ochre font-semibold mb-2.5">Стол заказов и условия</p>
+            <h2 class="font-display text-[28px] sm:text-[36px] leading-[1.15] tracking-[-0.02em] text-ink-primary">
+              У нас можно купить любые автозапчасти и пройти бесплатную диагностику при ремонте
+            </h2>
+            <p class="mt-3.5 text-[15.5px] leading-[1.6] text-ink-secondary max-w-[600px]">
+              Вам не нужно тратить время на поиски деталей по городу. Закажем необходимые комплектующие и расходники прямо через стол заказов на СТО. При условии ремонта у нас диагностика бесплатная, а в сервисе действует система скидок.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 min-w-0 bg-white border border-[#E5D7B3] rounded-[12px] p-6 sm:p-7 shadow-card">
+            <p class="text-[12px] uppercase tracking-[0.06em] text-ink-muted font-medium">Телефоны стола заказов и записи</p>
+            <div class="mt-2 flex flex-col items-start">
+              <a href="tel:+375295866681" class="inline-flex items-center min-h-[42px] font-display text-[24px] sm:text-[26px] text-ink-primary hover:text-brand-ochre tabular transition-colors">
+                +375 (29) 586-66-81
+              </a>
+              <a href="tel:+375292658103" class="inline-flex items-center min-h-[40px] text-[18px] text-ink-secondary hover:text-brand-ochre tabular transition-colors">
+                +375 (29) 265-81-03
+              </a>
+            </div>
+            <div class="mt-5 pt-4 border-t border-surface-line flex flex-wrap items-center gap-4">
+              <button type="button" onclick="openBookingModal('Подбор и заказ автозапчастей')" class="pill-primary px-6 py-3 text-[14px] font-medium">
+                Запросить запчасть
+              </button>
+              <span class="text-[13px] text-ink-muted">Ответим по наличию и срокам</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & REAL WORKSHOP PHOTOS (All 4 real photos from stoplus.by + lightbox) -->
+    <section id="about" class="py-16 lg:py-24 bg-white">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-5 min-w-0">
+            <p class="text-[12px] uppercase tracking-[0.08em] text-brand-ochre font-semibold mb-2.5">О сервисе</p>
+            <h2 class="font-display text-[30px] sm:text-[38px] leading-[1.14] tracking-[-0.02em] text-ink-primary">
+              Реальный бокс с подъёмниками и вибростендом на Озёрском шоссе
+            </h2>
+            <p class="mt-4 text-[15.5px] leading-[1.6] text-ink-secondary">
+              В «СТО У Вадима» (автосервис СТО Плюс) работают мастера с практическим опытом ремонта легковых автомобилей. Используем компьютерную диагностику и вибростенд подвески, чтобы точно определять причину неисправности, а не менять исправные узлы наугад.
+            </p>
+            <p class="mt-3 text-[15.5px] leading-[1.6] text-ink-secondary">
+              Перед началом ремонта мастер объясняет, какие работы нужны срочно, а какие можно запланировать на следующее обслуживание, и согласовывает понятную стоимость.
+            </p>
+
+            <div class="mt-6 pt-6 border-t border-surface-line space-y-3 text-[14.5px] text-ink-primary">
+              <div class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-brand-yellowSoft text-brand-ochre flex items-center justify-center shrink-0 mt-0.5 text-[12px] font-semibold">1</span>
+                <span>Проверка ходовой и амортизаторов на вибростенде, ремонт гидравлической и пневматической подвески</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-brand-yellowSoft text-brand-ochre flex items-center justify-center shrink-0 mt-0.5 text-[12px] font-semibold">2</span>
+                <span>Компьютерная диагностика и поиск скрытых неисправностей электрооборудования</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-brand-yellowSoft text-brand-ochre flex items-center justify-center shrink-0 mt-0.5 text-[12px] font-semibold">3</span>
+                <span>Открытое общение с мастером и уведомление обо всех замеченных при осмотре проблемах</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Real Workshop Photos Grid -->
+          <div class="lg:col-span-7 min-w-0 grid sm:grid-cols-2 gap-4">
+            <button type="button" onclick="openLightbox('img/stoplus2.png', 'Основной ремонтный бокс с подъёмниками и столом заказов')" class="photo-zoom group relative rounded-[12px] overflow-hidden border border-surface-line bg-surface-soft text-left focus:outline-none focus:ring-2 focus:ring-brand-yellow">
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="img/stoplus2.png" alt="Ремонтный бокс СТО У Вадима с подъёмниками и столом заказов" width="775" height="475" loading="lazy" class="w-full h-full object-cover">
+              </div>
+              <div class="px-4 py-3 bg-white border-t border-surface-line flex items-center justify-between gap-2">
+                <span class="text-[13.5px] font-medium text-ink-primary">Бокс с подъёмниками и стол заказов</span>
+                <span class="text-[12px] text-ink-muted shrink-0">Увеличить</span>
+              </div>
+            </button>
+
+            <button type="button" onclick="openLightbox('img/stoplus3.png', 'Пост диагностики и вибростенд для проверки подвески')" class="photo-zoom group relative rounded-[12px] overflow-hidden border border-surface-line bg-surface-soft text-left focus:outline-none focus:ring-2 focus:ring-brand-yellow">
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="img/stoplus3.png" alt="Вибростенд для диагностики подвески в автосервисе СТО У Вадима" width="937" height="475" loading="lazy" class="w-full h-full object-cover">
+              </div>
+              <div class="px-4 py-3 bg-white border-t border-surface-line flex items-center justify-between gap-2">
+                <span class="text-[13.5px] font-medium text-ink-primary">Вибростенд и пост диагностики</span>
+                <span class="text-[12px] text-ink-muted shrink-0">Увеличить</span>
+              </div>
+            </button>
+
+            <button type="button" onclick="openLightbox('img/box_lifts.jpg', 'Вывеска СТО У Вадима и вход в стол заказов')" class="photo-zoom group relative rounded-[12px] overflow-hidden border border-surface-line bg-surface-soft text-left focus:outline-none focus:ring-2 focus:ring-brand-yellow">
+              <div class="aspect-[4/3] overflow-hidden">
+                <img src="img/box_lifts.jpg" alt="Вход и вывеска СТО У Вадима в Гродно" width="960" height="720" loading="lazy" class="w-full h-full object-cover">
+              </div>
+              <div class="px-4 py-3 bg-white border-t border-surface-line flex items-center justify-between gap-2">
+                <span class="text-[13.5px] font-medium text-ink-primary">Вывеска «СТО У Вадима» и стол заказов</span>
+                <span class="text-[12px] text-ink-muted shrink-0">Увеличить</span>
+              </div>
+            </button>
+
+            <button type="button" onclick="openLightbox('img/box_facade.jpg', 'Фасад и въезд в бокс на Озёрском шоссе, 16д')" class="photo-zoom group relative rounded-[12px] overflow-hidden border border-surface-line bg-surface-soft text-left focus:outline-none focus:ring-2 focus:ring-brand-yellow">
+              <div class="aspect-[4/3] overflow-hidden">
+                <img src="img/box_facade.jpg" alt="Фасад здания и въезд в СТО У Вадима на Озёрском шоссе, 16д" width="1600" height="1200" loading="lazy" class="w-full h-full object-cover">
+              </div>
+              <div class="px-4 py-3 bg-white border-t border-surface-line flex items-center justify-between gap-2">
+                <span class="text-[13.5px] font-medium text-ink-primary">Въезд в бокс · Озёрское шоссе, 16д</span>
+                <span class="text-[12px] text-ink-muted shrink-0">Увеличить</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL CLIENT REVIEWS (All 3 real reviews preserved + honest Yandex Maps card) -->
+    <section id="reviews" class="py-16 lg:py-24 bg-surface-soft border-t border-surface-line">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p class="text-[12px] uppercase tracking-[0.08em] text-brand-ochre font-semibold mb-2.5">Отзывы водителей</p>
+            <h2 class="font-display text-[30px] sm:text-[38px] leading-[1.14] tracking-[-0.02em] text-ink-primary">
+              Что говорят клиенты о ремонте в «СТО У Вадима»
+            </h2>
+          </div>
+          <a href="https://yandex.by/maps/org/sto_u_vadima/53793922700/" target="_blank" rel="noopener noreferrer" class="link-arrow inline-flex items-center gap-1.5 min-h-[40px] text-[14.5px] font-medium text-ink-primary hover:text-brand-ochre shrink-0">
+            <span>Карточка на Яндекс Картах</span>
+            <span class="arrow-ico" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="mt-10 grid md:grid-cols-3 gap-6">
+          <article class="bg-white border border-surface-line rounded-[12px] p-6 sm:p-7 flex flex-col justify-between shadow-card">
+            <div>
+              <span class="inline-block text-[12px] text-brand-ochre font-medium mb-3">Citroen · Замена подушек двигателя</span>
+              <p class="text-[15px] leading-[1.6] text-ink-secondary">
+                «Замена подушек двигателя на моём Citroen. Быстро и качественно. Мастер объяснил, как и что будет делать. Цена адекватная. О замеченных проблемах сообщили. Общение с персоналом понравилось.»
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-surface-line flex items-center justify-between gap-2">
+              <span class="text-[14.5px] font-medium text-ink-primary">Сергей Концевич</span>
+              <span class="text-[12px] text-ink-muted">Клиент СТО</span>
+            </div>
+          </article>
+
+          <article class="bg-white border border-surface-line rounded-[12px] p-6 sm:p-7 flex flex-col justify-between shadow-card">
+            <div>
+              <span class="inline-block text-[12px] text-brand-ochre font-medium mb-3">Повторное обращение</span>
+              <p class="text-[15px] leading-[1.6] text-ink-secondary">
+                «Обращалась несколько раз, осталась очень довольна. Мастера отзывчивые, быстро нашли причину и оказали быструю помощь по её устранению. Спасибо за помощь.»
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-surface-line flex items-center justify-between gap-2">
+              <span class="text-[14.5px] font-medium text-ink-primary">Наталья Чура</span>
+              <span class="text-[12px] text-ink-muted">Клиент СТО</span>
+            </div>
+          </article>
+
+          <article class="bg-white border border-surface-line rounded-[12px] p-6 sm:p-7 flex flex-col justify-between shadow-card">
+            <div>
+              <span class="inline-block text-[12px] text-brand-ochre font-medium mb-3">Обслуживание автомобиля</span>
+              <p class="text-[15px] leading-[1.6] text-ink-secondary">
+                «Очень квалифицированный персонал, быстрая и качественная работа.»
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-surface-line flex items-center justify-between gap-2">
+              <span class="text-[14.5px] font-medium text-ink-primary">Олег Шингирей</span>
+              <span class="text-[12px] text-ink-muted">Клиент СТО</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS, DIRECT FORM & LIVE YANDEX MAP -->
+    <section id="contacts" class="py-16 lg:py-24 bg-white border-t border-surface-line">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div class="max-w-[640px]">
+          <p class="text-[12px] uppercase tracking-[0.08em] text-brand-ochre font-semibold mb-2.5">Контакты и проезд</p>
+          <h2 class="font-display text-[30px] sm:text-[38px] lg:text-[42px] leading-[1.12] tracking-[-0.02em] text-ink-primary">
+            Как нас найти и записаться на ремонт в Гродно
+          </h2>
+        </div>
+
+        <div class="mt-10 grid lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Contact Details & Quick Inline Booking Card (5 cols) -->
+          <div class="lg:col-span-5 min-w-0 flex flex-col gap-6">
+            <div class="bg-surface-soft border border-surface-line rounded-[12px] p-6 sm:p-7 space-y-5">
+              <div>
+                <span class="block text-[12px] uppercase tracking-[0.06em] text-ink-muted">Адрес автосервиса</span>
+                <p class="mt-1 text-[16px] font-medium text-ink-primary">г. Гродно, Озёрское шоссе, 16д</p>
+                <p class="text-[13.5px] text-ink-muted tabular">230003, Республика Беларусь</p>
+              </div>
+
+              <div class="pt-4 border-t border-surface-line">
+                <span class="block text-[12px] uppercase tracking-[0.06em] text-ink-muted">Телефоны для записи</span>
+                <div class="mt-1 flex flex-col items-start">
+                  <a href="tel:+375295866681" class="inline-flex items-center min-h-[42px] text-[19px] font-medium text-ink-primary hover:text-brand-ochre tabular transition-colors">+375 (29) 586-66-81</a>
+                  <a href="tel:+375292658103" class="inline-flex items-center min-h-[40px] text-[17px] text-ink-secondary hover:text-brand-ochre tabular transition-colors">+375 (29) 265-81-03</a>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-surface-line">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[12px] uppercase tracking-[0.06em] text-ink-muted">График работы</span>
+                  <span id="contactsLiveStatus" class="inline-flex items-center gap-1.5 text-[12px] font-medium text-emerald-700">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span>Открыто</span>
+                  </span>
+                </div>
+                <dl class="mt-2 space-y-1 text-[14.5px] text-ink-secondary tabular">
+                  <div class="flex justify-between gap-4">
+                    <dt>Понедельник – Пятница</dt>
+                    <dd class="font-medium text-ink-primary">08:30 – 17:30</dd>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <dt>Суббота</dt>
+                    <dd class="font-medium text-ink-primary">09:00 – 14:00</dd>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <dt>Воскресенье</dt>
+                    <dd class="text-ink-muted">Выходной</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="pt-4 border-t border-surface-line flex flex-wrap gap-3">
+                <a href="https://yandex.by/maps/?pt=23.868920,53.690936&z=16&l=map" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-full bg-white border border-surface-line text-[13.5px] font-medium text-ink-primary hover:border-graphite-900 transition-colors">
+                  <span>Маршрут в Яндекс Картах</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=53.690936,23.868920" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-full bg-white border border-surface-line text-[13.5px] font-medium text-ink-primary hover:border-graphite-900 transition-colors">
+                  <span>Google Maps</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Inline Booking CTA Box -->
+            <div class="bg-[#14171C] text-white rounded-[12px] p-6 sm:p-7 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-[22px] leading-[1.2]">Неудобно звонить прямо сейчас?</h3>
+                <p class="mt-2 text-[14px] leading-[1.55] text-neutral-300">
+                  Оставьте номер телефона и марку автомобиля — мастер перезвонит в рабочее время, подскажет свободное окно и сориентирует по осмотру.
+                </p>
+              </div>
+              <div class="mt-5">
+                <button type="button" onclick="openBookingModal()" class="pill-primary w-full sm:w-auto px-6 py-3 text-[14.5px] font-medium">
+                  Оставить заявку на ремонт
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Yandex Map (7 cols) -->
+          <div class="lg:col-span-7 min-w-0 flex flex-col">
+            <div class="flex-1 min-h-[360px] lg:min-h-[480px] rounded-[12px] overflow-hidden border border-surface-line bg-surface-soft shadow-card relative">
+              <iframe
+                src="https://yandex.by/map-widget/v1/?ll=23.868920%2C53.690936&z=16&pt=23.868920,53.690936,pm2blm"
+                title="Карта проезда — СТО У Вадима, Гродно, Озёрское шоссе, 16д"
+                loading="lazy"
+                class="w-full h-full min-h-[360px] lg:min-h-[480px] border-0"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="mt-3 text-[12.5px] text-ink-muted tabular">
+              Координаты для навигатора: 53.690936, 23.868920 · Въезд со стороны Озёрского шоссе, ориентир — жёлтая вывеска «СТО У ВАДИМА».
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (Clean Stripe Light Footer with RB Compliance) -->
+  <footer class="bg-surface-soft border-t border-surface-line pt-12 pb-28 md:pb-12">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-12 gap-8 pb-8 border-b border-surface-line">
+        <div class="md:col-span-5 min-w-0">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-[6px] bg-brand-yellow text-graphite-950 flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none">
+                <path d="M8 2.5V13.5M2.5 8H13.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="font-display text-[20px] text-ink-primary">СТО У Вадима</span>
+          </div>
+          <p class="mt-3 text-[13.5px] leading-[1.6] text-ink-muted max-w-[380px]">
+            Автосервис «СТО Плюс» в Гродно. Компьютерная диагностика, вибростенд подвески, ремонт и техобслуживание автомобилей, шиномонтаж и подбор автозапчастей.
+          </p>
+          <p class="mt-3 text-[12.5px] text-ink-muted tabular">
+            ИП Путников Вадим Владимирович · УНП 591964016
+          </p>
+        </div>
+
+        <div class="md:col-span-3 min-w-0">
+          <p class="text-[12px] uppercase tracking-[0.06em] text-ink-primary font-semibold mb-2 sm:mb-3">Разделы</p>
+          <ul class="space-y-0.5 sm:space-y-2 text-[14px] text-ink-muted">
+            <li><a href="#services" class="inline-flex items-center min-h-[40px] sm:min-h-0 hover:text-ink-primary transition-colors">Услуги и ремонт</a></li>
+            <li><a href="#selector" class="inline-flex items-center min-h-[40px] sm:min-h-0 hover:text-ink-primary transition-colors">Подбор работ</a></li>
+            <li><a href="#parts" class="inline-flex items-center min-h-[40px] sm:min-h-0 hover:text-ink-primary transition-colors">Автозапчасти</a></li>
+            <li><a href="#about" class="inline-flex items-center min-h-[40px] sm:min-h-0 hover:text-ink-primary transition-colors">О сервисе</a></li>
+            <li><a href="#reviews" class="inline-flex items-center min-h-[40px] sm:min-h-0 hover:text-ink-primary transition-colors">Отзывы</a></li>
+            <li><a href="#contacts" class="inline-flex items-center min-h-[40px] sm:min-h-0 hover:text-ink-primary transition-colors">Контакты</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 min-w-0">
+          <p class="text-[12px] uppercase tracking-[0.06em] text-ink-primary font-semibold mb-3">Связь и документы</p>
+          <div class="space-y-0.5 text-[14px] text-ink-secondary tabular">
+            <p><a href="tel:+375295866681" class="inline-flex items-center min-h-[40px] hover:text-brand-ochre transition-colors">+375 (29) 586-66-81</a></p>
+            <p><a href="tel:+375292658103" class="inline-flex items-center min-h-[40px] hover:text-brand-ochre transition-colors">+375 (29) 265-81-03</a></p>
+            <p class="pt-1 text-ink-muted">г. Гродно, Озёрское шоссе, 16д</p>
+          </div>
+          <div class="mt-3 flex flex-col items-start text-[13px] text-ink-muted">
+            <button type="button" onclick="openLegalModal('privacyModal')" class="min-h-[40px] inline-flex items-center text-left hover:text-ink-primary underline underline-offset-2 transition-colors">
+              Политика обработки персональных данных
+            </button>
+            <button type="button" onclick="openLegalModal('consentModal')" class="min-h-[40px] inline-flex items-center text-left hover:text-ink-primary underline underline-offset-2 transition-colors">
+              Согласие на обработку ПД (Закон № 99-З)
+            </button>
+            <button type="button" onclick="openCookieSettings()" class="min-h-[40px] inline-flex items-center text-left hover:text-ink-primary underline underline-offset-2 transition-colors">
+              Настройки файлов cookie
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[12px] leading-[1.5] text-ink-muted">
+        <p>© 2026 СТО У Вадима (СТО Плюс), Гродно. Все права защищены.</p>
+        <p>Информация на сайте носит справочный характер и не является публичной офертой (ст. 407 ГК РБ).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY DOCK (<768px): strictly only real channels (Phone + Booking); hidden automatically while cookie banner is open -->
+  <div id="mobileStickyDock" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#14171C]/95 backdrop-blur-md border-t border-white/15 px-3 py-2.5 hidden">
+    <div class="grid grid-cols-2 gap-2.5 max-w-[440px] mx-auto">
+      <a href="tel:+375295866681" class="flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-3 rounded-full border border-white/20 text-white text-[13.5px] font-medium whitespace-nowrap">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Позвонить</span>
+      </a>
+      <button type="button" onclick="openBookingModal()" class="pill-primary flex items-center justify-center gap-1.5 min-h-[44px] py-2.5 px-3 text-[13.5px] font-medium whitespace-nowrap">
+        <span>Записаться</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- COMPACT EQUAL-WEIGHT COOKIE BANNER (NCPD / 99-Z RB) -->
+  <div id="cookieBanner" role="region" aria-label="Уведомление об использовании файлов cookie" class="fixed bottom-3 inset-x-3 sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-[440px] z-50 bg-white border border-surface-line rounded-[14px] p-3 sm:p-4 shadow-elevated hidden">
+    <div class="flex items-center justify-between gap-2">
+      <p class="text-[12.5px] sm:text-[13px] font-semibold text-ink-primary">Файлы cookie (Закон № 99-З)</p>
+      <button type="button" onclick="openCookieSettings()" class="text-[12px] sm:text-[12.5px] font-medium text-ink-muted hover:text-ink-primary underline underline-offset-2 shrink-0 min-h-[40px] inline-flex items-center -my-2">
+        Настроить
+      </button>
+    </div>
+    <p class="mt-1 text-[11.5px] sm:text-[12px] leading-[1.35] text-ink-muted">
+      Технические cookie для работы сайта, аналитические — только с вашего согласия.
+    </p>
+    <div class="mt-2.5 grid grid-cols-2 gap-2">
+      <button type="button" onclick="saveCookieConsent(true, true)" class="cookie-eq-btn min-h-[40px] px-2.5 py-1.5 text-[11.5px] sm:text-[12.5px] leading-tight text-center">
+        Принять все
+      </button>
+      <button type="button" onclick="saveCookieConsent(false, false)" class="cookie-eq-btn min-h-[40px] px-2.5 py-1.5 text-[11.5px] sm:text-[12.5px] leading-tight text-center">
+        Отклонить необязательные
+      </button>
+    </div>
+  </div>
+
+  <!-- BOOKING MODAL (z-50; legal modals open ABOVE at z-[60] without clearing fields!) -->
+  <div id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" onclick="if(event.target===this) closeModal('bookingModal')" class="hidden fixed inset-0 z-50 bg-graphite-950/70 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-[16px] max-w-[500px] w-full max-h-[90vh] overflow-y-auto modal-scroll shadow-elevated border border-surface-line p-6 sm:p-7 relative">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-surface-line">
+        <div>
+          <h3 id="bookingModalTitle" class="font-display text-[26px] leading-[1.15] text-ink-primary">Запись в СТО У Вадима</h3>
+          <p class="mt-1 text-[13.5px] text-ink-muted">Гродно, Озёрское шоссе, 16д · перезвоним и согласуем время</p>
+        </div>
+        <button type="button" onclick="closeModal('bookingModal')" class="w-10 h-10 rounded-full border border-surface-line text-ink-muted hover:text-ink-primary hover:bg-surface-soft flex items-center justify-center shrink-0 transition-colors" aria-label="Закрыть окно">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="mt-5 space-y-4">
+        <!-- Honeypot -->
+        <div class="absolute left-[-9999px] top-auto w-px h-px overflow-hidden" aria-hidden="true">
+          <label for="hpWebsite">Website</label>
+          <input id="hpWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div>
+          <label for="clientName" class="block text-[13.5px] font-medium text-ink-primary mb-1.5">Ваше имя</label>
+          <input id="clientName" name="name" type="text" required placeholder="Например, Александр" class="w-full h-11 px-3.5 rounded-[6px] border border-[#C6CFD9] text-[15px] text-ink-primary placeholder:text-ink-muted/70 focus:outline-none focus:border-graphite-900">
+        </div>
+
+        <div>
+          <label for="clientPhone" class="block text-[13.5px] font-medium text-ink-primary mb-1.5">Телефон для связи</label>
+          <input id="clientPhone" name="phone" type="tel" inputmode="tel" required placeholder="+375 (29) ___-__-__" class="w-full h-11 px-3.5 rounded-[6px] border border-[#C6CFD9] text-[15px] text-ink-primary tabular placeholder:text-ink-muted/70 focus:outline-none focus:border-graphite-900">
+        </div>
+
+        <div>
+          <label for="clientCar" class="block text-[13.5px] font-medium text-ink-primary mb-1.5">Марка и модель автомобиля <span class="text-ink-muted font-normal">(необязательно)</span></label>
+          <input id="clientCar" name="car" type="text" placeholder="Например, Volkswagen Passat B7" class="w-full h-11 px-3.5 rounded-[6px] border border-[#C6CFD9] text-[15px] text-ink-primary placeholder:text-ink-muted/70 focus:outline-none focus:border-graphite-900">
+        </div>
+
+        <div>
+          <label for="clientNote" class="block text-[13.5px] font-medium text-ink-primary mb-1.5">Что нужно проверить или сделать</label>
+          <textarea id="clientNote" name="note" rows="3" placeholder="Опишите симптомы, нужную услугу или запчасть…" class="w-full px-3.5 py-2.5 rounded-[6px] border border-[#C6CFD9] text-[14.5px] text-ink-primary placeholder:text-ink-muted/70 focus:outline-none focus:border-graphite-900"></textarea>
+        </div>
+
+        <!-- 99-Z RB Consent: strictly unchecked, button links placed OUTSIDE label -->
+        <div class="pt-1">
+          <div class="flex items-start gap-2.5">
+            <input id="consentCheck" type="checkbox" required class="mt-1 h-4 w-4 rounded border-neutral-400 text-graphite-900 focus:ring-brand-yellow shrink-0 cursor-pointer">
+            <div class="text-[12.5px] leading-[1.45] text-ink-muted min-w-0">
+              <label for="consentCheck" class="cursor-pointer">
+                Я даю согласие на обработку моих персональных данных для обратной связи по заявке (Закон РБ № 99-З).
+              </label>
+              <span class="block mt-1">
+                Ознакомиться:
+                <button type="button" onclick="openLegalModal('privacyModal')" class="text-ink-primary underline underline-offset-2 hover:text-brand-ochre">Политика ПД</button>
+                и
+                <button type="button" onclick="openLegalModal('consentModal')" class="text-ink-primary underline underline-offset-2 hover:text-brand-ochre">текст согласия</button>.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="pill-primary w-full py-3.5 px-6 text-[15px] font-medium">
+          Отправить заявку
+        </button>
+
+        <p class="text-[12px] text-center text-ink-muted">
+          Демо-форма макета: после запуска на хостинге заявки мгновенно приходят в мессенджер или на почту мастера.
+        </p>
+      </form>
+
+      <div id="bookingSuccess" class="hidden mt-5 py-6 text-center">
+        <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h4 class="font-display text-[24px] text-ink-primary">Заявка принята (демо)</h4>
+        <p class="mt-2 text-[14.5px] text-ink-secondary">
+          В рабочей версии сайта заявка сразу уйдёт мастеру. Для срочной записи звоните:
+        </p>
+        <p class="mt-3">
+          <a href="tel:+375295866681" class="text-[17px] font-medium text-ink-primary hover:text-brand-ochre tabular">+375 (29) 586-66-81</a>
+        </p>
+        <button type="button" onclick="resetAndCloseBooking()" class="mt-6 min-h-[44px] px-6 py-2.5 rounded-full border border-surface-line text-[14px] font-medium text-ink-primary hover:bg-surface-soft transition-colors">
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COOKIE SETTINGS MODAL (z-[60], NO pre-checked optional boxes!) -->
+  <div id="cookieSettingsModal" role="dialog" aria-modal="true" aria-labelledby="cookieSettingsTitle" onclick="if(event.target===this) closeModal('cookieSettingsModal')" class="hidden fixed inset-0 z-[60] bg-graphite-950/70 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-[16px] max-w-[480px] w-full max-h-[90vh] overflow-y-auto modal-scroll shadow-elevated border border-surface-line p-6">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-surface-line">
+        <h3 id="cookieSettingsTitle" class="font-display text-[24px] leading-[1.2] text-ink-primary">Настройки файлов cookie</h3>
+        <button type="button" onclick="closeModal('cookieSettingsModal')" class="w-10 h-10 rounded-full border border-surface-line text-ink-muted hover:text-ink-primary flex items-center justify-center shrink-0" aria-label="Закрыть настройки cookie">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4 text-[14px]">
+        <div class="p-3.5 rounded-[10px] bg-surface-soft border border-surface-line flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            <p class="font-medium text-ink-primary">Технические cookie</p>
+            <p class="text-[12.5px] text-ink-muted mt-0.5">Необходимы для корректной работы форм и сохранения вашего выбора настроек. Не отключаются.</p>
+          </div>
+          <span class="text-[12px] font-medium text-emerald-700 shrink-0 mt-0.5">Активны</span>
+        </div>
+
+        <label for="cookieAnalyticsOpt" class="p-3.5 rounded-[10px] border border-surface-line flex items-start justify-between gap-4 cursor-pointer">
+          <span class="min-w-0">
+            <span class="block font-medium text-ink-primary">Аналитические cookie</span>
+            <span class="block text-[12.5px] text-ink-muted mt-0.5">Помогают понимать посещаемость разделов и улучшать удобство сайта. По умолчанию отключены.</span>
+          </span>
+          <input id="cookieAnalyticsOpt" type="checkbox" class="mt-1 h-4 w-4 rounded border-neutral-400 text-graphite-900 shrink-0">
+        </label>
+
+        <label for="cookieWidgetsOpt" class="p-3.5 rounded-[10px] border border-surface-line flex items-start justify-between gap-4 cursor-pointer">
+          <span class="min-w-0">
+            <span class="block font-medium text-ink-primary">Сторонние карты и виджеты</span>
+            <span class="block text-[12.5px] text-ink-muted mt-0.5">Персонализация и вспомогательные функции внешних картографических сервисов. По умолчанию отключены.</span>
+          </span>
+          <input id="cookieWidgetsOpt" type="checkbox" class="mt-1 h-4 w-4 rounded border-neutral-400 text-graphite-900 shrink-0">
+        </label>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
+        <button type="button" onclick="saveCustomCookies()" class="pill-primary flex-1 min-h-[44px] py-2.5 px-4 text-[14px] font-medium text-center">
+          Сохранить настройки
+        </button>
+        <button type="button" onclick="saveCookieConsent(false, false)" class="flex-1 min-h-[44px] py-2.5 px-4 rounded-full border border-surface-line text-[14px] font-medium text-ink-primary hover:bg-surface-soft transition-colors text-center">
+          Отклонить необязательные
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACY POLICY MODAL (z-[60] — opens ABOVE bookingModal without wiping form data) -->
+  <div id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" onclick="if(event.target===this) closeModal('privacyModal')" class="hidden fixed inset-0 z-[60] bg-graphite-950/75 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-[16px] max-w-[600px] w-full max-h-[85vh] overflow-y-auto modal-scroll shadow-elevated border border-surface-line p-6 sm:p-7">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-surface-line">
+        <h3 id="privacyModalTitle" class="font-display text-[24px] leading-[1.2] text-ink-primary">Политика обработки персональных данных</h3>
+        <button type="button" onclick="closeModal('privacyModal')" class="w-10 h-10 rounded-full border border-surface-line text-ink-muted hover:text-ink-primary flex items-center justify-center shrink-0" aria-label="Закрыть политику">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="mt-4 space-y-3 text-[13.5px] leading-[1.6] text-ink-secondary">
+        <p><strong>1. Оператор персональных данных:</strong> ИП Путников Вадим Владимирович, УНП 591964016, адрес: г. Гродно, Озёрское шоссе, 16д, 230003, Республика Беларусь.</p>
+        <p><strong>2. Правовое основание:</strong> обработка осуществляется в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных» на основании добровольного согласия субъекта персональных данных.</p>
+        <p><strong>3. Перечень данных и цели:</strong> имя, контактный номер телефона, сведения об автомобиле и комментарий к заявке собираются исключительно для обратной связи, записи на диагностику, ремонт, техобслуживание и подбора автозапчастей.</p>
+        <p><strong>4. Срок хранения и права субъекта:</strong> персональные данные хранятся не дольше, чем этого требуют цели обработки (до 1 года с момента обращения либо до отзыва согласия). Субъект ПД вправе в любой момент запросить информацию об обработке, уточнение, удаление или отзыв согласия (ст. 10–15 Закона № 99-З), обратившись по телефонам +375 (29) 586-66-81 или по адресу СТО.</p>
+        <p><strong>5. Передача третьим лицам:</strong> данные не передаются третьим лицам, за исключением случаев, прямо предусмотренных законодательством Республики Беларусь.</p>
+      </div>
+      <div class="mt-6 pt-4 border-t border-surface-line flex justify-end">
+        <button type="button" onclick="closeModal('privacyModal')" class="min-h-[44px] px-6 py-2.5 rounded-full bg-graphite-900 text-white text-[13.5px] font-medium">
+          Понятно
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONSENT MODAL (z-[60] — opens ABOVE bookingModal without wiping form data) -->
+  <div id="consentModal" role="dialog" aria-modal="true" aria-labelledby="consentModalTitle" onclick="if(event.target===this) closeModal('consentModal')" class="hidden fixed inset-0 z-[60] bg-graphite-950/75 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-[16px] max-w-[560px] w-full max-h-[85vh] overflow-y-auto modal-scroll shadow-elevated border border-surface-line p-6 sm:p-7">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-surface-line">
+        <h3 id="consentModalTitle" class="font-display text-[24px] leading-[1.2] text-ink-primary">Согласие на обработку персональных данных</h3>
+        <button type="button" onclick="closeModal('consentModal')" class="w-10 h-10 rounded-full border border-surface-line text-ink-muted hover:text-ink-primary flex items-center justify-center shrink-0" aria-label="Закрыть согласие">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="mt-4 space-y-3 text-[13.5px] leading-[1.6] text-ink-secondary">
+        <p>Проставляя отметку в форме обратной связи, я свободно, однозначно и информированно выражаю согласие ИП Путникову Вадиму Владимировичу (УНП 591964016, г. Гродно, Озёрское шоссе, 16д) на обработку указанных мной персональных данных (имя, телефон, данные автомобиля, описание неисправности).</p>
+        <p><strong>Цель обработки:</strong> связь со мной для консультации, записи на СТО, согласования времени осмотра и подбора автозапчастей.</p>
+        <p><strong>Действия с данными:</strong> сбор, систематизация, хранение, использование и удаление. Согласие действует в течение 1 года и может быть отозвано в любой момент в порядке, установленном ст. 10 Закона Республики Беларусь № 99-З. Отказ от согласия не ограничивает возможность записаться по телефону.</p>
+      </div>
+      <div class="mt-6 pt-4 border-t border-surface-line flex justify-end">
+        <button type="button" onclick="closeModal('consentModal')" class="min-h-[44px] px-6 py-2.5 rounded-full bg-graphite-900 text-white text-[13.5px] font-medium">
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL (z-[60]) -->
+  <div id="lightboxModal" role="dialog" aria-modal="true" aria-label="Просмотр фотографии бокса" onclick="closeModal('lightboxModal')" class="hidden fixed inset-0 z-[60] bg-graphite-950/90 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="max-w-[960px] w-full" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between gap-4 mb-3 text-white">
+        <p id="lightboxCaption" class="text-[14px] text-neutral-200"></p>
+        <button type="button" onclick="closeModal('lightboxModal')" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 transition-colors" aria-label="Закрыть фото">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" class="w-full max-h-[80vh] object-contain rounded-[12px] bg-black">
+    </div>
+  </div>
+
+  <script>
+    const SITE_CONFIG = {
+      brand: 'СТО У Вадима (СТО Плюс)',
+      city: 'Гродно',
+      address: 'г. Гродно, Озёрское шоссе, 16д, 230003',
+      phonePrimary: '+375 (29) 586-66-81',
+      phonePrimaryHref: 'tel:+375295866681',
+      phoneSecondary: '+375 (29) 265-81-03',
+      phoneSecondaryHref: 'tel:+375292658103',
+      legalName: 'ИП Путников Вадим Владимирович',
+      unp: '591964016',
+      coords: [53.690936, 23.868920],
+      cookieStorageKey: 'stoplus_cookie_consent_v1'
+    };
+
+    /* 1. Interactive Symptom & Work Sheet Selector Data (100% real services from stoplus.by) */
+    const SYMPTOMS_DATA = {
+      chassis: [
+        {
+          id: 'knock',
+          title: 'Стук, люфт или раскачка на кочках',
+          hint: 'Подвеска, амортизаторы, ходовая',
+          works: ['Вибростенд для диагностики подвески и проверка амортизаторов', 'Ремонт ходовой части (включая гидравлическую и пневматическую подвеску)']
+        },
+        {
+          id: 'brakes',
+          title: 'Скрип, вибрация или мягкая педаль тормоза',
+          hint: 'Тормозные диски, колодки, суппорты',
+          works: ['Диагностика и ремонт тормозной системы', 'Замена тормозных колодок и дисков']
+        },
+        {
+          id: 'exhaust',
+          title: 'Громкий звук выхлопа или запах под днищем',
+          hint: 'Выхлопная система',
+          works: ['Осмотр на подъёмнике и ремонт выхлопной системы']
+        },
+        {
+          id: 'after_crash',
+          title: 'Нужен осмотр и ремонт после ДТП',
+          hint: 'Восстановление узлов',
+          works: ['Комплексный осмотр и восстановление автомобиля после ДТП']
+        }
+      ],
+      engine: [
+        {
+          id: 'maintenance',
+          title: 'Подошёл пробег — нужно плановое ТО',
+          hint: 'Масло и все 4 фильтра',
+          works: ['Замена моторного масла', 'Замена фильтров: масляный, воздушный, топливный, салонный']
+        },
+        {
+          id: 'timing',
+          title: 'Пора менять ремень ГРМ или буксует сцепление',
+          hint: 'ГРМ, сцепление, КПП',
+          works: ['Замена комплекта ГРМ или сцепления', 'Диагностика и ремонт трансмиссии и коробки передач']
+        },
+        {
+          id: 'rough_idle',
+          title: 'Плавают обороты, вырос расход или горит Check',
+          hint: 'Инжектор, дроссель, двигатель',
+          works: ['Компьютерная диагностика двигателя', 'Промывка инжектора, ремонт топливной системы, чистка дроссельной заслонки']
+        },
+        {
+          id: 'cooling',
+          title: 'Греется двигатель или уходит антифриз',
+          hint: 'Радиатор, термостат, помпа',
+          works: ['Проверка и ремонт системы охлаждения (радиатор, термостат, помпа)']
+        }
+      ],
+      electric: [
+        {
+          id: 'starter',
+          title: 'Плохо крутит стартер или нет зарядки',
+          hint: 'Стартер и генератор',
+          works: ['Услуги автоэлектрика', 'Диагностика и ремонт стартеров и генераторов']
+        },
+        {
+          id: 'battery',
+          title: 'Быстро садится аккумулятор',
+          hint: 'АКБ и утечка тока',
+          works: ['Проверка цепи зарядки', 'Установка и ремонт аккумуляторов']
+        },
+        {
+          id: 'errors',
+          title: 'Ошибки на приборной панели или сбои электрики',
+          hint: 'Сканер и проводка',
+          works: ['Компьютерная диагностика систем автомобиля', 'Поиск и устранение неисправностей автоэлектрики']
+        }
+      ],
+      tires: [
+        {
+          id: 'tire_service',
+          title: 'Сезонный шиномонтаж или проверка колёс',
+          hint: 'Шиномонтаж',
+          works: ['Шиномонтаж и сезонное техобслуживание']
+        },
+        {
+          id: 'extra_equip',
+          title: 'Нужно установить доп. оборудование',
+          hint: 'Сигнализация, парктроники, камера',
+          works: ['Установка сигнализации, парктроников и камер заднего вида']
+        }
+      ]
+    };
+
+    let currentTab = 'chassis';
+    const selectedSymptomIds = new Set(['knock']);
+
+    function getAllSymptoms() {
+      return Object.values(SYMPTOMS_DATA).flat();
+    }
+
+    function setSymptomTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'tab-btn min-h-[40px] px-3.5 py-2 rounded-full text-[13px] font-medium bg-graphite-900 text-white whitespace-nowrap'
+          : 'tab-btn min-h-[40px] px-3.5 py-2 rounded-full text-[13px] font-medium bg-surface-soft text-ink-secondary hover:bg-neutral-200/70 whitespace-nowrap';
+      });
+      renderSymptomGrid();
+    }
+
+    function toggleSymptom(id) {
+      if (selectedSymptomIds.has(id)) {
+        selectedSymptomIds.delete(id);
+      } else {
+        selectedSymptomIds.add(id);
+      }
+      renderSymptomGrid();
+      renderInspectionSheet();
+    }
+
+    function renderSymptomGrid() {
+      const container = document.getElementById('symptomGrid');
+      const items = SYMPTOMS_DATA[currentTab] || [];
+      container.innerHTML = items.map(item => {
+        const isSelected = selectedSymptomIds.has(item.id);
+        return `
+          <button
+            type="button"
+            onclick="toggleSymptom('${item.id}')"
+            aria-pressed="${isSelected ? 'true' : 'false'}"
+            class="symptom-btn text-left p-4 rounded-[10px] border flex items-start justify-between gap-3 ${
+              isSelected
+                ? 'border-graphite-900 bg-brand-yellowSoft/60 text-ink-primary'
+                : 'border-surface-line bg-white hover:border-[#C6CFD9] text-ink-primary'
+            }"
+          >
+            <span class="min-w-0">
+              <span class="block text-[14.5px] font-medium leading-[1.35]">${item.title}</span>
+              <span class="block text-[12.5px] text-ink-muted mt-1">${item.hint}</span>
+            </span>
+            <span class="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 border ${
+              isSelected
+                ? 'bg-graphite-900 border-graphite-900 text-brand-yellow'
+                : 'border-[#C6CFD9] bg-white text-transparent'
+            }" aria-hidden="true">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderInspectionSheet() {
+      const listEl = document.getElementById('inspectionList');
+      const countEl = document.getElementById('selectedCountBadge');
+      const partsRow = document.getElementById('partsNoticeRow');
+      const needParts = document.getElementById('needPartsCheck').checked;
+
+      const selectedItems = getAllSymptoms().filter(s => selectedSymptomIds.has(s.id));
+      countEl.textContent = `Выбрано: ${selectedItems.length}`;
+      partsRow.classList.toggle('hidden', !needParts);
+
+      if (selectedItems.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-[10px] border border-dashed border-white/15 p-4 text-[13.5px] text-neutral-400">
+            Выберите один или несколько пунктов слева, чтобы сформировать предварительный список проверок для мастера.
+          </div>
+        `;
+        return;
+      }
+
+      const uniqueWorks = [];
+      selectedItems.forEach(item => {
+        item.works.forEach(w => {
+          if (!uniqueWorks.includes(w)) uniqueWorks.push(w);
+        });
+      });
+
+      listEl.innerHTML = uniqueWorks.map((work, idx) => `
+        <div class="flex items-start gap-3 text-[14px] leading-[1.45] text-neutral-100">
+          <span class="text-[12px] text-brand-yellow tabular font-medium mt-0.5 shrink-0">${String(idx + 1).padStart(2, '0')}</span>
+          <span class="min-w-0">${work}</span>
+        </div>
+      `).join('');
+    }
+
+    function openBookingWithSelection() {
+      const selectedItems = getAllSymptoms().filter(s => selectedSymptomIds.has(s.id));
+      const needParts = document.getElementById('needPartsCheck').checked;
+      const parts = selectedItems.map(s => s.title);
+      if (needParts) parts.push('Нужен подбор автозапчастей через стол заказов');
+      openBookingModal(parts.join('; '));
+    }
+
+    /* 2. Live Working Hours Indicator (Europe/Minsk: Mon-Fri 08:30-17:30, Sat 09:00-14:00, Sun closed) */
+    function updateWorkingStatus() {
+      try {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/Minsk',
+          weekday: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(now);
+
+        const day = parts.find(p => p.type === 'weekday')?.value || 'Mon';
+        const hour = parseInt(parts.find(p => p.type === 'hour')?.value || '10', 10);
+        const minute = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+        const mins = hour * 60 + minute;
+
+        let isOpen = false;
+        let shortText = 'Сейчас закрыто · Пн–Пт 08:30–17:30';
+        let contactsText = 'Сейчас закрыто';
+
+        if (['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(day)) {
+          if (mins >= 8 * 60 + 30 && mins < 17 * 60 + 30) {
+            isOpen = true;
+            shortText = 'Открыто сегодня до 17:30';
+            contactsText = 'Открыто до 17:30';
+          }
+        } else if (day === 'Sat') {
+          if (mins >= 9 * 60 && mins < 14 * 60) {
+            isOpen = true;
+            shortText = 'Открыто сегодня до 14:00';
+            contactsText = 'Открыто до 14:00';
+          } else {
+            shortText = 'Сб 09:00–14:00 · Вс выходной';
+          }
+        } else {
+          shortText = 'Вс выходной · Откроемся в Пн 08:30';
+        }
+
+        const dotClass = isOpen ? 'bg-emerald-400' : 'bg-amber-400';
+        const dotLightClass = isOpen ? 'bg-emerald-500' : 'bg-amber-500';
+        const textLightClass = isOpen ? 'text-emerald-700' : 'text-amber-800';
+
+        const headerEl = document.getElementById('headerStatusDesktop');
+        if (headerEl) {
+          headerEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span><span>${shortText}</span>`;
+        }
+        const heroMobileEl = document.getElementById('heroStatusMobile');
+        if (heroMobileEl) {
+          heroMobileEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span><span>${isOpen ? shortText : 'Пн–Пт 08:30–17:30'}</span>`;
+        }
+        const contactsEl = document.getElementById('contactsLiveStatus');
+        if (contactsEl) {
+          contactsEl.className = `inline-flex items-center gap-1.5 text-[12px] font-medium ${textLightClass}`;
+          contactsEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dotLightClass}"></span><span>${contactsText}</span>`;
+        }
+      } catch (e) {
+        // Safe fallback already in HTML
+      }
+    }
+
+    /* 3. Modals & Navigation (legal modals stack above bookingForm without resetting inputs) */
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const hidden = menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+      document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'false');
+    }
+
+    function openBookingModal(prefillNote) {
+      closeMobileMenu();
+      const form = document.getElementById('bookingForm');
+      const success = document.getElementById('bookingSuccess');
+      form.classList.remove('hidden');
+      success.classList.add('hidden');
+      if (prefillNote) {
+        document.getElementById('clientNote').value = prefillNote;
+      }
+      document.getElementById('bookingModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openLegalModal(id) {
+      // Opens at z-[60] strictly ABOVE bookingModal without closing or resetting form inputs
+      document.getElementById(id).classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openLightbox(src, caption) {
+      const img = document.getElementById('lightboxImg');
+      img.src = src;
+      img.alt = caption;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      const anyOpen = ['bookingModal', 'cookieSettingsModal', 'privacyModal', 'consentModal', 'lightboxModal']
+        .some(mid => !document.getElementById(mid).classList.contains('hidden'));
+      if (!anyOpen) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function resetAndCloseBooking() {
+      document.getElementById('bookingForm').reset();
+      closeModal('bookingModal');
+    }
+
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      if (document.getElementById('hpWebsite').value.trim() !== '') return;
+      document.getElementById('bookingForm').classList.add('hidden');
+      document.getElementById('bookingSuccess').classList.remove('hidden');
+    }
+
+    /* 4. Cookie Consent Compliance (NCPD / Law 99-Z RB): zero pre-checked optional boxes, sync on re-open, sticky dock hides while banner is open */
+    function readCookieConsent() {
+      try {
+        const raw = localStorage.getItem(SITE_CONFIG.cookieStorageKey);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateDockVisibility() {
+      const bannerOpen = !document.getElementById('cookieBanner').classList.contains('hidden');
+      const dock = document.getElementById('mobileStickyDock');
+      if (bannerOpen) {
+        dock.classList.add('hidden');
+      } else {
+        dock.classList.remove('hidden');
+      }
+    }
+
+    function initCookieBanner() {
+      const saved = readCookieConsent();
+      const banner = document.getElementById('cookieBanner');
+      if (!saved) {
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+      updateDockVisibility();
+    }
+
+    function openCookieSettings() {
+      const saved = readCookieConsent();
+      document.getElementById('cookieAnalyticsOpt').checked = saved ? saved.analytics === true : false;
+      document.getElementById('cookieWidgetsOpt').checked = saved ? saved.widgets === true : false;
+      document.getElementById('cookieSettingsModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function saveCookieConsent(analytics, widgets) {
+      try {
+        localStorage.setItem(SITE_CONFIG.cookieStorageKey, JSON.stringify({
+          necessary: true,
+          analytics: Boolean(analytics),
+          widgets: Boolean(widgets),
+          updatedAt: new Date().toISOString()
+        }));
+      } catch (e) {}
+      document.getElementById('cookieBanner').classList.add('hidden');
+      closeModal('cookieSettingsModal');
+      updateDockVisibility();
+    }
+
+    function saveCustomCookies() {
+      const analytics = document.getElementById('cookieAnalyticsOpt').checked;
+      const widgets = document.getElementById('cookieWidgetsOpt').checked;
+      saveCookieConsent(analytics, widgets);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const order = ['lightboxModal', 'privacyModal', 'consentModal', 'cookieSettingsModal', 'bookingModal'];
+      for (const id of order) {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains('hidden')) {
+          closeModal(id);
+          break;
+        }
+      }
+    });
+
+    // Init on load
+    renderSymptomGrid();
+    renderInspectionSheet();
+    updateWorkingStatus();
+    initCookieBanner();
+  </script>
+</body>
+</html>

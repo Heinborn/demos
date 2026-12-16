@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЭкоЧистка.бел — Химчистка авто, ковров и мебели паром в Барановичах</title>
+  <meta name="description" content="Профессиональная химчистка автомобилей, ковров, диванов и матрасов паром Kärcher (165 °C, 8 бар) без химии в Барановичах. Бокс на пер. Мясникова, 10 и выезд на дом.">
+  <meta property="og:title" content="ЭкоЧистка.бел — Экохимчистка авто, ковров и мебели паром в Барановичах">
+  <meta property="og:description" content="Чистка паром до 165 °C без едкой химии. Безопасно для детей и животных. Выезд на дом по Барановичам и автохимчистка на пер. Мясникова, 10.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Geologica', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['Onest', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#181818',
+            elevated: '#242424',
+            hairdark: '#303030',
+            hairlight: '#DCE0DC',
+            softlight: '#F6F7F6',
+            eco: {
+              DEFAULT: '#247B38',
+              hover: '#1C652D',
+              active: '#165224',
+              bright: '#54C466',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --canvas-dark: #181818;
+      --canvas-elevated: #242424;
+      --accent: #247B38;
+      --accent-hover: #1C652D;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: 'Onest', system-ui, -apple-system, sans-serif;
+      color: #181818;
+      background-color: #FFFFFF;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Geologica', system-ui, -apple-system, sans-serif;
+    }
+
+    h1, h2 {
+      text-wrap: balance;
+    }
+
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, a {
+      touch-action: manipulation;
+    }
+
+    /* Editorial subtle interactions */
+    .btn-sharp-primary {
+      background-color: #247B38;
+      color: #FFFFFF;
+      border-radius: 2px;
+      transition: background-color 180ms ease, transform 140ms ease;
+    }
+    .btn-sharp-primary:hover {
+      background-color: #1C652D;
+    }
+    .btn-sharp-primary:active {
+      transform: scale(0.985);
+      background-color: #165224;
+    }
+
+    .btn-sharp-outline-dark {
+      background-color: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 2px;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 140ms ease;
+    }
+    .btn-sharp-outline-dark:hover {
+      border-color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+    .btn-sharp-outline-dark:active {
+      transform: scale(0.985);
+    }
+
+    .btn-sharp-outline-light {
+      background-color: transparent;
+      color: #181818;
+      border: 1px solid #181818;
+      border-radius: 2px;
+      transition: background-color 180ms ease, color 180ms ease, transform 140ms ease;
+    }
+    .btn-sharp-outline-light:hover {
+      background-color: #181818;
+      color: #FFFFFF;
+    }
+    .btn-sharp-outline-light:active {
+      transform: scale(0.985);
+    }
+
+    .card-lift {
+      transition: transform 220ms ease, border-color 220ms ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+    }
+
+    .img-zoom {
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .img-zoom {
+      transform: scale(1.025);
+    }
+
+    /* Before/After Slider */
+    .ba-stage {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+    .ba-before-clip {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 calc(100% - var(--ba-pos, 50%)) 0 0);
+      will-change: clip-path;
+    }
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--ba-pos, 50%);
+      width: 2px;
+      background-color: #FFFFFF;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: var(--ba-pos, 50%);
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 2px;
+      background-color: #181818;
+      border: 1.5px solid #FFFFFF;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      margin: 0;
+      z-index: 20;
+    }
+
+    /* Modal scroll containment */
+    .modal-panel {
+      overscroll-behavior: contain;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card-lift, .img-zoom, .btn-sharp-primary, .btn-sharp-outline-dark, .btn-sharp-outline-light {
+        transition: none !important;
+      }
+      .card-lift:hover, .group:hover .img-zoom {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-[#181818] selection:bg-[#247B38] selection:text-white">
+
+<script>
+  const SITE_CONFIG = {
+    brand: 'ЭкоЧистка.бел',
+    city: 'Барановичи',
+    address: 'г. Барановичи, 225320, пер. Мясникова, 10',
+    phonePrimaryDisplay: '+375 (29) 955-72-22',
+    phonePrimaryHref: 'tel:+375299557222',
+    phoneSecondaryDisplay: '+375 (33) 328-89-83',
+    phoneSecondaryHref: 'tel:+375333288983',
+    email: 'ekochistka.by@gmail.com',
+    legalName: 'ИП Соколова Раиса Александровна',
+    unp: '291041717',
+    registry: 'Барановичский ГИК',
+    scheduleText: 'Пн–Сб: 08:00–20:00, Вс — выходной',
+    mapCoords: { lon: 26.05603, lat: 53.134815 },
+    yandexOrgUrl: 'https://yandex.by/maps/org/ekochistka_bel/1683210056/'
+  };
+</script>
+
+<!-- ================= HEADER ================= -->
+<header class="sticky top-0 z-40 h-16 bg-[#181818]/95 backdrop-blur-sm border-b border-[#2C2C2C]">
+  <div class="max-w-[1280px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+    <!-- Brand -->
+    <a href="#top" class="flex items-center gap-2.5 min-w-0 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#54C466]">
+      <svg class="w-6 h-6 shrink-0 text-[#54C466]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M19.5 4.5C13.5 4.5 7.5 7.2 5.2 13.4C4.7 14.8 4.5 16.3 4.6 17.8L4.7 19.3L6.2 19.4C11.9 19.8 17.2 16.9 19.2 11.4C19.8 9.6 20 7.1 19.5 4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M5 19C8.2 15.8 11.6 12.6 16.5 9.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <div class="min-w-0 leading-none">
+        <span class="font-display font-semibold text-white tracking-[-0.015em] text-[16px] sm:text-[17px] block whitespace-nowrap">ЭкоЧистка.бел</span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-7">
+      <a href="#uslugi" class="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#D4D4D4] hover:text-white whitespace-nowrap transition-colors duration-150">Услуги</a>
+      <a href="#before-after" class="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#D4D4D4] hover:text-white whitespace-nowrap transition-colors duration-150">До и после</a>
+      <a href="#cena" class="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#D4D4D4] hover:text-white whitespace-nowrap transition-colors duration-150">Цены</a>
+      <a href="#testem" class="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#D4D4D4] hover:text-white whitespace-nowrap transition-colors duration-150">Отзывы</a>
+      <a href="#contacts" class="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#D4D4D4] hover:text-white whitespace-nowrap transition-colors duration-150">Контакты</a>
+    </nav>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-2.5 sm:gap-4 shrink-0">
+      <!-- Live status (xl+) -->
+      <div id="live-status" class="hidden xl:flex items-center gap-1.5 text-[12px] text-[#A8AEA8] whitespace-nowrap">
+        <span id="live-status-dot" class="w-1.5 h-1.5 rounded-full bg-[#54C466] shrink-0"></span>
+        <span id="live-status-text">Сегодня 08:00–20:00</span>
+      </div>
+
+      <!-- Always-visible clickable phone (mobile + desktop) -->
+      <a href="tel:+375299557222" class="inline-flex items-center gap-1.5 h-10 px-3 sm:h-auto sm:px-0 sm:py-2 text-white hover:text-[#54C466] transition-colors duration-150 whitespace-nowrap tabular-nums text-[13px] sm:text-[14px] font-medium border border-[#343434] sm:border-0 rounded-[2px]" aria-label="Позвонить +375 29 955-72-22">
+        <svg class="w-4 h-4 shrink-0 text-[#54C466]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span class="hidden sm:inline">+375 (29) 955-72-22</span>
+        <span class="sm:hidden text-[12px] font-semibold tracking-[0.04em] uppercase">Позвонить</span>
+      </a>
+
+      <!-- Desktop CTA -->
+      <button type="button" data-open-booking class="hidden md:inline-flex items-center justify-center h-9 px-4 btn-sharp-primary text-[12px] font-semibold uppercase tracking-[0.08em] whitespace-nowrap">
+        Консультация
+      </button>
+
+      <!-- Mobile Menu Toggle -->
+      <button type="button" id="mobile-menu-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-drawer" class="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-[#343434] rounded-[2px] text-white hover:border-white/70 transition-colors duration-150">
+        <svg id="icon-burger" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div id="mobile-drawer" class="hidden fixed inset-0 top-16 z-40 bg-[#181818] border-t border-[#2C2C2C] modal-panel overflow-y-auto lg:hidden">
+  <div class="px-5 py-6 flex flex-col gap-5">
+    <nav class="flex flex-col divide-y divide-[#2A2A2A]">
+      <a href="#uslugi" class="mobile-nav-link py-3.5 text-[15px] font-semibold uppercase tracking-[0.06em] text-white">Услуги</a>
+      <a href="#before-after" class="mobile-nav-link py-3.5 text-[15px] font-semibold uppercase tracking-[0.06em] text-white">До и после</a>
+      <a href="#gallery" class="mobile-nav-link py-3.5 text-[15px] font-semibold uppercase tracking-[0.06em] text-white">Примеры работ</a>
+      <a href="#cena" class="mobile-nav-link py-3.5 text-[15px] font-semibold uppercase tracking-[0.06em] text-white">Цены и расчёт</a>
+      <a href="#testem" class="mobile-nav-link py-3.5 text-[15px] font-semibold uppercase tracking-[0.06em] text-white">Отзывы</a>
+      <a href="#contacts" class="mobile-nav-link py-3.5 text-[15px] font-semibold uppercase tracking-[0.06em] text-white">Контакты</a>
+    </nav>
+    <div class="pt-3 border-t border-[#2C2C2C] space-y-3">
+      <div class="text-[12px] uppercase tracking-[0.08em] text-[#9A9E9A]">Телефоны в Барановичах</div>
+      <a href="tel:+375299557222" class="block text-[18px] font-medium text-white tabular-nums">+375 (29) 955-72-22</a>
+      <a href="tel:+375333288983" class="block text-[16px] text-[#C4C8C4] tabular-nums">+375 (33) 328-89-83</a>
+      <div class="text-[13px] text-[#9A9E9A]">пер. Мясникова, 10 · Пн–Сб 08:00–20:00</div>
+      <button type="button" data-open-booking class="mt-2 w-full h-12 btn-sharp-primary text-[13px] font-semibold uppercase tracking-[0.08em]">
+        Записаться на чистку
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HERO (EDITORIAL FULL-BLEED) ================= -->
+<main id="top">
+  <section class="relative bg-[#181818] text-white min-h-[calc(100svh-64px)] sm:min-h-[min(calc(100svh-64px),840px)] flex flex-col justify-between">
+    <!-- Mobile-only clean top photograph (zero text overlaid on subject) -->
+    <div class="sm:hidden relative w-full h-[220px] bg-[#181818] shrink-0 overflow-hidden">
+      <img
+        src="img/hero-steam-mobile.jpg"
+        alt="Паровая чистка салона автомобиля в ЭкоЧистка.бел, Барановичи"
+        width="984"
+        height="640"
+        fetchpriority="high"
+        decoding="async"
+        class="w-full h-full object-cover object-center"
+      >
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#181818] to-transparent"></div>
+    </div>
+
+    <!-- Desktop full-bleed editorial photograph constrained to native sharpness on 2K monitors -->
+    <div class="hidden sm:block absolute inset-0 overflow-hidden bg-[#181818]">
+      <div class="relative w-full h-full max-w-[1520px] mx-auto">
+        <img
+          src="img/hero-steam.jpg"
+          alt="Профессиональная чистка салона автомобиля сухим паром 165 °C"
+          width="1344"
+          height="756"
+          fetchpriority="high"
+          decoding="async"
+          class="w-full h-full object-cover object-right"
+        >
+        <!-- Left editorial shadow for razor-sharp typography + soft side fades for 2K screens -->
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#181818] via-[#181818]/75 to-transparent w-[68%]"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#181818] to-transparent"></div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#181818] to-transparent"></div>
+      </div>
+    </div>
+
+    <!-- Editorial Foreground Content -->
+    <div class="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-6 lg:px-8 pt-5 pb-36 sm:py-20 lg:py-28 flex-1 flex flex-col justify-start sm:justify-center">
+      <div class="max-w-[580px]">
+        <p class="text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#54C466] mb-3 sm:mb-4">
+          Барановичи и район · Пар 165&nbsp;°C · Kärcher
+        </p>
+
+        <h1 class="font-display font-medium text-[30px] leading-[1.1] sm:text-[48px] lg:text-[56px] sm:leading-[1.06] tracking-[-0.02em] text-white mb-4 sm:mb-5">
+          Экохимчистка авто, ковров и&nbsp;мебели паром
+        </h1>
+
+        <p class="text-[14px] sm:text-[16px] leading-[1.55] text-[#C8CCC8] max-w-[500px] mb-6 sm:mb-8">
+          Глубоко удаляем пятна, запахи и пылевых клещей горячим паром под давлением 8&nbsp;бар — без едкой химии. Автомобили принимаем в боксе на пер.&nbsp;Мясникова,&nbsp;10, мебель и ковры чистим с выездом на дом.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+          <button type="button" data-open-booking class="w-full sm:w-auto h-12 px-7 btn-sharp-primary text-[13px] font-semibold uppercase tracking-[0.09em] inline-flex items-center justify-center">
+            Получить консультацию
+          </button>
+          <a href="#before-after" class="w-full sm:w-auto h-12 px-7 btn-sharp-outline-dark text-[13px] font-semibold uppercase tracking-[0.09em] inline-flex items-center justify-center">
+            Смотреть до и после
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom editorial specification strip (desktop only; left-aligned to stay clear of bottom-right cookie bar) -->
+    <div class="hidden sm:block relative z-10 border-t border-[#2C2C2C] bg-[#181818]/90">
+      <div class="max-w-[1280px] mx-auto px-6 lg:px-8 py-4">
+        <div class="flex flex-wrap items-center gap-x-7 gap-y-2 max-w-[820px] text-[13px]">
+          <div class="flex items-center gap-2.5">
+            <span class="w-1.5 h-1.5 bg-[#54C466] shrink-0"></span>
+            <span class="text-[#D0D4D0]">Технология <strong class="font-medium text-white">VapoHydro 8&nbsp;бар</strong> — без долгой просушки</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-1.5 h-1.5 bg-[#54C466] shrink-0"></span>
+            <span class="text-[#D0D4D0]">Безопасно для <strong class="font-medium text-white">детей и питомцев</strong></span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-1.5 h-1.5 bg-[#54C466] shrink-0"></span>
+            <span class="text-[#D0D4D0]"><strong class="font-medium text-white">Более 5&nbsp;лет</strong> в клининге</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES (WHITE EDITORIAL BAND) ================= -->
+  <section id="uslugi" class="bg-white py-16 sm:py-24 border-b border-[#DCE0DC]">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10 sm:mb-14">
+        <div class="max-w-[680px]">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#247B38] mb-2.5">Направления работы</p>
+          <h2 class="font-display font-medium text-[28px] sm:text-[38px] leading-[1.15] tracking-[-0.015em] text-[#181818]">
+            Чистка для дома и автомобиля по одной технологии
+          </h2>
+        </div>
+        <p class="text-[14px] text-[#575E57] max-w-[380px] leading-[1.55]">
+          Профессиональное паровое оборудование Kärcher справляется с застарелыми пятнами и запахами без агрессивных растворителей.
+        </p>
+      </div>
+
+      <!-- 2 Flagship Service Cards (Real Client Photography) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
+        <!-- Flagship 1: Home / Carpets / Furniture -->
+        <article class="group border border-[#DCE0DC] rounded-[2px] bg-white flex flex-col card-lift">
+          <div class="aspect-[16/10] w-full overflow-hidden bg-[#F0F2F0] border-b border-[#DCE0DC]">
+            <img
+              src="img/divan-6.jpg"
+              alt="Чистка светлого ковра парогенератором на дому в Барановичах"
+              width="700"
+              height="466"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover img-zoom"
+            >
+          </div>
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#247B38]">Выезд на дом и в офис</span>
+                <span class="text-[13px] font-medium text-[#181818] tabular-nums">Ковры от 3&nbsp;BYN/м²</span>
+              </div>
+              <h3 class="font-display font-medium text-[22px] sm:text-[24px] leading-[1.2] text-[#181818] mb-3">
+                Ковры, диваны и матрасы паром
+              </h3>
+              <p class="text-[14px] leading-[1.6] text-[#4E544E] mb-5">
+                Чистим любые ковровые покрытия, шерстяные и высоковорсовые ковры, мягкую мебель и матрасы с двух сторон. Аккуратно работаем на ламинате, паркете и крашеных полах.
+              </p>
+              <ul class="space-y-2 text-[14px] text-[#2C312C] mb-6">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 bg-[#247B38] shrink-0"></span>
+                  <span>Пар до 165&nbsp;°C уничтожает пылевых клещей, споры плесени и запахи без химии</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 bg-[#247B38] shrink-0"></span>
+                  <span>После сухой чистки пользоваться сразу, после глубокой влажной — 6–24&nbsp;ч</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 bg-[#247B38] shrink-0"></span>
+                  <span>Выезд по г.&nbsp;Барановичи и Барановичскому району в удобное время</span>
+                </li>
+              </ul>
+            </div>
+            <div class="pt-5 border-t border-[#EBECEB] flex flex-wrap items-center justify-between gap-3">
+              <div class="text-[13px] text-[#575E57] tabular-nums">
+                Диваны от <strong class="text-[#181818] font-semibold">16&nbsp;BYN</strong> · Матрасы от <strong class="text-[#181818] font-semibold">10&nbsp;BYN</strong>
+              </div>
+              <button type="button" data-open-booking data-service="Чистка ковров / диванов / матрасов" class="h-10 px-5 btn-sharp-outline-light text-[12px] font-semibold uppercase tracking-[0.08em]">
+                Заказать выезд
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Flagship 2: Auto Detailing & Steam Cleaning -->
+        <article class="group border border-[#DCE0DC] rounded-[2px] bg-white flex flex-col card-lift">
+          <div class="aspect-[16/10] w-full overflow-hidden bg-[#181818] border-b border-[#DCE0DC]">
+            <img
+              src="img/avto-5.jpg"
+              alt="Химчистка салона автомобиля сухим паром в боксе ЭкоЧистка.бел"
+              width="1144"
+              height="592"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover img-zoom"
+            >
+          </div>
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#247B38]">Бокс · пер. Мясникова, 10</span>
+                <span class="text-[13px] font-medium text-[#181818] tabular-nums">Полная от 50&nbsp;BYN</span>
+              </div>
+              <h3 class="font-display font-medium text-[22px] sm:text-[24px] leading-[1.2] text-[#181818] mb-3">
+                Автохимчистка и предпродажная подготовка
+              </h3>
+              <p class="text-[14px] leading-[1.6] text-[#4E544E] mb-5">
+                Высокотемпературная чистка тканевых и кожаных салонов, потолка, труднодоступных стыков и швов — салон остаётся сухим и без запаха химии. Выполняем мойку двигателя и радиатора, полировку кузова и фар.
+              </p>
+
+              <!-- 5 Real Gifts from Original Site -->
+              <div class="border-l-2 border-[#247B38] bg-[#F6F7F6] px-4 py-3.5 mb-6">
+                <div class="text-[12px] font-semibold uppercase tracking-[0.07em] text-[#247B38] mb-1.5">
+                  При полной химчистке — 5&nbsp;подарков в комплекте:
+                </div>
+                <p class="text-[13px] leading-[1.55] text-[#2C312C]">
+                  чистка детского автокресла, чернение резины, глубокое отбеливание дисков, химчистка проёмов дверей и багажника, силиконовое покрытие проёмов.
+                </p>
+              </div>
+            </div>
+            <div class="pt-5 border-t border-[#EBECEB] flex flex-wrap items-center justify-between gap-3">
+              <div class="text-[13px] text-[#575E57]">
+                Кожаный салон: <strong class="text-[#181818] font-medium">3-этапная бережная обработка</strong>
+              </div>
+              <button type="button" data-open-booking data-service="Автохимчистка / предпродажная подготовка" class="h-10 px-5 btn-sharp-primary text-[12px] font-semibold uppercase tracking-[0.08em]">
+                Записать авто
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 4 Specialized Services Hairline Grid (No nested cards) -->
+      <div class="border-t border-[#DCE0DC] pt-10">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#575E57] mb-6">Дополнительные задачи</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-8 sm:gap-x-8">
+          <div class="border-l border-[#DCE0DC] pl-4">
+            <h3 class="font-display font-medium text-[17px] text-[#181818] mb-2">Дезинфекция матрасов</h3>
+            <p class="text-[13.5px] leading-[1.55] text-[#575E57]">
+              Двусторонняя обработка паром 165&nbsp;°C устраняет пылевых клещей, аллергены и въевшиеся пятна.
+            </p>
+          </div>
+          <div class="border-l border-[#DCE0DC] pl-4">
+            <h3 class="font-display font-medium text-[17px] text-[#181818] mb-2">Перед рождением ребёнка</h3>
+            <p class="text-[13.5px] leading-[1.55] text-[#575E57]">
+              Гипоаллергенная санитарная уборка квартиры, мягкой мебели и текстиля без бытовой химии.
+            </p>
+          </div>
+          <div class="border-l border-[#DCE0DC] pl-4">
+            <h3 class="font-display font-medium text-[17px] text-[#181818] mb-2">Запахи и следы животных</h3>
+            <p class="text-[13.5px] leading-[1.55] text-[#575E57]">
+              Глубоко вытягиваем загрязнения и посторонние запахи из основания ворса, диванов и багажника авто.
+            </p>
+          </div>
+          <div class="border-l border-[#DCE0DC] pl-4">
+            <h3 class="font-display font-medium text-[17px] text-[#181818] mb-2">Уборка после ремонта</h3>
+            <p class="text-[13.5px] leading-[1.55] text-[#575E57]">
+              Бережно убираем мелкую строительную пыль и следы отделки с мебели, ковров и напольных покрытий.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE BEFORE / AFTER (DARK FERRARI BAND) ================= -->
+  <section id="before-after" class="bg-[#181818] text-white py-16 sm:py-24 border-b border-[#2C2C2C]">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#54C466] mb-2.5">Интерактивное сравнение</p>
+          <h2 class="font-display font-medium text-[28px] sm:text-[38px] leading-[1.15] tracking-[-0.015em] text-white">
+            Результат до и после — проведите ползунок
+          </h2>
+        </div>
+        <!-- Real Case Switcher -->
+        <div role="tablist" aria-label="Выбор примера до и после" class="flex flex-wrap lg:flex-nowrap shrink-0 gap-2">
+          <button type="button" role="tab" aria-selected="true" data-ba-case="sofa" class="ba-tab h-10 px-4 rounded-[2px] text-[12px] font-semibold uppercase tracking-[0.07em] whitespace-nowrap bg-[#247B38] text-white border border-[#247B38] transition-colors duration-150">
+            Угловой диван
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-ba-case="seat" class="ba-tab h-10 px-4 rounded-[2px] text-[12px] font-semibold uppercase tracking-[0.07em] whitespace-nowrap bg-transparent text-[#C8CCC8] border border-[#3A3A3A] hover:border-white/70 hover:text-white transition-colors duration-150">
+            Сиденье авто
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-ba-case="rear" class="ba-tab h-10 px-4 rounded-[2px] text-[12px] font-semibold uppercase tracking-[0.07em] whitespace-nowrap bg-transparent text-[#C8CCC8] border border-[#3A3A3A] hover:border-white/70 hover:text-white transition-colors duration-150">
+            Задний ряд авто
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Interactive Slider Frame -->
+        <div class="lg:col-span-7">
+          <div id="ba-stage" class="ba-stage w-full aspect-[4/3] sm:aspect-[16/11] bg-[#141414] border border-[#333333] rounded-[2px]" style="--ba-pos: 50%;">
+            <!-- AFTER image (base) -->
+            <img id="ba-img-after" src="img/ba-sofa-after.jpg" alt="Угловой диван после чистки паром" width="601" height="419" loading="lazy" class="w-full h-full object-cover block">
+            <!-- BEFORE image (clipped on left) -->
+            <div class="ba-before-clip bg-[#141414]">
+              <img id="ba-img-before" src="img/ba-sofa-before.jpg" alt="Угловой диван до чистки паром" width="601" height="419" loading="lazy" class="w-full h-full object-cover block">
+            </div>
+
+            <!-- Corner Labels -->
+            <span class="pointer-events-none absolute top-3 left-3 z-10 px-2.5 py-1 bg-[#181818]/85 border border-white/20 text-[11px] font-semibold uppercase tracking-[0.1em] text-white rounded-[2px]">До чистки</span>
+            <span class="pointer-events-none absolute top-3 right-3 z-10 px-2.5 py-1 bg-[#247B38]/95 text-[11px] font-semibold uppercase tracking-[0.1em] text-white rounded-[2px]">После чистки</span>
+
+            <!-- Divider & Handle -->
+            <div class="ba-divider"></div>
+            <div class="ba-handle" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+              </svg>
+            </div>
+
+            <!-- Accessible native range overlay -->
+            <input id="ba-range" type="range" min="5" max="95" value="50" aria-label="Сравнение до и после чистки" class="ba-range">
+          </div>
+          <div class="mt-3 flex items-center justify-between text-[13px] text-[#9EA49E]">
+            <span id="ba-caption">Реальная работа ЭкоЧистка.бел — угловой диван после паровой чистки на дому</span>
+            <span class="hidden sm:inline text-[12px] uppercase tracking-[0.08em] text-[#7A807A]">Тяните ползунок ⇄</span>
+          </div>
+        </div>
+
+        <!-- Technical Breakdown Column (Ferrari spec typography) -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="border-b border-[#2E2E2E] pb-6">
+            <div class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9EA49E] mb-2">Почему пар, а не бытовая химия</div>
+            <h3 id="ba-title" class="font-display font-medium text-[24px] sm:text-[26px] leading-[1.25] text-white mb-3">
+              Чистота в глубине волокон без разводов и липкого налёта
+            </h3>
+            <p id="ba-desc" class="text-[14px] leading-[1.6] text-[#B8BEB8]">
+              Бытовые средства лишь маскируют загрязнение на поверхности и оставляют запах. Струя пара температурой до 165&nbsp;°C с регулируемой подачей горячей воды VapoHydro расщепляет въевшуюся грязь, а экстрактор сразу вытягивает её наружу.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-6 border-b border-[#2E2E2E] pb-6">
+            <div>
+              <div class="font-display font-semibold text-[34px] sm:text-[40px] leading-none tracking-[-0.02em] text-white tabular-nums">165&nbsp;°C</div>
+              <div class="mt-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9EA49E]">Макс. температура пара</div>
+            </div>
+            <div>
+              <div class="font-display font-semibold text-[34px] sm:text-[40px] leading-none tracking-[-0.02em] text-[#54C466] tabular-nums">8&nbsp;бар</div>
+              <div class="mt-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9EA49E]">Давление (8,15&nbsp;атм)</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="#cena" class="h-12 px-6 btn-sharp-primary text-[13px] font-semibold uppercase tracking-[0.08em] inline-flex items-center justify-center">
+              Рассчитать мой объект
+            </a>
+            <a href="tel:+375299557222" class="h-12 px-5 btn-sharp-outline-dark text-[13px] font-semibold uppercase tracking-[0.08em] inline-flex items-center justify-center tabular-nums">
+              +375 (29) 955-72-22
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REAL WORK GALLERY (SOFT LIGHT BAND) ================= -->
+  <section id="gallery" class="bg-[#F6F7F6] py-16 sm:py-24 border-b border-[#DCE0DC]">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#247B38] mb-2.5">Портфолио без ретуши</p>
+          <h2 class="font-display font-medium text-[28px] sm:text-[36px] leading-[1.15] tracking-[-0.015em] text-[#181818]">
+            Примеры работ в Барановичах
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Фильтр примеров работ">
+          <button type="button" data-filter="all" class="gal-filter h-10 px-4 rounded-[2px] text-[12px] font-semibold uppercase tracking-[0.07em] bg-[#181818] text-white border border-[#181818] transition-colors duration-150">Все</button>
+          <button type="button" data-filter="home" class="gal-filter h-10 px-4 rounded-[2px] text-[12px] font-semibold uppercase tracking-[0.07em] bg-white text-[#181818] border border-[#DCE0DC] hover:border-[#181818] transition-colors duration-150">Ковры и мебель</button>
+          <button type="button" data-filter="auto" class="gal-filter h-10 px-4 rounded-[2px] text-[12px] font-semibold uppercase tracking-[0.07em] bg-white text-[#181818] border border-[#DCE0DC] hover:border-[#181818] transition-colors duration-150">Автомобили</button>
+        </div>
+      </div>
+
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <button type="button" data-cat="home" data-lightbox-src="img/divan-4.jpg" data-lightbox-caption="Ковёр с орнаментом — контраст 50/50 прямо в процессе паровой чистки" class="gal-item group text-left bg-white border border-[#DCE0DC] rounded-[2px] overflow-hidden card-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-[#247B38]">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-[#E9ECE9]">
+            <img src="img/divan-4.jpg" alt="Чистка ковра с орнаментом 50 на 50" width="800" height="464" loading="lazy" class="w-full h-full object-cover img-zoom">
+          </div>
+          <div class="p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#247B38] mb-1">Ковры</div>
+            <div class="text-[13.5px] font-medium text-[#181818] leading-[1.4]">Контраст 50/50 на светлом ковре</div>
+          </div>
+        </button>
+
+        <button type="button" data-cat="auto" data-lightbox-src="img/avto-18.jpg" data-lightbox-caption="Очистка кожаного салона паром: левая сторона очищена, справа — исходный слой грязи" class="gal-item group text-left bg-white border border-[#DCE0DC] rounded-[2px] overflow-hidden card-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-[#247B38]">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-[#E9ECE9]">
+            <img src="img/avto-18.jpg" alt="Химчистка кожаного сиденья авто до и после" width="700" height="466" loading="lazy" class="w-full h-full object-cover img-zoom">
+          </div>
+          <div class="p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#247B38] mb-1">Авто · Кожа</div>
+            <div class="text-[13.5px] font-medium text-[#181818] leading-[1.4]">Бережная чистка светлой кожи</div>
+          </div>
+        </button>
+
+        <button type="button" data-cat="home" data-lightbox-src="img/divan-5.jpg" data-lightbox-caption="Белый рельефный ковёр — восстановление исходной светлоты ворса без отбеливателей" class="gal-item group text-left bg-white border border-[#DCE0DC] rounded-[2px] overflow-hidden card-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-[#247B38]">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-[#E9ECE9]">
+            <img src="img/divan-5.jpg" alt="Белый рельефный ковёр 50 на 50 после чистки паром" width="700" height="466" loading="lazy" class="w-full h-full object-cover img-zoom">
+          </div>
+          <div class="p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#247B38] mb-1">Ковры</div>
+            <div class="text-[13.5px] font-medium text-[#181818] leading-[1.4]">Рельефный белый ковёр 50/50</div>
+          </div>
+        </button>
+
+        <button type="button" data-cat="auto" data-lightbox-src="img/avto-21.jpg" data-lightbox-caption="Чистка потолка салона автомобиля — удаление серого налёта без провисания ткани" class="gal-item group text-left bg-white border border-[#DCE0DC] rounded-[2px] overflow-hidden card-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-[#247B38]">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-[#E9ECE9]">
+            <img src="img/avto-21.jpg" alt="Чистка потолка авто салона паром" width="700" height="466" loading="lazy" class="w-full h-full object-cover img-zoom">
+          </div>
+          <div class="p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#247B38] mb-1">Авто · Потолок</div>
+            <div class="text-[13.5px] font-medium text-[#181818] leading-[1.4]">Осветление потолка без провисания</div>
+          </div>
+        </button>
+
+        <button type="button" data-cat="home" data-lightbox-src="img/divan-2.jpg" data-lightbox-caption="Мягкий диван — удаление засаленных участков и пятен на сиденье" class="gal-item group text-left bg-white border border-[#DCE0DC] rounded-[2px] overflow-hidden card-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-[#247B38]">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-[#E9ECE9]">
+            <img src="img/divan-2.jpg" alt="Чистка тканевого дивана до и после" width="700" height="466" loading="lazy" class="w-full h-full object-cover img-zoom">
+          </div>
+          <div class="p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#247B38] mb-1">Мебель</div>
+            <div class="text-[13.5px] font-medium text-[#181818] leading-[1.4]">Очистка обивки мягкого дивана</div>
+          </div>
+        </button>
+
+        <button type="button" data-cat="home" data-lightbox-src="img/divan-23.jpg" data-lightbox-caption="Ковровое покрытие в проходной зоне — снятие серого налёта паром" class="gal-item group text-left bg-white border border-[#DCE0DC] rounded-[2px] overflow-hidden card-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-[#247B38]">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-[#E9ECE9]">
+            <img src="img/divan-23.jpg" alt="Ковровое покрытие 50 на 50 после чистки" width="700" height="466" loading="lazy" class="w-full h-full object-cover img-zoom">
+          </div>
+          <div class="p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#247B38] mb-1">Ковры</div>
+            <div class="text-[13.5px] font-medium text-[#181818] leading-[1.4]">Снятие налёта с коврового покрытия</div>
+          </div>
+        </button>
+
+        <button type="button" data-cat="home" data-lightbox-src="img/work-13.jpg" data-lightbox-caption="Контрастный ковёр — глубокая чистка светлого ворса без потери чёткости рисунка" class="gal-item group text-left bg-white border border-[#DCE0DC] rounded-[2px] overflow-hidden card-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-[#247B38]">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-[#E9ECE9]">
+            <img src="img/work-13.jpg" alt="Контрастный черно-белый ковёр 50 на 50" width="618" height="410" loading="lazy" class="w-full h-full object-cover img-zoom">
+          </div>
+          <div class="p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#247B38] mb-1">Ковры</div>
+            <div class="text-[13.5px] font-medium text-[#181818] leading-[1.4]">Восстановление белого ворса</div>
+          </div>
+        </button>
+
+        <button type="button" data-cat="home" data-lightbox-src="img/divan-9.jpg" data-lightbox-caption="Шерстяной палас — возвращение насыщенности цвета и мягкости ворса" class="gal-item group text-left bg-white border border-[#DCE0DC] rounded-[2px] overflow-hidden card-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-[#247B38]">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-[#E9ECE9]">
+            <img src="img/divan-9.jpg" alt="Палас до и после паровой чистки" width="700" height="466" loading="lazy" class="w-full h-full object-cover img-zoom">
+          </div>
+          <div class="p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#247B38] mb-1">Ковры</div>
+            <div class="text-[13.5px] font-medium text-[#181818] leading-[1.4]">Освежение цвета шерстяного паласа</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING + INTERACTIVE ESTIMATOR (WHITE BAND) ================= -->
+  <section id="cena" class="bg-white py-16 sm:py-24 border-b border-[#DCE0DC]">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="max-w-[700px] mb-10 sm:mb-14">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#247B38] mb-2.5">Базовый прайс-лист</p>
+        <h2 class="font-display font-medium text-[28px] sm:text-[38px] leading-[1.15] tracking-[-0.015em] text-[#181818] mb-3">
+          Ориентировочные цены на чистку
+        </h2>
+        <p class="text-[14px] text-[#575E57] leading-[1.55]">
+          Для постоянных клиентов действует система скидок. Точную стоимость называем по телефону после уточнения материала и степени загрязнения.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Editorial Price Tables (Strictly real prices from original homepage) -->
+        <div class="lg:col-span-7 space-y-10">
+          <!-- Group 1: Carpets -->
+          <div>
+            <h3 class="font-display font-medium text-[18px] text-[#181818] pb-3 border-b-2 border-[#181818] flex items-center justify-between">
+              <span>Химчистка ковров</span>
+              <span class="text-[12px] font-sans font-normal uppercase tracking-[0.06em] text-[#575E57]">за 1&nbsp;м²</span>
+            </h3>
+            <div class="divide-y divide-[#E4E7E4]">
+              <div class="py-3.5 flex items-baseline justify-between gap-4">
+                <span class="text-[15px] text-[#2C312C]">Ковровые покрытия</span>
+                <span class="text-[15px] font-semibold text-[#181818] tabular-nums whitespace-nowrap">от 3&nbsp;BYN/м²</span>
+              </div>
+              <div class="py-3.5 flex items-baseline justify-between gap-4">
+                <span class="text-[15px] text-[#2C312C]">Шерстяной ковёр</span>
+                <span class="text-[15px] font-semibold text-[#181818] tabular-nums whitespace-nowrap">от 4&nbsp;BYN/м²</span>
+              </div>
+              <div class="py-3.5 flex items-baseline justify-between gap-4">
+                <span class="text-[15px] text-[#2C312C]">Высоковорсовый ковёр</span>
+                <span class="text-[15px] font-semibold text-[#181818] tabular-nums whitespace-nowrap">от 4,5&nbsp;BYN/м²</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 2: Furniture & Mattresses -->
+          <div>
+            <h3 class="font-display font-medium text-[18px] text-[#181818] pb-3 border-b-2 border-[#181818] flex items-center justify-between">
+              <span>Мягкая мебель и матрасы</span>
+              <span class="text-[12px] font-sans font-normal uppercase tracking-[0.06em] text-[#575E57]">на дому</span>
+            </h3>
+            <div class="divide-y divide-[#E4E7E4]">
+              <div class="py-3.5 flex items-baseline justify-between gap-4">
+                <span class="text-[15px] text-[#2C312C]">Чистка стульев</span>
+                <span class="text-[15px] font-semibold text-[#181818] tabular-nums whitespace-nowrap">от 3,5&nbsp;BYN</span>
+              </div>
+              <div class="py-3.5 flex items-baseline justify-between gap-4">
+                <span class="text-[15px] text-[#2C312C]">Чистка кресел</span>
+                <span class="text-[15px] font-semibold text-[#181818] tabular-nums whitespace-nowrap">от 8&nbsp;BYN</span>
+              </div>
+              <div class="py-3.5 flex items-baseline justify-between gap-4">
+                <span class="text-[15px] text-[#2C312C]">Диван 2-местный</span>
+                <span class="text-[15px] font-semibold text-[#181818] tabular-nums whitespace-nowrap">от 16&nbsp;BYN</span>
+              </div>
+              <div class="py-3.5 flex items-baseline justify-between gap-4">
+                <span class="text-[15px] text-[#2C312C]">Диван 3-местный</span>
+                <span class="text-[15px] font-semibold text-[#181818] tabular-nums whitespace-nowrap">от 20&nbsp;BYN</span>
+              </div>
+              <div class="py-3.5 flex items-baseline justify-between gap-4">
+                <span class="text-[15px] text-[#2C312C]">Диван 4-местный</span>
+                <span class="text-[15px] font-semibold text-[#181818] tabular-nums whitespace-nowrap">от 25&nbsp;BYN</span>
+              </div>
+              <div class="py-3.5 flex items-baseline justify-between gap-4">
+                <span class="text-[15px] text-[#2C312C]">Матрас одноместный (паром с 2 сторон)</span>
+                <span class="text-[15px] font-semibold text-[#181818] tabular-nums whitespace-nowrap">от 10&nbsp;BYN</span>
+              </div>
+              <div class="py-3.5 flex items-baseline justify-between gap-4">
+                <span class="text-[15px] text-[#2C312C]">Матрас двухместный (паром с 2 сторон)</span>
+                <span class="text-[15px] font-semibold text-[#181818] tabular-nums whitespace-nowrap">от 16&nbsp;BYN</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 3: Auto -->
+          <div>
+            <h3 class="font-display font-medium text-[18px] text-[#181818] pb-3 border-b-2 border-[#181818] flex items-center justify-between">
+              <span>Химчистка автомобиля</span>
+              <span class="text-[12px] font-sans font-normal uppercase tracking-[0.06em] text-[#247B38]">+5 подарков</span>
+            </h3>
+            <div class="divide-y divide-[#E4E7E4]">
+              <div class="py-3.5 flex items-baseline justify-between gap-4">
+                <span class="text-[15px] font-medium text-[#181818]">Глубокая полная химчистка салона</span>
+                <span class="text-[15px] font-semibold text-[#247B38] tabular-nums whitespace-nowrap">от 50&nbsp;BYN</span>
+              </div>
+              <div class="py-3 flex items-baseline justify-between gap-4 text-[14px]">
+                <span class="text-[#4E544E]">Чистка детского автокресла, чернение шин, отбеливание дисков, проёмы дверей/багажника и силиконовое покрытие</span>
+                <span class="text-[#247B38] font-medium whitespace-nowrap">в подарок</span>
+              </div>
+              <div class="py-3.5 flex items-baseline justify-between gap-4">
+                <span class="text-[15px] text-[#2C312C]">Мойка двигателя и радиатора, полировка кузова и фар</span>
+                <span class="text-[14px] text-[#575E57] whitespace-nowrap">по звонку</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-[12.5px] leading-[1.5] text-[#666C66]">
+            * Указаны ориентировочные базовые расценки с сайта. Итоговая цена зависит от объёма и степени загрязнения; уточняйте по телефону перед заказом.
+          </p>
+        </div>
+
+        <!-- Interactive Order Builder (Strict real rates, zero made-up numbers) -->
+        <aside id="calculator" class="lg:col-span-5 bg-[#F6F7F6] border border-[#DCE0DC] rounded-[2px] p-6 sm:p-8 lg:sticky lg:top-24">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#247B38] mb-2">Быстрый ориентир</p>
+          <h3 class="font-display font-medium text-[22px] text-[#181818] mb-2">Соберите ваш заказ</h3>
+          <p class="text-[13.5px] text-[#575E57] mb-6">
+            Отметьте нужные позиции по базовому прайсу — передадим список мастеру для точной оценки.
+          </p>
+
+          <div class="space-y-4 mb-6">
+            <!-- Carpet m2 -->
+            <div class="bg-white border border-[#DCE0DC] p-4 rounded-[2px]">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-[14px] font-medium text-[#181818]">Ковёр (площадь, м²)</span>
+                <span id="calc-carpet-val" class="text-[14px] font-semibold text-[#247B38] tabular-nums">0&nbsp;м²</span>
+              </div>
+              <input id="calc-carpet-m2" type="range" min="0" max="25" value="0" step="1" aria-label="Площадь ковра в квадратных метрах" class="w-full accent-[#247B38] cursor-pointer">
+              <div class="mt-2.5 grid grid-cols-3 gap-1.5">
+                <button type="button" data-carpet-rate="3" class="carpet-type-btn min-h-[40px] py-2 px-2 text-[11.5px] font-medium rounded-[2px] bg-[#181818] text-white border border-[#181818] transition-colors duration-150">Обычный (3)</button>
+                <button type="button" data-carpet-rate="4" class="carpet-type-btn min-h-[40px] py-2 px-2 text-[11.5px] font-medium rounded-[2px] bg-white text-[#181818] border border-[#DCE0DC] hover:border-[#181818] transition-colors duration-150">Шерсть (4)</button>
+                <button type="button" data-carpet-rate="4.5" class="carpet-type-btn min-h-[40px] py-2 px-2 text-[11.5px] font-medium rounded-[2px] bg-white text-[#181818] border border-[#DCE0DC] hover:border-[#181818] transition-colors duration-150">Выс. ворс (4,5)</button>
+              </div>
+            </div>
+
+            <!-- Checkable items -->
+            <div class="space-y-2">
+              <label class="flex items-center justify-between gap-3 bg-white border border-[#DCE0DC] px-4 py-3 rounded-[2px] cursor-pointer hover:border-[#181818] transition-colors duration-150">
+                <span class="flex items-center gap-3 min-w-0">
+                  <input type="checkbox" class="calc-item w-4 h-4 accent-[#247B38] shrink-0" data-label="Диван 2-местный" data-price="16">
+                  <span class="text-[14px] text-[#181818] truncate">Диван 2-местный</span>
+                </span>
+                <span class="text-[13.5px] font-medium text-[#575E57] tabular-nums whitespace-nowrap">от 16&nbsp;BYN</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-3 bg-white border border-[#DCE0DC] px-4 py-3 rounded-[2px] cursor-pointer hover:border-[#181818] transition-colors duration-150">
+                <span class="flex items-center gap-3 min-w-0">
+                  <input type="checkbox" class="calc-item w-4 h-4 accent-[#247B38] shrink-0" data-label="Диван 3-местный" data-price="20" checked>
+                  <span class="text-[14px] text-[#181818] truncate">Диван 3-местный</span>
+                </span>
+                <span class="text-[13.5px] font-medium text-[#575E57] tabular-nums whitespace-nowrap">от 20&nbsp;BYN</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-3 bg-white border border-[#DCE0DC] px-4 py-3 rounded-[2px] cursor-pointer hover:border-[#181818] transition-colors duration-150">
+                <span class="flex items-center gap-3 min-w-0">
+                  <input type="checkbox" class="calc-item w-4 h-4 accent-[#247B38] shrink-0" data-label="Кресло" data-price="8">
+                  <span class="text-[14px] text-[#181818] truncate">Кресло</span>
+                </span>
+                <span class="text-[13.5px] font-medium text-[#575E57] tabular-nums whitespace-nowrap">от 8&nbsp;BYN</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-3 bg-white border border-[#DCE0DC] px-4 py-3 rounded-[2px] cursor-pointer hover:border-[#181818] transition-colors duration-150">
+                <span class="flex items-center gap-3 min-w-0">
+                  <input type="checkbox" class="calc-item w-4 h-4 accent-[#247B38] shrink-0" data-label="Матрас двухместный (с 2 сторон)" data-price="16">
+                  <span class="text-[14px] text-[#181818] truncate">Матрас 2-местный (с 2 сторон)</span>
+                </span>
+                <span class="text-[13.5px] font-medium text-[#575E57] tabular-nums whitespace-nowrap">от 16&nbsp;BYN</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-3 bg-white border border-[#DCE0DC] px-4 py-3 rounded-[2px] cursor-pointer hover:border-[#181818] transition-colors duration-150">
+                <span class="flex items-center gap-3 min-w-0">
+                  <input type="checkbox" class="calc-item w-4 h-4 accent-[#247B38] shrink-0" data-label="Полная химчистка авто (+5 подарков)" data-price="50">
+                  <span class="text-[14px] text-[#181818] truncate">Полная химчистка авто (+5&nbsp;подарков)</span>
+                </span>
+                <span class="text-[13.5px] font-medium text-[#247B38] tabular-nums whitespace-nowrap">от 50&nbsp;BYN</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="border-t border-[#DCE0DC] pt-5">
+            <div class="flex items-baseline justify-between gap-3 mb-1">
+              <span class="text-[13px] uppercase tracking-[0.08em] font-semibold text-[#575E57]">Базовый ориентир:</span>
+              <span id="calc-total" class="font-display font-semibold text-[28px] text-[#181818] tabular-nums">от 20&nbsp;BYN</span>
+            </div>
+            <p class="text-[12px] text-[#666C66] mb-5">Точную цену мастер назовёт по телефону с учётом степени загрязнения.</p>
+            <button type="button" id="calc-submit-btn" class="w-full h-12 btn-sharp-primary text-[13px] font-semibold uppercase tracking-[0.08em]">
+              Уточнить цену по заказу
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REVIEWS (SOFT LIGHT BAND — 100% REAL ORIGINAL REVIEWS) ================= -->
+  <section id="testem" class="bg-[#F6F7F6] py-16 sm:py-24 border-b border-[#DCE0DC]">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#247B38] mb-2.5">Обратная связь</p>
+          <h2 class="font-display font-medium text-[28px] sm:text-[36px] leading-[1.15] tracking-[-0.015em] text-[#181818]">
+            Отзывы клиентов
+          </h2>
+        </div>
+        <button type="button" data-open-booking data-service="Оставить отзыв / задать вопрос" class="self-start md:self-auto h-10 px-5 btn-sharp-outline-light text-[12px] font-semibold uppercase tracking-[0.08em]">
+          Оставить отзыв
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Real Review 1 from original site -->
+        <article class="bg-white border border-[#DCE0DC] rounded-[2px] p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#247B38] mb-3">Чистка ковров на дому</div>
+            <blockquote class="text-[15px] leading-[1.6] text-[#181818] mb-6">
+              «Вычистили ковры в квартире. Спасибо, очень довольна, плюс дали скидку на следующую мойку — всё как и обещали.»
+            </blockquote>
+          </div>
+          <div class="pt-4 border-t border-[#EBECEB] flex items-center justify-between text-[13px]">
+            <span class="font-semibold text-[#181818]">Елена и Денис К.</span>
+            <span class="text-[#666C66]">Барановичи</span>
+          </div>
+        </article>
+
+        <!-- Real Review 2 from original site -->
+        <article class="bg-white border border-[#DCE0DC] rounded-[2px] p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#247B38] mb-3">Химчистка салона паром</div>
+            <blockquote class="text-[15px] leading-[1.6] text-[#181818] mb-6">
+              «Супер сделали химчистку салона паром. Очень рекомендую.»
+            </blockquote>
+          </div>
+          <div class="pt-4 border-t border-[#EBECEB] flex items-center justify-between text-[13px]">
+            <span class="font-semibold text-[#181818]">Валерий</span>
+            <span class="text-[#666C66]">Барановичи</span>
+          </div>
+        </article>
+
+        <!-- Honest Yandex Maps Card (no widget iframe since rating is 4.2 < 4.3) -->
+        <article class="bg-[#181818] text-white border border-[#2C2C2C] rounded-[2px] p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#54C466] mb-3">Карточка компании</div>
+            <h3 class="font-display font-medium text-[20px] leading-[1.25] text-white mb-3">
+              Больше отзывов и схема проезда на Яндекс&nbsp;Картах
+            </h3>
+            <p class="text-[13.5px] leading-[1.55] text-[#B8BEB8] mb-6">
+              Посмотрите оценки, фотографии и постройте маршрут до бокса на пер.&nbsp;Мясникова,&nbsp;10 в Барановичах.
+            </p>
+          </div>
+          <a href="https://yandex.by/maps/org/ekochistka_bel/1683210056/" target="_blank" rel="noopener noreferrer" class="h-11 px-5 btn-sharp-outline-dark text-[12px] font-semibold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2">
+            <span>Открыть на Яндекс Картах</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACTS & LIVE YANDEX MAP (WHITE BAND) ================= -->
+  <section id="contacts" class="bg-white py-16 sm:py-24">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="max-w-[660px] mb-10 sm:mb-12">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#247B38] mb-2.5">Контакты и выезд</p>
+        <h2 class="font-display font-medium text-[28px] sm:text-[38px] leading-[1.15] tracking-[-0.015em] text-[#181818]">
+          Запись по телефону и проезд к боксу
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left Contact Details & Inline Form -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="border border-[#DCE0DC] rounded-[2px] divide-y divide-[#E4E7E4]">
+            <div class="p-5">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#575E57] mb-2">Телефоны (нажмите для звонка)</div>
+              <div class="space-y-1">
+                <a href="tel:+375299557222" class="flex items-center min-h-[44px] font-display font-semibold text-[22px] text-[#181818] hover:text-[#247B38] transition-colors duration-150 tabular-nums">
+                  +375 (29) 955-72-22
+                </a>
+                <a href="tel:+375333288983" class="flex items-center min-h-[40px] font-display font-medium text-[18px] text-[#444A44] hover:text-[#247B38] transition-colors duration-150 tabular-nums">
+                  +375 (33) 328-89-83
+                </a>
+              </div>
+            </div>
+
+            <div class="p-5">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#575E57] mb-1.5">Адрес автохимчистки</div>
+              <div class="text-[15px] font-medium text-[#181818]">г.&nbsp;Барановичи, 225320, пер.&nbsp;Мясникова,&nbsp;10</div>
+              <div class="mt-1 text-[13.5px] text-[#575E57]">Выезд на дом и в офис: г.&nbsp;Барановичи и Барановичский район</div>
+            </div>
+
+            <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#575E57] mb-1">График работы</div>
+                <div class="text-[14px] font-medium text-[#181818] tabular-nums">Пн–Сб: 08:00–20:00</div>
+                <div class="text-[13px] text-[#575E57]">Воскресенье — выходной</div>
+              </div>
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#575E57] mb-1">Электронная почта</div>
+                <a href="mailto:ekochistka.by@gmail.com" class="text-[14px] font-medium text-[#181818] hover:text-[#247B38] transition-colors duration-150 break-all">
+                  ekochistka.by@gmail.com
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inline Consultation Form -->
+          <form id="inline-form" class="border border-[#DCE0DC] bg-[#F6F7F6] rounded-[2px] p-6 space-y-4" novalidate>
+            <h3 class="font-display font-medium text-[20px] text-[#181818]">Заказать обратный звонок</h3>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+            <div>
+              <label for="inline-name" class="block text-[12px] font-semibold uppercase tracking-[0.07em] text-[#4E544E] mb-1.5">Ваше имя</label>
+              <input id="inline-name" name="name" type="text" autocomplete="name" required placeholder="Например, Александр" class="w-full h-11 px-3.5 bg-white border border-[#CED4CE] rounded-[4px] text-[14px] text-[#181818] focus:outline-none focus:border-[#247B38]">
+            </div>
+
+            <div>
+              <label for="inline-phone" class="block text-[12px] font-semibold uppercase tracking-[0.07em] text-[#4E544E] mb-1.5">Телефон</label>
+              <input id="inline-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+375 (29) 000-00-00" class="w-full h-11 px-3.5 bg-white border border-[#CED4CE] rounded-[4px] text-[14px] text-[#181818] tabular-nums focus:outline-none focus:border-[#247B38]">
+            </div>
+
+            <div>
+              <label for="inline-service" class="block text-[12px] font-semibold uppercase tracking-[0.07em] text-[#4E544E] mb-1.5">Что нужно почистить</label>
+              <input id="inline-service" name="service" type="text" placeholder="Диван, ковёр, салон авто…" class="w-full h-11 px-3.5 bg-white border border-[#CED4CE] rounded-[4px] text-[14px] text-[#181818] focus:outline-none focus:border-[#247B38]">
+            </div>
+
+            <!-- Law 99-Z Consent (Unchecked by default; legal buttons strictly OUTSIDE label) -->
+            <div class="flex items-start gap-2.5 text-[12.5px] leading-[1.45] text-[#4E544E]">
+              <input id="inline-consent" name="consent" type="checkbox" required class="mt-0.5 w-4 h-4 accent-[#247B38] shrink-0 cursor-pointer">
+              <div class="min-w-0">
+                <label for="inline-consent" class="cursor-pointer select-none">Я даю согласие на обработку персональных данных в соответствии с Законом РБ №&nbsp;99-З и ознакомлен(а) с </label>
+                <button type="button" data-open-legal="privacy" class="underline text-[#181818] hover:text-[#247B38] font-medium">Политикой обработки ПД</button>
+                <span> и </span>
+                <button type="button" data-open-legal="consent" class="underline text-[#181818] hover:text-[#247B38] font-medium">текстом согласия</button>.
+              </div>
+            </div>
+
+            <button type="submit" class="w-full h-12 btn-sharp-primary text-[13px] font-semibold uppercase tracking-[0.08em]">
+              Отправить заявку
+            </button>
+            <p id="inline-form-msg" role="status" aria-live="polite" class="hidden text-[13px] font-medium"></p>
+          </form>
+        </div>
+
+        <!-- Right Column: Live Yandex Map + Route Buttons -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="w-full h-[380px] sm:h-[480px] border border-[#DCE0DC] rounded-[2px] overflow-hidden bg-[#F0F2F0]">
+            <iframe
+              src="https://yandex.by/map-widget/v1/?ll=26.05603%2C53.134815&z=16&pt=26.05603,53.134815,pm2blm"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              loading="lazy"
+              title="Яндекс Карта: ЭкоЧистка.бел — г. Барановичи, пер. Мясникова, 10"
+            ></iframe>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://yandex.by/maps/?pt=26.05603,53.134815&z=16&l=map" target="_blank" rel="noopener noreferrer" class="h-11 px-5 btn-sharp-outline-light text-[12px] font-semibold uppercase tracking-[0.08em] inline-flex items-center gap-2">
+              <span>Маршрут в Яндекс Картах</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://maps.google.com/?q=53.134815,26.05603" target="_blank" rel="noopener noreferrer" class="h-11 px-5 btn-sharp-outline-light text-[12px] font-semibold uppercase tracking-[0.08em] inline-flex items-center gap-2">
+              <span>Открыть в Google Maps</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="border border-[#DCE0DC] bg-[#F6F7F6] rounded-[2px] p-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#247B38] mb-1.5">Автохимчистка в боксе</div>
+              <p class="text-[13.5px] leading-[1.55] text-[#4E544E]">
+                Принимаем автомобили по адресу пер.&nbsp;Мясникова,&nbsp;10 по предварительной записи. После паровой чистки салон остаётся сухим.
+              </p>
+            </div>
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#247B38] mb-1.5">Выездная чистка на дому</div>
+              <p class="text-[13.5px] leading-[1.55] text-[#4E544E]">
+                Выезжаем с оборудованием Kärcher по всему г.&nbsp;Барановичи и Барановичскому району. Бережно работаем на ламинате, паркете и крашеных полах.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER (DARK FERRARI BAND) ================= -->
+<footer class="bg-[#181818] text-[#A2A8A2] border-t border-[#2C2C2C] pt-14 pb-24 md:pb-14">
+  <div class="max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#2C2C2C]">
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-2.5 mb-3">
+          <svg class="w-5 h-5 text-[#54C466] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19.5 4.5C13.5 4.5 7.5 7.2 5.2 13.4C4.7 14.8 4.5 16.3 4.6 17.8L4.7 19.3L6.2 19.4C11.9 19.8 17.2 16.9 19.2 11.4C19.8 9.6 20 7.1 19.5 4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M5 19C8.2 15.8 11.6 12.6 16.5 9.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="font-display font-semibold text-white text-[17px]">ЭкоЧистка.бел</span>
+        </div>
+        <p class="text-[13.5px] leading-[1.6] max-w-[380px] mb-4">
+          Химчистка автомобилей, ковров, диванов и матрасов паром без химии в г.&nbsp;Барановичи и Барановичском районе.
+        </p>
+        <p class="text-[12.5px] leading-[1.55] text-[#8A908A]">
+          ИП Соколова Раиса Александровна · УНП&nbsp;291041717<br>
+          Регистрация: Барановичский ГИК · г.&nbsp;Барановичи, 225320, пер.&nbsp;Мясникова,&nbsp;10
+        </p>
+      </div>
+
+      <div class="md:col-span-3 space-y-2 text-[13.5px]">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-white mb-3">Разделы</div>
+        <a href="#uslugi" class="block hover:text-white transition-colors duration-150">Услуги</a>
+        <a href="#before-after" class="block hover:text-white transition-colors duration-150">До и после</a>
+        <a href="#gallery" class="block hover:text-white transition-colors duration-150">Примеры работ</a>
+        <a href="#cena" class="block hover:text-white transition-colors duration-150">Цены и расчёт</a>
+        <a href="#testem" class="block hover:text-white transition-colors duration-150">Отзывы</a>
+        <a href="#contacts" class="block hover:text-white transition-colors duration-150">Контакты</a>
+      </div>
+
+      <div class="md:col-span-4 space-y-2.5 text-[13.5px]">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-white mb-3">Связь и правовая информация</div>
+        <a href="tel:+375299557222" class="flex items-center min-h-[40px] text-white font-medium tabular-nums hover:text-[#54C466] transition-colors duration-150">+375 (29) 955-72-22</a>
+        <a href="tel:+375333288983" class="flex items-center min-h-[40px] text-[#C8CCC8] tabular-nums hover:text-[#54C466] transition-colors duration-150">+375 (33) 328-89-83</a>
+        <a href="mailto:ekochistka.by@gmail.com" class="block hover:text-white transition-colors duration-150">ekochistka.by@gmail.com</a>
+        <div class="pt-3 flex flex-col items-start gap-0.5 text-[12.5px]">
+          <button type="button" data-open-legal="privacy" class="min-h-[40px] inline-flex items-center hover:text-white underline transition-colors duration-150">Политика обработки ПД (Закон №&nbsp;99-З)</button>
+          <button type="button" data-open-legal="consent" class="min-h-[40px] inline-flex items-center hover:text-white underline transition-colors duration-150">Согласие на обработку данных</button>
+          <button type="button" id="footer-cookie-settings" class="min-h-[40px] inline-flex items-center hover:text-white underline transition-colors duration-150">Настройки cookie</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[12px] text-[#7E847E]">
+      <span>© ЭкоЧистка.бел, Барановичи.</span>
+      <span>Информация на сайте носит справочный характер и не является публичной офертой (ст.&nbsp;407&nbsp;ГК&nbsp;РБ).</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= MOBILE STICKY DOCK (Hidden while cookie banner is visible) ================= -->
+<div id="mobile-dock" class="hidden md:hidden fixed inset-x-0 bottom-0 z-30 bg-[#181818]/95 backdrop-blur-sm border-t border-[#303030] px-3 py-2">
+  <div class="grid grid-cols-3 gap-2">
+    <a href="tel:+375299557222" class="h-11 rounded-[2px] bg-[#247B38] text-white text-[12px] font-semibold uppercase tracking-[0.06em] inline-flex items-center justify-center gap-1.5">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Звонок</span>
+    </a>
+    <a href="#cena" class="h-11 rounded-[2px] border border-[#444444] text-white text-[12px] font-semibold uppercase tracking-[0.06em] inline-flex items-center justify-center">
+      Цены
+    </a>
+    <button type="button" data-open-booking class="h-11 rounded-[2px] border border-[#444444] text-white text-[12px] font-semibold uppercase tracking-[0.06em] inline-flex items-center justify-center">
+      Заявка
+    </button>
+  </div>
+</div>
+
+<!-- ================= COMPACT EQUAL-WEIGHT COOKIE BANNER (NCZPD / 99-Z) ================= -->
+<div id="cookie-banner" role="dialog" aria-label="Настройки файлов cookie" class="fixed inset-x-0 bottom-0 sm:bottom-4 sm:inset-x-auto sm:right-4 z-50 bg-[#181818] text-white border-t sm:border border-[#383838] sm:rounded-[2px] sm:max-w-[430px] p-3 sm:p-4 shadow-2xl">
+  <div class="flex items-center justify-between gap-2 mb-1">
+    <span class="font-display font-medium text-[13px] text-white">Использование cookie</span>
+    <button type="button" id="cookie-open-settings" class="min-h-[38px] -my-2 px-1 inline-flex items-center text-[12px] text-[#B8BEB8] hover:text-white underline whitespace-nowrap">Настроить</button>
+  </div>
+  <p class="text-[12px] leading-[1.4] text-[#A8AEA8] mb-2.5">
+    Используем технические cookie для работы сайта; аналитику и карты — только с вашего согласия.
+  </p>
+  <div class="grid grid-cols-2 gap-2">
+    <button type="button" id="cookie-accept-all" class="min-h-[42px] px-2.5 py-1.5 rounded-[2px] bg-[#262626] hover:bg-[#323232] border border-[#525252] text-white text-[12px] font-medium text-center transition-colors duration-150">
+      Принять все
+    </button>
+    <button type="button" id="cookie-reject-opt" class="min-h-[42px] px-2.5 py-1.5 rounded-[2px] bg-[#262626] hover:bg-[#323232] border border-[#525252] text-white text-[12px] font-medium text-center transition-colors duration-150">
+      Отклонить необязательные
+    </button>
+  </div>
+</div>
+
+<!-- ================= BOOKING MODAL (z-60) ================= -->
+<div id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" class="hidden fixed inset-0 z-[60] bg-black/75 flex items-center justify-center p-4">
+  <div class="modal-panel bg-white text-[#181818] w-full max-w-[460px] max-h-[90svh] overflow-y-auto rounded-[2px] border border-[#DCE0DC] p-6 sm:p-7 relative">
+    <button type="button" data-close-modal="booking-modal" aria-label="Закрыть окно" class="absolute top-3.5 right-3.5 w-10 h-10 inline-flex items-center justify-center text-[#575E57] hover:text-[#181818]">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#247B38] mb-1.5">ЭкоЧистка.бел · Барановичи</p>
+    <h3 id="booking-modal-title" class="font-display font-medium text-[22px] text-[#181818] mb-2">Получить консультацию</h3>
+    <p class="text-[13.5px] text-[#575E57] mb-5">Оставьте номер — перезвоним, уточним детали и назовём точную стоимость.</p>
+
+    <form id="modal-form" class="space-y-4" novalidate>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+      <div>
+        <label for="modal-name" class="block text-[12px] font-semibold uppercase tracking-[0.07em] text-[#4E544E] mb-1.5">Ваше имя</label>
+        <input id="modal-name" name="name" type="text" autocomplete="name" required placeholder="Как к вам обращаться" class="w-full h-11 px-3.5 bg-white border border-[#CED4CE] rounded-[4px] text-[14px] focus:outline-none focus:border-[#247B38]">
+      </div>
+
+      <div>
+        <label for="modal-phone" class="block text-[12px] font-semibold uppercase tracking-[0.07em] text-[#4E544E] mb-1.5">Телефон</label>
+        <input id="modal-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+375 (29) 000-00-00" class="w-full h-11 px-3.5 bg-white border border-[#CED4CE] rounded-[4px] text-[14px] tabular-nums focus:outline-none focus:border-[#247B38]">
+      </div>
+
+      <div>
+        <label for="modal-service" class="block text-[12px] font-semibold uppercase tracking-[0.07em] text-[#4E544E] mb-1.5">Услуга или комментарий</label>
+        <textarea id="modal-service" name="service" rows="2" placeholder="Например: 3-местный диван или полная химчистка авто" class="w-full px-3.5 py-2.5 bg-white border border-[#CED4CE] rounded-[4px] text-[14px] focus:outline-none focus:border-[#247B38]"></textarea>
+      </div>
+
+      <!-- Law 99-Z Consent (strictly unchecked, buttons outside label, opens legal modal ABOVE without closing booking modal) -->
+      <div class="flex items-start gap-2.5 text-[12.5px] leading-[1.45] text-[#4E544E]">
+        <input id="modal-consent" name="consent" type="checkbox" required class="mt-0.5 w-4 h-4 accent-[#247B38] shrink-0 cursor-pointer">
+        <div class="min-w-0">
+          <label for="modal-consent" class="cursor-pointer select-none">Даю согласие на обработку персональных данных по Закону РБ №&nbsp;99-З и ознакомлен(а) с </label>
+          <button type="button" data-open-legal="privacy" class="underline text-[#181818] hover:text-[#247B38] font-medium">Политикой</button>
+          <span> и </span>
+          <button type="button" data-open-legal="consent" class="underline text-[#181818] hover:text-[#247B38] font-medium">Согласием</button>.
+        </div>
+      </div>
+
+      <button type="submit" class="w-full h-12 btn-sharp-primary text-[13px] font-semibold uppercase tracking-[0.08em]">
+        Жду звонка
+      </button>
+      <p id="modal-form-msg" role="status" aria-live="polite" class="hidden text-[13px] font-medium"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ================= LEGAL MODAL (z-70 — opens ABOVE booking modal without resetting form!) ================= -->
+<div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="hidden fixed inset-0 z-[70] bg-black/75 flex items-center justify-center p-4">
+  <div class="modal-panel bg-white text-[#181818] w-full max-w-[620px] max-h-[85svh] overflow-y-auto rounded-[2px] border border-[#DCE0DC] p-6 sm:p-8 relative">
+    <button type="button" data-close-modal="legal-modal" aria-label="Закрыть документ" class="absolute top-3.5 right-3.5 w-10 h-10 inline-flex items-center justify-center text-[#575E57] hover:text-[#181818]">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h3 id="legal-modal-title" class="font-display font-medium text-[20px] sm:text-[22px] text-[#181818] pr-8 mb-4"></h3>
+    <div id="legal-modal-body" class="space-y-3 text-[13.5px] leading-[1.6] text-[#3B403B]"></div>
+    <div class="mt-6 pt-4 border-t border-[#EBECEB] flex justify-end">
+      <button type="button" data-close-modal="legal-modal" class="h-10 px-6 btn-sharp-outline-light text-[12px] font-semibold uppercase tracking-[0.08em]">
+        Закрыть
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= COOKIE SETTINGS MODAL (z-70 — NO pre-checked optional checkboxes!) ================= -->
+<div id="cookie-modal" role="dialog" aria-modal="true" aria-labelledby="cookie-modal-title" class="hidden fixed inset-0 z-[70] bg-black/75 flex items-center justify-center p-4">
+  <div class="modal-panel bg-white text-[#181818] w-full max-w-[460px] max-h-[85svh] overflow-y-auto rounded-[2px] border border-[#DCE0DC] p-6 sm:p-7 relative">
+    <button type="button" data-close-modal="cookie-modal" aria-label="Закрыть настройки cookie" class="absolute top-3.5 right-3.5 w-10 h-10 inline-flex items-center justify-center text-[#575E57] hover:text-[#181818]">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h3 id="cookie-modal-title" class="font-display font-medium text-[20px] text-[#181818] mb-2">Настройки cookie</h3>
+    <p class="text-[13px] text-[#575E57] mb-5">Вы можете выбрать категории файлов cookie. Необязательные категории отключены по умолчанию до вашего согласия.</p>
+
+    <div class="space-y-3 mb-6">
+      <div class="p-3.5 border border-[#DCE0DC] rounded-[2px] flex items-start justify-between gap-3 bg-[#F6F7F6]">
+        <div>
+          <div class="text-[14px] font-medium text-[#181818]">Технические (обязательные)</div>
+          <div class="text-[12.5px] text-[#575E57]">Нужны для корректной работы интерфейса и сохранения вашего выбора cookie.</div>
+        </div>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#247B38] whitespace-nowrap mt-0.5">Всегда вкл.</span>
+      </div>
+
+      <label for="cookie-opt-analytics" class="p-3.5 border border-[#DCE0DC] rounded-[2px] flex items-start justify-between gap-3 cursor-pointer">
+        <div>
+          <div class="text-[14px] font-medium text-[#181818]">Аналитические cookie</div>
+          <div class="text-[12.5px] text-[#575E57]">Обезличенная статистика посещаемости (Яндекс.Метрика).</div>
+        </div>
+        <input id="cookie-opt-analytics" type="checkbox" class="mt-1 w-4 h-4 accent-[#247B38] shrink-0">
+      </label>
+
+      <label for="cookie-opt-maps" class="p-3.5 border border-[#DCE0DC] rounded-[2px] flex items-start justify-between gap-3 cursor-pointer">
+        <div>
+          <div class="text-[14px] font-medium text-[#181818]">Карты и внешние виджеты</div>
+          <div class="text-[12.5px] text-[#575E57]">Интерактивная схема проезда на Яндекс Картах.</div>
+        </div>
+        <input id="cookie-opt-maps" type="checkbox" class="mt-1 w-4 h-4 accent-[#247B38] shrink-0">
+      </label>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-2.5">
+      <button type="button" id="cookie-save-prefs" class="flex-1 h-11 btn-sharp-primary text-[12px] font-semibold uppercase tracking-[0.08em]">
+        Сохранить настройки
+      </button>
+      <button type="button" id="cookie-modal-reject" class="flex-1 h-11 btn-sharp-outline-light text-[12px] font-semibold uppercase tracking-[0.08em]">
+        Только технические
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LIGHTBOX MODAL (z-70) ================= -->
+<div id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Просмотр фотографии работы" class="hidden fixed inset-0 z-[70] bg-black/90 flex items-center justify-center p-4">
+  <div class="modal-panel relative max-w-[920px] w-full flex flex-col items-center">
+    <button type="button" data-close-modal="lightbox-modal" aria-label="Закрыть фото" class="self-end mb-2 w-10 h-10 inline-flex items-center justify-center text-white/80 hover:text-white border border-white/25 rounded-[2px]">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <img id="lightbox-img" src="" alt="" class="max-h-[75svh] w-auto max-w-full object-contain border border-white/20 rounded-[2px]">
+    <p id="lightbox-caption" class="mt-3 text-[13.5px] text-[#D4D8D4] text-center max-w-[680px]"></p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+
+    /* 1. Live Work Status (Europe/Minsk: Mon-Sat 08:00-20:00) */
+    function updateLiveStatus() {
+      const dot = document.getElementById('live-status-dot');
+      const text = document.getElementById('live-status-text');
+      if (!dot || !text) return;
+      try {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Europe/Minsk',
+          weekday: 'short',
+          hour: '2-digit',
+          hour12: false
+        }).formatToParts(now);
+        const wd = parts.find(p => p.type === 'weekday')?.value || 'Mon';
+        const hr = parseInt(parts.find(p => p.type === 'hour')?.value || '12', 10);
+        const isOpen = wd !== 'Sun' && hr >= 8 && hr < 20;
+        if (isOpen) {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-[#54C466] shrink-0';
+          text.textContent = 'Открыто до 20:00';
+        } else {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-[#8E948E] shrink-0';
+          text.textContent = wd === 'Sun' ? 'Вс — выходной · Пн с 08:00' : 'Принимаем звонки с 08:00';
+        }
+      } catch (e) {
+        text.textContent = 'Пн–Сб 08:00–20:00';
+      }
+    }
+    updateLiveStatus();
+
+    /* 2. Mobile Drawer */
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    const iconBurger = document.getElementById('icon-burger');
+    const iconClose = document.getElementById('icon-close');
+
+    function setDrawer(open) {
+      if (!drawer || !menuBtn) return;
+      drawer.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      iconBurger.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    if (menuBtn) {
+      menuBtn.addEventListener('click', () => {
+        setDrawer(drawer.classList.contains('hidden'));
+      });
+    }
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => setDrawer(false));
+    });
+
+    /* 3. Interactive Before / After Slider + Case Switcher */
+    const BA_CASES = {
+      sofa: {
+        before: 'img/ba-sofa-before.jpg',
+        after: 'img/ba-sofa-after.jpg',
+        altBefore: 'Угловой диван до чистки паром',
+        altAfter: 'Угловой диван после чистки паром',
+        fit: 'object-cover',
+        caption: 'Реальная работа ЭкоЧистка.бел — угловой диван после паровой чистки на дому',
+        title: 'Чистота в глубине волокон без разводов и липкого налёта',
+        desc: 'Бытовые средства лишь маскируют загрязнение на поверхности и оставляют запах. Струя пара температурой до 165 °C с функцией VapoHydro расщепляет въевшуюся грязь, а экстрактор сразу вытягивает её наружу.'
+      },
+      seat: {
+        before: 'img/ba-seat-before.jpg',
+        after: 'img/ba-seat-after.jpg',
+        altBefore: 'Автомобильное сиденье с пятнами до химчистки',
+        altAfter: 'Автомобильное сиденье после паровой химчистки',
+        fit: 'object-contain',
+        caption: 'Реальная работа ЭкоЧистка.бел — удаление старых пятен и разводов с сиденья авто',
+        title: 'Светлая ткань сидений без разводов и долгой просушки',
+        desc: 'Пар проникает в швы, стыки и плотную обивку автомобильных кресел. После обработки салон остаётся сухим, а в машине нет резкого химического запаха.'
+      },
+      rear: {
+        before: 'img/ba-rear-before.jpg',
+        after: 'img/ba-rear-after.jpg',
+        altBefore: 'Задний ряд сидений до предпродажной химчистки',
+        altAfter: 'Задний ряд сидений после полной химчистки салона',
+        fit: 'object-contain',
+        caption: 'Реальная работа ЭкоЧистка.бел — восстановление заднего ряда перед продажей авто',
+        title: 'Предпродажная подготовка салона и 5 подарков в комплекте',
+        desc: 'Глубокая полная химчистка возвращает тёмной обивке ровный заводской тон. В комплекс уже включены чистка детского кресла, проёмы дверей, чернение шин, отбеливание дисков и силикон.'
+      }
+    };
+
+    const baStage = document.getElementById('ba-stage');
+    const baRange = document.getElementById('ba-range');
+    const baImgBefore = document.getElementById('ba-img-before');
+    const baImgAfter = document.getElementById('ba-img-after');
+    const baCaption = document.getElementById('ba-caption');
+    const baTitle = document.getElementById('ba-title');
+    const baDesc = document.getElementById('ba-desc');
+
+    function setBaPos(val) {
+      if (!baStage) return;
+      const clamped = Math.max(5, Math.min(95, Number(val) || 50));
+      baStage.style.setProperty('--ba-pos', clamped + '%');
+      if (baRange) baRange.value = String(clamped);
+    }
+
+    if (baRange) {
+      baRange.addEventListener('input', (e) => setBaPos(e.target.value));
+    }
+
+    document.querySelectorAll('.ba-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-ba-case');
+        const data = BA_CASES[key];
+        if (!data) return;
+        document.querySelectorAll('.ba-tab').forEach(b => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.className = active
+            ? 'ba-tab h-10 px-4 rounded-[2px] text-[12px] font-semibold uppercase tracking-[0.07em] whitespace-nowrap bg-[#247B38] text-white border border-[#247B38] transition-colors duration-150'
+            : 'ba-tab h-10 px-4 rounded-[2px] text-[12px] font-semibold uppercase tracking-[0.07em] whitespace-nowrap bg-transparent text-[#C8CCC8] border border-[#3A3A3A] hover:border-white/70 hover:text-white transition-colors duration-150';
+        });
+        const fitCls = `w-full h-full ${data.fit || 'object-cover'} block`;
+        baImgBefore.className = fitCls;
+        baImgAfter.className = fitCls;
+        baImgBefore.src = data.before;
+        baImgBefore.alt = data.altBefore;
+        baImgAfter.src = data.after;
+        baImgAfter.alt = data.altAfter;
+        baCaption.textContent = data.caption;
+        baTitle.textContent = data.title;
+        baDesc.textContent = data.desc;
+        setBaPos(50);
+      });
+    });
+
+    /* 4. Gallery Filter & Lightbox */
+    document.querySelectorAll('.gal-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.gal-filter').forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? 'gal-filter h-10 px-4 rounded-[2px] text-[12px] font-semibold uppercase tracking-[0.07em] bg-[#181818] text-white border border-[#181818] transition-colors duration-150'
+            : 'gal-filter h-10 px-4 rounded-[2px] text-[12px] font-semibold uppercase tracking-[0.07em] bg-white text-[#181818] border border-[#DCE0DC] hover:border-[#181818] transition-colors duration-150';
+        });
+        document.querySelectorAll('.gal-item').forEach(item => {
+          const cat = item.getAttribute('data-cat');
+          item.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+        });
+      });
+    });
+
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    document.querySelectorAll('[data-lightbox-src]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lightboxImg.src = btn.getAttribute('data-lightbox-src');
+        lightboxImg.alt = btn.getAttribute('data-lightbox-caption') || '';
+        lightboxCaption.textContent = btn.getAttribute('data-lightbox-caption') || '';
+        lightboxModal.classList.remove('hidden');
+      });
+    });
+
+    /* 5. Interactive Order Estimator (Strictly real prices from brief) */
+    const carpetSlider = document.getElementById('calc-carpet-m2');
+    const carpetVal = document.getElementById('calc-carpet-val');
+    const calcTotal = document.getElementById('calc-total');
+    const calcSubmitBtn = document.getElementById('calc-submit-btn');
+    let carpetRate = 3;
+    let carpetTypeLabel = 'ковровое покрытие';
+
+    function formatByn(n) {
+      return Number.isInteger(n) ? String(n) : String(n).replace('.', ',');
+    }
+
+    function recalcOrder() {
+      const m2 = parseInt(carpetSlider?.value || '0', 10);
+      if (carpetVal) carpetVal.innerHTML = m2 + '&nbsp;м²';
+      let sum = m2 * carpetRate;
+      const picked = [];
+      if (m2 > 0) picked.push(`Ковёр (${carpetTypeLabel}, ${m2} м²)`);
+      document.querySelectorAll('.calc-item').forEach(ch => {
+        if (ch.checked) {
+          sum += parseFloat(ch.getAttribute('data-price') || '0');
+          picked.push(ch.getAttribute('data-label'));
+        }
+      });
+      if (calcTotal) {
+        calcTotal.innerHTML = sum > 0 ? `от ${formatByn(sum)}&nbsp;BYN` : 'по звонку';
+      }
+      return { sum, picked };
+    }
+
+    if (carpetSlider) {
+      carpetSlider.addEventListener('input', recalcOrder);
+    }
+    document.querySelectorAll('.carpet-type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        carpetRate = parseFloat(btn.getAttribute('data-carpet-rate') || '3');
+        carpetTypeLabel = carpetRate === 3 ? 'ковровое покрытие' : (carpetRate === 4 ? 'шерстяной' : 'высоковорсовый');
+        document.querySelectorAll('.carpet-type-btn').forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? 'carpet-type-btn min-h-[40px] py-2 px-2 text-[11.5px] font-medium rounded-[2px] bg-[#181818] text-white border border-[#181818] transition-colors duration-150'
+            : 'carpet-type-btn min-h-[40px] py-2 px-2 text-[11.5px] font-medium rounded-[2px] bg-white text-[#181818] border border-[#DCE0DC] hover:border-[#181818] transition-colors duration-150';
+        });
+        recalcOrder();
+      });
+    });
+    document.querySelectorAll('.calc-item').forEach(ch => ch.addEventListener('change', recalcOrder));
+    recalcOrder();
+
+    /* 6. Booking Modal (Opens without closing other modals recklessly; legal opens ABOVE it) */
+    const bookingModal = document.getElementById('booking-modal');
+    const modalServiceField = document.getElementById('modal-service');
+
+    function openBooking(prefill) {
+      setDrawer(false);
+      if (prefill && modalServiceField) {
+        modalServiceField.value = prefill;
+      }
+      bookingModal.classList.remove('hidden');
+    }
+
+    document.querySelectorAll('[data-open-booking]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openBooking(btn.getAttribute('data-service') || '');
+      });
+    });
+
+    if (calcSubmitBtn) {
+      calcSubmitBtn.addEventListener('click', () => {
+        const { sum, picked } = recalcOrder();
+        const summary = picked.length
+          ? `${picked.join(', ')} (базовый ориентир от ${formatByn(sum)} BYN)`
+          : 'Нужна консультация по стоимости чистки';
+        openBooking(summary);
+      });
+    }
+
+    /* 7. Legal Documents Modal (Law 99-Z, Articles 9-15 — opens ABOVE booking modal without resetting it!) */
+    const legalModal = document.getElementById('legal-modal');
+    const legalTitle = document.getElementById('legal-modal-title');
+    const legalBody = document.getElementById('legal-modal-body');
+
+    const LEGAL_DOCS = {
+      privacy: {
+        title: 'Политика обработки персональных данных (Закон РБ № 99-З)',
+        html: `
+          <p><strong>Оператор:</strong> ИП Соколова Раиса Александровна, УНП 291041717, зарегистрирован Барановичским ГИК. Адрес: 225320, г.&nbsp;Барановичи, пер.&nbsp;Мясникова,&nbsp;10. Email: ekochistka.by@gmail.com.</p>
+          <p><strong>Цели и состав данных:</strong> имя, номер телефона и комментарий к заявке обрабатываются исключительно для обратной связи, консультации по услугам химчистки и согласования времени записи или выезда.</p>
+          <p><strong>Срок хранения и передача:</strong> данные хранятся не дольше, чем требуется для выполнения заявки и установленных законодательством РБ сроков, и не передаются третьим лицам, за исключением случаев, предусмотренных законодательством Республики Беларусь.</p>
+          <p><strong>Права субъекта персональных данных (ст.&nbsp;10–15 Закона №&nbsp;99-З):</strong> вы вправе в любое время отозвать согласие, запросить сведения об обработке данных, потребовать их уточнения или удаления, направив обращение на ekochistka.by@gmail.com либо письменно по адресу оператора.</p>
+        `
+      },
+      consent: {
+        title: 'Согласие на обработку персональных данных (ст. 5 Закона РБ № 99-З)',
+        html: `
+          <p>Отмечая чекбокс согласия в форме заявки и нажимая кнопку отправки, я свободно, однозначно и информированно даю согласие ИП Соколовой Раисе Александровне (УНП 291041717, г.&nbsp;Барановичи, пер.&nbsp;Мясникова,&nbsp;10) на обработку указанных мной персональных данных (имя, номер телефона, сведения о заказе).</p>
+          <p><strong>Цель обработки:</strong> обратный звонок, расчёт ориентировочной стоимости и запись на услуги чистки ковров, мягкой мебели, матрасов или автомобиля.</p>
+          <p><strong>Порядок отзыва:</strong> согласие действует до достижения целей обработки либо до его отзыва. Отозвать согласие можно в любой момент, написав на ekochistka.by@gmail.com. Последствия отказа от дачи согласия — невозможность обработки электронной заявки через сайт (при этом вы всегда можете позвонить напрямую по телефону).</p>
+        `
+      }
+    };
+
+    document.querySelectorAll('[data-open-legal]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const docKey = btn.getAttribute('data-open-legal');
+        const doc = LEGAL_DOCS[docKey];
+        if (!doc) return;
+        legalTitle.textContent = doc.title;
+        legalBody.innerHTML = doc.html;
+        legalModal.classList.remove('hidden');
+      });
+    });
+
+    /* Close specific modal buttons & backdrop / Escape */
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-close-modal');
+        document.getElementById(id)?.classList.add('hidden');
+      });
+    });
+
+    ['booking-modal', 'legal-modal', 'cookie-modal', 'lightbox-modal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('click', (e) => {
+        if (e.target === el) el.classList.add('hidden');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      for (const id of ['legal-modal', 'cookie-modal', 'lightbox-modal', 'booking-modal']) {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains('hidden')) {
+          el.classList.add('hidden');
+          return;
+        }
+      }
+      if (drawer && !drawer.classList.contains('hidden')) setDrawer(false);
+    });
+
+    /* 8. Demo Form Handling (Honeypot + Law 99-Z validation) */
+    function bindForm(formId, msgId) {
+      const form = document.getElementById(formId);
+      const msg = document.getElementById(msgId);
+      if (!form || !msg) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const hp = form.querySelector('input[name="website"]');
+        if (hp && hp.value) return;
+
+        const name = form.querySelector('input[name="name"]')?.value.trim();
+        const phone = form.querySelector('input[name="phone"]')?.value.trim();
+        const consent = form.querySelector('input[name="consent"]')?.checked;
+
+        msg.classList.remove('hidden', 'text-[#247B38]', 'text-[#B91C1C]');
+        if (!name || !phone || phone.replace(/\D/g, '').length < 7) {
+          msg.classList.add('text-[#B91C1C]');
+          msg.textContent = 'Пожалуйста, укажите имя и корректный номер телефона.';
+          return;
+        }
+        if (!consent) {
+          msg.classList.add('text-[#B91C1C]');
+          msg.textContent = 'Отметьте согласие на обработку персональных данных по Закону № 99-З.';
+          return;
+        }
+
+        msg.classList.add('text-[#247B38]');
+        msg.textContent = 'Спасибо! Заявка принята (тестовый режим макета). Для быстрой записи позвоните: +375 (29) 955-72-22.';
+        form.reset();
+      });
+    }
+    bindForm('inline-form', 'inline-form-msg');
+    bindForm('modal-form', 'modal-form-msg');
+
+    /* 9. Cookie Consent (NCZPD Compliant: 0 pre-checked optional boxes, sync on reopen, hides mobile dock) */
+    const COOKIE_KEY = 'ekochistka_cookie_prefs_v1';
+    const cookieBanner = document.getElementById('cookie-banner');
+    const cookieModal = document.getElementById('cookie-modal');
+    const mobileDock = document.getElementById('mobile-dock');
+    const optAnalytics = document.getElementById('cookie-opt-analytics');
+    const optMaps = document.getElementById('cookie-opt-maps');
+
+    function readCookiePrefs() {
+      try {
+        const raw = localStorage.getItem(COOKIE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function syncCookieCheckboxes() {
+      const saved = readCookiePrefs();
+      if (optAnalytics) optAnalytics.checked = Boolean(saved && saved.analytics === true);
+      if (optMaps) optMaps.checked = Boolean(saved && saved.maps === true);
+    }
+
+    function applyCookieUiState() {
+      const saved = readCookiePrefs();
+      const showBanner = !saved;
+      if (cookieBanner) cookieBanner.classList.toggle('hidden', !showBanner);
+      if (mobileDock) mobileDock.classList.toggle('hidden', showBanner);
+    }
+
+    function saveCookiePrefs(analytics, maps) {
+      const payload = { necessary: true, analytics: Boolean(analytics), maps: Boolean(maps), ts: Date.now() };
+      try { localStorage.setItem(COOKIE_KEY, JSON.stringify(payload)); } catch (e) {}
+      syncCookieCheckboxes();
+      applyCookieUiState();
+      if (cookieModal) cookieModal.classList.add('hidden');
+    }
+
+    document.getElementById('cookie-accept-all')?.addEventListener('click', () => saveCookiePrefs(true, true));
+    document.getElementById('cookie-reject-opt')?.addEventListener('click', () => saveCookiePrefs(false, false));
+    document.getElementById('cookie-modal-reject')?.addEventListener('click', () => saveCookiePrefs(false, false));
+    document.getElementById('cookie-save-prefs')?.addEventListener('click', () => {
+      saveCookiePrefs(Boolean(optAnalytics?.checked), Boolean(optMaps?.checked));
+    });
+
+    function openCookieSettings() {
+      syncCookieCheckboxes();
+      cookieModal?.classList.remove('hidden');
+    }
+    document.getElementById('cookie-open-settings')?.addEventListener('click', openCookieSettings);
+    document.getElementById('footer-cookie-settings')?.addEventListener('click', openCookieSettings);
+
+    syncCookieCheckboxes();
+    applyCookieUiState();
+  })();
+</script>
+</body>
+</html>

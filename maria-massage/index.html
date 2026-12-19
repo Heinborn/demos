@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Массаж для Вас — салон релакс-массажа в Гомеле</title>
+  <meta name="description" content="Уютный салон релакс-массажа в Гомеле на ул. Рабочей, 13. Опытный мастер Мария со стажем более 8 лет. Общий массаж, спина, спина и ноги, ШВЗ от 25 BYN.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#F7F1E8',
+            paper: '#FBF8F3',
+            surface: '#FFFFFF',
+            hairline: '#E1DCD3',
+            ink: '#1C1B1A',
+            graphite: '#1C1F1D',
+            stone: '#4A4741',
+            ash: '#6E6A63',
+            forest: '#2D4A3E',
+            forestDark: '#22392F',
+            sage: '#7DA87B',
+            sageSoft: '#E8EFE6',
+            clay: '#9A6340',
+            claySoft: '#F3E9E1'
+          },
+          fontFamily: {
+            display: ['"Tenor Sans"', 'Georgia', 'serif'],
+            sans: ['"Golos Text"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: #F7F1E8;
+      color: #1C1B1A;
+    }
+    body {
+      overflow-x: clip;
+      font-family: "Golos Text", system-ui, -apple-system, sans-serif;
+      background-color: #F7F1E8;
+      color: #1C1B1A;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2 {
+      text-wrap: balance;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+    .editorial-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      border-radius: 6px;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      touch-action: manipulation;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 140ms ease;
+    }
+    .editorial-btn:active {
+      transform: scale(0.98);
+    }
+    .editorial-btn .btn-arrow {
+      transition: transform 180ms ease;
+    }
+    .editorial-btn:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+    .card-lift {
+      transition: transform 220ms ease, border-color 220ms ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+    }
+    .img-zoom {
+      transition: transform 420ms ease;
+    }
+    .group:hover .img-zoom {
+      transform: scale(1.025);
+    }
+    .zone-path {
+      transition: fill 220ms ease, opacity 220ms ease, stroke 220ms ease;
+    }
+    .modal-panel {
+      overscroll-behavior: contain;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink selection:bg-forest selection:text-white">
+
+  <script>
+    const SITE_CONFIG = {
+      brand: 'Массаж для Вас',
+      city: 'Гомель',
+      address: 'г. Гомель, ул. Рабочая, 13, этаж 2, офис 7',
+      phoneDisplay: '+375 29 865-21-93',
+      phoneTel: '+375298652193',
+      viberUrl: 'viber://chat?number=%2B375298652193',
+      telegramUrl: 'https://t.me/mary_86990',
+      instagramUrl: 'https://www.instagram.com/mariiavolkova7455',
+      vkUrl: 'https://vk.ru/id749817733',
+      yandexOrgUrl: 'https://yandex.by/maps/org/massazh_dlya_vas/171103853671/reviews/',
+      yandexMapUrl: 'https://yandex.by/maps/?pt=30.975663,52.450568&z=16&l=map',
+      googleMapUrl: 'https://www.google.com/maps/search/?api=1&query=52.450568,30.975663',
+      hoursOpen: 11,
+      hoursClose: 23,
+      services: {
+        neck: {
+          id: 'neck',
+          title: 'Массаж шейно-воротниковой зоны (ШВЗ)',
+          shortTitle: 'Шейно-воротниковая зона',
+          subtitle: 'Снятие боли и напряжения',
+          duration: '30 мин',
+          price: 25,
+          photo: 'img/service_neck.jpg',
+          feeling: 'Зажаты шея и плечи после компьютера или смартфона',
+          description: 'Сидячая работа, смартфон и напряжённый ритм быстро вызывают скованность в шее и плечах. Целенаправленная 30-минутная проработка мягко снимает напряжение и возвращает подвижность.',
+          zones: ['neck'],
+          focusLabel: 'Шея, плечи, верхняя часть спины'
+        },
+        back: {
+          id: 'back',
+          title: 'Классический массаж спины',
+          shortTitle: 'Классический массаж спины',
+          subtitle: 'Оздоровление и глубокое расслабление',
+          duration: '40 мин',
+          price: 30,
+          photo: 'img/service_back.jpg',
+          feeling: 'Чувствуете усталость и тяжесть в спине',
+          description: 'Спина ежедневно берёт на себя основную нагрузку. Классический массаж за 40 минут глубоко и бережно прорабатывает мышечный корсет от поясницы до шеи.',
+          zones: ['neck', 'back'],
+          focusLabel: 'Мышечный корсет от поясницы до шеи'
+        },
+        back_legs: {
+          id: 'back_legs',
+          title: 'Массаж спины и ног',
+          shortTitle: 'Массаж спины и ног',
+          subtitle: 'Снятие усталости и восстановление',
+          duration: '60 мин',
+          price: 50,
+          photo: 'img/service_back_legs.jpg',
+          feeling: 'Много времени на ногах, накопилась усталость',
+          description: 'Полноценный часовой сеанс объединяет заботу о двух самых загруженных зонах тела: спине и ногах. Гармоничное сочетание оздоровления, снятия тяжести и спокойного релакса.',
+          zones: ['neck', 'back', 'legs'],
+          focusLabel: 'Вся спина, поясница, ноги и стопы'
+        },
+        full_body: {
+          id: 'full_body',
+          title: 'Общий массаж всего тела',
+          shortTitle: 'Общий массаж всего тела',
+          subtitle: 'Максимальный релакс и перезагрузка',
+          duration: '75 мин',
+          price: 60,
+          photo: 'img/service_body.jpg',
+          feeling: 'Нужен глубокий отдых и полная перезагрузка',
+          description: 'Флагманская процедура для тех, кто хочет получить от массажа максимум. За 1 час 15 минут прорабатывается всё тело, чтобы ушли накопленный стресс и физическая усталость.',
+          zones: ['neck', 'back', 'arms', 'legs'],
+          focusLabel: 'Всё тело: спина, ШВЗ, руки и ноги'
+        }
+      }
+    };
+  </script>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-canvas/95 backdrop-blur-sm border-b border-hairline">
+    <div class="max-w-[1360px] mx-auto px-3.5 sm:px-6 lg:px-8 h-16 lg:h-[74px] flex items-center justify-between gap-2 lg:gap-3">
+      <!-- Logo -->
+      <a href="#top" class="flex items-center gap-2 min-w-0 shrink-0 group" aria-label="Массаж для Вас — на главную">
+        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-graphite text-canvas flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" stroke="#E1DCD3" stroke-width="1.2" stroke-opacity="0.75"/>
+            <path d="M12 6.5C9.4 9.1 8.8 12.6 10.6 15.8C13.6 14.9 15.6 12.1 14.9 8.7C14.3 7.7 13.2 7 12 6.5Z" stroke="#7DA87B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 10.2V16.8" stroke="#7DA87B" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="min-w-0">
+          <span class="block font-display text-[12px] min-[360px]:text-[13.5px] sm:text-[17px] lg:text-[18px] leading-tight tracking-[0.02em] sm:tracking-[0.04em] uppercase text-ink whitespace-nowrap">Массаж для Вас</span>
+          <span class="hidden sm:block text-[11px] text-ash tracking-[0.04em] whitespace-nowrap">Гомель · ул. Рабочая, 13</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav (exact original section labels) -->
+      <nav class="hidden lg:flex items-center gap-6 xl:gap-8 text-[14px] text-stone" aria-label="Основная навигация">
+        <a href="#about" class="hover:text-ink transition-colors whitespace-nowrap">О салоне</a>
+        <a href="#therapists" class="hover:text-ink transition-colors whitespace-nowrap">Массажисты</a>
+        <a href="#massage" class="hover:text-ink transition-colors whitespace-nowrap">Услуги</a>
+        <a href="#testimonials" class="hover:text-ink transition-colors whitespace-nowrap">Отзывы</a>
+        <a href="#contacts" class="hover:text-ink transition-colors whitespace-nowrap">Контакты</a>
+      </nav>
+
+      <!-- Desktop Right Controls -->
+      <div class="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
+        <div class="hidden xl:flex items-center gap-1.5 text-[12px] text-stone whitespace-nowrap" id="desktopStatusBadge">
+          <span class="w-2 h-2 rounded-full bg-sage shrink-0" id="desktopStatusDot"></span>
+          <span id="desktopStatusText">Открыто до 23:00</span>
+        </div>
+        <a href="tel:+375298652193" class="text-[14px] font-medium text-ink hover:text-forest transition-colors tabular-nums whitespace-nowrap">+375 29 865-21-93</a>
+        <div class="flex items-center gap-1.5">
+          <a href="viber://chat?number=%2B375298652193" aria-label="Написать в Viber" title="Viber" class="w-9 h-9 rounded-[6px] border border-hairline bg-paper text-stone hover:border-forest hover:text-forest transition-colors flex items-center justify-center shrink-0">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+          </a>
+          <a href="https://t.me/mary_86990" aria-label="Написать в Telegram" title="Telegram" class="w-9 h-9 rounded-[6px] border border-hairline bg-paper text-stone hover:border-forest hover:text-forest transition-colors flex items-center justify-center shrink-0">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.2c.2-.8-.5-1.5-1.3-1.2L2.4 10c-.9.3-.9 1.6 0 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.8 3.5c.7.5 1.7.1 1.9-.7L21.9 4.2zM9.2 14.3l8.9-7.9-7.1 9.1-.3 2.8-1.5-4z"/></svg>
+          </a>
+        </div>
+        <button type="button" data-open-booking="full_body" class="editorial-btn bg-forest hover:bg-forestDark text-white px-4 py-2.5 text-[14px] whitespace-nowrap shrink-0">
+          <span>Записаться</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <!-- Mobile Header Controls (ALWAYS clickable tel: + burger) -->
+      <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+        <a href="tel:+375298652193" aria-label="Позвонить +375 29 865-21-93" class="inline-flex items-center gap-1.5 min-h-[42px] px-2 min-[360px]:px-2.5 rounded-[6px] border border-hairline bg-paper text-ink text-[12px] font-medium tabular-nums whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 text-forest shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Позвонить</span>
+        </a>
+        <button type="button" id="mobileMenuBtn" aria-label="Открыть меню" aria-expanded="false" class="w-[42px] h-[42px] rounded-[6px] border border-hairline bg-paper text-ink flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div id="mobileMenu" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Меню навигации">
+    <div class="absolute inset-0 bg-graphite/50" id="mobileMenuBackdrop"></div>
+    <div class="modal-panel relative ml-auto w-[88%] max-w-[340px] h-full bg-canvas border-l border-hairline flex flex-col justify-between p-6 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-hairline">
+          <span class="font-display text-[17px] uppercase tracking-[0.04em] text-ink">Массаж для Вас</span>
+          <button type="button" id="mobileMenuClose" aria-label="Закрыть меню" class="w-10 h-10 rounded-[6px] border border-hairline bg-paper flex items-center justify-center text-ink">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+          </button>
+        </div>
+
+        <nav class="mt-5 flex flex-col divide-y divide-hairline">
+          <a href="#about" class="mobile-nav-link py-3.5 font-display text-[22px] text-ink">О салоне</a>
+          <a href="#therapists" class="mobile-nav-link py-3.5 font-display text-[22px] text-ink">Массажисты</a>
+          <a href="#massage" class="mobile-nav-link py-3.5 font-display text-[22px] text-ink">Услуги и цены</a>
+          <a href="#testimonials" class="mobile-nav-link py-3.5 font-display text-[22px] text-ink">Отзывы</a>
+          <a href="#contacts" class="mobile-nav-link py-3.5 font-display text-[22px] text-ink">Контакты</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-hairline space-y-4">
+        <div>
+          <a href="tel:+375298652193" class="block text-[20px] font-medium text-ink tabular-nums">+375 29 865-21-93</a>
+          <p class="text-[13px] text-ash mt-1">Гомель, ул. Рабочая, 13, эт. 2, оф. 7</p>
+          <p class="text-[13px] text-stone mt-0.5">Ежедневно с 11:00 до 23:00</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="viber://chat?number=%2B375298652193" class="flex-1 min-h-[42px] rounded-[6px] border border-hairline bg-paper text-ink text-[13px] font-medium flex items-center justify-center gap-1.5">
+            <svg class="h-4 w-4 shrink-0 text-forest" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+            Viber
+          </a>
+          <a href="https://t.me/mary_86990" class="flex-1 min-h-[42px] rounded-[6px] border border-hairline bg-paper text-ink text-[13px] font-medium flex items-center justify-center gap-1.5">
+            <svg class="h-4 w-4 shrink-0 text-forest" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.2c.2-.8-.5-1.5-1.3-1.2L2.4 10c-.9.3-.9 1.6 0 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.8 3.5c.7.5 1.7.1 1.9-.7L21.9 4.2zM9.2 14.3l8.9-7.9-7.1 9.1-.3 2.8-1.5-4z"/></svg>
+            Telegram
+          </a>
+        </div>
+        <button type="button" data-open-booking="full_body" class="editorial-btn w-full bg-forest hover:bg-forestDark text-white py-3.5 text-[15px]">
+          <span>Записаться на сеанс</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- HERO: minimal-swiss-grid -->
+    <section class="border-b border-hairline bg-canvas">
+      <!-- MOBILE HERO (clean magazine photo on top with gentle fade, headline & full-width CTA below, min-h-[100svh] so 2nd section never peeks under cookie banner) -->
+      <div class="lg:hidden min-h-[calc(100svh-64px)] flex flex-col justify-between pb-36">
+        <div>
+          <div class="relative w-full h-[238px] sm:h-[270px] overflow-hidden bg-graphite">
+            <img src="img/hero_mobile.jpg" alt="Классический релакс-массаж спины в салоне Массаж для Вас в Гомеле" width="1080" height="680" fetchpriority="high" class="w-full h-full object-cover object-center">
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-canvas to-transparent"></div>
+          </div>
+
+          <div class="px-4 sm:px-6 pt-3">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-hairline text-[10.5px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.11em] text-stone">
+              <span class="whitespace-nowrap">Гомель · ул. Рабочая, 13</span>
+              <span class="inline-flex items-center gap-1.5 text-forest font-medium whitespace-nowrap shrink-0" id="mobileHeroStatus">
+                <span class="w-1.5 h-1.5 rounded-full bg-sage shrink-0" id="mobileStatusDot"></span>
+                <span id="mobileStatusText" class="tabular-nums">11:00–23:00</span>
+              </span>
+            </div>
+
+            <h1 class="mt-3.5 font-display text-[28px] sm:text-[36px] leading-[1.12] tracking-[-0.01em] text-ink">
+              Тёплое восстановление и массаж в Гомеле
+            </h1>
+
+            <p class="mt-2.5 text-[14px] leading-[1.5] text-stone">
+              Уютный салон на ул. Рабочей, 13, офис 7. Мастер Мария со стажем более 8 лет бережно снимает зажимы, усталость в спине и стресс.
+            </p>
+
+            <div class="mt-4">
+              <button type="button" data-open-booking="full_body" class="editorial-btn w-full min-h-[48px] bg-forest hover:bg-forestDark text-white py-3.5 px-5 text-[15px]">
+                <span>Записаться на сеанс</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+              <div class="mt-3 flex items-center justify-between gap-2 text-[13px] border-t border-hairline pt-2">
+                <a href="#selector" class="inline-flex items-center min-h-[42px] font-medium text-forest underline underline-offset-4">Подобрать по зоне ↓</a>
+                <a href="#testimonials" class="inline-flex items-center min-h-[42px] text-stone tabular-nums">От 25&nbsp;BYN · ★ 4.9</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESKTOP HERO: Minimal Swiss Hairline Grid -->
+      <div class="hidden lg:block max-w-[1360px] mx-auto px-8">
+        <div class="grid grid-cols-12 border-x border-hairline">
+          <!-- Left 7 columns: editorial statement + hairline lower facts grid -->
+          <div class="col-span-7 flex flex-col justify-between min-w-0 border-r border-hairline">
+            <!-- Top Swiss Meta Bar -->
+            <div class="px-9 xl:px-12 py-3.5 border-b border-hairline flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.14em] text-stone">
+              <span>Салон релакс-массажа · Гомель</span>
+              <span class="tabular-nums">ул. Рабочая, 13 · эт. 2, оф. 7</span>
+            </div>
+
+            <!-- Main Display Typography & Actions -->
+            <div class="px-9 xl:px-12 py-9 xl:py-11">
+              <h1 class="font-display text-[44px] xl:text-[54px] leading-[1.07] tracking-[-0.015em] text-ink">
+                Тёплое восстановление и бережный массаж в Гомеле
+              </h1>
+              <p class="mt-5 max-w-[530px] text-[16px] xl:text-[17px] leading-[1.6] text-stone">
+                Камерный салон «Массаж для Вас» — пространство спокойного отдыха без спешки. Мастер Мария со стажем более 8 лет бережно прорабатывает спину, шею и всё тело, возвращая лёгкость после рабочих будней.
+              </p>
+
+              <div class="mt-8 flex flex-wrap items-center gap-3.5">
+                <button type="button" data-open-booking="full_body" class="editorial-btn bg-forest hover:bg-forestDark text-white px-7 py-4 text-[15px]">
+                  <span>Записаться на сеанс</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+                <a href="#selector" class="editorial-btn border border-stone/45 bg-transparent text-ink hover:bg-graphite hover:text-canvas hover:border-graphite px-6 py-4 text-[15px]">
+                  <span>Подобрать программу</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Bottom Swiss Hairline Grid: Real Pricing + Real Rating/Schedule -->
+            <div class="grid grid-cols-12 border-t border-hairline divide-x divide-hairline">
+              <div class="col-span-7 px-9 xl:px-12 py-5 min-w-0">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="text-[11px] uppercase tracking-[0.14em] text-ash">4 программы массажа</span>
+                  <span class="text-[13px] font-medium text-forest tabular-nums">25–60&nbsp;BYN</span>
+                </div>
+                <div class="mt-2.5 grid grid-cols-1 xl:grid-cols-2 gap-x-5 gap-y-1.5 text-[12.5px] text-stone tabular-nums">
+                  <a href="#massage" class="hover:text-ink transition-colors flex justify-between gap-2 whitespace-nowrap"><span>ШВЗ · 30 мин</span><span class="text-ink font-medium">25&nbsp;BYN</span></a>
+                  <a href="#massage" class="hover:text-ink transition-colors flex justify-between gap-2 whitespace-nowrap"><span>Спина · 40 мин</span><span class="text-ink font-medium">30&nbsp;BYN</span></a>
+                  <a href="#massage" class="hover:text-ink transition-colors flex justify-between gap-2 whitespace-nowrap"><span>Спина и ноги</span><span class="text-ink font-medium">50&nbsp;BYN</span></a>
+                  <a href="#massage" class="hover:text-ink transition-colors flex justify-between gap-2 whitespace-nowrap"><span>Всё тело · 75 мин</span><span class="text-ink font-medium">60&nbsp;BYN</span></a>
+                </div>
+              </div>
+
+              <div class="col-span-5 px-7 xl:px-8 py-5 min-w-0 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] uppercase tracking-[0.14em] text-ash">Яндекс Карты</span>
+                  <a href="#testimonials" class="text-[12.5px] font-medium text-clay hover:text-ink transition-colors whitespace-nowrap">Отзывы ↗</a>
+                </div>
+                <div class="mt-2 flex items-baseline gap-2.5">
+                  <span class="font-display text-[30px] leading-none text-ink tabular-nums">4.9</span>
+                  <span class="text-[12.5px] text-stone leading-snug">13 отзывов · ежедневно <span class="whitespace-nowrap tabular-nums">11:00–23:00</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 columns: Editorial Portrait Photography -->
+          <div class="col-span-5 flex flex-col justify-between bg-paper min-w-0">
+            <div class="p-5 xl:p-6 flex-1 flex items-stretch">
+              <div class="relative w-full overflow-hidden rounded-[8px] border border-hairline bg-graphite max-h-[515px]">
+                <img src="img/hero_desktop.jpg" alt="Бережный релакс-массаж в салоне Массаж для Вас в Гомеле" width="1200" height="1500" fetchpriority="high" class="w-full h-full object-cover object-center min-h-[460px] xl:min-h-[495px]">
+              </div>
+            </div>
+            <div class="px-5 xl:px-6 py-3.5 border-t border-hairline flex items-center justify-between gap-3 text-[12px] text-stone">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img src="img/master_maria.jpg" alt="Мастер Мария" width="410" height="560" class="w-8 h-8 rounded-full object-cover object-top border border-hairline shrink-0">
+                <span class="truncate">Ведущий мастер Мария · опыт более 8 лет</span>
+              </div>
+              <span class="text-ash whitespace-nowrap shrink-0">По записи</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE WOW FEATURE: Body Zone & Sensation Session Picker -->
+    <section id="selector" class="py-16 lg:py-24 border-b border-hairline bg-paper">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 lg:pb-10 border-b border-hairline">
+          <div class="max-w-[660px] min-w-0">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-clay font-semibold">Интерактивный подбор сеанса</p>
+            <h2 class="mt-3 font-display text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.12] text-ink">
+              Подберите программу по ощущениям в теле
+            </h2>
+          </div>
+          <p class="max-w-[400px] text-[15px] leading-[1.55] text-stone">
+            Отметьте, какая зона сейчас требует внимания, и выберите комфортную интенсивность — пожелания сразу передадутся мастеру в запись.
+          </p>
+        </div>
+
+        <div class="mt-8 lg:mt-10 grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-canvas rounded-[12px] overflow-hidden">
+          <!-- Column 1: Selector Tabs + Intensity -->
+          <div class="lg:col-span-5 p-5 sm:p-7 lg:p-8 border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between gap-7 min-w-0">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.14em] text-ash mb-3.5">1. Что беспокоит прямо сейчас</p>
+              <div class="space-y-2.5" id="feelingButtons" role="tablist" aria-label="Выбор зоны и ощущения">
+                <button type="button" role="tab" aria-selected="true" data-service="neck" class="selector-tab w-full text-left p-4 rounded-[8px] border border-forest bg-surface transition-colors">
+                  <span class="flex items-center justify-between gap-3">
+                    <span class="font-medium text-[15px] text-ink">Зажаты шея и плечи</span>
+                    <span class="text-[13px] text-forest font-medium tabular-nums shrink-0">30 мин · 25&nbsp;BYN</span>
+                  </span>
+                  <span class="block text-[13px] text-ash mt-1">Сидячая работа, смартфон, скованность в воротниковой зоне</span>
+                </button>
+
+                <button type="button" role="tab" aria-selected="false" data-service="back" class="selector-tab w-full text-left p-4 rounded-[8px] border border-hairline bg-paper hover:border-stone/40 transition-colors">
+                  <span class="flex items-center justify-between gap-3">
+                    <span class="font-medium text-[15px] text-ink">Усталость и тяжесть в спине</span>
+                    <span class="text-[13px] text-stone font-medium tabular-nums shrink-0">40 мин · 30&nbsp;BYN</span>
+                  </span>
+                  <span class="block text-[13px] text-ash mt-1">Глубокая проработка мышечного корсета от поясницы до шеи</span>
+                </button>
+
+                <button type="button" role="tab" aria-selected="false" data-service="back_legs" class="selector-tab w-full text-left p-4 rounded-[8px] border border-hairline bg-paper hover:border-stone/40 transition-colors">
+                  <span class="flex items-center justify-between gap-3">
+                    <span class="font-medium text-[15px] text-ink">Устали спина и ноги</span>
+                    <span class="text-[13px] text-stone font-medium tabular-nums shrink-0">60 мин · 50&nbsp;BYN</span>
+                  </span>
+                  <span class="block text-[13px] text-ash mt-1">Много движения или времени на ногах, нужно восстановление</span>
+                </button>
+
+                <button type="button" role="tab" aria-selected="false" data-service="full_body" class="selector-tab w-full text-left p-4 rounded-[8px] border border-hairline bg-paper hover:border-stone/40 transition-colors">
+                  <span class="flex items-center justify-between gap-3">
+                    <span class="font-medium text-[15px] text-ink">Нужна полная перезагрузка</span>
+                    <span class="text-[13px] text-stone font-medium tabular-nums shrink-0">75 мин · 60&nbsp;BYN</span>
+                  </span>
+                  <span class="block text-[13px] text-ash mt-1">Снять накопившийся стресс и проработать всё тело целиком</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-hairline">
+              <p class="text-[11px] uppercase tracking-[0.14em] text-ash mb-3">2. Желаемая интенсивность (пожелание мастеру)</p>
+              <div class="grid grid-cols-3 gap-2" id="intensityButtons">
+                <button type="button" data-intensity="Мягкий релакс" class="intensity-btn min-h-[44px] px-2.5 py-2 rounded-[6px] border border-hairline bg-paper text-[12px] sm:text-[13px] text-stone hover:border-ink transition-colors">
+                  Мягкий релакс
+                </button>
+                <button type="button" data-intensity="Умеренная" class="intensity-btn min-h-[44px] px-2.5 py-2 rounded-[6px] border border-forest bg-forest text-white text-[12px] sm:text-[13px] font-medium transition-colors">
+                  Умеренная
+                </button>
+                <button type="button" data-intensity="Глубокая проработка" class="intensity-btn min-h-[44px] px-2.5 py-2 rounded-[6px] border border-hairline bg-paper text-[12px] sm:text-[13px] text-stone hover:border-ink transition-colors">
+                  Глубокая
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Minimalist Editorial Body Zone Diagram -->
+          <div class="lg:col-span-3 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-hairline bg-paper flex flex-col items-center justify-between gap-5 min-w-0">
+            <div class="w-full flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-ash">
+              <span>Зоны работы</span>
+              <span class="text-forest font-medium" id="diagramDuration">30 мин</span>
+            </div>
+
+            <div class="w-full max-w-[190px] py-2">
+              <svg viewBox="0 0 200 330" fill="none" class="w-full h-auto" role="img" aria-label="Схема зон проработки тела">
+                <!-- Base subtle silhouette outline -->
+                <circle cx="100" cy="36" r="20" fill="#EFEAE1" stroke="#C8C1B6" stroke-width="1.4"/>
+                <!-- Zone: Neck & Shoulders (SHVZ) -->
+                <path id="zone-neck" class="zone-path" d="M88 56 L112 56 L138 72 C144 76 146 84 144 92 L134 102 L66 102 L56 92 C54 84 56 76 62 72 Z" fill="#2D4A3E" fill-opacity="0.88" stroke="#2D4A3E" stroke-width="1.5"/>
+                <!-- Zone: Back & Lower back -->
+                <path id="zone-back" class="zone-path" d="M68 104 L132 104 L126 176 L74 176 Z" fill="#EFEAE1" stroke="#C8C1B6" stroke-width="1.4"/>
+                <!-- Spine quiet line -->
+                <line x1="100" y1="64" x2="100" y2="174" stroke="#F7F1E8" stroke-width="1.2" stroke-dasharray="3 4" stroke-opacity="0.8"/>
+                <!-- Zone: Arms -->
+                <g id="zone-arms" class="zone-path" fill="#EFEAE1" stroke="#C8C1B6" stroke-width="1.4">
+                  <path d="M55 94 L40 168 C39 175 44 180 50 179 L58 175 L66 112 Z"/>
+                  <path d="M145 94 L160 168 C161 175 156 180 150 179 L142 175 L134 112 Z"/>
+                </g>
+                <!-- Zone: Legs & Feet -->
+                <g id="zone-legs" class="zone-path" fill="#EFEAE1" stroke="#C8C1B6" stroke-width="1.4">
+                  <path d="M74 180 L98 180 L95 304 C95 312 88 318 81 316 C75 314 73 308 73 300 Z"/>
+                  <path d="M102 180 L126 180 L127 300 C127 308 125 314 119 316 C112 318 105 312 105 304 Z"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="w-full pt-4 border-t border-hairline text-center">
+              <span class="block text-[11px] uppercase tracking-[0.12em] text-ash">Фокус сеанса</span>
+              <span class="mt-1 block text-[14px] font-medium text-ink" id="diagramFocusLabel">Шея, плечи, верхняя часть спины</span>
+            </div>
+          </div>
+
+          <!-- Column 3: Recommended Program Live Card -->
+          <div class="lg:col-span-4 p-5 sm:p-7 lg:p-8 bg-surface flex flex-col justify-between gap-6 min-w-0">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.14em] text-clay font-semibold">
+                <span>Рекомендованная программа</span>
+                <span class="tabular-nums text-stone" id="recMeta">30 мин</span>
+              </div>
+
+              <div class="mt-4 overflow-hidden rounded-[8px] border border-hairline aspect-[6/5] bg-graphite">
+                <img id="recPhoto" src="img/service_neck.jpg" alt="Массаж шейно-воротниковой зоны" width="960" height="800" loading="lazy" class="w-full h-full object-cover">
+              </div>
+
+              <h3 id="recTitle" class="mt-5 font-display text-[26px] leading-[1.2] text-ink">
+                Массаж шейно-воротниковой зоны (ШВЗ)
+              </h3>
+              <p id="recDesc" class="mt-2.5 text-[15px] leading-[1.58] text-stone">
+                Сидячая работа, смартфон и напряжённый ритм быстро вызывают скованность в шее и плечах. Целенаправленная 30-минутная проработка мягко снимает напряжение и возвращает подвижность.
+              </p>
+            </div>
+
+            <div class="pt-5 border-t border-hairline space-y-4">
+              <div class="flex items-baseline justify-between gap-3">
+                <div>
+                  <span class="block text-[12px] text-ash">Стоимость сеанса</span>
+                  <span id="recPrice" class="font-display text-[32px] leading-tight text-ink tabular-nums">25&nbsp;BYN</span>
+                </div>
+                <div class="text-right">
+                  <span class="block text-[12px] text-ash">Интенсивность</span>
+                  <span id="recIntensityLabel" class="text-[14px] font-medium text-forest">Умеренная</span>
+                </div>
+              </div>
+
+              <button type="button" id="recBookBtn" class="editorial-btn w-full bg-forest hover:bg-forestDark text-white py-3.5 px-5 text-[15px]">
+                <span>Записаться на эту программу</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES & TRANSPARENT PRICES (#massage) -->
+    <section id="massage" class="py-16 lg:py-24 border-b border-hairline bg-canvas">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 lg:pb-10 border-b border-hairline">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.14em] text-stone font-semibold">Услуги массажа</p>
+            <h2 class="mt-3 font-display text-[32px] sm:text-[40px] lg:text-[48px] leading-[1.1] text-ink">
+              Программы и точная стоимость
+            </h2>
+          </div>
+          <p class="max-w-[420px] text-[15px] leading-[1.55] text-stone">
+            Четыре выверенных формата от 30 до 75 минут — без скрытых доплат. Выберите сеанс и оставьте заявку, чтобы согласовать удобное время.
+          </p>
+        </div>
+
+        <div class="mt-8 lg:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Service 1: Full Body -->
+          <article class="group card-lift bg-surface border border-hairline rounded-[12px] overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="aspect-[6/5] overflow-hidden bg-graphite border-b border-hairline">
+                <img src="img/service_body.jpg" alt="Общий массаж всего тела — 75 минут" width="960" height="800" loading="lazy" class="img-zoom w-full h-full object-cover object-top">
+              </div>
+              <div class="p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-3 text-[12px] uppercase tracking-[0.12em] text-clay font-semibold">
+                  <span>Максимальный релакс</span>
+                  <span class="tabular-nums text-stone">1 ч 15 мин · 75 мин</span>
+                </div>
+                <h3 class="mt-3 font-display text-[26px] sm:text-[28px] leading-[1.2] text-ink">
+                  Общий массаж всего тела
+                </h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-stone">
+                  Флагманская процедура для тех, кто хочет получить от массажа максимум. За 1 час 15 минут прорабатывается всё тело, чтобы вы забыли о стрессе и физической усталости.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-8 py-5 border-t border-hairline bg-paper/60 flex items-center justify-between gap-4">
+              <div>
+                <span class="block text-[12px] text-ash tabular-nums">75 минут</span>
+                <span class="font-display text-[28px] leading-tight text-ink tabular-nums">60&nbsp;BYN</span>
+              </div>
+              <button type="button" data-open-booking="full_body" class="editorial-btn bg-forest hover:bg-forestDark text-white px-5 py-3 text-[14px]">
+                <span>Записаться</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Service 2: Back and Legs -->
+          <article class="group card-lift bg-surface border border-hairline rounded-[12px] overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="aspect-[6/5] overflow-hidden bg-graphite border-b border-hairline">
+                <img src="img/service_back_legs.jpg" alt="Массаж спины и ног — 60 минут" width="960" height="800" loading="lazy" class="img-zoom w-full h-full object-cover">
+              </div>
+              <div class="p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-3 text-[12px] uppercase tracking-[0.12em] text-clay font-semibold">
+                  <span>Снятие усталости</span>
+                  <span class="tabular-nums text-stone">60 мин</span>
+                </div>
+                <h3 class="mt-3 font-display text-[26px] sm:text-[28px] leading-[1.2] text-ink">
+                  Массаж спины и ног
+                </h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-stone">
+                  Полноценный часовой сеанс объединяет заботу о двух самых загруженных зонах тела — спине и ногах. Сбалансированное сочетание оздоровления, снятия тяжести и спокойного релакса.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-8 py-5 border-t border-hairline bg-paper/60 flex items-center justify-between gap-4">
+              <div>
+                <span class="block text-[12px] text-ash tabular-nums">60 минут</span>
+                <span class="font-display text-[28px] leading-tight text-ink tabular-nums">50&nbsp;BYN</span>
+              </div>
+              <button type="button" data-open-booking="back_legs" class="editorial-btn bg-forest hover:bg-forestDark text-white px-5 py-3 text-[14px]">
+                <span>Записаться</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Service 3: Classic Back -->
+          <article class="group card-lift bg-surface border border-hairline rounded-[12px] overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="aspect-[6/5] overflow-hidden bg-graphite border-b border-hairline">
+                <img src="img/service_back.jpg" alt="Классический массаж спины — 40 минут" width="960" height="800" loading="lazy" class="img-zoom w-full h-full object-cover">
+              </div>
+              <div class="p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-3 text-[12px] uppercase tracking-[0.12em] text-clay font-semibold">
+                  <span>Глубокое расслабление</span>
+                  <span class="tabular-nums text-stone">40 мин</span>
+                </div>
+                <h3 class="mt-3 font-display text-[26px] sm:text-[28px] leading-[1.2] text-ink">
+                  Классический массаж спины
+                </h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-stone">
+                  Спина ежедневно берёт на себя основную нагрузку. Классический сеанс длительностью 40 минут направлен на глубокую проработку мышечного корсета от поясницы до шеи.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-8 py-5 border-t border-hairline bg-paper/60 flex items-center justify-between gap-4">
+              <div>
+                <span class="block text-[12px] text-ash tabular-nums">40 минут</span>
+                <span class="font-display text-[28px] leading-tight text-ink tabular-nums">30&nbsp;BYN</span>
+              </div>
+              <button type="button" data-open-booking="back" class="editorial-btn bg-forest hover:bg-forestDark text-white px-5 py-3 text-[14px]">
+                <span>Записаться</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Service 4: SHVZ -->
+          <article class="group card-lift bg-surface border border-hairline rounded-[12px] overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="aspect-[6/5] overflow-hidden bg-graphite border-b border-hairline">
+                <img src="img/service_neck.jpg" alt="Массаж шейно-воротниковой зоны — 30 минут" width="960" height="800" loading="lazy" class="img-zoom w-full h-full object-cover">
+              </div>
+              <div class="p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-3 text-[12px] uppercase tracking-[0.12em] text-clay font-semibold">
+                  <span>Снятие боли и зажимов</span>
+                  <span class="tabular-nums text-stone">30 мин</span>
+                </div>
+                <h3 class="mt-3 font-display text-[26px] sm:text-[28px] leading-[1.2] text-ink">
+                  Массаж шейно-воротниковой зоны
+                </h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-stone">
+                  Сидячая работа, смартфон и ежедневный стресс приводят к скованности в шее и плечах. Массаж ШВЗ — быстрая и бережная помощь организму всего за 30 минут.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-8 py-5 border-t border-hairline bg-paper/60 flex items-center justify-between gap-4">
+              <div>
+                <span class="block text-[12px] text-ash tabular-nums">30 минут</span>
+                <span class="font-display text-[28px] leading-tight text-ink tabular-nums">25&nbsp;BYN</span>
+              </div>
+              <button type="button" data-open-booking="neck" class="editorial-btn bg-forest hover:bg-forestDark text-white px-5 py-3 text-[14px]">
+                <span>Записаться</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SALON & REAL GALLERY (#about) — Oura Dark Ink Band (#1C1F1D) -->
+    <section id="about" class="py-16 lg:py-24 bg-graphite text-canvas">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pb-10 lg:pb-14 border-b border-white/15">
+          <div class="lg:col-span-5 min-w-0">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-sage font-semibold">О салоне</p>
+            <h2 class="mt-3 font-display text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.12] text-white">
+              Небольшой салон спокойного отдыха в Гомеле
+            </h2>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col justify-between gap-8 min-w-0">
+            <p class="text-[16px] sm:text-[18px] leading-[1.65] text-canvas/85">
+              «Массаж для Вас» — камерный салон релакс-массажа на ул. Рабочей, 13. Сюда приходят, чтобы выдохнуть после напряжённого дня, снять мышечную усталость и почувствовать лёгкость без суеты больших центров.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/15">
+              <div>
+                <span class="block text-[12px] uppercase tracking-[0.12em] text-sage">Чистота и уют</span>
+                <p class="mt-2 text-[14px] leading-[1.55] text-canvas/75">Внимание к деталям, свежий текстиль и спокойная атмосфера перед каждым визитом.</p>
+              </div>
+              <div>
+                <span class="block text-[12px] uppercase tracking-[0.12em] text-sage">Под ваш запрос</span>
+                <p class="mt-2 text-[14px] leading-[1.55] text-canvas/75">Темп, техника и акценты на зонах всегда подбираются по вашему самочувствию.</p>
+              </div>
+              <div>
+                <span class="block text-[12px] uppercase tracking-[0.12em] text-sage">До 23:00 каждый день</span>
+                <p class="mt-2 text-[14px] leading-[1.55] text-canvas/75">Удобно заехать днём или спокойно прийти на вечерний сеанс после работы.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real Salon Photo Trio (clickable lightbox) -->
+        <div class="mt-10 lg:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-5 lg:gap-6">
+          <button type="button" data-lightbox-src="img/atelier_1.jpg" data-lightbox-alt="Расслабляющий массаж шеи и головы в салоне Массаж для Вас" class="group text-left overflow-hidden rounded-[10px] border border-white/15 bg-black/30 focus:outline-none focus:ring-2 focus:ring-sage">
+            <div class="aspect-[4/5] overflow-hidden">
+              <img src="img/atelier_1.jpg" alt="Расслабляющий массаж шеи и головы в салоне Массаж для Вас" width="1000" height="1334" loading="lazy" class="img-zoom w-full h-full object-cover">
+            </div>
+            <div class="px-4 py-3 flex items-center justify-between text-[13px] text-canvas/75">
+              <span>Бережная работа с шеей и головой</span>
+              <span aria-hidden="true" class="text-sage">↗</span>
+            </div>
+          </button>
+
+          <button type="button" data-lightbox-src="img/atelier_2.jpg" data-lightbox-alt="Проработка ног в салоне Массаж для Вас, Гомель" class="group text-left overflow-hidden rounded-[10px] border border-white/15 bg-black/30 focus:outline-none focus:ring-2 focus:ring-sage">
+            <div class="aspect-[4/5] overflow-hidden">
+              <img src="img/atelier_2.jpg" alt="Проработка ног в салоне Массаж для Вас, Гомель" width="1000" height="1334" loading="lazy" class="img-zoom w-full h-full object-cover">
+            </div>
+            <div class="px-4 py-3 flex items-center justify-between text-[13px] text-canvas/75">
+              <span>Снятие усталости в ногах</span>
+              <span aria-hidden="true" class="text-sage">↗</span>
+            </div>
+          </button>
+
+          <button type="button" data-lightbox-src="img/atelier_3.jpg" data-lightbox-alt="Массаж стоп с тёплым маслом" class="group text-left overflow-hidden rounded-[10px] border border-white/15 bg-black/30 focus:outline-none focus:ring-2 focus:ring-sage">
+            <div class="aspect-[4/5] overflow-hidden">
+              <img src="img/atelier_3.jpg" alt="Массаж стоп с тёплым маслом" width="1000" height="1334" loading="lazy" class="img-zoom w-full h-full object-cover">
+            </div>
+            <div class="px-4 py-3 flex items-center justify-between text-[13px] text-canvas/75">
+              <span>Тёплое масло и мягкое восстановление</span>
+              <span aria-hidden="true" class="text-sage">↗</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIALIST (#therapists) -->
+    <section id="therapists" class="py-16 lg:py-24 border-b border-hairline bg-canvas">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-paper rounded-[12px] overflow-hidden">
+          <!-- Portrait Column -->
+          <div class="lg:col-span-5 p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-hairline flex items-center justify-center bg-canvas/60">
+            <div class="w-full max-w-[330px] overflow-hidden rounded-[10px] border border-hairline bg-surface">
+              <img src="img/master_maria.jpg" alt="Мария — квалифицированный массажист салона Массаж для Вас" width="410" height="560" loading="lazy" class="w-full h-auto object-cover object-top">
+            </div>
+          </div>
+
+          <!-- Editorial Bio Column -->
+          <div class="lg:col-span-7 p-6 sm:p-10 lg:p-14 flex flex-col justify-between gap-8 min-w-0">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.14em] text-clay font-semibold">Наш специалист</p>
+              <h2 class="mt-3 font-display text-[34px] sm:text-[42px] leading-[1.12] text-ink">
+                Мария — мастер с опытом более 8 лет
+              </h2>
+              <p class="mt-5 text-[16px] sm:text-[17px] leading-[1.65] text-stone">
+                Мария — квалифицированный массажист, искренне влюблённый в своё дело. Чуткие руки и глубокое знание анатомии помогают эффективно снимать мышечное напряжение, избавлять от стресса и возвращать телу лёгкость.
+              </p>
+              <p class="mt-3.5 text-[16px] leading-[1.65] text-stone">
+                Перед началом сеанса Мария всегда уточняет, какие зоны беспокоят сильнее и какая сила проработки комфортна именно вам, чтобы результат ощущался уже после первых визитов.
+              </p>
+            </div>
+
+            <div class="pt-6 border-t border-hairline flex flex-wrap items-center gap-3">
+              <button type="button" data-open-booking="full_body" class="editorial-btn bg-forest hover:bg-forestDark text-white px-6 py-3.5 text-[15px]">
+                <span>Записаться на сеанс</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+              <a href="viber://chat?number=%2B375298652193" class="editorial-btn border border-hairline bg-surface hover:border-forest text-ink px-5 py-3.5 text-[14px]">
+                <svg class="h-4 w-4 shrink-0 text-forest" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+                <span>Написать в Viber</span>
+              </a>
+              <a href="https://t.me/mary_86990" class="editorial-btn border border-hairline bg-surface hover:border-forest text-ink px-5 py-3.5 text-[14px]">
+                <svg class="h-4 w-4 shrink-0 text-forest" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.2c.2-.8-.5-1.5-1.3-1.2L2.4 10c-.9.3-.9 1.6 0 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.8 3.5c.7.5 1.7.1 1.9-.7L21.9 4.2zM9.2 14.3l8.9-7.9-7.1 9.1-.3 2.8-1.5-4z"/></svg>
+                <span>Написать в Telegram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS FROM YANDEX MAPS (#testimonials) -->
+    <section id="testimonials" class="py-16 lg:py-24 border-b border-hairline bg-paper">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Left Editorial Summary -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28 min-w-0">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-clay font-semibold">Отзывы гостей</p>
+            <h2 class="mt-3 font-display text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.12] text-ink">
+              Живые оценки на Яндекс Картах
+            </h2>
+
+            <div class="mt-7 p-6 rounded-[12px] border border-hairline bg-canvas">
+              <div class="flex items-end gap-4">
+                <span class="font-display text-[56px] leading-none text-ink tabular-nums">4.9</span>
+                <div class="pb-1">
+                  <div class="flex items-center gap-1 text-clay" aria-label="Рейтинг 4.9 из 5">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L10 14.8l-5.3 2.8 1-5.8-4.2-4.1 5.9-.9L10 1.5z"/></svg>
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L10 14.8l-5.3 2.8 1-5.8-4.2-4.1 5.9-.9L10 1.5z"/></svg>
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L10 14.8l-5.3 2.8 1-5.8-4.2-4.1 5.9-.9L10 1.5z"/></svg>
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L10 14.8l-5.3 2.8 1-5.8-4.2-4.1 5.9-.9L10 1.5z"/></svg>
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L10 14.8l-5.3 2.8 1-5.8-4.2-4.1 5.9-.9L10 1.5z"/></svg>
+                  </div>
+                  <p class="mt-1 text-[13px] text-stone tabular-nums">13 отзывов о салоне «Массаж для Вас»</p>
+                </div>
+              </div>
+              <p class="mt-4 text-[14px] leading-[1.6] text-stone">
+                Отзывы загружаются напрямую из официальной карточки салона на Яндекс Картах — гости отмечают чуткие руки Марии, внимательность и ощущение лёгкости после сеанса.
+              </p>
+            </div>
+
+            <div class="mt-6">
+              <a href="https://yandex.by/maps/org/massazh_dlya_vas/171103853671/reviews/" target="_blank" rel="noopener noreferrer" class="editorial-btn border border-stone/45 bg-surface hover:bg-graphite hover:text-canvas hover:border-graphite text-ink px-5 py-3 text-[14px]">
+                <span>Читать все отзывы на Яндекс Картах</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Live Yandex Reviews Widget -->
+          <div class="lg:col-span-7 min-w-0">
+            <div class="w-full h-[590px] sm:h-[620px] rounded-[12px] border border-hairline bg-surface overflow-hidden">
+              <iframe
+                src="https://yandex.by/maps-reviews-widget/171103853671?comments"
+                title="Отзывы о салоне Массаж для Вас на Яндекс Картах"
+                loading="lazy"
+                class="w-full h-full border-0"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS, ONLINE REQUEST FORM & LIVE YANDEX MAP (#contacts) -->
+    <section id="contacts" class="py-16 lg:py-24 bg-canvas">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="pb-8 lg:pb-10 border-b border-hairline flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.14em] text-stone font-semibold">Контакты и запись</p>
+            <h2 class="mt-3 font-display text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.12] text-ink">
+              Ждём вас на ул. Рабочей, 13
+            </h2>
+          </div>
+          <p class="text-[15px] text-stone">Запишитесь онлайн, позвоните или напишите в удобный мессенджер.</p>
+        </div>
+
+        <div class="mt-8 lg:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left: Contact Details + Quick Inline Booking -->
+          <div class="lg:col-span-5 flex flex-col gap-6 min-w-0">
+            <div class="p-6 sm:p-8 rounded-[12px] border border-hairline bg-surface space-y-6">
+              <div>
+                <span class="block text-[11px] uppercase tracking-[0.14em] text-ash">Телефон для записи</span>
+                <a href="tel:+375298652193" class="mt-1 inline-flex items-center min-h-[44px] font-display text-[30px] sm:text-[34px] leading-tight text-ink hover:text-forest transition-colors tabular-nums">
+                  +375 29 865-21-93
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-5 border-t border-hairline text-[14px]">
+                <div>
+                  <span class="block text-[11px] uppercase tracking-[0.14em] text-ash">Адрес</span>
+                  <p class="mt-1.5 text-ink leading-[1.5]">г. Гомель, ул. Рабочая, 13,<br>этаж 2, офис 7</p>
+                </div>
+                <div>
+                  <span class="block text-[11px] uppercase tracking-[0.14em] text-ash">Часы работы</span>
+                  <p class="mt-1.5 text-ink leading-[1.5] tabular-nums">Ежедневно<br>с 11:00 до 23:00</p>
+                </div>
+              </div>
+
+              <!-- Strictly original 4 messengers & socials -->
+              <div class="pt-5 border-t border-hairline">
+                <span class="block text-[11px] uppercase tracking-[0.14em] text-ash mb-3">Мессенджеры и соцсети</span>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a href="viber://chat?number=%2B375298652193" class="min-h-[42px] px-3.5 rounded-[6px] border border-hairline bg-paper hover:border-forest text-ink text-[14px] font-medium flex items-center gap-2 transition-colors">
+                    <svg class="h-4 w-4 shrink-0 text-forest" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+                    <span>Viber</span>
+                  </a>
+                  <a href="https://t.me/mary_86990" class="min-h-[42px] px-3.5 rounded-[6px] border border-hairline bg-paper hover:border-forest text-ink text-[14px] font-medium flex items-center gap-2 transition-colors">
+                    <svg class="h-4 w-4 shrink-0 text-forest" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.2c.2-.8-.5-1.5-1.3-1.2L2.4 10c-.9.3-.9 1.6 0 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.8 3.5c.7.5 1.7.1 1.9-.7L21.9 4.2zM9.2 14.3l8.9-7.9-7.1 9.1-.3 2.8-1.5-4z"/></svg>
+                    <span>Telegram</span>
+                  </a>
+                  <a href="https://www.instagram.com/mariiavolkova7455" target="_blank" rel="noopener noreferrer" class="min-h-[42px] px-3.5 rounded-[6px] border border-hairline bg-paper hover:border-forest text-ink text-[14px] font-medium flex items-center gap-2 transition-colors">
+                    <svg class="h-4 w-4 shrink-0 text-stone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    <span>Instagram</span>
+                  </a>
+                  <a href="https://vk.ru/id749817733" target="_blank" rel="noopener noreferrer" class="min-h-[42px] px-3.5 rounded-[6px] border border-hairline bg-paper hover:border-forest text-ink text-[14px] font-medium flex items-center gap-2 transition-colors">
+                    <svg class="h-4 w-4 shrink-0 text-stone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1 17.5c-5.8 0-9.1-4-9.3-10.6h2.9c.1 4.8 2.2 6.9 3.9 7.3V6.9h2.7v4.2c1.7-.2 3.4-2.1 4-4.2H20c-.5 2.6-2.4 4.5-3.8 5.3 1.4.7 3.6 2.4 4.4 5.3h-3c-.7-2-2.2-3.6-4.3-3.8v3.8h-.2z"/></svg>
+                    <span>ВКонтакте</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline Booking CTA Card -->
+            <div class="p-6 sm:p-8 rounded-[12px] border border-hairline bg-paper">
+              <h3 class="font-display text-[24px] leading-[1.2] text-ink">Онлайн-запись на сеанс</h3>
+              <p class="mt-2 text-[14px] leading-[1.55] text-stone">
+                Оставьте номер и выберите программу — Мария свяжется с вами, чтобы подтвердить удобное окно.
+              </p>
+              <button type="button" data-open-booking="full_body" class="editorial-btn mt-5 w-full bg-forest hover:bg-forestDark text-white py-3.5 px-5 text-[15px]">
+                <span>Выбрать программу и время</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Live Interactive Yandex Map -->
+          <div class="lg:col-span-7 flex flex-col gap-3 min-w-0">
+            <div class="w-full h-[380px] sm:h-[440px] lg:flex-1 lg:min-h-[480px] rounded-[12px] border border-hairline bg-surface overflow-hidden">
+              <iframe
+                src="https://yandex.by/map-widget/v1/?ll=30.975663%2C52.450568&z=16&pt=30.975663,52.450568,pm2blm"
+                title="Карта проезда: Гомель, ул. Рабочая, 13"
+                loading="lazy"
+                class="w-full h-full border-0"
+              ></iframe>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+              <span class="text-[13px] text-stone">г. Гомель, ул. Рабочая, 13, этаж 2, офис 7</span>
+              <div class="flex items-center gap-4 text-[13px] font-medium">
+                <a href="https://yandex.by/maps/?pt=30.975663,52.450568&z=16&l=map" target="_blank" rel="noopener noreferrer" class="text-forest hover:text-ink transition-colors">Яндекс Карты ↗</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=52.450568,30.975663" target="_blank" rel="noopener noreferrer" class="text-stone hover:text-ink transition-colors">Google Maps ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (#1C1F1D) -->
+  <footer class="bg-graphite text-canvas/85 border-t border-white/10 pb-24 lg:pb-12">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 lg:pt-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+        <div class="md:col-span-5 space-y-3">
+          <div class="font-display text-[22px] tracking-[0.04em] uppercase text-white">Массаж для Вас</div>
+          <p class="text-[14px] leading-[1.6] text-canvas/70 max-w-[360px]">
+            Салон релакс-массажа в Гомеле. Адрес: г. Гомель, ул. Рабочая, 13, этаж 2, офис 7. Ежедневно с 11:00 до 23:00.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5 text-[14px]">
+          <span class="block text-[11px] uppercase tracking-[0.14em] text-canvas/50 mb-3">Разделы</span>
+          <a href="#about" class="block hover:text-white transition-colors">О салоне</a>
+          <a href="#therapists" class="block hover:text-white transition-colors">Массажисты</a>
+          <a href="#massage" class="block hover:text-white transition-colors">Услуги и цены</a>
+          <a href="#testimonials" class="block hover:text-white transition-colors">Отзывы</a>
+          <a href="#contacts" class="block hover:text-white transition-colors">Контакты</a>
+        </div>
+
+        <div class="md:col-span-4 space-y-3 text-[14px]">
+          <span class="block text-[11px] uppercase tracking-[0.14em] text-canvas/50 mb-2">Связь</span>
+          <a href="tel:+375298652193" class="inline-flex items-center min-h-[44px] text-[18px] text-white font-medium tabular-nums hover:text-sage transition-colors">+375 29 865-21-93</a>
+          <div class="flex flex-wrap items-center gap-3 pt-1 text-[13px]">
+            <a href="viber://chat?number=%2B375298652193" class="inline-flex items-center gap-1.5 text-canvas/80 hover:text-white transition-colors">
+              <svg class="h-4 w-4 shrink-0 text-sage" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+              Viber
+            </a>
+            <a href="https://t.me/mary_86990" class="hover:text-white transition-colors">Telegram</a>
+            <a href="https://www.instagram.com/mariiavolkova7455" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Instagram</a>
+            <a href="https://vk.ru/id749817733" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">ВКонтакте</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legal / Compliance RB (99-З & ст. 407 ГК РБ) -->
+      <div class="pt-5 space-y-2 text-[12px] leading-[1.6] text-canvas/60">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <button type="button" data-open-legal="privacy" class="inline-flex items-center min-h-[40px] underline underline-offset-4 hover:text-white transition-colors">Политика обработки персональных данных</button>
+          <button type="button" data-open-legal="consent" class="inline-flex items-center min-h-[40px] underline underline-offset-4 hover:text-white transition-colors">Согласие на обработку ПД (Закон № 99-З)</button>
+          <button type="button" id="footerCookieBtn" class="inline-flex items-center min-h-[40px] underline underline-offset-4 hover:text-white transition-colors">Настройки cookie</button>
+        </div>
+        <p>
+          Салон массажа «Массаж для Вас», г. Гомель, ул. Рабочая, 13, этаж 2, офис 7. Актуальные реквизиты (ИП / УНП) указываются при публикации боевой версии сайта. Информация на сайте носит справочный характер и не является публичной офертой (ст. 407 ГК РБ).
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE APP-LIKE STICKY DOCK (auto-hidden while cookie banner is visible) -->
+  <div id="mobileDock" class="fixed inset-x-0 bottom-0 z-30 md:hidden bg-canvas/95 backdrop-blur-sm border-t border-hairline px-3 py-2.5 hidden">
+    <div class="grid grid-cols-3 gap-2">
+      <a href="tel:+375298652193" class="min-h-[42px] rounded-[6px] border border-hairline bg-surface text-ink text-[13px] font-medium flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4 text-forest shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Позвонить</span>
+      </a>
+      <a href="viber://chat?number=%2B375298652193" class="min-h-[42px] rounded-[6px] border border-hairline bg-surface text-ink text-[13px] font-medium flex items-center justify-center gap-1.5">
+        <svg class="h-4 w-4 shrink-0 text-forest" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.294 4.177.696 6.68.633 9.803.57 12.927.484 18.78 6.12 20.36h.005l-.005 2.42s-.037.98.61 1.177c.777.242 1.234-.5 1.977-1.3.41-.442.976-1.084 1.397-1.58 3.85.323 6.812-.417 7.149-.525.776-.252 5.162-.816 5.873-6.65.736-6.008-.357-9.803-2.32-11.52h-.002C20.214 1.842 17.854.142 12.567.018c0 0-.525-.03-1.167-.018zm.067 1.663c.546-.004.99.024.99.024 4.462.104 6.592 1.37 7.09 1.816 1.653 1.434 2.507 4.864 1.933 9.758-.596 4.918-4.122 5.235-4.776 5.446-.283.09-2.89.738-6.18.516 0 0-2.448 2.95-3.214 3.72-.123.124-.267.17-.363.147-.136-.034-.174-.195-.172-.427l.018-3.835c-4.78-1.326-4.504-6.308-4.452-8.943.053-2.636.55-4.795 2.022-6.25 1.946-1.787 5.475-1.95 7.107-1.972zm.305 2.755a.39.39 0 0 0-.026.78c3.64.027 6.388 2.662 6.453 6.345a.39.39 0 0 0 .39.383h.008a.39.39 0 0 0 .383-.398c-.073-4.104-3.164-7.08-7.204-7.11h-.004zm.34 1.97a.39.39 0 0 0-.036.779c2.523.184 4.252 1.964 4.357 4.492a.39.39 0 0 0 .39.374h.017a.39.39 0 0 0 .373-.406c-.122-2.936-2.164-5.025-5.067-5.237a.39.39 0 0 0-.034-.002zm-3.71.132c-.34 0-.7.145-.972.37-.316.262-.714.66-.93 1.073-.217.41-.493 1.116-.177 2.027.316.912.927 2.244 2.138 3.797 1.21 1.553 2.528 2.63 3.765 3.314 1.236.685 2.104.88 2.625.88h.025c.44-.006.87-.17 1.258-.485.39-.314.847-.83 1.074-1.23.227-.4.248-.808.055-1.158-.193-.35-.935-.966-1.797-1.454-.862-.49-1.42-.657-1.787-.426-.367.23-.615.53-.832.8-.217.27-.44.273-.76.122-1.084-.51-2.067-1.39-2.752-2.42-.205-.308-.176-.577.08-.84.255-.262.558-.517.71-.886.15-.37-.012-.965-.458-1.74-.445-.777-.972-1.448-1.367-1.693a1.36 1.36 0 0 0-.898-.25zm4.035 1.855a.39.39 0 0 0-.053.777c1.273.175 1.988.918 2.11 2.198a.39.39 0 0 0 .388.353h.038a.39.39 0 0 0 .35-.426c-.156-1.644-1.17-2.694-2.78-2.9a.39.39 0 0 0-.053-.002z"/></svg>
+        <span>Viber</span>
+      </a>
+      <button type="button" data-open-booking="full_body" class="editorial-btn min-h-[42px] bg-forest text-white text-[13px] px-2">
+        <span>Записаться</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- COMPACT EQUALLY-WEIGHTED COOKIE BANNER (NCZPD / 99-Z) -->
+  <div id="cookieBanner" role="region" aria-label="Уведомление об использовании cookie" class="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-w-[400px] z-40 rounded-[10px] border border-hairline bg-surface shadow-lg p-3 sm:p-3.5 hidden">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-[12.5px] font-semibold text-ink">Файлы cookie</span>
+      <button type="button" id="cookieSettingsBtn" class="inline-flex items-center min-h-[40px] -my-2 px-1 text-[12px] text-stone underline underline-offset-4 hover:text-ink transition-colors shrink-0">Настроить</button>
+    </div>
+    <p class="mt-1 text-[11.5px] leading-[1.4] text-stone">
+      Технические cookie нужны для работы сайта, необязательные — только с вашего согласия.
+    </p>
+    <div class="mt-2.5 grid grid-cols-2 gap-2">
+      <button type="button" id="cookieAcceptAll" class="editorial-btn min-h-[40px] px-2 py-1.5 border border-graphite bg-canvas text-graphite hover:bg-paper text-[11px] sm:text-[12px] leading-tight font-medium text-center">
+        Принять все
+      </button>
+      <button type="button" id="cookieRejectOptional" class="editorial-btn min-h-[40px] px-2 py-1.5 border border-graphite bg-canvas text-graphite hover:bg-paper text-[11px] sm:text-[12px] leading-tight font-medium text-center">
+        Отклонить необязательные
+      </button>
+    </div>
+  </div>
+
+  <!-- BOOKING MODAL (z-50) -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="absolute inset-0 bg-graphite/60" data-close-modal="bookingModal"></div>
+    <div class="modal-panel relative w-full max-w-[480px] max-h-[90vh] overflow-y-auto rounded-[12px] border border-hairline bg-surface p-6 sm:p-8 shadow-xl">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-hairline">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.14em] text-clay font-semibold">Онлайн-запись</p>
+          <h3 id="bookingTitle" class="mt-1 font-display text-[28px] leading-[1.15] text-ink">Записаться на массаж</h3>
+        </div>
+        <button type="button" data-close-modal="bookingModal" aria-label="Закрыть окно" class="w-10 h-10 rounded-[6px] border border-hairline bg-paper flex items-center justify-center text-ink shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="bookingForm" class="mt-5 space-y-4">
+        <!-- Honeypot -->
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+
+        <div>
+          <label for="bookingService" class="block text-[12px] font-medium text-stone mb-1.5">Программа массажа</label>
+          <select id="bookingService" name="service" class="w-full rounded-[6px] border border-hairline bg-paper px-3.5 py-2.5 text-[14px] text-ink focus:border-forest focus:outline-none">
+            <option value="full_body">Общий массаж всего тела · 75 мин · 60 BYN</option>
+            <option value="back_legs">Массаж спины и ног · 60 мин · 50 BYN</option>
+            <option value="back">Классический массаж спины · 40 мин · 30 BYN</option>
+            <option value="neck">Массаж шейно-воротниковой зоны (ШВЗ) · 30 мин · 25 BYN</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="bookingIntensity" class="block text-[12px] font-medium text-stone mb-1.5">Интенсивность</label>
+            <select id="bookingIntensity" name="intensity" class="w-full rounded-[6px] border border-hairline bg-paper px-3.5 py-2.5 text-[14px] text-ink focus:border-forest focus:outline-none">
+              <option value="Мягкий релакс">Мягкий релакс</option>
+              <option value="Умеренная" selected>Умеренная</option>
+              <option value="Глубокая проработка">Глубокая проработка</option>
+            </select>
+          </div>
+          <div>
+            <label for="bookingTime" class="block text-[12px] font-medium text-stone mb-1.5">Желаемое время</label>
+            <input id="bookingTime" name="preferredTime" type="text" placeholder="Например: завтра в 18:00" class="w-full rounded-[6px] border border-hairline bg-paper px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ash focus:border-forest focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="bookingName" class="block text-[12px] font-medium text-stone mb-1.5">Ваше имя</label>
+            <input id="bookingName" name="name" type="text" required placeholder="Анна" class="w-full rounded-[6px] border border-hairline bg-paper px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ash focus:border-forest focus:outline-none">
+          </div>
+          <div>
+            <label for="bookingPhone" class="block text-[12px] font-medium text-stone mb-1.5">Телефон</label>
+            <input id="bookingPhone" name="phone" type="tel" inputmode="tel" required placeholder="+375 29 ..." class="w-full rounded-[6px] border border-hairline bg-paper px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ash tabular-nums focus:border-forest focus:outline-none">
+          </div>
+        </div>
+
+        <!-- Law 99-Z Consent (strictly unchecked, NO <button> inside <label>) -->
+        <div class="pt-1 space-y-1.5">
+          <label for="bookingConsent" class="flex items-start gap-2.5 cursor-pointer select-none">
+            <input id="bookingConsent" name="consent" type="checkbox" required class="mt-0.5 w-4 h-4 rounded border-stone/50 accent-forest shrink-0">
+            <span class="text-[12px] leading-[1.45] text-stone">
+              Даю согласие на обработку персональных данных для связи по моей заявке в соответствии с Законом Республики Беларусь № 99-З.
+            </span>
+          </label>
+          <div class="pl-6 flex flex-wrap gap-x-3 gap-y-1 text-[12px]">
+            <button type="button" data-open-legal="privacy" class="inline-flex items-center min-h-[40px] -my-1.5 text-forest underline underline-offset-4 hover:text-ink transition-colors">Политика обработки ПД</button>
+            <button type="button" data-open-legal="consent" class="inline-flex items-center min-h-[40px] -my-1.5 text-forest underline underline-offset-4 hover:text-ink transition-colors">Текст согласия (ст. 9–15)</button>
+          </div>
+        </div>
+
+        <button type="submit" class="editorial-btn w-full bg-forest hover:bg-forestDark text-white py-3.5 px-5 text-[15px]">
+          <span>Отправить заявку на запись</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <!-- Booking Success State -->
+      <div id="bookingSuccess" class="hidden mt-5 space-y-4">
+        <div class="p-4 rounded-[8px] border border-sage bg-sageSoft/70 text-ink space-y-2">
+          <p class="font-medium text-[15px] text-forest">Заявка принята (демо-режим макета)</p>
+          <p class="text-[13px] leading-[1.55] text-stone" id="bookingSummaryText"></p>
+        </div>
+        <p class="text-[13px] text-stone">
+          При запуске боевого сайта заявки будут мгновенно приходить мастеру в Telegram или Viber. Сейчас можно связаться напрямую:
+        </p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="viber://chat?number=%2B375298652193" class="editorial-btn min-h-[42px] border border-hairline bg-paper text-ink py-2.5 px-3 text-[13px]">Viber</a>
+          <a href="https://t.me/mary_86990" class="editorial-btn min-h-[42px] border border-hairline bg-paper text-ink py-2.5 px-3 text-[13px]">Telegram</a>
+        </div>
+        <button type="button" id="bookingResetBtn" class="editorial-btn min-h-[42px] w-full border border-stone/40 text-ink py-2.5 text-[13px]">
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COOKIE SETTINGS MODAL (z-[60], strictly unchecked optional boxes by default) -->
+  <div id="cookieModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle">
+    <div class="absolute inset-0 bg-graphite/60" data-close-modal="cookieModal"></div>
+    <div class="modal-panel relative w-full max-w-[480px] max-h-[90vh] overflow-y-auto rounded-[12px] border border-hairline bg-surface p-6 sm:p-7 shadow-xl">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-hairline">
+        <h3 id="cookieModalTitle" class="font-display text-[24px] leading-tight text-ink">Настройки cookie</h3>
+        <button type="button" data-close-modal="cookieModal" aria-label="Закрыть настройки cookie" class="w-10 h-10 rounded-[6px] border border-hairline bg-paper flex items-center justify-center text-ink shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4 text-[13px] leading-[1.5]">
+        <div class="p-3.5 rounded-[8px] border border-hairline bg-paper flex items-start justify-between gap-3">
+          <div>
+            <p class="font-medium text-ink">Обязательные технические cookie</p>
+            <p class="text-stone mt-0.5">Необходимы для корректного отображения сайта и сохранения вашего выбора по cookie.</p>
+          </div>
+          <span class="text-[11px] uppercase tracking-[0.08em] text-forest font-semibold shrink-0 mt-0.5">Всегда</span>
+        </div>
+
+        <label for="cookieAnalytics" class="p-3.5 rounded-[8px] border border-hairline bg-surface flex items-start justify-between gap-3 cursor-pointer">
+          <div>
+            <span class="block font-medium text-ink">Статистика посещений</span>
+            <span class="block text-stone mt-0.5">Помогает понимать, какие программы массажа чаще смотрят гости сайта.</span>
+          </div>
+          <input id="cookieAnalytics" type="checkbox" class="mt-1 w-4 h-4 accent-forest shrink-0">
+        </label>
+
+        <label for="cookieWidgets" class="p-3.5 rounded-[8px] border border-hairline bg-surface flex items-start justify-between gap-3 cursor-pointer">
+          <div>
+            <span class="block font-medium text-ink">Функциональные и внешние виджеты</span>
+            <span class="block text-stone mt-0.5">Запоминание выбранной программы и расширенная работа встроенных сервисов.</span>
+          </div>
+          <input id="cookieWidgets" type="checkbox" class="mt-1 w-4 h-4 accent-forest shrink-0">
+        </label>
+      </div>
+
+      <div class="mt-5 space-y-2.5">
+        <button type="button" id="cookieSaveSettings" class="editorial-btn w-full bg-forest hover:bg-forestDark text-white py-3 text-[14px]">
+          Сохранить выбранные настройки
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="cookieModalAccept" class="editorial-btn min-h-[42px] border border-graphite bg-canvas text-graphite hover:bg-paper text-[12px] font-medium">
+            Принять все
+          </button>
+          <button type="button" id="cookieModalReject" class="editorial-btn min-h-[42px] border border-graphite bg-canvas text-graphite hover:bg-paper text-[12px] font-medium">
+            Отклонить необязательные
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGAL MODAL (z-[60] — opens ABOVE bookingModal without resetting fields!) -->
+  <div id="legalModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="absolute inset-0 bg-graphite/65" data-close-modal="legalModal"></div>
+    <div class="modal-panel relative w-full max-w-[560px] max-h-[88vh] overflow-y-auto rounded-[12px] border border-hairline bg-surface p-6 sm:p-8 shadow-xl">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-hairline">
+        <h3 id="legalModalTitle" class="font-display text-[24px] leading-tight text-ink">Правовая информация</h3>
+        <button type="button" data-close-modal="legalModal" aria-label="Закрыть документ" class="w-10 h-10 rounded-[6px] border border-hairline bg-paper flex items-center justify-center text-ink shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="legalModalBody" class="mt-4 space-y-3 text-[14px] leading-[1.6] text-stone"></div>
+      <div class="mt-6 pt-4 border-t border-hairline">
+        <button type="button" data-close-modal="legalModal" class="editorial-btn min-h-[42px] border border-stone/40 bg-paper text-ink px-5 py-2.5 text-[14px]">Понятно, вернуться</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL (z-[60]) -->
+  <div id="lightboxModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <div class="absolute inset-0 bg-graphite/85" data-close-modal="lightboxModal"></div>
+    <div class="modal-panel relative max-w-[780px] w-full flex flex-col items-center">
+      <button type="button" data-close-modal="lightboxModal" aria-label="Закрыть просмотр" class="self-end mb-3 w-10 h-10 rounded-[6px] border border-white/25 bg-graphite/80 text-white flex items-center justify-center">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+      <img id="lightboxImg" src="img/atelier_1.jpg" alt="" class="max-h-[80vh] w-auto rounded-[8px] border border-white/15 object-contain">
+      <p id="lightboxCaption" class="mt-3 text-[13px] text-canvas/80 text-center"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const COOKIE_KEY = 'maria_massage_cookie_prefs_v1';
+      let currentServiceId = 'neck';
+      let currentIntensity = 'Умеренная';
+
+      // 1. Live Minsk Time Status (Europe/Minsk)
+      function updateWorkingStatus() {
+        try {
+          const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/Minsk',
+            hour: 'numeric',
+            hour12: false
+          }).formatToParts(new Date());
+          const hour = parseInt(parts.find((p) => p.type === 'hour').value, 10);
+          const isOpen = hour >= SITE_CONFIG.hoursOpen && hour < SITE_CONFIG.hoursClose;
+          const desktopText = document.getElementById('desktopStatusText');
+          const desktopDot = document.getElementById('desktopStatusDot');
+          const mobileText = document.getElementById('mobileStatusText');
+          const mobileDot = document.getElementById('mobileStatusDot');
+          if (desktopText) {
+            desktopText.textContent = isOpen ? 'Открыто до 23:00' : 'Откроемся в 11:00';
+          }
+          if (desktopDot) {
+            desktopDot.className = isOpen ? 'w-2 h-2 rounded-full bg-sage shrink-0' : 'w-2 h-2 rounded-full bg-clay shrink-0';
+          }
+          if (mobileText) {
+            mobileText.textContent = isOpen ? 'Открыто до 23:00' : '11:00–23:00';
+          }
+          if (mobileDot) {
+            mobileDot.className = isOpen ? 'w-1.5 h-1.5 rounded-full bg-sage shrink-0' : 'w-1.5 h-1.5 rounded-full bg-clay shrink-0';
+          }
+        } catch (e) {}
+      }
+      updateWorkingStatus();
+
+      // 2. Interactive Body Zone & Sensation Picker
+      const zoneIds = ['neck', 'back', 'arms', 'legs'];
+      function renderSelector() {
+        const srv = SITE_CONFIG.services[currentServiceId];
+        if (!srv) return;
+
+        // Tabs state
+        document.querySelectorAll('.selector-tab').forEach((btn) => {
+          const active = btn.dataset.service === currentServiceId;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.classList.toggle('border-forest', active);
+          btn.classList.toggle('bg-surface', active);
+          btn.classList.toggle('border-hairline', !active);
+          btn.classList.toggle('bg-paper', !active);
+        });
+
+        // Diagram zones highlight
+        zoneIds.forEach((z) => {
+          const el = document.getElementById('zone-' + z);
+          if (!el) return;
+          const active = srv.zones.includes(z);
+          el.setAttribute('fill', active ? '#2D4A3E' : '#EFEAE1');
+          el.setAttribute('fill-opacity', active ? '0.88' : '1');
+          el.setAttribute('stroke', active ? '#2D4A3E' : '#C8C1B6');
+        });
+
+        document.getElementById('diagramDuration').textContent = srv.duration;
+        document.getElementById('diagramFocusLabel').textContent = srv.focusLabel;
+        document.getElementById('recMeta').textContent = srv.duration;
+        document.getElementById('recPhoto').src = srv.photo;
+        document.getElementById('recPhoto').alt = srv.title;
+        document.getElementById('recTitle').textContent = srv.title;
+        document.getElementById('recDesc').textContent = srv.description;
+        document.getElementById('recPrice').innerHTML = srv.price + '&nbsp;BYN';
+        document.getElementById('recIntensityLabel').textContent = currentIntensity;
+      }
+
+      document.querySelectorAll('.selector-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentServiceId = btn.dataset.service;
+          renderSelector();
+        });
+      });
+
+      document.querySelectorAll('.intensity-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentIntensity = btn.dataset.intensity;
+          document.querySelectorAll('.intensity-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('border-forest', active);
+            b.classList.toggle('bg-forest', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('font-medium', active);
+            b.classList.toggle('border-hairline', !active);
+            b.classList.toggle('bg-paper', !active);
+            b.classList.toggle('text-stone', !active);
+          });
+          renderSelector();
+        });
+      });
+
+      document.getElementById('recBookBtn').addEventListener('click', () => {
+        openBookingModal(currentServiceId, currentIntensity);
+      });
+
+      renderSelector();
+
+      // 3. Mobile Menu
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenuClose = document.getElementById('mobileMenuClose');
+      const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      mobileMenuBtn.addEventListener('click', () => setMobileMenu(true));
+      mobileMenuClose.addEventListener('click', () => setMobileMenu(false));
+      mobileMenuBackdrop.addEventListener('click', () => setMobileMenu(false));
+      document.querySelectorAll('.mobile-nav-link').forEach((a) => {
+        a.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      // 4. Modals (open/close individually — NEVER close bookingModal when opening legalModal!)
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach((el) => {
+        el.addEventListener('click', () => closeModal(el.dataset.closeModal));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (!document.getElementById('legalModal').classList.contains('hidden')) {
+          closeModal('legalModal');
+        } else if (!document.getElementById('cookieModal').classList.contains('hidden')) {
+          closeModal('cookieModal');
+        } else if (!document.getElementById('lightboxModal').classList.contains('hidden')) {
+          closeModal('lightboxModal');
+        } else if (!document.getElementById('bookingModal').classList.contains('hidden')) {
+          closeModal('bookingModal');
+        } else if (!mobileMenu.classList.contains('hidden')) {
+          setMobileMenu(false);
+        }
+      });
+
+      // 5. Booking Modal & Form
+      const bookingForm = document.getElementById('bookingForm');
+      const bookingSuccess = document.getElementById('bookingSuccess');
+      const bookingServiceSelect = document.getElementById('bookingService');
+      const bookingIntensitySelect = document.getElementById('bookingIntensity');
+
+      function openBookingModal(serviceId, intensity) {
+        setMobileMenu(false);
+        bookingForm.classList.remove('hidden');
+        bookingSuccess.classList.add('hidden');
+        if (serviceId && SITE_CONFIG.services[serviceId]) {
+          bookingServiceSelect.value = serviceId;
+        }
+        if (intensity) {
+          bookingIntensitySelect.value = intensity;
+        }
+        openModal('bookingModal');
+      }
+
+      document.querySelectorAll('[data-open-booking]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openBookingModal(btn.dataset.openBooking, currentIntensity);
+        });
+      });
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(bookingForm);
+        if (data.get('website')) return; // Honeypot
+        const srv = SITE_CONFIG.services[data.get('service')] || SITE_CONFIG.services.full_body;
+        const name = (data.get('name') || '').toString().trim();
+        const phone = (data.get('phone') || '').toString().trim();
+        const intensity = (data.get('intensity') || '').toString().trim();
+        const preferredTime = (data.get('preferredTime') || '').toString().trim();
+
+        const parts = [
+          `Гость: ${name} (${phone})`,
+          `Программа: ${srv.title} (${srv.duration}, ${srv.price} BYN)`,
+          `Интенсивность: ${intensity}`
+        ];
+        if (preferredTime) {
+          parts.push(`Пожелание по времени: ${preferredTime}`);
+        }
+        document.getElementById('bookingSummaryText').textContent = parts.join(' · ');
+        bookingForm.classList.add('hidden');
+        bookingSuccess.classList.remove('hidden');
+      });
+
+      document.getElementById('bookingResetBtn').addEventListener('click', () => {
+        bookingForm.reset();
+        closeModal('bookingModal');
+      });
+
+      // 6. Legal Modal (99-Z Privacy & Consent ст. 9–15, opens ABOVE bookingModal)
+      const legalDocs = {
+        privacy: {
+          title: 'Политика обработки персональных данных',
+          html: `
+            <p>Настоящая Политика разработана в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных» и определяет порядок обработки данных посетителей сайта салона массажа «Массаж для Вас» (г. Гомель, ул. Рабочая, 13, этаж 2, офис 7).</p>
+            <p><strong>Цель обработки:</strong> обратная связь по запросу посетителя, согласование программы и времени записи на сеанс массажа.</p>
+            <p><strong>Состав данных:</strong> имя, номер телефона, выбранная программа, пожелания по интенсивности и времени визита, переданные добровольно через форму записи.</p>
+            <p><strong>Права субъекта персональных данных (ст. 10–15 Закона № 99-З):</strong> вы вправе в любое время отозвать согласие, запросить сведения об обработке данных, потребовать их изменения или удаления, связавшись по телефону +375 29 865-21-93.</p>
+          `
+        },
+        consent: {
+          title: 'Согласие на обработку персональных данных',
+          html: `
+            <p>Отмечая чекбокс в форме записи и нажимая кнопку отправки, субъект персональных данных свободно и осознанно даёт согласие на обработку указанных в форме сведений (имя, номер телефона, выбранная услуга, желаемое время и интенсивность) для связи и подтверждения записи в салоне «Массаж для Вас».</p>
+            <p>Срок обработки — до достижения цели записи либо до момента отзыва согласия. Субъект уведомлён о правах, предусмотренных статьями 9–15 Закона Республики Беларусь № 99-З, включая право на отзыв согласия в любой момент без объяснения причин.</p>
+          `
+        }
+      };
+
+      document.querySelectorAll('[data-open-legal]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const doc = legalDocs[btn.dataset.openLegal];
+          if (!doc) return;
+          document.getElementById('legalModalTitle').textContent = doc.title;
+          document.getElementById('legalModalBody').innerHTML = doc.html;
+          openModal('legalModal');
+        });
+      });
+
+      // 7. Lightbox
+      document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('lightboxImg').src = btn.dataset.lightboxSrc;
+          document.getElementById('lightboxImg').alt = btn.dataset.lightboxAlt || '';
+          document.getElementById('lightboxCaption').textContent = btn.dataset.lightboxAlt || '';
+          openModal('lightboxModal');
+        });
+      });
+
+      // 8. Cookie Banner & Settings (strict NCZPD compliance: NO pre-checked optional boxes, sync from localStorage)
+      const cookieBanner = document.getElementById('cookieBanner');
+      const mobileDock = document.getElementById('mobileDock');
+      const cookieAnalyticsEl = document.getElementById('cookieAnalytics');
+      const cookieWidgetsEl = document.getElementById('cookieWidgets');
+
+      function readCookiePrefs() {
+        try {
+          const raw = localStorage.getItem(COOKIE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function syncCookieCheckboxes() {
+        const saved = readCookiePrefs();
+        cookieAnalyticsEl.checked = saved ? Boolean(saved.analytics) : false;
+        cookieWidgetsEl.checked = saved ? Boolean(saved.widgets) : false;
+      }
+
+      function saveCookiePrefs(analytics, widgets) {
+        try {
+          localStorage.setItem(COOKIE_KEY, JSON.stringify({
+            necessary: true,
+            analytics: Boolean(analytics),
+            widgets: Boolean(widgets),
+            updatedAt: new Date().toISOString()
+          }));
+        } catch (e) {}
+        cookieBanner.classList.add('hidden');
+        mobileDock.classList.remove('hidden');
+        closeModal('cookieModal');
+      }
+
+      function initCookieUI() {
+        const saved = readCookiePrefs();
+        syncCookieCheckboxes();
+        if (saved) {
+          cookieBanner.classList.add('hidden');
+          mobileDock.classList.remove('hidden');
+        } else {
+          cookieBanner.classList.remove('hidden');
+          mobileDock.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('cookieAcceptAll').addEventListener('click', () => saveCookiePrefs(true, true));
+      document.getElementById('cookieRejectOptional').addEventListener('click', () => saveCookiePrefs(false, false));
+      document.getElementById('cookieModalAccept').addEventListener('click', () => saveCookiePrefs(true, true));
+      document.getElementById('cookieModalReject').addEventListener('click', () => saveCookiePrefs(false, false));
+      document.getElementById('cookieSaveSettings').addEventListener('click', () => {
+        saveCookiePrefs(cookieAnalyticsEl.checked, cookieWidgetsEl.checked);
+      });
+
+      document.getElementById('cookieSettingsBtn').addEventListener('click', () => {
+        syncCookieCheckboxes();
+        openModal('cookieModal');
+      });
+      document.getElementById('footerCookieBtn').addEventListener('click', () => {
+        syncCookieCheckboxes();
+        openModal('cookieModal');
+      });
+
+      initCookieUI();
+    })();
+  </script>
+</body>
+</html>

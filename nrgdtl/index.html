@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NRG Detailing | Профессиональный уход за автомобилем в Бресте</title>
+  <meta name="description" content="NRG Detailing в Бресте (д. Тельмы-1): полировка кузова от 350 BYN, керамическое покрытие, твёрдый воск, полировка фар и комплексная химчистка салона. Рейтинг 5.0 на Яндекс Картах.">
+  <meta property="og:title" content="NRG Detailing — Детейлинг, полировка и химчистка в Бресте">
+  <meta property="og:description" content="Полировка кузова, керамика, твёрдый воск, полировка фар и глубокая химчистка салона. Интерактивный калькулятор и реальные работы До / После.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/hero_main.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Unbounded', 'sans-serif'],
+            sans: ['Manrope', 'sans-serif']
+          },
+          colors: {
+            obsidian: {
+              950: '#090A0D',
+              900: '#0D0E11',
+              800: '#14151A',
+              700: '#1D1F26',
+              600: '#2A2D37'
+            },
+            stonewarm: '#F5F4F2',
+            nrg: {
+              DEFAULT: '#F26A1B',
+              hover: '#D9560B',
+              bright: '#FF843D'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    }
+
+    html, body {
+      overflow-x: clip;
+      background-color: #0D0E11;
+      color: #111216;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+
+    ::selection {
+      background-color: #F26A1B;
+      color: #FFFFFF;
+    }
+
+    :focus-visible {
+      outline: 2px solid #F26A1B;
+      outline-offset: 2px;
+    }
+
+    button, a, label, input[type="range"] {
+      touch-action: manipulation;
+    }
+
+    /* Sharp Ferrari UI transitions (explicit properties only) */
+    .tr-btn {
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+    .tr-btn:hover {
+      transform: translateY(-1px);
+    }
+    .tr-btn:active {
+      transform: translateY(0);
+    }
+
+    .tr-card {
+      transition: border-color 200ms var(--ease-out), background-color 200ms var(--ease-out), transform 220ms var(--ease-out);
+    }
+    .tr-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .tr-img {
+      transition: transform 360ms var(--ease-out);
+    }
+    .group:hover .tr-img {
+      transform: scale(1.03);
+    }
+
+    .tr-link {
+      transition: color 170ms var(--ease-out), opacity 170ms var(--ease-out);
+    }
+
+    /* Modal physics: scale(0.96) + opacity */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-in);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 220ms var(--ease-out);
+    }
+    .modal-panel {
+      opacity: 0;
+      transform: scale(0.96) translateY(8px);
+      overscroll-behavior: contain;
+      transition: opacity 160ms var(--ease-in), transform 160ms var(--ease-in);
+    }
+    .modal-backdrop.is-open .modal-panel {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+    }
+
+    /* Mobile drawer */
+    .mobile-drawer {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-in);
+    }
+    .mobile-drawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 220ms var(--ease-out);
+    }
+    .mobile-drawer-panel {
+      transform: translateX(100%);
+      transition: transform 180ms var(--ease-in);
+    }
+    .mobile-drawer.is-open .mobile-drawer-panel {
+      transform: translateX(0);
+      transition: transform 240ms var(--ease-out);
+    }
+
+    /* Architectural downward shadows only */
+    .shadow-arch {
+      box-shadow: 0 14px 32px -16px rgba(13, 14, 17, 0.2);
+    }
+    .shadow-arch-dark {
+      box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Before/After interactive comparator */
+    .ba-stage {
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+    .ba-handle-area {
+      touch-action: none;
+    }
+
+    /* Custom subtle range overlay for accessible dragging */
+    .ba-range {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: ew-resize;
+    }
+    .ba-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 0;
+      cursor: ew-resize;
+    }
+    .ba-range::-moz-range-thumb {
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 0;
+      cursor: ew-resize;
+    }
+
+    /* Sticky dock transition */
+    .tr-dock {
+      transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian-900 text-[#111216] antialiased">
+
+  <!-- HEADER (Strict single row on 1440px, clickable tel: on mobile, logo scrolls to #top) -->
+  <header class="sticky top-0 z-40 h-16 sm:h-[72px] bg-obsidian-900/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-[1380px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+
+      <!-- Brand & Live Minsk Status -->
+      <div class="flex items-center gap-4 shrink-0">
+        <a href="#top" class="flex items-center gap-2.5 shrink-0 tr-link hover:opacity-90" aria-label="NRG Detailing — на главную">
+          <img src="img/logo.png" alt="NRG Detailing" class="h-10 sm:h-11 w-auto object-contain" width="72" height="44">
+        </a>
+        <div class="hidden xl:flex items-center gap-2 pl-4 border-l border-white/15 text-xs text-white/75 whitespace-nowrap">
+          <span id="status-dot-header" class="h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="status-text-header">Сегодня 10:00–20:00</span>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium text-white/80 whitespace-nowrap" aria-label="Основная навигация">
+        <a href="#services" class="tr-link hover:text-white">Услуги и цены</a>
+        <a href="#interactive" class="tr-link hover:text-nrg-bright text-white">До / После и расчёт</a>
+        <a href="#works" class="tr-link hover:text-white">Работы</a>
+        <a href="#reviews" class="tr-link hover:text-white">Отзывы</a>
+        <a href="#contacts" class="tr-link hover:text-white">Контакты</a>
+      </nav>
+
+      <!-- Desktop Phone + Sharp Solid CTA -->
+      <div class="hidden lg:flex items-center gap-4 shrink-0">
+        <a href="tel:+375292260226" class="text-sm font-semibold text-white hover:text-nrg-bright tr-link tabular-nums whitespace-nowrap">
+          +375 (29) 226-02-26
+        </a>
+        <button type="button" data-open-booking="Консультация и запись на детейлинг" class="tr-btn inline-flex items-center justify-center px-5 py-2.5 rounded-[3px] bg-nrg hover:bg-nrg-hover text-white text-sm font-semibold whitespace-nowrap">
+          Записаться
+        </button>
+      </div>
+
+      <!-- Mobile Actions: Always visible tel: button + Burger (>=44px tap targets) -->
+      <div class="flex lg:hidden items-center gap-2 shrink-0">
+        <a href="tel:+375292260226" class="tr-btn inline-flex items-center gap-1.5 h-11 px-3.5 rounded-[3px] bg-nrg hover:bg-nrg-hover text-white text-xs font-semibold whitespace-nowrap tabular-nums" aria-label="Позвонить в NRG Detailing">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>Позвонить</span>
+        </a>
+        <button id="mobile-menu-open" type="button" class="tr-btn inline-flex items-center justify-center w-11 h-11 rounded-[3px] border border-white/20 text-white hover:border-white/40" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MOBILE MENU: STRICTLY OUTSIDE </header> WITH z-[55] ABOVE COOKIE BANNER -->
+  <div id="mobile-menu" class="mobile-drawer fixed inset-0 z-[55] bg-black/70 backdrop-blur-sm lg:hidden" aria-hidden="true">
+    <div class="mobile-drawer-panel ml-auto h-full w-full max-w-[320px] bg-obsidian-900 border-l border-white/10 flex flex-col justify-between p-6 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-white/10">
+          <img src="img/logo.png" alt="NRG Detailing" class="h-9 w-auto">
+          <button id="mobile-menu-close" type="button" class="tr-btn w-11 h-11 inline-flex items-center justify-center rounded-[3px] border border-white/20 text-white" aria-label="Закрыть меню">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="mt-6 flex flex-col gap-1" aria-label="Мобильное меню">
+          <a href="#services" class="mobile-nav-link py-3 text-base font-medium text-white/90 hover:text-nrg-bright border-b border-white/10">Услуги и цены</a>
+          <a href="#interactive" class="mobile-nav-link py-3 text-base font-medium text-nrg-bright border-b border-white/10">До / После и калькулятор</a>
+          <a href="#works" class="mobile-nav-link py-3 text-base font-medium text-white/90 hover:text-nrg-bright border-b border-white/10">Наши работы (11 авто)</a>
+          <a href="#reviews" class="mobile-nav-link py-3 text-base font-medium text-white/90 hover:text-nrg-bright border-b border-white/10">Отзывы 5.0</a>
+          <a href="#contacts" class="mobile-nav-link py-3 text-base font-medium text-white/90 hover:text-nrg-bright">Контакты и маршрут</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-white/10 space-y-3">
+        <div class="text-xs text-white/60">д. Тельмы-1, ул. Полевая, д. 21, корп. 1</div>
+        <div class="space-y-1">
+          <a href="tel:+375292260226" class="flex items-center min-h-[44px] text-base font-semibold text-white tabular-nums">+375 (29) 226-02-26</a>
+          <a href="tel:+375445836141" class="flex items-center min-h-[44px] text-sm font-medium text-white/75 tabular-nums">+375 (44) 583-61-41</a>
+        </div>
+        <div class="pt-2 flex flex-col gap-2">
+          <button type="button" data-open-booking="Запись из мобильного меню" class="mobile-nav-link tr-btn w-full min-h-[44px] py-3 rounded-[3px] bg-nrg hover:bg-nrg-hover text-white text-sm font-semibold">
+            Записаться на детейлинг
+          </button>
+          <a href="https://www.instagram.com/nrgdtl/" target="_blank" rel="noopener noreferrer" class="tr-btn w-full min-h-[44px] flex items-center justify-center py-2.5 rounded-[3px] border border-white/25 text-white text-sm font-medium text-center">
+            Instagram @nrgdtl
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- 1. HERO: EDITORIAL-FULLBLEED (Ferrari Chiaroscuro on desktop; pure top photo + crisp dark panel below on mobile) -->
+    <section id="top" class="relative bg-obsidian-900 text-white min-h-[calc(100svh-64px)] sm:min-h-[calc(100svh-72px)] sm:h-[calc(100svh-72px)] sm:max-h-[920px] flex flex-col justify-between overflow-hidden">
+
+      <!-- Desktop Fullbleed Constrained Image Layer (max-w 1680px native width, never blurry on 2K) -->
+      <div class="hidden sm:block absolute inset-0 bg-obsidian-900 pointer-events-none">
+        <div class="relative w-full h-full max-w-[1680px] mx-auto">
+          <img src="img/hero_main.jpg" alt="Глубокий зеркальный блеск кузова после полировки в NRG Detailing" fetchpriority="high" class="w-full h-full object-cover object-[62%_center]">
+          <!-- Chiaroscuro left-bottom editorial scrim so left text has razor contrast while right headlight & chrome shine -->
+          <div class="absolute inset-0" style="background: linear-gradient(95deg, rgba(9,10,13,0.95) 0%, rgba(9,10,13,0.82) 38%, rgba(9,10,13,0.34) 68%, rgba(9,10,13,0.12) 100%);"></div>
+          <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(9,10,13,0.94) 0%, rgba(9,10,13,0.35) 36%, rgba(9,10,13,0.12) 100%);"></div>
+        </div>
+      </div>
+
+      <!-- Mobile Pure Top Photo (<640px): ZERO white text overlaid on the car -->
+      <div class="sm:hidden relative w-full aspect-[16/9] bg-obsidian-950 shrink-0 overflow-hidden">
+        <img src="img/hero_main.jpg" alt="Зеркальный блеск кузова в NRG Detailing Брест" fetchpriority="high" class="w-full h-full object-cover object-center">
+        <div class="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-obsidian-900 to-transparent"></div>
+      </div>
+
+      <!-- Hero Content Block (Both desktop & mobile telemetry bars stay 100% clear above cookie bar) -->
+      <div class="relative z-10 flex-1 flex flex-col justify-between max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-3.5 pb-[118px] sm:pt-10 sm:pb-[76px]">
+
+        <!-- Main Editorial Copy -->
+        <div class="my-auto max-w-[740px]">
+          <div class="flex items-center gap-3 mb-2.5 sm:mb-4">
+            <span class="w-7 sm:w-10 h-[2px] bg-nrg shrink-0"></span>
+            <p class="text-[11px] sm:text-[13px] font-medium tracking-[0.06em] uppercase text-white/80">
+              Брест · д. Тельмы-1 · 5.0 на Яндекс Картах
+            </p>
+          </div>
+
+          <h1 class="font-display font-medium text-[21px] leading-[1.18] sm:text-[36px] lg:text-[43px] sm:leading-[1.1] tracking-[-0.02em] text-white">
+            Детейлинг, полировка и&nbsp;химчистка авто в&nbsp;Бресте
+          </h1>
+
+          <p class="mt-2.5 sm:mt-5 text-[13.5px] sm:text-[17px] leading-[1.5] text-white/75 max-w-[560px]">
+            Восстанавливаем глубокий блеск ЛКП, защищаем кузов керамикой и&nbsp;твёрдым воском, полируем фары и&nbsp;возвращаем салону чистоту. Работаем по&nbsp;предварительной записи.
+          </p>
+
+          <!-- Sharp Solid CTA Row -->
+          <div class="mt-4 sm:mt-7 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5">
+            <button type="button" data-open-booking="Запись на детейлинг (первый экран)" class="tr-btn w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 sm:py-3.5 rounded-[3px] bg-nrg hover:bg-nrg-hover text-white text-[14px] sm:text-[15px] font-semibold">
+              <span>Записаться на детейлинг</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </button>
+            <a href="#interactive" class="tr-btn w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3.5 rounded-[3px] border border-white/30 hover:border-white hover:bg-white/10 text-white text-[13.5px] sm:text-[15px] font-medium">
+              <span>Рассчитать стоимость и До / После</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Ferrari Telemetry Spec Bar (Real starting prices from original site) -->
+        <div class="mt-4 sm:mt-0 border-t border-white/15 pt-3.5 pb-1 sm:py-4 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-2.5 sm:gap-6">
+          <a href="#services" class="group block">
+            <div class="text-[11px] sm:text-xs text-white/60 group-hover:text-white/90 tr-link">Полировка кузова</div>
+            <div class="mt-0.5 text-sm sm:text-base font-semibold text-white tabular-nums">от 350&nbsp;BYN</div>
+          </a>
+          <a href="#services" class="group block">
+            <div class="text-[11px] sm:text-xs text-white/60 group-hover:text-white/90 tr-link">Керамическое покрытие</div>
+            <div class="mt-0.5 text-sm sm:text-base font-semibold text-white tabular-nums">от 350&nbsp;BYN</div>
+          </a>
+          <a href="#services" class="group block">
+            <div class="text-[11px] sm:text-xs text-white/60 group-hover:text-white/90 tr-link">Химчистка салона</div>
+            <div class="mt-0.5 text-sm sm:text-base font-semibold text-white tabular-nums">от 300&nbsp;BYN</div>
+          </a>
+          <a href="#services" class="group block">
+            <div class="text-[11px] sm:text-xs text-white/60 group-hover:text-white/90 tr-link">Воск / Полировка фар</div>
+            <div class="mt-0.5 text-sm sm:text-base font-semibold text-white tabular-nums">от 60&nbsp;BYN</div>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. SERVICES & TRANSPARENT PRICES (Crisp Pure White Ferrari Catalog Contrast) -->
+    <section id="services" class="bg-white text-[#111216] py-16 sm:py-24">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
+          <div class="max-w-2xl">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-8 h-[2px] bg-nrg"></span>
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[#5B5E68]">Услуги и цены</span>
+            </div>
+            <h2 class="font-display font-medium text-[26px] sm:text-[36px] leading-[1.15] tracking-[-0.02em] text-[#111216]">
+              Профессиональный уход за&nbsp;кузовом и&nbsp;салоном
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-[#52555E] max-w-md leading-relaxed">
+            Точная стоимость зависит от&nbsp;типа кузова, состояния лакокрасочного покрытия и&nbsp;салона. Ориентир по&nbsp;ценам указан открыто, без скрытых доплат.
+          </p>
+        </div>
+
+        <!-- Top 2 Flagship Visual Services -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+
+          <!-- Card 1: Полировка кузова -->
+          <article class="tr-card group border border-[#E5E4E0] hover:border-[#111216]/35 rounded-[4px] bg-white overflow-hidden flex flex-col shadow-arch">
+            <div class="relative aspect-[16/9] bg-obsidian-900 overflow-hidden">
+              <img src="img/service_polish.jpg" alt="Полировка кузова автомобиля машинкой в студии NRG Detailing" loading="lazy" class="tr-img w-full h-full object-cover">
+              <div class="absolute top-4 left-4 px-3 py-1.5 rounded-[2px] bg-obsidian-900/90 text-white text-xs font-semibold tabular-nums">
+                от 350&nbsp;BYN
+              </div>
+            </div>
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-medium text-xl sm:text-[22px] text-[#111216]">Полировка кузова</h3>
+                <p class="mt-2.5 text-sm sm:text-[15px] text-[#52555E] leading-relaxed">
+                  Подбираем технологию под реальное состояние лака, чтобы вернуть заводской цвет и&nbsp;зеркальный глянец без лишнего снятия ЛКП:
+                </p>
+                <div class="mt-5 space-y-2.5 border-t border-[#ECEBE7] pt-4 text-sm">
+                  <div class="flex items-start gap-2.5">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-nrg shrink-0"></span>
+                    <p class="text-[#2C2E35]"><strong class="font-semibold text-[#111216]">Защитная</strong> — профилактическая обработка силиконовыми или восковыми полиролями от мелких следов (раз в 3–4 месяца).</p>
+                  </div>
+                  <div class="flex items-start gap-2.5">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-nrg shrink-0"></span>
+                    <p class="text-[#2C2E35]"><strong class="font-semibold text-[#111216]">Мягкая восстановительная</strong> — деликатное возвращение глубины цвета и блеска, отлично подходит перед продажей авто.</p>
+                  </div>
+                  <div class="flex items-start gap-2.5">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-nrg shrink-0"></span>
+                    <p class="text-[#2C2E35]"><strong class="font-semibold text-[#111216]">Абразивная</strong> — глубокое устранение сложных царапин, потёртостей и последствий мелких ДТП несколькими видами паст.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-6 pt-5 border-t border-[#ECEBE7] flex items-center justify-between gap-4">
+                <div class="text-lg font-bold text-[#111216] tabular-nums">от 350&nbsp;BYN</div>
+                <button type="button" data-open-booking="Полировка кузова (от 350 BYN)" class="tr-btn min-h-[44px] px-5 py-2.5 rounded-[3px] bg-nrg hover:bg-nrg-hover text-white text-sm font-semibold">
+                  Записаться на полировку
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Керамическое покрытие -->
+          <article class="tr-card group border border-[#E5E4E0] hover:border-[#111216]/35 rounded-[4px] bg-white overflow-hidden flex flex-col shadow-arch">
+            <div class="relative aspect-[16/9] bg-obsidian-900 overflow-hidden">
+              <img src="img/service_ceramic.jpg" alt="Керамическое защитное покрытие лакокрасочного покрытия" loading="lazy" class="tr-img w-full h-full object-cover">
+              <div class="absolute top-4 left-4 px-3 py-1.5 rounded-[2px] bg-obsidian-900/90 text-white text-xs font-semibold tabular-nums">
+                от 350&nbsp;BYN
+              </div>
+            </div>
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-medium text-xl sm:text-[22px] text-[#111216]">Керамическое покрытие</h3>
+                <p class="mt-2.5 text-sm sm:text-[15px] text-[#52555E] leading-relaxed">
+                  Наносится после полировки кузова: закрепляет зеркальный эффект «только из&nbsp;салона» и&nbsp;продлевает срок службы ЛКП.
+                </p>
+                <div class="mt-5 space-y-2.5 border-t border-[#ECEBE7] pt-4 text-sm">
+                  <div class="flex items-start gap-2.5">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-nrg shrink-0"></span>
+                    <p class="text-[#2C2E35]"><strong class="font-semibold text-[#111216]">Надёжная защита</strong> — барьер от дорожных реагентов, песка, химии, осадков и УФ-выцветания.</p>
+                  </div>
+                  <div class="flex items-start gap-2.5">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-nrg shrink-0"></span>
+                    <p class="text-[#2C2E35]"><strong class="font-semibold text-[#111216]">Антикоррозийный барьер</strong> — состав проникает в микропоры лака и герметизирует их.</p>
+                  </div>
+                  <div class="flex items-start gap-2.5">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-nrg shrink-0"></span>
+                    <p class="text-[#2C2E35]"><strong class="font-semibold text-[#111216]">Упрощённая мойка</strong> — гладкий слой отталкивает воду и грязь, уменьшая появление водных пятен и камня.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-6 pt-5 border-t border-[#ECEBE7] flex items-center justify-between gap-4">
+                <div class="text-lg font-bold text-[#111216] tabular-nums">от 350&nbsp;BYN</div>
+                <button type="button" data-open-booking="Керамическое покрытие кузова (от 350 BYN)" class="tr-btn min-h-[44px] px-5 py-2.5 rounded-[3px] bg-nrg hover:bg-nrg-hover text-white text-sm font-semibold">
+                  Подобрать керамику
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Bottom 3 Services Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Card 3: Химчистка салона -->
+          <article class="tr-card group border border-[#E5E4E0] hover:border-[#111216]/35 rounded-[4px] bg-white overflow-hidden flex flex-col">
+            <div class="relative aspect-[16/10] bg-obsidian-900 overflow-hidden">
+              <img src="img/service_interior.jpg" alt="Комплексная химчистка салона автомобиля" loading="lazy" class="tr-img w-full h-full object-cover">
+              <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-[2px] bg-obsidian-900/90 text-white text-xs font-semibold tabular-nums">
+                от 300&nbsp;BYN
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-medium text-[18px] text-[#111216]">Химчистка салона</h3>
+                <p class="mt-2.5 text-sm text-[#52555E] leading-relaxed">
+                  Глубокая очистка всех поверхностей салона: сиденья (ткань и перфорированная кожа), ковролин, педальный узел, пластик и дверные карты. При необходимости выполняется с&nbsp;разборкой салона.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-[#ECEBE7] flex items-center justify-between gap-3">
+                <span class="font-bold text-[#111216] tabular-nums">от 300&nbsp;BYN</span>
+                <button type="button" data-open-booking="Комплексная химчистка салона (от 300 BYN)" class="tr-btn min-h-[44px] px-4 py-2.5 rounded-[3px] border border-[#111216]/25 hover:border-nrg hover:bg-nrg hover:text-white text-xs sm:text-sm font-semibold text-[#111216]">
+                  Записаться
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Твёрдый воск -->
+          <article class="tr-card group border border-[#E5E4E0] hover:border-[#111216]/35 rounded-[4px] bg-white overflow-hidden flex flex-col">
+            <div class="relative aspect-[16/10] bg-obsidian-900 overflow-hidden">
+              <img src="img/service_complex.jpg" alt="Нанесение твёрдого воска и гидрофобный блеск" loading="lazy" class="tr-img w-full h-full object-cover">
+              <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-[2px] bg-obsidian-900/90 text-white text-xs font-semibold tabular-nums">
+                от 60&nbsp;BYN
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-medium text-[18px] text-[#111216]">Твёрдый воск</h3>
+                <p class="mt-2.5 text-sm text-[#52555E] leading-relaxed">
+                  Природный состав на&nbsp;основе пчелиного воска и&nbsp;сока пальмовых листьев. Заполняет микротрещины, даёт «влажный» блеск, гидрофобный эффект и&nbsp;держится более 3&nbsp;месяцев.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-[#ECEBE7] flex items-center justify-between gap-3">
+                <span class="font-bold text-[#111216] tabular-nums">от 60&nbsp;BYN</span>
+                <button type="button" data-open-booking="Нанесение твёрдого воска (от 60 BYN)" class="tr-btn min-h-[44px] px-4 py-2.5 rounded-[3px] border border-[#111216]/25 hover:border-nrg hover:bg-nrg hover:text-white text-xs sm:text-sm font-semibold text-[#111216]">
+                  Записаться
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5: Полировка фар -->
+          <article class="tr-card group border border-[#E5E4E0] hover:border-[#111216]/35 rounded-[4px] bg-white overflow-hidden flex flex-col">
+            <div class="relative aspect-[16/10] bg-obsidian-900 overflow-hidden">
+              <img src="img/service_headlights.jpg" alt="Полировка фар автомобиля для яркости света ночью" loading="lazy" class="tr-img w-full h-full object-cover">
+              <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-[2px] bg-obsidian-900/90 text-white text-xs font-semibold tabular-nums">
+                от 60&nbsp;BYN / фара
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-medium text-[18px] text-[#111216]">Полировка фар</h3>
+                <p class="mt-2.5 text-sm text-[#52555E] leading-relaxed">
+                  Возвращает оптике прозрачность и&nbsp;яркость светового пучка. В&nbsp;тёмное время суток это прежде всего безопасность водителя, пассажиров и&nbsp;других участников движения.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-[#ECEBE7] flex items-center justify-between gap-3">
+                <span class="font-bold text-[#111216] tabular-nums">от 60&nbsp;BYN <span class="text-xs font-normal text-[#52555E]">за 1 фару</span></span>
+                <button type="button" data-open-booking="Полировка фар (от 60 BYN за 1 фару)" class="tr-btn min-h-[44px] px-4 py-2.5 rounded-[3px] border border-[#111216]/25 hover:border-nrg hover:bg-nrg hover:text-white text-xs sm:text-sm font-semibold text-[#111216]">
+                  Записаться
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Complex Care Strip -->
+        <div class="mt-6 rounded-[4px] bg-obsidian-900 text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 border-l-4 border-nrg">
+          <div class="max-w-2xl">
+            <div class="text-xs font-semibold uppercase tracking-[0.08em] text-nrg-bright mb-1.5">Комплексный уход за автомобилем</div>
+            <p class="text-base sm:text-lg font-medium text-white leading-snug">
+              Нужно освежить машину полностью — и&nbsp;кузов, и&nbsp;салон за&nbsp;один визит? Соберите свой пакет ниже в&nbsp;калькуляторе.
+            </p>
+          </div>
+          <a href="#interactive" class="tr-btn shrink-0 min-h-[44px] inline-flex items-center justify-center px-6 py-3 rounded-[3px] bg-nrg hover:bg-nrg-hover text-white text-sm font-semibold whitespace-nowrap">
+            Собрать комплекс
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE STUDIO SHOWCASE: REAL BEFORE/AFTER SLIDER + REAL-RATE CALCULATOR -->
+    <section id="interactive" class="bg-obsidian-900 text-white py-16 sm:py-24 border-y border-white/10">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl mb-10 sm:mb-12">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-8 h-[2px] bg-nrg"></span>
+            <span class="text-xs font-semibold uppercase tracking-[0.08em] text-nrg-bright">Интерактивная витрина NRG</span>
+          </div>
+          <h2 class="font-display font-medium text-[24px] sm:text-[36px] leading-[1.15] tracking-[-0.02em] text-white">
+            Реальные результаты До&nbsp;/&nbsp;После и&nbsp;расчёт ухода
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-white/70">
+            Слева — живые фото автомобилей, прошедших через наш бокс (потяните оранжевый ползунок). Справа — подбор услуг по&nbsp;базовому прайсу с&nbsp;передачей в&nbsp;заявку.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+          <!-- LEFT: INTERACTIVE BEFORE / AFTER COMPARATOR (5 cols, crisp native scale) -->
+          <div class="lg:col-span-5 bg-obsidian-800 border border-white/10 rounded-[4px] p-4 sm:p-6 shadow-arch-dark">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div>
+                <div class="text-xs uppercase tracking-[0.08em] text-white/50">Реальный кейс студии</div>
+                <div id="ba-title" class="font-display text-base sm:text-lg font-medium text-white mt-0.5">Ford Focus</div>
+              </div>
+              <span id="ba-subtitle" class="px-2.5 py-1 rounded-[2px] bg-white/10 text-[11px] font-medium text-white/85 whitespace-nowrap">
+                Комплексная химчистка
+              </span>
+            </div>
+
+            <!-- Draggable Photo Stage (max-w 360px centered so 293x377 photos stay crisp!) -->
+            <div class="max-w-[360px] mx-auto">
+              <div id="ba-stage" class="ba-stage relative aspect-[3/4] w-full rounded-[3px] overflow-hidden bg-obsidian-950 border border-white/15">
+                <!-- AFTER image (bottom layer, full width) -->
+                <img id="ba-img-after" src="img/ba_focus_after.jpg" alt="Результат после химчистки Ford Focus" class="absolute inset-0 w-full h-full object-cover select-none pointer-events-none">
+
+                <!-- BEFORE image (clipped layer on top) -->
+                <div id="ba-before-wrap" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+                  <img id="ba-img-before" src="img/ba_focus_before.jpg" alt="Состояние до химчистки Ford Focus" class="absolute inset-0 w-full h-full object-cover select-none pointer-events-none">
+                </div>
+
+                <!-- Corner Tags -->
+                <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-[2px] bg-obsidian-950/85 border border-white/15 text-[11px] font-semibold tracking-wider uppercase text-white/90 pointer-events-none">
+                  До
+                </span>
+                <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-[2px] bg-nrg text-[11px] font-semibold tracking-wider uppercase text-white pointer-events-none">
+                  После
+                </span>
+
+                <!-- Vertical Divider & Handle -->
+                <div id="ba-divider" class="ba-handle-area absolute inset-y-0 z-20 w-0.5 bg-nrg pointer-events-none" style="left: 50%;">
+                  <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-[3px] bg-nrg border-2 border-white text-white flex items-center justify-center shadow-lg">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m9 18-6-6 6-6M15 6l6 6-6 6"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Accessible Full-Overlay Range Input -->
+                <input id="ba-range" type="range" min="4" max="96" value="50" aria-label="Сравнить фото до и после" class="ba-range absolute inset-0 z-30 w-full h-full m-0 opacity-0">
+              </div>
+
+              <p class="mt-2.5 text-center text-xs text-white/50">
+                Потяните оранжевый разделитель влево или вправо
+              </p>
+            </div>
+
+            <!-- Car Switcher Tabs (6 real NRG jobs) -->
+            <div class="mt-5 pt-4 border-t border-white/10">
+              <div class="text-[11px] uppercase tracking-[0.08em] text-white/50 mb-2.5">Переключить автомобиль:</div>
+              <div id="ba-tabs" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <button type="button" data-ba-case="focus" class="ba-tab tr-btn min-h-[44px] px-3 py-2.5 rounded-[3px] text-xs font-semibold text-left border bg-nrg border-nrg text-white">
+                  Ford Focus
+                </button>
+                <button type="button" data-ba-case="mazda" class="ba-tab tr-btn min-h-[44px] px-3 py-2.5 rounded-[3px] text-xs font-semibold text-left border bg-obsidian-700 border-white/15 text-white/80 hover:border-white/35">
+                  Mazda CX-5
+                </button>
+                <button type="button" data-ba-case="nissan" class="ba-tab tr-btn min-h-[44px] px-3 py-2.5 rounded-[3px] text-xs font-semibold text-left border bg-obsidian-700 border-white/15 text-white/80 hover:border-white/35">
+                  Nissan Rogue
+                </button>
+                <button type="button" data-ba-case="x3" class="ba-tab tr-btn min-h-[44px] px-3 py-2.5 rounded-[3px] text-xs font-semibold text-left border bg-obsidian-700 border-white/15 text-white/80 hover:border-white/35">
+                  BMW X3
+                </button>
+                <button type="button" data-ba-case="skoda" class="ba-tab tr-btn min-h-[44px] px-3 py-2.5 rounded-[3px] text-xs font-semibold text-left border bg-obsidian-700 border-white/15 text-white/80 hover:border-white/35">
+                  Skoda Fabia
+                </button>
+                <button type="button" data-ba-case="jaguar" class="ba-tab tr-btn min-h-[44px] px-3 py-2.5 rounded-[3px] text-xs font-semibold text-left border bg-obsidian-700 border-white/15 text-white/80 hover:border-white/35">
+                  Jaguar XF
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: INTERACTIVE DETAILING CALCULATOR (7 cols) -->
+          <div class="lg:col-span-7 bg-obsidian-800 border border-white/10 rounded-[4px] p-5 sm:p-8 shadow-arch-dark">
+
+            <!-- Step 1: Body Type -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-nrg-bright">Шаг 1 · Тип кузова</span>
+                <span class="text-xs text-white/50">Учтём при точном расчёте</span>
+              </div>
+              <div id="calc-body-types" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" data-body="Седан" class="calc-body-btn tr-btn min-h-[42px] px-3 py-2.5 rounded-[3px] text-xs sm:text-sm font-semibold border bg-white text-obsidian-900 border-white">
+                  Седан
+                </button>
+                <button type="button" data-body="Хэтчбек / Универсал" class="calc-body-btn tr-btn min-h-[42px] px-3 py-2.5 rounded-[3px] text-xs sm:text-sm font-medium border bg-obsidian-700 text-white/80 border-white/15 hover:border-white/35">
+                  Хэтчбек / Унив.
+                </button>
+                <button type="button" data-body="Кроссовер" class="calc-body-btn tr-btn min-h-[42px] px-3 py-2.5 rounded-[3px] text-xs sm:text-sm font-medium border bg-obsidian-700 text-white/80 border-white/15 hover:border-white/35">
+                  Кроссовер
+                </button>
+                <button type="button" data-body="Внедорожник / Минивэн" class="calc-body-btn tr-btn min-h-[42px] px-3 py-2.5 rounded-[3px] text-xs sm:text-sm font-medium border bg-obsidian-700 text-white/80 border-white/15 hover:border-white/35">
+                  Внедорожник
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Services Selection (100% real base prices from brief.md) -->
+            <div class="mt-7">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-nrg-bright">Шаг 2 · Выберите нужные работы</span>
+                <button type="button" id="calc-reset" class="inline-flex items-center min-h-[40px] text-xs text-white/50 hover:text-white tr-link underline underline-offset-4">
+                  Сбросить выбор
+                </button>
+              </div>
+
+              <div class="space-y-2.5" id="calc-services">
+
+                <!-- Service: Polishing -->
+                <div class="calc-item rounded-[3px] border border-nrg bg-obsidian-700/80 p-3.5 sm:p-4 tr-card" data-service-id="polish" data-price="350" data-name="Полировка кузова" data-selected="true">
+                  <div class="flex items-center justify-between gap-3 cursor-pointer" data-toggle-service>
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="calc-check w-5 h-5 rounded-[2px] border border-nrg bg-nrg text-white flex items-center justify-center shrink-0">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      </span>
+                      <div class="min-w-0">
+                        <div class="text-sm sm:text-[15px] font-semibold text-white">Полировка кузова</div>
+                        <div class="text-xs text-white/60">Защитная, мягкая восстановительная или абразивная</div>
+                      </div>
+                    </div>
+                    <div class="text-sm sm:text-base font-bold text-white tabular-nums shrink-0">от 350&nbsp;BYN</div>
+                  </div>
+                  <!-- Sub-option: Polish type -->
+                  <div id="polish-suboptions" class="mt-3 pt-3 border-t border-white/10 flex flex-wrap gap-2">
+                    <button type="button" data-polish-type="Мягкая восстановительная" class="polish-type-btn tr-btn min-h-[44px] px-3.5 py-2.5 rounded-[2px] text-xs font-semibold bg-nrg text-white border border-nrg">
+                      Мягкая восстановительная
+                    </button>
+                    <button type="button" data-polish-type="Защитная" class="polish-type-btn tr-btn min-h-[44px] px-3.5 py-2.5 rounded-[2px] text-xs font-medium bg-obsidian-900 text-white/75 border border-white/15 hover:border-white/35">
+                      Защитная
+                    </button>
+                    <button type="button" data-polish-type="Абразивная" class="polish-type-btn tr-btn min-h-[44px] px-3.5 py-2.5 rounded-[2px] text-xs font-medium bg-obsidian-900 text-white/75 border border-white/15 hover:border-white/35">
+                      Абразивная
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Service: Ceramic -->
+                <div class="calc-item rounded-[3px] border border-white/15 bg-obsidian-900/60 hover:border-white/30 p-3.5 sm:p-4 tr-card" data-service-id="ceramic" data-price="350" data-name="Керамическое покрытие кузова" data-selected="false">
+                  <div class="flex items-center justify-between gap-3 cursor-pointer" data-toggle-service>
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="calc-check w-5 h-5 rounded-[2px] border border-white/30 bg-transparent text-transparent flex items-center justify-center shrink-0">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      </span>
+                      <div class="min-w-0">
+                        <div class="text-sm sm:text-[15px] font-semibold text-white">Керамическое покрытие кузова</div>
+                        <div class="text-xs text-white/60">Герметизация ЛКП, защита от химии и УФ, зеркальный блеск</div>
+                      </div>
+                    </div>
+                    <div class="text-sm sm:text-base font-bold text-white tabular-nums shrink-0">от 350&nbsp;BYN</div>
+                  </div>
+                </div>
+
+                <!-- Service: Interior Cleaning -->
+                <div class="calc-item rounded-[3px] border border-nrg bg-obsidian-700/80 p-3.5 sm:p-4 tr-card" data-service-id="interior" data-price="300" data-name="Комплексная химчистка салона" data-selected="true">
+                  <div class="flex items-center justify-between gap-3 cursor-pointer" data-toggle-service>
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="calc-check w-5 h-5 rounded-[2px] border border-nrg bg-nrg text-white flex items-center justify-center shrink-0">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      </span>
+                      <div class="min-w-0">
+                        <div class="text-sm sm:text-[15px] font-semibold text-white">Комплексная химчистка салона</div>
+                        <div class="text-xs text-white/60">Глубокая очистка сидений, ковролина, пластика и пятен</div>
+                      </div>
+                    </div>
+                    <div class="text-sm sm:text-base font-bold text-white tabular-nums shrink-0">от 300&nbsp;BYN</div>
+                  </div>
+                </div>
+
+                <!-- Service: Hard Wax -->
+                <div class="calc-item rounded-[3px] border border-white/15 bg-obsidian-900/60 hover:border-white/30 p-3.5 sm:p-4 tr-card" data-service-id="wax" data-price="60" data-name="Нанесение твёрдого воска" data-selected="false">
+                  <div class="flex items-center justify-between gap-3 cursor-pointer" data-toggle-service>
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="calc-check w-5 h-5 rounded-[2px] border border-white/30 bg-transparent text-transparent flex items-center justify-center shrink-0">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      </span>
+                      <div class="min-w-0">
+                        <div class="text-sm sm:text-[15px] font-semibold text-white">Нанесение твёрдого воска</div>
+                        <div class="text-xs text-white/60">Природный воск, гидрофобный слой и блеск более 3 месяцев</div>
+                      </div>
+                    </div>
+                    <div class="text-sm sm:text-base font-bold text-white tabular-nums shrink-0">от 60&nbsp;BYN</div>
+                  </div>
+                </div>
+
+                <!-- Service: Headlights with 1 / 2 count toggle -->
+                <div class="calc-item rounded-[3px] border border-white/15 bg-obsidian-900/60 hover:border-white/30 p-3.5 sm:p-4 tr-card" data-service-id="headlights" data-price="120" data-name="Полировка фар (2 фары)" data-selected="false">
+                  <div class="flex items-center justify-between gap-3 cursor-pointer" data-toggle-service>
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="calc-check w-5 h-5 rounded-[2px] border border-white/30 bg-transparent text-transparent flex items-center justify-center shrink-0">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      </span>
+                      <div class="min-w-0">
+                        <div class="text-sm sm:text-[15px] font-semibold text-white">Полировка фар</div>
+                        <div class="text-xs text-white/60">Яркость оптики и лучшая видимость в тёмное время</div>
+                      </div>
+                    </div>
+                    <div id="headlights-price-label" class="text-sm sm:text-base font-bold text-white tabular-nums shrink-0">от 120&nbsp;BYN</div>
+                  </div>
+                  <div id="headlights-suboptions" class="hidden mt-3 pt-3 border-t border-white/10 flex items-center gap-2">
+                    <button type="button" data-hl-count="1" class="hl-count-btn tr-btn min-h-[44px] px-3.5 py-2.5 rounded-[2px] text-xs font-medium bg-obsidian-900 text-white/75 border border-white/15 tabular-nums">
+                      1 фара · от 60&nbsp;BYN
+                    </button>
+                    <button type="button" data-hl-count="2" class="hl-count-btn tr-btn min-h-[44px] px-3.5 py-2.5 rounded-[2px] text-xs font-semibold bg-nrg text-white border border-nrg tabular-nums">
+                      2 фары · от 120&nbsp;BYN
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Live Telemetry Summary Bar -->
+            <div class="mt-6 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div>
+                <div class="text-xs text-white/55">Базовый ориентир по прайсу (<span id="calc-count-label">выбрано 2 услуги</span>):</div>
+                <div class="mt-1 flex items-baseline gap-2.5">
+                  <span id="calc-total" class="font-display text-2xl sm:text-[30px] font-semibold text-white tabular-nums">от 650&nbsp;BYN</span>
+                </div>
+                <p class="mt-1 text-xs text-white/50 max-w-sm">
+                  Точную цену подтвердим после осмотра состояния ЛКП и салона с учётом типа кузова.
+                </p>
+              </div>
+              <button type="button" id="calc-submit-btn" class="tr-btn w-full sm:w-auto px-6 py-4 rounded-[3px] bg-nrg hover:bg-nrg-hover text-white text-sm sm:text-[15px] font-semibold whitespace-nowrap">
+                Записаться с расчётом
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EDITORIAL APPROACH & WAX VS CERAMIC COMPARISON (Warm Stone #F5F4F2) -->
+    <section id="about" class="bg-stonewarm text-[#111216] py-16 sm:py-24">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-6">
+            <div class="relative rounded-[4px] overflow-hidden bg-obsidian-900 shadow-arch">
+              <img src="img/editorial_gloss.jpg" alt="Зеркальное отражение на отполированном кузове" loading="lazy" class="w-full aspect-[16/10] object-cover">
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-8 h-[2px] bg-nrg"></span>
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[#5B5E68]">Подход студии</span>
+            </div>
+            <h2 class="font-display font-medium text-[24px] sm:text-[32px] leading-[1.18] tracking-[-0.02em] text-[#111216]">
+              Спокойная работа по&nbsp;записи без спешки и&nbsp;конвейера
+            </h2>
+            <p class="mt-4 text-sm sm:text-base text-[#52555E] leading-relaxed">
+              Используем профессиональное полировальное оборудование и&nbsp;проверенные защитные составы, подбирая технологию под конкретный лак, цвет и&nbsp;степень износа салона.
+            </p>
+
+            <!-- Crisp Fact-Based Comparison: Hard Wax vs Ceramic -->
+            <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 rounded-[4px] bg-white border border-[#E4E2DC]">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-display text-sm font-semibold text-[#111216]">Твёрдый воск</h3>
+                  <span class="text-xs font-bold text-nrg tabular-nums">от 60&nbsp;BYN</span>
+                </div>
+                <p class="text-xs sm:text-[13px] text-[#52555E] leading-relaxed">
+                  Природный состав (пчелиный воск и&nbsp;сок пальмовых листьев). Обновляет «влажный» блеск, заполняет микротрещины и&nbsp;держится более 3&nbsp;месяцев.
+                </p>
+              </div>
+              <div class="p-5 rounded-[4px] bg-obsidian-900 text-white border border-obsidian-900">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-display text-sm font-semibold text-white">Керамика ЛКП</h3>
+                  <span class="text-xs font-bold text-nrg-bright tabular-nums">от 350&nbsp;BYN</span>
+                </div>
+                <p class="text-xs sm:text-[13px] text-white/75 leading-relaxed">
+                  Наносится после полировки: глубоко герметизирует поры лака, усиливает антикоррозийную защиту, отталкивает грязь и&nbsp;предотвращает водный камень.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. PORTFOLIO GALLERY: ALL 11 REAL CLIENT JOBS (Pure White #FFFFFF) -->
+    <section id="works" class="bg-white text-[#111216] py-16 sm:py-24">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-8 h-[2px] bg-nrg"></span>
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[#5B5E68]">Портфолио NRG Detailing</span>
+            </div>
+            <h2 class="font-display font-medium text-[26px] sm:text-[36px] leading-[1.15] tracking-[-0.02em] text-[#111216]">
+              Наши реальные работы
+            </h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div id="work-filters" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="work-filter-btn tr-btn min-h-[44px] px-4 py-2.5 rounded-[3px] text-xs sm:text-sm font-semibold bg-obsidian-900 text-white border border-obsidian-900">
+              Все работы (11)
+            </button>
+            <button type="button" data-filter="seats" class="work-filter-btn tr-btn min-h-[44px] px-4 py-2.5 rounded-[3px] text-xs sm:text-sm font-medium bg-white text-[#3F424A] border border-[#DCDAD5] hover:border-[#111216]">
+              Сиденья и кожа
+            </button>
+            <button type="button" data-filter="floor" class="work-filter-btn tr-btn min-h-[44px] px-4 py-2.5 rounded-[3px] text-xs sm:text-sm font-medium bg-white text-[#3F424A] border border-[#DCDAD5] hover:border-[#111216]">
+              Ковролин и консоль
+            </button>
+          </div>
+        </div>
+
+        <!-- Clean 3-column grid (Zero giant white padding!) -->
+        <div id="works-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+          <button type="button" data-cat="seats" data-lightbox-img="img/case_focus.jpg" data-lightbox-title="Ford Focus" data-lightbox-desc="Комплексная химчистка салона — восстановление тканевых сидений от въевшихся пятен и разводов." class="work-card tr-card group text-left rounded-[4px] overflow-hidden border border-[#E5E4E0] hover:border-nrg bg-white">
+            <div class="relative aspect-[16/10] bg-obsidian-900 overflow-hidden">
+              <img src="img/case_focus.jpg" alt="Ford Focus — комплексная химчистка сидений до и после" loading="lazy" class="tr-img w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-display text-sm font-semibold text-[#111216]">Ford Focus</div>
+                <div class="text-xs text-[#5B5E68] mt-0.5">Комплексная химчистка</div>
+              </div>
+              <span class="text-xs font-semibold text-nrg group-hover:translate-x-0.5 tr-link">Увеличить →</span>
+            </div>
+          </button>
+
+          <button type="button" data-cat="floor" data-lightbox-img="img/case_nissan.jpg" data-lightbox-title="Nissan Rogue" data-lightbox-desc="Комплексная химчистка салона — глубокая очистка ковролина и педального узла от соли и грязи." class="work-card tr-card group text-left rounded-[4px] overflow-hidden border border-[#E5E4E0] hover:border-nrg bg-white">
+            <div class="relative aspect-[16/10] bg-obsidian-900 overflow-hidden">
+              <img src="img/case_nissan.jpg" alt="Nissan Rogue — химчистка ковролина и педалей до и после" loading="lazy" class="tr-img w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-display text-sm font-semibold text-[#111216]">Nissan Rogue</div>
+                <div class="text-xs text-[#5B5E68] mt-0.5">Комплексная химчистка</div>
+              </div>
+              <span class="text-xs font-semibold text-nrg group-hover:translate-x-0.5 tr-link">Увеличить →</span>
+            </div>
+          </button>
+
+          <button type="button" data-cat="seats" data-lightbox-img="img/case_audi_a7.jpg" data-lightbox-title="Audi A7" data-lightbox-desc="Комплексная химчистка — деликатная чистка светлой перфорированной кожи." class="work-card tr-card group text-left rounded-[4px] overflow-hidden border border-[#E5E4E0] hover:border-nrg bg-white">
+            <div class="relative aspect-[16/10] bg-obsidian-900 overflow-hidden">
+              <img src="img/case_audi_a7.jpg" alt="Audi A7 — химчистка светлой перфорированной кожи" loading="lazy" class="tr-img w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-display text-sm font-semibold text-[#111216]">Audi A7</div>
+                <div class="text-xs text-[#5B5E68] mt-0.5">Химчистка светлой кожи</div>
+              </div>
+              <span class="text-xs font-semibold text-nrg group-hover:translate-x-0.5 tr-link">Увеличить →</span>
+            </div>
+          </button>
+
+          <button type="button" data-cat="floor" data-lightbox-img="img/case_x3.jpg" data-lightbox-title="BMW X3" data-lightbox-desc="Комплексная химчистка — очистка водительского пространства, площадки отдыха ноги и ковролина." class="work-card tr-card group text-left rounded-[4px] overflow-hidden border border-[#E5E4E0] hover:border-nrg bg-white">
+            <div class="relative aspect-[16/10] bg-obsidian-900 overflow-hidden">
+              <img src="img/case_x3.jpg" alt="BMW X3 — комплексная химчистка салона до и после" loading="lazy" class="tr-img w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-display text-sm font-semibold text-[#111216]">BMW X3</div>
+                <div class="text-xs text-[#5B5E68] mt-0.5">Комплексная химчистка</div>
+              </div>
+              <span class="text-xs font-semibold text-nrg group-hover:translate-x-0.5 tr-link">Увеличить →</span>
+            </div>
+          </button>
+
+          <button type="button" data-cat="seats" data-lightbox-img="img/case_mazda.jpg" data-lightbox-title="Mazda CX-5" data-lightbox-desc="Комплексная химчистка салона — глубокая чистка и освежение передних сидений." class="work-card tr-card group text-left rounded-[4px] overflow-hidden border border-[#E5E4E0] hover:border-nrg bg-white">
+            <div class="relative aspect-[16/10] bg-obsidian-900 overflow-hidden">
+              <img src="img/case_mazda.jpg" alt="Mazda CX-5 — комплексная химчистка до и после" loading="lazy" class="tr-img w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-display text-sm font-semibold text-[#111216]">Mazda CX-5</div>
+                <div class="text-xs text-[#5B5E68] mt-0.5">Комплексная химчистка</div>
+              </div>
+              <span class="text-xs font-semibold text-nrg group-hover:translate-x-0.5 tr-link">Увеличить →</span>
+            </div>
+          </button>
+
+          <button type="button" data-cat="floor" data-lightbox-img="img/case_jaguar.jpg" data-lightbox-title="Jaguar XF" data-lightbox-desc="Комплексная химчистка салона — очистка центральной консоли, кожи и напольного покрытия." class="work-card tr-card group text-left rounded-[4px] overflow-hidden border border-[#E5E4E0] hover:border-nrg bg-white">
+            <div class="relative aspect-[16/10] bg-obsidian-900 overflow-hidden">
+              <img src="img/case_jaguar.jpg" alt="Jaguar XF — комплексная химчистка салона до и после" loading="lazy" class="tr-img w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-display text-sm font-semibold text-[#111216]">Jaguar XF</div>
+                <div class="text-xs text-[#5B5E68] mt-0.5">Комплексная химчистка</div>
+              </div>
+              <span class="text-xs font-semibold text-nrg group-hover:translate-x-0.5 tr-link">Увеличить →</span>
+            </div>
+          </button>
+
+          <!-- Remaining 5 works (revealed on expand or filter) -->
+          <button type="button" data-cat="seats" data-extra-work="true" data-lightbox-img="img/case_audi_a4.jpg" data-lightbox-title="Audi A4" data-lightbox-desc="Комплексная химчистка с разборкой салона — очистка светлых сидений и труднодоступных зон." class="work-card hidden tr-card group text-left rounded-[4px] overflow-hidden border border-[#E5E4E0] hover:border-nrg bg-white">
+            <div class="relative aspect-[16/10] bg-obsidian-900 overflow-hidden">
+              <img src="img/case_audi_a4.jpg" alt="Audi A4 — комплексная химчистка с разборкой салона" loading="lazy" class="tr-img w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-display text-sm font-semibold text-[#111216]">Audi A4</div>
+                <div class="text-xs text-[#5B5E68] mt-0.5">Химчистка с разборкой салона</div>
+              </div>
+              <span class="text-xs font-semibold text-nrg group-hover:translate-x-0.5 tr-link">Увеличить →</span>
+            </div>
+          </button>
+
+          <button type="button" data-cat="seats" data-extra-work="true" data-lightbox-img="img/case_skoda.jpg" data-lightbox-title="Skoda Fabia" data-lightbox-desc="Комплексная химчистка салона — выведение сильных загрязнений с тканевых сидений." class="work-card hidden tr-card group text-left rounded-[4px] overflow-hidden border border-[#E5E4E0] hover:border-nrg bg-white">
+            <div class="relative aspect-[16/10] bg-obsidian-900 overflow-hidden">
+              <img src="img/case_skoda.jpg" alt="Skoda Fabia — комплексная химчистка салона до и после" loading="lazy" class="tr-img w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-display text-sm font-semibold text-[#111216]">Skoda Fabia</div>
+                <div class="text-xs text-[#5B5E68] mt-0.5">Комплексная химчистка</div>
+              </div>
+              <span class="text-xs font-semibold text-nrg group-hover:translate-x-0.5 tr-link">Увеличить →</span>
+            </div>
+          </button>
+
+          <button type="button" data-cat="seats" data-extra-work="true" data-lightbox-img="img/case_passat.jpg" data-lightbox-title="VW Passat" data-lightbox-desc="Комплексная химчистка салона — чистка светлой тканевой обивки сидений." class="work-card hidden tr-card group text-left rounded-[4px] overflow-hidden border border-[#E5E4E0] hover:border-nrg bg-white">
+            <div class="relative aspect-[16/10] bg-obsidian-900 overflow-hidden">
+              <img src="img/case_passat.jpg" alt="VW Passat — комплексная химчистка салона до и после" loading="lazy" class="tr-img w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-display text-sm font-semibold text-[#111216]">VW Passat</div>
+                <div class="text-xs text-[#5B5E68] mt-0.5">Комплексная химчистка</div>
+              </div>
+              <span class="text-xs font-semibold text-nrg group-hover:translate-x-0.5 tr-link">Увеличить →</span>
+            </div>
+          </button>
+
+          <button type="button" data-cat="seats" data-extra-work="true" data-lightbox-img="img/case_opel.jpg" data-lightbox-title="Opel Insignia" data-lightbox-desc="Комплексная химчистка салона — восстановление чистоты тканевой обивки и пластика." class="work-card hidden tr-card group text-left rounded-[4px] overflow-hidden border border-[#E5E4E0] hover:border-nrg bg-white">
+            <div class="relative aspect-[16/10] bg-obsidian-900 overflow-hidden">
+              <img src="img/case_opel.jpg" alt="Opel Insignia — комплексная химчистка салона до и после" loading="lazy" class="tr-img w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-display text-sm font-semibold text-[#111216]">Opel Insignia</div>
+                <div class="text-xs text-[#5B5E68] mt-0.5">Комплексная химчистка</div>
+              </div>
+              <span class="text-xs font-semibold text-nrg group-hover:translate-x-0.5 tr-link">Увеличить →</span>
+            </div>
+          </button>
+
+          <button type="button" data-cat="floor" data-extra-work="true" data-lightbox-img="img/case_x3_2.jpg" data-lightbox-title="BMW X3 (зона водителя)" data-lightbox-desc="Комплексная химчистка — выведение глубоких загрязнений ковролина и педалей." class="work-card hidden tr-card group text-left rounded-[4px] overflow-hidden border border-[#E5E4E0] hover:border-nrg bg-white">
+            <div class="relative aspect-[16/10] bg-obsidian-900 overflow-hidden">
+              <img src="img/case_x3_2.jpg" alt="BMW X3 — химчистка водительского пола до и после" loading="lazy" class="tr-img w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-display text-sm font-semibold text-[#111216]">BMW X3 (зона пола)</div>
+                <div class="text-xs text-[#5B5E68] mt-0.5">Комплексная химчистка</div>
+              </div>
+              <span class="text-xs font-semibold text-nrg group-hover:translate-x-0.5 tr-link">Увеличить →</span>
+            </div>
+          </button>
+
+        </div>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
+          <button type="button" id="toggle-all-works" class="tr-btn w-full sm:w-auto px-6 py-3 rounded-[3px] border border-[#111216]/30 hover:border-obsidian-900 hover:bg-obsidian-900 hover:text-white text-sm font-semibold text-[#111216]">
+            Показать ещё 5 работ
+          </button>
+          <a href="https://www.instagram.com/nrgdtl/" target="_blank" rel="noopener noreferrer" class="tr-link inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#111216] hover:text-nrg">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+            </svg>
+            <span>Свежие проекты в Instagram @nrgdtl →</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. VERIFIED YANDEX MAPS REVIEWS (5.0 / 15 reviews, ORG_ID=126143379770) -->
+    <section id="reviews" class="bg-stonewarm text-[#111216] py-16 sm:py-24 border-t border-[#E4E2DC]">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-5">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-8 h-[2px] bg-nrg"></span>
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[#5B5E68]">Проверенные отзывы</span>
+            </div>
+            <h2 class="font-display font-medium text-[26px] sm:text-[34px] leading-[1.15] tracking-[-0.02em] text-[#111216]">
+              Оценка 5.0 на&nbsp;Яндекс Картах
+            </h2>
+            <p class="mt-4 text-sm sm:text-base text-[#52555E] leading-relaxed">
+              Все отзывы подгружаются напрямую из&nbsp;карточки NRG Detailing на&nbsp;Яндекс Картах — реальные оценки и&nbsp;впечатления автовладельцев Бреста.
+            </p>
+
+            <div class="mt-6 p-6 rounded-[4px] bg-white border border-[#E4E2DC] shadow-arch">
+              <div class="flex items-center gap-4">
+                <div class="font-display text-4xl font-semibold text-[#111216] tabular-nums">5.0</div>
+                <div>
+                  <div class="flex items-center gap-0.5 text-nrg" aria-label="Рейтинг 5 из 5">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                  </div>
+                  <div class="mt-1 text-xs sm:text-sm text-[#52555E]">15 отзывов на Яндекс Картах</div>
+                </div>
+              </div>
+              <div class="mt-5 pt-4 border-t border-[#ECEBE7]">
+                <a href="https://yandex.by/maps/org/nrg_detailing/126143379770/" target="_blank" rel="noopener noreferrer" class="tr-btn min-h-[44px] inline-flex items-center justify-center w-full px-4 py-2.5 rounded-[3px] border border-[#111216]/25 hover:border-obsidian-900 hover:bg-obsidian-900 hover:text-white text-sm font-semibold text-[#111216]">
+                  Открыть все отзывы на Яндекс Картах
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div id="yandex-reviews-slot" class="w-full rounded-[4px] overflow-hidden border border-[#DFDDD7] bg-white shadow-arch" style="height: 600px;">
+              <iframe
+                id="yandex-reviews-iframe"
+                title="Отзывы клиентов о NRG Detailing на Яндекс Картах"
+                src="https://yandex.by/maps-reviews-widget/126143379770?comments"
+                class="w-full h-full border-0"
+                loading="lazy">
+              </iframe>
+            </div>
+            <div id="yandex-reviews-blocked" class="hidden rounded-[4px] border border-[#DFDDD7] bg-white p-8 text-center">
+              <p class="text-sm text-[#52555E]">Виджет отзывов Яндекс Карт отключён в настройках файлов cookie.</p>
+              <button type="button" data-enable-widgets class="mt-4 tr-btn px-5 py-2.5 rounded-[3px] bg-nrg hover:bg-nrg-hover text-white text-sm font-semibold">
+                Включить виджеты Яндекс
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. CONTACTS & YANDEX MAP (Deep Ferrari Obsidian Bookend) -->
+    <section id="contacts" class="bg-obsidian-900 text-white py-16 sm:py-24 border-t border-white/10">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+
+          <!-- Left: 100% Clickable Contacts -->
+          <div class="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-8 h-[2px] bg-nrg"></span>
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-nrg-bright">Контакты и запись</span>
+              </div>
+              <h2 class="font-display font-medium text-[26px] sm:text-[34px] leading-[1.15] tracking-[-0.02em] text-white">
+                Как с нами связаться и&nbsp;приехать
+              </h2>
+              <p class="mt-3 text-sm sm:text-base text-white/70">
+                Позвоните напрямую или оставьте заявку на&nbsp;сайте — подберём удобное окно и&nbsp;подскажем оптимальный комплекс работ.
+              </p>
+
+              <div class="mt-7 space-y-5 border-t border-white/10 pt-6">
+                <!-- Clickable Phones -->
+                <div>
+                  <div class="text-xs uppercase tracking-[0.08em] text-white/50 mb-1">Телефоны (нажмите для звонка)</div>
+                  <div class="flex flex-col">
+                    <a href="tel:+375292260226" class="inline-flex items-center min-h-[44px] text-xl sm:text-2xl font-bold text-white hover:text-nrg-bright tr-link tabular-nums w-fit">
+                      +375 (29) 226-02-26
+                    </a>
+                    <a href="tel:+375445836141" class="inline-flex items-center min-h-[44px] text-base sm:text-lg font-semibold text-white/80 hover:text-nrg-bright tr-link tabular-nums w-fit">
+                      +375 (44) 583-61-41
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Clickable Instagram (Strictly only social channel from original brief) -->
+                <div>
+                  <div class="text-xs uppercase tracking-[0.08em] text-white/50 mb-1.5">Instagram</div>
+                  <a href="https://www.instagram.com/nrgdtl/" target="_blank" rel="noopener noreferrer" class="tr-btn min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-[3px] border border-white/25 hover:border-nrg hover:bg-nrg text-white text-sm font-semibold">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                    </svg>
+                    <span>@nrgdtl</span>
+                  </a>
+                </div>
+
+                <!-- Address -->
+                <div>
+                  <div class="text-xs uppercase tracking-[0.08em] text-white/50 mb-1">Адрес студии</div>
+                  <p class="text-sm sm:text-base text-white/90">
+                    Брестский район, д.&nbsp;Тельмы-1, ул.&nbsp;Полевая, д.&nbsp;21, корп.&nbsp;1
+                  </p>
+                  <a href="https://yandex.by/maps/?pt=23.823958,52.118948&z=16&l=map" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[40px] text-xs font-semibold text-nrg-bright hover:underline underline-offset-4">
+                    Построить маршрут в Яндекс Картах →
+                  </a>
+                </div>
+
+                <!-- Hours + Live Minsk Status -->
+                <div>
+                  <div class="text-xs uppercase tracking-[0.08em] text-white/50 mb-1">График работы</div>
+                  <p class="text-sm sm:text-base text-white/90">Ежедневно 10:00–20:00 (по предварительной записи)</p>
+                  <div class="mt-1.5 inline-flex items-center gap-2 text-xs text-white/75">
+                    <span id="status-dot-contact" class="h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
+                    <span id="status-text-contact">Сейчас принимаем звонки</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8">
+              <button type="button" data-open-booking="Запись из блока контактов" class="tr-btn w-full sm:w-auto px-7 py-3.5 rounded-[3px] bg-nrg hover:bg-nrg-hover text-white text-sm sm:text-[15px] font-semibold">
+                Оставить заявку на запись
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Embedded Yandex Map -->
+          <div class="lg:col-span-7 flex flex-col">
+            <div id="yandex-map-slot" class="w-full h-[360px] sm:h-[440px] lg:h-full lg:min-h-[460px] rounded-[4px] overflow-hidden border border-white/15 bg-obsidian-800 shadow-arch-dark">
+              <iframe
+                id="yandex-map-iframe"
+                title="Карта проезда в студию NRG Detailing (д. Тельмы-1, Брест)"
+                src="https://yandex.by/map-widget/v1/?ll=23.823958%2C52.118948&z=16&pt=23.823958,52.118948,pm2blm"
+                class="w-full h-full border-0"
+                loading="lazy">
+              </iframe>
+            </div>
+            <div id="yandex-map-blocked" class="hidden w-full h-[360px] rounded-[4px] border border-white/15 bg-obsidian-800 p-8 flex-col items-center justify-center text-center">
+              <p class="text-sm text-white/75">Интерактивная карта Яндекс отключена в настройках файлов cookie.</p>
+              <button type="button" data-enable-widgets class="mt-4 tr-btn px-5 py-2.5 rounded-[3px] bg-nrg hover:bg-nrg-hover text-white text-sm font-semibold">
+                Загрузить Яндекс Карту
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (Own solid footer with RB requisites & Law 99-З links — ZERO Tilda promo!) -->
+  <footer class="bg-obsidian-950 text-white/65 border-t border-white/10 pt-10 pb-28 md:pb-10">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div class="flex items-center gap-4">
+          <a href="#top" aria-label="NRG Detailing — наверх">
+            <img src="img/logo.png" alt="NRG Detailing" class="h-10 w-auto object-contain">
+          </a>
+          <div class="text-xs sm:text-sm">
+            <div class="font-semibold text-white">NRG Detailing · Брест</div>
+            <div class="text-white/55">ИП Наумлюк А.В. · УНП 291862381</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs sm:text-sm">
+          <button type="button" data-open-legal="privacy" class="tr-link inline-flex items-center min-h-[40px] py-1.5 hover:text-white underline underline-offset-4 text-left">
+            Политика обработки персональных данных (Закон № 99-З)
+          </button>
+          <button type="button" data-open-cookie-settings class="tr-link inline-flex items-center min-h-[40px] py-1.5 hover:text-white underline underline-offset-4 text-left">
+            Настройки cookie
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-white/45">
+        <p>Информация на сайте носит справочный характер и не является публичной офертой (ст.&nbsp;407 ГК РБ).</p>
+        <p class="whitespace-nowrap">© NRG Detailing, Брест</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY DOCK (<768px): HIDDEN WHILE COOKIE BANNER IS OPEN, STRICTLY ORIGINAL CHANNELS ONLY -->
+  <div id="mobile-dock" class="tr-dock md:hidden fixed bottom-0 inset-x-0 z-30 bg-obsidian-900/95 backdrop-blur-md border-t border-white/15 px-3 py-2 translate-y-full opacity-0 pointer-events-none">
+    <div class="grid grid-cols-3 gap-2">
+      <a href="tel:+375292260226" class="tr-btn min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 rounded-[3px] border border-white/25 text-white text-xs font-semibold">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>Позвонить</span>
+      </a>
+      <a href="https://www.instagram.com/nrgdtl/" target="_blank" rel="noopener noreferrer" class="tr-btn min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 rounded-[3px] border border-white/25 text-white text-xs font-semibold">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+        </svg>
+        <span>Instagram</span>
+      </a>
+      <button type="button" data-open-booking="Запись с нижней панели" class="tr-btn min-h-[44px] flex items-center justify-center py-2.5 rounded-[3px] bg-nrg hover:bg-nrg-hover text-white text-xs font-semibold">
+        Записаться
+      </button>
+    </div>
+  </div>
+
+  <!-- COMPACT COOKIE BANNER (RB Compliance: Visually equal-weight Accept / Reject buttons) -->
+  <div id="cookie-banner" role="region" aria-label="Уведомление о файлах cookie" class="fixed bottom-0 inset-x-0 z-40 bg-obsidian-800/95 backdrop-blur-md border-t border-white/15 text-white px-4 py-3">
+    <div class="max-w-[1380px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 lg:gap-4">
+      <p class="text-[11.5px] sm:text-[13px] text-white/80 leading-snug max-w-3xl">
+        Мы используем технические файлы cookie и, с вашего согласия, карты и виджет отзывов Яндекса.
+        <button type="button" data-open-cookie-settings class="ml-1 text-nrg-bright underline underline-offset-4 hover:text-white tr-link">Настроить</button>
+      </p>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="cookie-accept-all" class="tr-btn flex-1 sm:flex-none min-h-[42px] px-2.5 sm:px-4 py-2 rounded-[3px] bg-white hover:bg-stonewarm text-obsidian-900 border border-white text-[11.5px] sm:text-[13px] font-semibold leading-tight text-center sm:whitespace-nowrap">
+          Принять все
+        </button>
+        <button type="button" id="cookie-reject-opt" class="tr-btn flex-[1.35] sm:flex-none min-h-[42px] px-2.5 sm:px-4 py-2 rounded-[3px] bg-obsidian-700 hover:bg-obsidian-600 text-white border border-white/40 text-[11.5px] sm:text-[13px] font-semibold leading-tight text-center sm:whitespace-nowrap">
+          Отклонить необязательные
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: BOOKING FORM (z-50; legal policy opens ON TOP at z-[60] without clearing fields!) -->
+  <div id="booking-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" aria-hidden="true">
+    <div class="modal-panel w-full max-w-[520px] max-h-[92svh] overflow-y-auto bg-white text-[#111216] rounded-[4px] border border-[#E5E4E0] shadow-arch-dark p-6 sm:p-8 relative">
+      <button type="button" data-close-modal="booking-modal" class="tr-btn absolute top-4 right-4 w-11 h-11 rounded-[3px] border border-[#DCDAD5] hover:border-[#111216] flex items-center justify-center text-[#111216]" aria-label="Закрыть окно записи">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+
+      <div id="booking-form-view">
+        <div class="flex items-center gap-2.5 mb-2">
+          <span class="w-6 h-[2px] bg-nrg"></span>
+          <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[#5B5E68]">Предварительная запись</span>
+        </div>
+        <h3 id="booking-modal-title" class="font-display text-xl sm:text-2xl font-medium text-[#111216] pr-8">
+          Записаться в NRG Detailing
+        </h3>
+
+        <!-- Selected summary box -->
+        <div id="booking-summary-box" class="mt-4 p-3.5 rounded-[3px] bg-stonewarm border-l-4 border-nrg text-xs sm:text-sm text-[#2C2E35]">
+          <div class="font-semibold text-[#111216] mb-0.5">Выбранный запрос:</div>
+          <div id="booking-summary-text">Консультация и запись на детейлинг</div>
+        </div>
+
+        <form id="booking-form" class="mt-5 space-y-4" novalidate>
+          <input type="hidden" id="booking-context-input" name="context" value="">
+
+          <div>
+            <label for="client-name" class="block text-xs font-semibold text-[#2C2E35] mb-1.5">Ваше имя *</label>
+            <input id="client-name" name="name" type="text" required autocomplete="name" placeholder="Например, Андрей" class="w-full px-3.5 py-2.5 rounded-[3px] border border-[#D4D2CC] focus:border-nrg text-sm text-[#111216] bg-white">
+          </div>
+
+          <div>
+            <label for="client-phone" class="block text-xs font-semibold text-[#2C2E35] mb-1.5">Телефон для связи *</label>
+            <input id="client-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="+375 (29) 000-00-00" class="w-full px-3.5 py-2.5 rounded-[3px] border border-[#D4D2CC] focus:border-nrg text-sm text-[#111216] bg-white tabular-nums">
+          </div>
+
+          <div>
+            <label for="client-car" class="block text-xs font-semibold text-[#2C2E35] mb-1.5">Марка и модель авто (необязательно)</label>
+            <input id="client-car" name="car" type="text" placeholder="Например, BMW X3 или Skoda Octavia" class="w-full px-3.5 py-2.5 rounded-[3px] border border-[#D4D2CC] focus:border-nrg text-sm text-[#111216] bg-white">
+          </div>
+
+          <div>
+            <label for="client-comment" class="block text-xs font-semibold text-[#2C2E35] mb-1.5">Пожелания или удобный день</label>
+            <textarea id="client-comment" name="comment" rows="2" placeholder="Удобное время, состояние ЛКП или салона" class="w-full px-3.5 py-2.5 rounded-[3px] border border-[#D4D2CC] focus:border-nrg text-sm text-[#111216] bg-white resize-none"></textarea>
+          </div>
+
+          <!-- RB Law 99-З Consent: required, NO checked, <button> strictly OUTSIDE <label> -->
+          <div class="pt-1 flex items-start gap-2.5">
+            <input id="booking-consent" type="checkbox" required class="mt-0.5 h-4 w-4 rounded-[2px] border-[#BDBBB5] text-nrg accent-[#F26A1B] shrink-0 cursor-pointer">
+            <div class="text-xs text-[#52555E] leading-relaxed">
+              <label for="booking-consent" class="cursor-pointer">
+                Я даю согласие ИП Наумлюк А.В. на обработку моих персональных данных для обратной связи по заявке в соответствии с Законом РБ №&nbsp;99-З и ознакомлен(а) с
+              </label>
+              <button type="button" data-open-legal="privacy" class="text-[#111216] font-semibold underline underline-offset-2 hover:text-nrg tr-link">
+                Политикой обработки персональных данных
+              </button>.
+            </div>
+          </div>
+
+          <p id="booking-error" class="hidden text-xs font-semibold text-red-600"></p>
+
+          <button type="submit" class="tr-btn w-full py-3.5 rounded-[3px] bg-nrg hover:bg-nrg-hover text-white text-sm sm:text-[15px] font-semibold">
+            Отправить заявку на запись
+          </button>
+        </form>
+      </div>
+
+      <!-- Success State -->
+      <div id="booking-success-view" class="hidden py-4 text-center">
+        <div class="w-12 h-12 rounded-[3px] bg-nrg/10 text-nrg mx-auto flex items-center justify-center mb-4">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h3 class="font-display text-xl font-medium text-[#111216]">Заявка принята</h3>
+        <p class="mt-2.5 text-sm text-[#52555E] leading-relaxed">
+          Спасибо! Мы получили ваш запрос и&nbsp;свяжемся с&nbsp;вами в&nbsp;ближайшее рабочее время (ежедневно 10:00–20:00), чтобы согласовать удобное окно.
+        </p>
+        <div class="mt-5 p-3.5 rounded-[3px] bg-stonewarm text-xs text-[#2C2E35] text-left">
+          <div class="font-semibold text-[#111216] mb-1">Если нужно записаться срочно:</div>
+          <a href="tel:+375292260226" class="font-bold text-nrg tabular-nums text-sm">+375 (29) 226-02-26</a>
+        </div>
+        <button type="button" data-close-modal="booking-modal" class="mt-6 tr-btn w-full py-3 rounded-[3px] bg-obsidian-900 hover:bg-obsidian-700 text-white text-sm font-semibold">
+          Вернуться на сайт
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: LIGHTBOX FOR PORTFOLIO WORKS (z-50) -->
+  <div id="lightbox-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="modal-panel w-full max-w-[740px] max-h-[92svh] overflow-y-auto bg-obsidian-900 text-white rounded-[4px] border border-white/15 shadow-arch-dark overflow-hidden">
+      <div class="flex items-center justify-between gap-4 px-5 py-4 border-b border-white/10">
+        <h3 id="lightbox-title" class="font-display text-base sm:text-lg font-medium text-white">Работа студии</h3>
+        <button type="button" data-close-modal="lightbox-modal" class="tr-btn w-11 h-11 rounded-[3px] border border-white/20 hover:border-white flex items-center justify-center text-white" aria-label="Закрыть просмотр">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="bg-obsidian-950 p-3 sm:p-4 flex justify-center">
+        <img id="lightbox-img" src="img/case_focus.jpg" alt="" class="max-h-[58svh] w-auto object-contain rounded-[2px]">
+      </div>
+      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
+        <p id="lightbox-desc" class="text-xs sm:text-sm text-white/75 leading-relaxed"></p>
+        <button type="button" id="lightbox-book-btn" class="tr-btn shrink-0 min-h-[44px] px-5 py-2.5 rounded-[3px] bg-nrg hover:bg-nrg-hover text-white text-sm font-semibold whitespace-nowrap">
+          Хочу такой же результат
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: RB LAW 99-З PRIVACY POLICY (z-[60] — OPENS ON TOP OF BOOKING MODAL WITHOUT CLOSING IT!) -->
+  <div id="legal-modal" class="modal-backdrop fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" aria-hidden="true">
+    <div class="modal-panel w-full max-w-[640px] max-h-[86svh] overflow-y-auto bg-white text-[#111216] rounded-[4px] border border-[#E5E4E0] shadow-arch-dark p-6 sm:p-8 relative">
+      <button type="button" data-close-modal="legal-modal" class="tr-btn absolute top-4 right-4 w-11 h-11 rounded-[3px] border border-[#DCDAD5] hover:border-[#111216] flex items-center justify-center text-[#111216]" aria-label="Закрыть документ">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+
+      <div class="text-xs font-semibold uppercase tracking-[0.08em] text-nrg mb-1.5">Закон РБ № 99-З</div>
+      <h3 id="legal-modal-title" class="font-display text-lg sm:text-xl font-medium text-[#111216] pr-8">
+        Политика обработки персональных данных
+      </h3>
+
+      <div class="mt-4 space-y-3 text-xs sm:text-sm text-[#3F424A] leading-relaxed">
+        <p><strong class="text-[#111216]">Оператор:</strong> ИП Наумлюк А.В., УНП 291862381, адрес: Брестский район, д.&nbsp;Тельмы-1, ул.&nbsp;Полевая, д.&nbsp;21, корп.&nbsp;1, тел.: +375 (29) 226-02-26.</p>
+        <p><strong class="text-[#111216]">Цель и перечень данных:</strong> обработка имени, контактного телефона, марки автомобиля и комментария осуществляется исключительно для обратной связи, расчёта стоимости и предварительной записи на услуги детейлинга в соответствии с Законом Республики Беларусь от 07.05.2021 №&nbsp;99-З «О защите персональных данных».</p>
+        <p><strong class="text-[#111216]">Срок хранения и передача:</strong> данные хранятся в течение срока, необходимого для обработки обращения и оказания услуг, не передаются третьим лицам без законных оснований. Уведомление об использовании файлов cookie и сторонних виджетов (Яндекс Карты, Отзывы) регулируется отдельным выбором пользователя в настройках cookie.</p>
+        <p><strong class="text-[#111216]">Права субъекта персональных данных:</strong> вы вправе в любой момент отозвать согласие, запросить информацию об обработке ваших данных, потребовать их изменения или удаления, обратившись к оператору по телефону +375 (29) 226-02-26 или по указанному адресу.</p>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-[#ECEBE7] flex justify-end">
+        <button type="button" data-close-modal="legal-modal" class="tr-btn min-h-[44px] px-5 py-2.5 rounded-[3px] bg-obsidian-900 hover:bg-obsidian-700 text-white text-sm font-semibold">
+          Понятно, закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: COOKIE SETTINGS (z-[60], 0 PRE-CHECKED OPTIONAL CATEGORIES!) -->
+  <div id="cookie-modal" class="modal-backdrop fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cookie-modal-title" aria-hidden="true">
+    <div class="modal-panel w-full max-w-[520px] max-h-[86svh] overflow-y-auto bg-white text-[#111216] rounded-[4px] border border-[#E5E4E0] shadow-arch-dark p-6 sm:p-7 relative">
+      <button type="button" data-close-modal="cookie-modal" class="tr-btn absolute top-4 right-4 w-11 h-11 rounded-[3px] border border-[#DCDAD5] hover:border-[#111216] flex items-center justify-center text-[#111216]" aria-label="Закрыть настройки cookie">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+
+      <h3 id="cookie-modal-title" class="font-display text-lg sm:text-xl font-medium text-[#111216] pr-8">
+        Настройки файлов cookie
+      </h3>
+      <p class="mt-2 text-xs sm:text-sm text-[#52555E]">
+        Выберите категории файлов cookie. Необязательные категории отключены по умолчанию, пока вы их не разрешите.
+      </p>
+
+      <div class="mt-5 space-y-3">
+        <!-- Strictly Necessary -->
+        <div class="p-3.5 rounded-[3px] bg-stonewarm border border-[#E4E2DC] flex items-start justify-between gap-4">
+          <div>
+            <div class="text-sm font-semibold text-[#111216]">Технические (обязательные)</div>
+            <p class="text-xs text-[#52555E] mt-0.5">Сохраняют ваш выбор настроек cookie и корректную работу форм.</p>
+          </div>
+          <input type="checkbox" checked disabled class="mt-1 h-4 w-4 accent-[#111216] shrink-0" aria-label="Технические cookie всегда включены">
+        </div>
+
+        <!-- Analytics (NOT checked by default!) -->
+        <label class="p-3.5 rounded-[3px] bg-white border border-[#E4E2DC] flex items-start justify-between gap-4 cursor-pointer">
+          <div>
+            <div class="text-sm font-semibold text-[#111216]">Аналитические</div>
+            <p class="text-xs text-[#52555E] mt-0.5">Помогают понимать, какие услуги и разделы сайта полезнее всего посетителям.</p>
+          </div>
+          <input id="cookie-opt-analytics" type="checkbox" class="mt-1 h-4 w-4 accent-[#F26A1B] shrink-0 cursor-pointer">
+        </label>
+
+        <!-- External Widgets: Yandex Maps & Reviews (NOT checked by default!) -->
+        <label class="p-3.5 rounded-[3px] bg-white border border-[#E4E2DC] flex items-start justify-between gap-4 cursor-pointer">
+          <div>
+            <div class="text-sm font-semibold text-[#111216]">Карты и виджет отзывов Яндекс</div>
+            <p class="text-xs text-[#52555E] mt-0.5">Отображают схему проезда в д. Тельмы-1 и живые отзывы с Яндекс Карт.</p>
+          </div>
+          <input id="cookie-opt-widgets" type="checkbox" class="mt-1 h-4 w-4 accent-[#F26A1B] shrink-0 cursor-pointer">
+        </label>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button type="button" id="cookie-save-prefs" class="tr-btn min-h-[44px] py-2.5 px-4 rounded-[3px] bg-obsidian-900 hover:bg-obsidian-700 text-white text-sm font-semibold">
+          Сохранить выбор
+        </button>
+        <button type="button" id="cookie-modal-accept-all" class="tr-btn min-h-[44px] py-2.5 px-4 rounded-[3px] bg-nrg hover:bg-nrg-hover text-white text-sm font-semibold">
+          Принять все
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. LIVE MINSK WORKING HOURS STATUS (Ежедневно 10:00-20:00)
+      --------------------------------------------------------- */
+      function updateMinskStatus() {
+        try {
+          var now = new Date();
+          var fmt = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/Minsk',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          });
+          var parts = fmt.format(now).split(':');
+          var minutes = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+          var isOpen = minutes >= 600 && minutes < 1200; // 10:00 - 20:00
+
+          var dots = [document.getElementById('status-dot-header'), document.getElementById('status-dot-contact')];
+          var headerTxt = document.getElementById('status-text-header');
+          var contactTxt = document.getElementById('status-text-contact');
+
+          dots.forEach(function (dot) {
+            if (!dot) return;
+            dot.classList.remove('bg-emerald-400', 'bg-amber-400');
+            dot.classList.add(isOpen ? 'bg-emerald-400' : 'bg-amber-400');
+          });
+          if (headerTxt) headerTxt.textContent = isOpen ? 'Открыто до 20:00' : 'По записи · с 10:00';
+          if (contactTxt) contactTxt.textContent = isOpen ? 'Сейчас открыто · работаем до 20:00' : 'Сейчас закрыто · откроемся в 10:00 (заявки принимаем круглосуточно)';
+        } catch (e) {}
+      }
+      updateMinskStatus();
+
+      /* ---------------------------------------------------------
+         2. MOBILE MENU (OUTSIDE HEADER)
+      --------------------------------------------------------- */
+      var mobileMenu = document.getElementById('mobile-menu');
+      var menuOpenBtn = document.getElementById('mobile-menu-open');
+      var menuCloseBtn = document.getElementById('mobile-menu-close');
+
+      function openMobileMenu() {
+        if (!mobileMenu) return;
+        mobileMenu.classList.add('is-open');
+        mobileMenu.setAttribute('aria-hidden', 'false');
+        if (menuOpenBtn) menuOpenBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeMobileMenu() {
+        if (!mobileMenu) return;
+        mobileMenu.classList.remove('is-open');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        if (menuOpenBtn) menuOpenBtn.setAttribute('aria-expanded', 'false');
+        updateBodyScrollLock();
+      }
+      if (menuOpenBtn) menuOpenBtn.addEventListener('click', openMobileMenu);
+      if (menuCloseBtn) menuCloseBtn.addEventListener('click', closeMobileMenu);
+      if (mobileMenu) {
+        mobileMenu.addEventListener('click', function (e) {
+          if (e.target === mobileMenu) closeMobileMenu();
+        });
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach(function (el) {
+          el.addEventListener('click', closeMobileMenu);
+        });
+      }
+
+      /* ---------------------------------------------------------
+         3. STACKABLE MODALS (Policy opens ON TOP of Booking!)
+      --------------------------------------------------------- */
+      var modalIds = ['booking-modal', 'lightbox-modal', 'legal-modal', 'cookie-modal'];
+
+      function updateBodyScrollLock() {
+        var anyOpen = modalIds.some(function (id) {
+          var el = document.getElementById(id);
+          return el && el.classList.contains('is-open');
+        }) || (mobileMenu && mobileMenu.classList.contains('is-open'));
+        document.body.style.overflow = anyOpen ? 'hidden' : '';
+      }
+
+      function openModal(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('is-open');
+        el.setAttribute('aria-hidden', 'false');
+        updateBodyScrollLock();
+      }
+
+      function closeModal(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('is-open');
+        el.setAttribute('aria-hidden', 'true');
+        updateBodyScrollLock();
+      }
+
+      modalIds.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', function (e) {
+          if (e.target === el) closeModal(id);
+        });
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeModal(btn.getAttribute('data-close-modal'));
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        // Close topmost open modal first (z-[60] before z-50)
+        var order = ['legal-modal', 'cookie-modal', 'lightbox-modal', 'booking-modal'];
+        for (var i = 0; i < order.length; i++) {
+          var m = document.getElementById(order[i]);
+          if (m && m.classList.contains('is-open')) {
+            closeModal(order[i]);
+            return;
+          }
+        }
+        if (mobileMenu && mobileMenu.classList.contains('is-open')) {
+          closeMobileMenu();
+        }
+      });
+
+      /* ---------------------------------------------------------
+         4. BOOKING MODAL & FORM VALIDATION
+      --------------------------------------------------------- */
+      var bookingForm = document.getElementById('booking-form');
+      var bookingFormView = document.getElementById('booking-form-view');
+      var bookingSuccessView = document.getElementById('booking-success-view');
+      var bookingSummaryText = document.getElementById('booking-summary-text');
+      var bookingContextInput = document.getElementById('booking-context-input');
+      var bookingError = document.getElementById('booking-error');
+
+      function openBookingWithContext(summaryText) {
+        if (bookingFormView) bookingFormView.classList.remove('hidden');
+        if (bookingSuccessView) bookingSuccessView.classList.add('hidden');
+        if (bookingError) bookingError.classList.add('hidden');
+        var txt = summaryText || 'Консультация и запись на детейлинг';
+        if (bookingSummaryText) bookingSummaryText.textContent = txt;
+        if (bookingContextInput) bookingContextInput.value = txt;
+        openModal('booking-modal');
+      }
+
+      document.querySelectorAll('[data-open-booking]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openBookingWithContext(btn.getAttribute('data-open-booking'));
+        });
+      });
+
+      document.querySelectorAll('[data-open-legal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          // Opens z-[60] cleanly ON TOP of booking-modal without closing it!
+          openModal('legal-modal');
+        });
+      });
+
+      if (bookingForm) {
+        bookingForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('client-name').value.trim();
+          var phone = document.getElementById('client-phone').value.trim();
+          var consent = document.getElementById('booking-consent').checked;
+
+          if (!name) {
+            bookingError.textContent = 'Пожалуйста, укажите ваше имя.';
+            bookingError.classList.remove('hidden');
+            document.getElementById('client-name').focus();
+            return;
+          }
+          if (phone.replace(/\D/g, '').length < 7) {
+            bookingError.textContent = 'Пожалуйста, введите корректный номер телефона для связи.';
+            bookingError.classList.remove('hidden');
+            document.getElementById('client-phone').focus();
+            return;
+          }
+          if (!consent) {
+            bookingError.textContent = 'Подтвердите согласие на обработку персональных данных (Закон № 99-З).';
+            bookingError.classList.remove('hidden');
+            document.getElementById('booking-consent').focus();
+            return;
+          }
+
+          bookingError.classList.add('hidden');
+          bookingFormView.classList.add('hidden');
+          bookingSuccessView.classList.remove('hidden');
+          bookingForm.reset();
+        });
+      }
+
+      /* ---------------------------------------------------------
+         5. INTERACTIVE BEFORE / AFTER COMPARATOR (6 REAL CARS)
+      --------------------------------------------------------- */
+      var baCases = {
+        focus: {
+          title: 'Ford Focus',
+          subtitle: 'Комплексная химчистка',
+          before: 'img/ba_focus_before.jpg',
+          after: 'img/ba_focus_after.jpg'
+        },
+        mazda: {
+          title: 'Mazda CX-5',
+          subtitle: 'Комплексная химчистка',
+          before: 'img/ba_mazda_before.jpg',
+          after: 'img/ba_mazda_after.jpg'
+        },
+        nissan: {
+          title: 'Nissan Rogue',
+          subtitle: 'Ковролин и педали',
+          before: 'img/ba_nissan_before.jpg',
+          after: 'img/ba_nissan_after.jpg'
+        },
+        x3: {
+          title: 'BMW X3',
+          subtitle: 'Комплексная химчистка',
+          before: 'img/ba_x3_before.jpg',
+          after: 'img/ba_x3_after.jpg'
+        },
+        skoda: {
+          title: 'Skoda Fabia',
+          subtitle: 'Глубокая чистка сидений',
+          before: 'img/ba_skoda_before.jpg',
+          after: 'img/ba_skoda_after.jpg'
+        },
+        jaguar: {
+          title: 'Jaguar XF',
+          subtitle: 'Консоль и ковролин',
+          before: 'img/ba_jaguar_before.jpg',
+          after: 'img/ba_jaguar_after.jpg'
+        }
+      };
+
+      var baRange = document.getElementById('ba-range');
+      var baBeforeWrap = document.getElementById('ba-before-wrap');
+      var baDivider = document.getElementById('ba-divider');
+      var baImgBefore = document.getElementById('ba-img-before');
+      var baImgAfter = document.getElementById('ba-img-after');
+      var baTitle = document.getElementById('ba-title');
+      var baSubtitle = document.getElementById('ba-subtitle');
+
+      function setBaPosition(pct) {
+        var clamped = Math.max(4, Math.min(96, pct));
+        if (baBeforeWrap) baBeforeWrap.style.clipPath = 'inset(0 ' + (100 - clamped) + '% 0 0)';
+        if (baDivider) baDivider.style.left = clamped + '%';
+        if (baRange) baRange.value = String(clamped);
+      }
+
+      if (baRange) {
+        baRange.addEventListener('input', function () {
+          setBaPosition(parseFloat(baRange.value));
+        });
+      }
+
+      document.querySelectorAll('.ba-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-ba-case');
+          var item = baCases[key];
+          if (!item) return;
+
+          baImgBefore.src = item.before;
+          baImgBefore.alt = 'До химчистки: ' + item.title;
+          baImgAfter.src = item.after;
+          baImgAfter.alt = 'После химчистки: ' + item.title;
+          baTitle.textContent = item.title;
+          baSubtitle.textContent = item.subtitle;
+          setBaPosition(50);
+
+          document.querySelectorAll('.ba-tab').forEach(function (b) {
+            b.classList.remove('bg-nrg', 'border-nrg', 'text-white');
+            b.classList.add('bg-obsidian-700', 'border-white/15', 'text-white/80');
+          });
+          tab.classList.remove('bg-obsidian-700', 'border-white/15', 'text-white/80');
+          tab.classList.add('bg-nrg', 'border-nrg', 'text-white');
+        });
+      });
+
+      /* ---------------------------------------------------------
+         6. INTERACTIVE REAL-RATE CALCULATOR
+      --------------------------------------------------------- */
+      var selectedBodyType = 'Седан';
+      var selectedPolishType = 'Мягкая восстановительная';
+      var headlightsCount = 2;
+
+      var calcItems = Array.prototype.slice.call(document.querySelectorAll('.calc-item'));
+      var calcTotalEl = document.getElementById('calc-total');
+      var calcCountLabel = document.getElementById('calc-count-label');
+      var calcSubmitBtn = document.getElementById('calc-submit-btn');
+      var polishSub = document.getElementById('polish-suboptions');
+      var hlSub = document.getElementById('headlights-suboptions');
+      var hlPriceLabel = document.getElementById('headlights-price-label');
+
+      function updateCalcUI() {
+        var total = 0;
+        var count = 0;
+        calcItems.forEach(function (item) {
+          var active = item.getAttribute('data-selected') === 'true';
+          var id = item.getAttribute('data-service-id');
+          var checkBox = item.querySelector('.calc-check');
+
+          if (active) {
+            item.classList.remove('border-white/15', 'bg-obsidian-900/60');
+            item.classList.add('border-nrg', 'bg-obsidian-700/80');
+            checkBox.classList.remove('border-white/30', 'bg-transparent', 'text-transparent');
+            checkBox.classList.add('border-nrg', 'bg-nrg', 'text-white');
+            total += parseInt(item.getAttribute('data-price'), 10) || 0;
+            count += 1;
+          } else {
+            item.classList.remove('border-nrg', 'bg-obsidian-700/80');
+            item.classList.add('border-white/15', 'bg-obsidian-900/60');
+            checkBox.classList.remove('border-nrg', 'bg-nrg', 'text-white');
+            checkBox.classList.add('border-white/30', 'bg-transparent', 'text-transparent');
+          }
+
+          if (id === 'polish' && polishSub) {
+            polishSub.classList.toggle('hidden', !active);
+          }
+          if (id === 'headlights' && hlSub) {
+            hlSub.classList.toggle('hidden', !active);
+          }
+        });
+
+        if (calcTotalEl) {
+          calcTotalEl.innerHTML = count > 0 ? ('от ' + total + '&nbsp;BYN') : 'Выберите услуги';
+        }
+        if (calcCountLabel) {
+          var word = count === 1 ? 'услуга' : (count >= 2 && count <= 4 ? 'услуги' : 'услуг');
+          calcCountLabel.textContent = count > 0 ? ('выбрано ' + count + ' ' + word) : 'ничего не выбрано';
+        }
+      }
+
+      calcItems.forEach(function (item) {
+        var toggleRow = item.querySelector('[data-toggle-service]');
+        if (!toggleRow) return;
+        toggleRow.addEventListener('click', function () {
+          var active = item.getAttribute('data-selected') === 'true';
+          item.setAttribute('data-selected', active ? 'false' : 'true');
+          updateCalcUI();
+        });
+      });
+
+      // Body type selection
+      document.querySelectorAll('.calc-body-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedBodyType = btn.getAttribute('data-body');
+          document.querySelectorAll('.calc-body-btn').forEach(function (b) {
+            b.classList.remove('bg-white', 'text-obsidian-900', 'border-white', 'font-semibold');
+            b.classList.add('bg-obsidian-700', 'text-white/80', 'border-white/15', 'font-medium');
+          });
+          btn.classList.remove('bg-obsidian-700', 'text-white/80', 'border-white/15', 'font-medium');
+          btn.classList.add('bg-white', 'text-obsidian-900', 'border-white', 'font-semibold');
+        });
+      });
+
+      // Polish sub-type selection
+      document.querySelectorAll('.polish-type-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          selectedPolishType = btn.getAttribute('data-polish-type');
+          document.querySelectorAll('.polish-type-btn').forEach(function (b) {
+            b.classList.remove('bg-nrg', 'text-white', 'border-nrg', 'font-semibold');
+            b.classList.add('bg-obsidian-900', 'text-white/75', 'border-white/15', 'font-medium');
+          });
+          btn.classList.remove('bg-obsidian-900', 'text-white/75', 'border-white/15', 'font-medium');
+          btn.classList.add('bg-nrg', 'text-white', 'border-nrg', 'font-semibold');
+        });
+      });
+
+      // Headlights count toggle (1 or 2)
+      document.querySelectorAll('.hl-count-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          headlightsCount = parseInt(btn.getAttribute('data-hl-count'), 10);
+          var hlCard = document.querySelector('[data-service-id="headlights"]');
+          var price = headlightsCount === 1 ? 60 : 120;
+          if (hlCard) {
+            hlCard.setAttribute('data-price', String(price));
+            hlCard.setAttribute('data-name', headlightsCount === 1 ? 'Полировка фар (1 фара)' : 'Полировка фар (2 фары)');
+          }
+          if (hlPriceLabel) {
+            hlPriceLabel.innerHTML = 'от ' + price + '&nbsp;BYN';
+          }
+          document.querySelectorAll('.hl-count-btn').forEach(function (b) {
+            b.classList.remove('bg-nrg', 'text-white', 'border-nrg', 'font-semibold');
+            b.classList.add('bg-obsidian-900', 'text-white/75', 'border-white/15', 'font-medium');
+          });
+          btn.classList.remove('bg-obsidian-900', 'text-white/75', 'border-white/15', 'font-medium');
+          btn.classList.add('bg-nrg', 'text-white', 'border-nrg', 'font-semibold');
+          updateCalcUI();
+        });
+      });
+
+      var calcResetBtn = document.getElementById('calc-reset');
+      if (calcResetBtn) {
+        calcResetBtn.addEventListener('click', function () {
+          calcItems.forEach(function (item) {
+            item.setAttribute('data-selected', 'false');
+          });
+          updateCalcUI();
+        });
+      }
+
+      if (calcSubmitBtn) {
+        calcSubmitBtn.addEventListener('click', function () {
+          var chosen = [];
+          var total = 0;
+          calcItems.forEach(function (item) {
+            if (item.getAttribute('data-selected') !== 'true') return;
+            var id = item.getAttribute('data-service-id');
+            var name = item.getAttribute('data-name');
+            if (id === 'polish') name += ' (' + selectedPolishType.toLowerCase() + ')';
+            chosen.push(name);
+            total += parseInt(item.getAttribute('data-price'), 10) || 0;
+          });
+          var summary = chosen.length
+            ? ('Кузов: ' + selectedBodyType + ' · ' + chosen.join(' + ') + ' (ориентир от ' + total + ' BYN)')
+            : ('Кузов: ' + selectedBodyType + ' · Подбор комплекса ухода');
+          openBookingWithContext(summary);
+        });
+      }
+      updateCalcUI();
+
+      /* ---------------------------------------------------------
+         7. PORTFOLIO FILTER & LIGHTBOX
+      --------------------------------------------------------- */
+      var worksExpanded = false;
+      var currentFilter = 'all';
+      var workCards = Array.prototype.slice.call(document.querySelectorAll('.work-card'));
+      var toggleAllWorksBtn = document.getElementById('toggle-all-works');
+
+      function applyWorkFilters() {
+        var extraCount = 0;
+        workCards.forEach(function (card) {
+          var cat = card.getAttribute('data-cat');
+          var isExtra = card.getAttribute('data-extra-work') === 'true';
+          var matchesCat = currentFilter === 'all' || cat === currentFilter;
+          var shouldShow = matchesCat && (currentFilter !== 'all' || worksExpanded || !isExtra);
+          card.classList.toggle('hidden', !shouldShow);
+          if (currentFilter === 'all' && isExtra) extraCount++;
+        });
+        if (toggleAllWorksBtn) {
+          if (currentFilter !== 'all') {
+            toggleAllWorksBtn.classList.add('hidden');
+          } else {
+            toggleAllWorksBtn.classList.remove('hidden');
+            toggleAllWorksBtn.textContent = worksExpanded ? 'Свернуть галерею' : ('Показать ещё ' + extraCount + ' работ');
+          }
+        }
+      }
+
+      document.querySelectorAll('.work-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.work-filter-btn').forEach(function (b) {
+            b.classList.remove('bg-obsidian-900', 'text-white', 'border-obsidian-900', 'font-semibold');
+            b.classList.add('bg-white', 'text-[#3F424A]', 'border-[#DCDAD5]', 'font-medium');
+          });
+          btn.classList.remove('bg-white', 'text-[#3F424A]', 'border-[#DCDAD5]', 'font-medium');
+          btn.classList.add('bg-obsidian-900', 'text-white', 'border-obsidian-900', 'font-semibold');
+          applyWorkFilters();
+        });
+      });
+
+      if (toggleAllWorksBtn) {
+        toggleAllWorksBtn.addEventListener('click', function () {
+          worksExpanded = !worksExpanded;
+          applyWorkFilters();
+        });
+      }
+
+      // Lightbox opening
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxTitle = document.getElementById('lightbox-title');
+      var lightboxDesc = document.getElementById('lightbox-desc');
+      var lightboxBookBtn = document.getElementById('lightbox-book-btn');
+      var currentLightboxTitle = '';
+
+      workCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var src = card.getAttribute('data-lightbox-img');
+          var title = card.getAttribute('data-lightbox-title');
+          var desc = card.getAttribute('data-lightbox-desc');
+          currentLightboxTitle = title;
+          lightboxImg.src = src;
+          lightboxImg.alt = title;
+          lightboxTitle.textContent = title;
+          lightboxDesc.textContent = desc;
+          openModal('lightbox-modal');
+        });
+      });
+
+      if (lightboxBookBtn) {
+        lightboxBookBtn.addEventListener('click', function () {
+          closeModal('lightbox-modal');
+          openBookingWithContext('Химчистка / детейлинг по примеру работы: ' + currentLightboxTitle);
+        });
+      }
+
+      /* ---------------------------------------------------------
+         8. COOKIE CONSENT + MOBILE STICKY DOCK COORDINATION
+      --------------------------------------------------------- */
+      var COOKIE_KEY = 'nrgdtl_cookie_prefs_v1';
+      var cookieBanner = document.getElementById('cookie-banner');
+      var mobileDock = document.getElementById('mobile-dock');
+      var optAnalytics = document.getElementById('cookie-opt-analytics');
+      var optWidgets = document.getElementById('cookie-opt-widgets');
+
+      var reviewsSlot = document.getElementById('yandex-reviews-slot');
+      var reviewsBlocked = document.getElementById('yandex-reviews-blocked');
+      var mapSlot = document.getElementById('yandex-map-slot');
+      var mapBlocked = document.getElementById('yandex-map-blocked');
+
+      function showMobileDock(show) {
+        if (!mobileDock) return;
+        if (show) {
+          mobileDock.classList.remove('translate-y-full', 'opacity-0', 'pointer-events-none');
+        } else {
+          mobileDock.classList.add('translate-y-full', 'opacity-0', 'pointer-events-none');
+        }
+      }
+
+      function applyWidgetVisibility(widgetsAllowed) {
+        if (reviewsSlot && reviewsBlocked) {
+          reviewsSlot.classList.toggle('hidden', !widgetsAllowed);
+          reviewsBlocked.classList.toggle('hidden', widgetsAllowed);
+        }
+        if (mapSlot && mapBlocked) {
+          mapSlot.classList.toggle('hidden', !widgetsAllowed);
+          mapBlocked.classList.toggle('hidden', widgetsAllowed);
+          mapBlocked.classList.toggle('flex', !widgetsAllowed);
+        }
+      }
+
+      function saveCookiePrefs(prefs) {
+        try {
+          localStorage.setItem(COOKIE_KEY, JSON.stringify(prefs));
+        } catch (e) {}
+        if (optAnalytics) optAnalytics.checked = !!prefs.analytics;
+        if (optWidgets) optWidgets.checked = !!prefs.widgets;
+        if (cookieBanner) cookieBanner.classList.add('hidden');
+        showMobileDock(true);
+        applyWidgetVisibility(!!prefs.widgets);
+      }
+
+      function initCookies() {
+        var saved = null;
+        try {
+          var raw = localStorage.getItem(COOKIE_KEY);
+          if (raw) saved = JSON.parse(raw);
+        } catch (e) {}
+
+        if (saved && typeof saved === 'object') {
+          if (optAnalytics) optAnalytics.checked = !!saved.analytics;
+          if (optWidgets) optWidgets.checked = !!saved.widgets;
+          if (cookieBanner) cookieBanner.classList.add('hidden');
+          showMobileDock(true);
+          applyWidgetVisibility(!!saved.widgets);
+        } else {
+          // Unsaved state: optional checkboxes STRICTLY unchecked; mobile dock hidden while banner is visible
+          if (optAnalytics) optAnalytics.checked = false;
+          if (optWidgets) optWidgets.checked = false;
+          if (cookieBanner) cookieBanner.classList.remove('hidden');
+          showMobileDock(false);
+        }
+      }
+      initCookies();
+
+      document.getElementById('cookie-accept-all').addEventListener('click', function () {
+        saveCookiePrefs({ necessary: true, analytics: true, widgets: true });
+      });
+      document.getElementById('cookie-reject-opt').addEventListener('click', function () {
+        saveCookiePrefs({ necessary: true, analytics: false, widgets: false });
+      });
+      document.getElementById('cookie-modal-accept-all').addEventListener('click', function () {
+        saveCookiePrefs({ necessary: true, analytics: true, widgets: true });
+        closeModal('cookie-modal');
+      });
+      document.getElementById('cookie-save-prefs').addEventListener('click', function () {
+        saveCookiePrefs({
+          necessary: true,
+          analytics: !!(optAnalytics && optAnalytics.checked),
+          widgets: !!(optWidgets && optWidgets.checked)
+        });
+        closeModal('cookie-modal');
+      });
+
+      document.querySelectorAll('[data-open-cookie-settings]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          // Sync checkboxes strictly from localStorage (never pre-check optional boxes if no consent saved)
+          try {
+            var raw = localStorage.getItem(COOKIE_KEY);
+            if (raw) {
+              var saved = JSON.parse(raw);
+              if (optAnalytics) optAnalytics.checked = !!saved.analytics;
+              if (optWidgets) optWidgets.checked = !!saved.widgets;
+            } else {
+              if (optAnalytics) optAnalytics.checked = false;
+              if (optWidgets) optWidgets.checked = false;
+            }
+          } catch (e) {}
+          openModal('cookie-modal');
+        });
+      });
+
+      document.querySelectorAll('[data-enable-widgets]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          saveCookiePrefs({
+            necessary: true,
+            analytics: !!(optAnalytics && optAnalytics.checked),
+            widgets: true
+          });
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>

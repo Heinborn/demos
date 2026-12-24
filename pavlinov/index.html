@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Усадьба «Павлиново» — загородный отдых, баня и антикварные интерьеры под Барановичами</title>
+  <meta name="description" content="Агроусадьба «Павлиново» в сосновом лесу в 12 км от Барановичей (2 км от трассы М1). Три строения до 15 гостей, русская баня с каминным залом XVIII века и винным погребом, домашняя кухня, байдарки и экскурсии.">
+  <meta property="og:title" content="Усадьба «Павлиново» — загородный отдых в сосновом лесу под Барановичами">
+  <meta property="og:description" content="3 строения с антикварными интерьерами XVIII–XIX веков, русская баня, каминный зал и винный погреб. Рейтинг 5.0 на Яндекс Картах. 12 км от Барановичей.">
+  <meta property="og:image" content="img/hero-estate.jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#0E2019',
+              900: '#142B22',
+              800: '#1B382C',
+              700: '#244A3B',
+              600: '#2E5E4B',
+              100: '#E5EDE9',
+            },
+            oak: {
+              950: '#17120F',
+              900: '#211914',
+              800: '#3B281B',
+              700: '#533927',
+            },
+            paper: {
+              50: '#FCFBF8',
+              100: '#F5F0E6',
+              200: '#EAE1D1',
+              300: '#D9CCB6',
+            },
+            brass: {
+              300: '#DFB676',
+              400: '#C9964D',
+              500: '#B57F35',
+              600: '#9A6826',
+            },
+            ink: {
+              900: '#1C1B18',
+              700: '#454139',
+              500: '#6B6559',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"IBM Plex Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          boxShadow: {
+            frame: '0 20px 44px -18px rgba(20, 43, 34, 0.22), 0 4px 12px -4px rgba(20, 43, 34, 0.10)',
+            card: '0 14px 32px -14px rgba(28, 27, 24, 0.14), 0 2px 6px -2px rgba(28, 27, 24, 0.06)',
+            modal: '0 28px 64px -16px rgba(14, 24, 20, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: #F5F0E6;
+      color: #1C1B18;
+    }
+
+    body {
+      overflow-x: clip;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F5F0E6;
+      color: #1C1B18;
+      -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
+    }
+
+    ::selection {
+      background-color: #1B382C;
+      color: #FCFBF8;
+    }
+
+    :focus-visible {
+      outline: 2px solid #B57F35;
+      outline-offset: 2px;
+    }
+
+    h1, h2 {
+      text-wrap: balance;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    section[id], div[id="contacts"] {
+      scroll-margin-top: 96px;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Sharp-solid architectural button motion (explicit properties only) */
+    .btn-sharp {
+      border-radius: 3px;
+      transition-property: background-color, border-color, color, transform;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-enter);
+      touch-action: manipulation;
+    }
+    .btn-sharp:active {
+      transform: translateY(1px);
+    }
+
+    /* Modal physics: scale(0.96) + opacity */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition-property: opacity;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-exit);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transition-duration: 220ms;
+      transition-timing-function: var(--ease-enter);
+    }
+    .modal-panel {
+      opacity: 0;
+      transform: scale(0.96) translateY(8px);
+      overscroll-behavior: contain;
+      transition-property: opacity, transform;
+      transition-duration: 170ms;
+      transition-timing-function: var(--ease-exit);
+    }
+    .modal-backdrop.is-open .modal-panel {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      transition-duration: 240ms;
+      transition-timing-function: var(--ease-enter);
+    }
+
+    /* Mobile drawer outside header */
+    .mobile-drawer {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition-property: opacity, transform;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-exit);
+    }
+    .mobile-drawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition-duration: 230ms;
+      transition-timing-function: var(--ease-enter);
+    }
+
+    /* Interactive estate atmosphere theme transition */
+    #estate-plan {
+      transition-property: background-color;
+      transition-duration: 260ms;
+      transition-timing-function: var(--ease-enter);
+    }
+    #estate-plan[data-mood="day"] {
+      background-color: #142B22;
+    }
+    #estate-plan[data-mood="evening"] {
+      background-color: #1E1611;
+    }
+    .map-bg {
+      transition-property: fill;
+      transition-duration: 260ms;
+      transition-timing-function: var(--ease-enter);
+    }
+    #estate-plan[data-mood="evening"] .map-bg {
+      fill: #19110C;
+    }
+
+    .zone-hotspot {
+      cursor: pointer;
+      transition-property: fill, stroke, opacity, transform;
+      transition-duration: 200ms;
+      transition-timing-function: var(--ease-enter);
+    }
+    .zone-hotspot:hover .zone-shape {
+      fill-opacity: 0.34;
+    }
+    .zone-hotspot.is-active .zone-shape {
+      fill: #C9964D;
+      fill-opacity: 0.36;
+      stroke: #DFB676;
+      stroke-width: 2.2;
+    }
+    .zone-hotspot.is-active .zone-pin {
+      fill: #C9964D;
+      stroke: #FCFBF8;
+    }
+    .zone-hotspot.is-active .zone-pin-num {
+      fill: #17120F;
+    }
+
+    .stage-img {
+      transition-property: opacity, transform;
+      transition-duration: 240ms;
+      transition-timing-function: var(--ease-enter);
+    }
+    .stage-img.is-switching {
+      opacity: 0.2;
+      transform: scale(1.015);
+    }
+
+    .gallery-card img {
+      transition-property: transform;
+      transition-duration: 260ms;
+      transition-timing-function: var(--ease-enter);
+    }
+    .gallery-card:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Cookie banner & Sticky dock coordination */
+    #cookie-banner {
+      transition-property: opacity, transform;
+      transition-duration: 200ms;
+      transition-timing-function: var(--ease-enter);
+    }
+    #cookie-banner.is-hidden {
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+    }
+
+    #mobile-dock {
+      transition-property: opacity, transform;
+      transition-duration: 200ms;
+      transition-timing-function: var(--ease-enter);
+    }
+    #mobile-dock.is-hidden {
+      opacity: 0;
+      transform: translateY(100%);
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-forest-800 selection:text-paper-50">
+
+  <!-- ==================== HEADER (Single-row 1440px, Mobile Tel + Burger) ==================== -->
+  <header class="sticky top-0 z-40 h-[72px] lg:h-[76px] border-t-[3px] border-t-forest-900 border-b border-b-paper-300/80 bg-paper-100/95 backdrop-blur-md">
+    <div class="mx-auto flex h-full max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-3 whitespace-nowrap shrink-0 group">
+        <span class="flex h-9 w-9 items-center justify-center rounded-[3px] bg-forest-900 text-brass-300 border border-forest-800">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M3 11.5L12 4l9 7.5" stroke-linecap="square"/>
+            <path d="M5.5 10v9.5h13V10" stroke-linecap="square"/>
+            <path d="M10 19.5v-5.5h4v5.5" stroke-linecap="square"/>
+            <path d="M12 4V2" stroke-linecap="square"/>
+          </svg>
+        </span>
+        <span class="flex flex-col leading-tight">
+          <span class="font-serif text-[18px] lg:text-[19px] font-semibold tracking-tight text-forest-950">Павлиново</span>
+          <span class="text-[11px] text-ink-500 hidden sm:block">Агроусадьба · Барановичи</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Основная навигация" class="hidden xl:flex items-center gap-5 text-[14px] font-medium text-ink-700 whitespace-nowrap">
+        <a href="#estate-plan" class="hover:text-forest-900 transition-colors duration-200">План усадьбы</a>
+        <a href="#stay" class="hover:text-forest-900 transition-colors duration-200">Размещение</a>
+        <a href="#heritage" class="hover:text-forest-900 transition-colors duration-200">Наследие и баня</a>
+        <a href="#activities" class="hover:text-forest-900 transition-colors duration-200">Досуг</a>
+        <a href="#reviews" class="hover:text-forest-900 transition-colors duration-200">Отзывы 5.0</a>
+        <a href="#contacts" class="hover:text-forest-900 transition-colors duration-200">Проезд</a>
+      </nav>
+
+      <!-- Desktop Right Controls -->
+      <div class="hidden lg:flex items-center gap-3.5 whitespace-nowrap shrink-0">
+        <div class="hidden xl:flex items-center gap-1.5 text-[12px] text-ink-500 border-r border-paper-300 pr-3.5">
+          <span id="minsk-dot" class="h-2 w-2 rounded-full bg-forest-600 shrink-0"></span>
+          <span id="minsk-status" class="tabular-nums">09:00–21:00</span>
+        </div>
+        <a href="tel:+375297236342" class="text-[14px] font-semibold text-forest-950 hover:text-brass-600 tabular-nums whitespace-nowrap transition-colors duration-200">
+          +375 (29) 723-63-42
+        </a>
+        <button type="button" data-open-booking class="btn-sharp bg-forest-900 hover:bg-forest-800 text-paper-50 px-4 py-2.5 text-[14px] font-medium whitespace-nowrap">
+          Забронировать
+        </button>
+      </div>
+
+      <!-- Mobile Right Controls: ALWAYS visible tel: + burger (>=44px tap targets) -->
+      <div class="flex lg:hidden items-center gap-2 shrink-0">
+        <a href="tel:+375297236342" class="btn-sharp inline-flex h-11 items-center gap-1.5 bg-forest-900 hover:bg-forest-800 text-paper-50 px-3.5 text-[13px] font-medium tabular-nums whitespace-nowrap" aria-label="Позвонить в усадьбу Павлиново">
+          <svg class="h-3.5 w-3.5 text-brass-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>Позвонить</span>
+        </a>
+        <button id="burger-btn" type="button" class="btn-sharp flex h-11 w-11 items-center justify-center border border-paper-300 bg-paper-50 text-forest-950" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+          <svg id="burger-icon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="square"/>
+          </svg>
+          <svg id="close-icon" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke-linecap="square"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE MENU (STRICTLY OUTSIDE </header>, z-[55] > cookie banner) ==================== -->
+  <div id="mobile-menu" class="mobile-drawer fixed inset-x-0 top-[72px] bottom-0 z-[55] bg-forest-950 text-paper-50 lg:hidden overflow-y-auto overscroll-contain">
+    <div class="flex flex-col justify-between min-h-full px-6 py-7">
+      <div>
+        <p class="text-[12px] tracking-wide text-brass-300 mb-4">Навигация по усадьбе</p>
+        <nav class="flex flex-col border-t border-paper-50/15">
+          <a href="#estate-plan" class="mobile-nav-link py-3.5 border-b border-paper-50/15 font-serif text-[22px] text-paper-50 hover:text-brass-300 transition-colors">План усадьбы и баня</a>
+          <a href="#stay" class="mobile-nav-link py-3.5 border-b border-paper-50/15 font-serif text-[22px] text-paper-50 hover:text-brass-300 transition-colors">Размещение (до 15 гостей)</a>
+          <a href="#heritage" class="mobile-nav-link py-3.5 border-b border-paper-50/15 font-serif text-[22px] text-paper-50 hover:text-brass-300 transition-colors">Антиквариат и награды</a>
+          <a href="#activities" class="mobile-nav-link py-3.5 border-b border-paper-50/15 font-serif text-[22px] text-paper-50 hover:text-brass-300 transition-colors">Досуг, байдарки, экскурсии</a>
+          <a href="#gallery" class="mobile-nav-link py-3.5 border-b border-paper-50/15 font-serif text-[22px] text-paper-50 hover:text-brass-300 transition-colors">Фотогалерея</a>
+          <a href="#reviews" class="mobile-nav-link py-3.5 border-b border-paper-50/15 font-serif text-[22px] text-paper-50 hover:text-brass-300 transition-colors">Отзывы гостей (5.0)</a>
+          <a href="#contacts" class="mobile-nav-link py-3.5 border-b border-paper-50/15 font-serif text-[22px] text-paper-50 hover:text-brass-300 transition-colors">Как добраться</a>
+        </nav>
+      </div>
+
+      <div class="mt-8 pt-5 border-t border-paper-50/15 space-y-4">
+        <div class="text-[13px] text-paper-200/80 space-y-1">
+          <p>д. Павлиново, ул. Подлесная, 27</p>
+          <p class="tabular-nums">Приём звонков: ежедневно 09:00–21:00</p>
+        </div>
+        <div class="grid grid-cols-1 gap-2.5">
+          <a href="tel:+375297236342" class="btn-sharp flex items-center justify-center gap-2 border border-brass-400/60 bg-forest-900 py-3 text-[15px] font-medium text-paper-50 tabular-nums">
+            +375 (29) 723-63-42
+          </a>
+          <button type="button" data-open-booking class="btn-sharp w-full bg-brass-500 hover:bg-brass-400 py-3 text-[15px] font-semibold text-forest-950">
+            Уточнить даты и стоимость
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ==================== SECTION 1: HERO (framed-gallery-card: 65% Wide Framed Photo + 35% Calm Vertical Column) ==================== -->
+    <section class="relative bg-paper-100 min-h-[calc(100svh-72px)] lg:h-[calc(100vh-76px)] lg:min-h-[680px] lg:max-h-[860px] flex items-start lg:items-center border-b border-paper-300">
+      <div class="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 pt-3 pb-28 sm:py-6 lg:py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-9 items-center">
+
+          <!-- Left 65% (8 of 12 cols): Crisp Architectural Framed Gallery Photo -->
+          <div class="lg:col-span-8">
+            <figure class="bg-paper-50 p-1.5 sm:p-3 border border-paper-300 shadow-frame">
+              <div class="relative overflow-hidden bg-forest-900 aspect-[16/9.5] sm:aspect-[16/10] lg:aspect-[16/10.5]">
+                <img
+                  src="img/hero-estate.jpg"
+                  alt="Агроусадьба Павлиново в сосновом лесу под Барановичами — главный деревянный дом и ухоженный двор"
+                  fetchpriority="high"
+                  width="1280"
+                  height="960"
+                  class="h-full w-full object-cover object-center"
+                >
+              </div>
+              <figcaption class="flex items-center justify-between gap-2 pt-2 sm:pt-2.5 px-1 text-[11px] sm:text-[12px] text-ink-500">
+                <span class="font-medium text-forest-900 truncate">д.&nbsp;Павлиново · 12&nbsp;км от Барановичей</span>
+                <span class="tabular-nums hidden sm:inline whitespace-nowrap">2&nbsp;км от трассы М1 · Яндекс Карты 5.0 ★ (80&nbsp;отз.)</span>
+                <span class="tabular-nums sm:hidden whitespace-nowrap text-brass-600 font-medium">Яндекс 5.0 ★</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Right 35% (4 of 12 cols): Calm Vertical Meta Column (NO nested cards) -->
+          <div class="lg:col-span-4 flex flex-col justify-center">
+            <div class="hidden lg:block w-10 h-[2px] bg-brass-500 mb-3.5"></div>
+            <p class="text-[11.5px] sm:text-[13px] font-medium tracking-wide text-brass-600 mb-1.5 sm:mb-2.5">
+              Гран-при «Лучшая агроэкоусадьба» · С&nbsp;2010&nbsp;года
+            </p>
+
+            <h1 class="font-serif text-[27px] leading-[1.12] sm:text-[38px] lg:text-[44px] font-semibold tracking-tight text-forest-950 mb-2.5 sm:mb-4">
+              Старинная усадьба в&nbsp;сосновом лесу
+            </h1>
+
+            <p class="text-[13.5px] sm:text-[15px] lg:text-[16px] leading-[1.45] sm:leading-relaxed text-ink-700 mb-3.5 sm:mb-5">
+              Три строения с антикварной мебелью XVIII&#8209;XIX&nbsp;веков, русская баня с каминным залом и винным погребом — тихий отдых в&nbsp;12&nbsp;км от Барановичей.
+            </p>
+
+            <!-- Clean hairline architectural metadata rows -->
+            <dl class="border-t border-paper-300 text-[12.5px] sm:text-[14px] mb-4 sm:mb-5">
+              <div class="flex items-baseline justify-between gap-3 py-1.5 sm:py-2 border-b border-paper-300/80">
+                <dt class="text-ink-500">Адрес</dt>
+                <dd class="font-medium text-forest-950 text-right">д.&nbsp;Павлиново, ул.&nbsp;Подлесная,&nbsp;27</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-3 py-1.5 sm:py-2 border-b border-paper-300/80">
+                <dt class="text-ink-500">Размещение</dt>
+                <dd class="font-medium text-forest-950 text-right tabular-nums">13 спальных мест · до&nbsp;15&nbsp;гостей</dd>
+              </div>
+              <div class="hidden sm:flex items-baseline justify-between gap-3 py-2 border-b border-paper-300/80">
+                <dt class="text-ink-500">Режим</dt>
+                <dd class="font-medium text-forest-950 text-right tabular-nums">Заезд с&nbsp;14:00 · отъезд до&nbsp;12:00</dd>
+              </div>
+            </dl>
+
+            <!-- Single primary sharp-solid CTA + understated secondary link -->
+            <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-2.5">
+              <button type="button" data-open-booking class="btn-sharp min-h-[46px] w-full xl:flex-1 bg-forest-900 hover:bg-forest-800 text-paper-50 px-5 py-3 text-[15px] font-medium text-center">
+                Уточнить даты и стоимость
+              </button>
+              <a href="#estate-plan" class="btn-sharp hidden sm:inline-flex min-h-[46px] items-center justify-center sm:w-auto border border-forest-900/35 hover:border-forest-900 bg-transparent hover:bg-paper-200/70 text-forest-950 px-4 py-3 text-[14px] font-medium text-center whitespace-nowrap">
+                План усадьбы
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: SIGNATURE INTERACTIVE WOW-BLOCK (День / Вечер + SVG Estate Map + Stay Builder) ==================== -->
+    <section id="estate-plan" data-mood="day" class="py-16 lg:py-24 text-paper-50 border-b border-brass-500/20">
+      <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header + Live Day/Evening Switcher -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <p class="text-[13px] font-medium text-brass-300 mb-2">Интерактивный план территории</p>
+            <h2 class="font-serif text-[30px] sm:text-[38px] lg:text-[42px] leading-[1.14] font-medium text-paper-50">
+              Прогуляйтесь по усадьбе днём и&nbsp;вечером у камина
+            </h2>
+            <p class="mt-3 text-[15px] leading-relaxed text-paper-200/80">
+              Нажмите на любую постройку на схеме, переключите время суток и соберите программу отдыха — выбранные параметры сразу перейдут в заявку хозяевам.
+            </p>
+          </div>
+
+          <!-- Real Day / Evening Atmosphere Toggle -->
+          <div class="inline-flex self-start lg:self-end bg-black/25 p-1 border border-paper-50/15 rounded-[3px]" role="group" aria-label="Переключатель атмосферы усадьбы">
+            <button id="mood-day-btn" type="button" class="btn-sharp flex items-center gap-2 px-4 py-2.5 text-[14px] font-medium bg-paper-50 text-forest-950" aria-pressed="true">
+              <svg class="h-4 w-4 text-brass-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+              <span>День в соснах</span>
+            </button>
+            <button id="mood-evening-btn" type="button" class="btn-sharp flex items-center gap-2 px-4 py-2.5 text-[14px] font-medium text-paper-200 hover:text-paper-50" aria-pressed="false">
+              <svg class="h-4 w-4 text-brass-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+              <span>Вечер у камина</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Interactive Split: Left SVG Architectural Plan + Zone List | Right Live Photo & Builder -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+
+          <!-- Left Column (5 cols): Bespoke Architectural SVG Map of Pavlinovo -->
+          <div class="lg:col-span-5 flex flex-col justify-between bg-black/20 border border-paper-50/15 p-4 sm:p-5">
+            <div>
+              <div class="flex items-center justify-between text-[12px] text-paper-200/75 mb-3">
+                <span>Схема усадьбы «Павлиново»</span>
+                <span id="mood-caption" class="text-brass-300 font-medium">Дневной свет · сосновый бор</span>
+              </div>
+
+              <!-- Interactive Architectural Top-Down Estate SVG -->
+              <div class="relative bg-black/25 border border-paper-50/10 p-2">
+                <svg viewBox="0 0 520 370" class="w-full h-auto block select-none" role="img" aria-label="Интерактивная схема строений усадьбы Павлиново">
+                  <!-- Pine forest boundary top & right -->
+                  <rect class="map-bg" x="6" y="6" width="508" height="358" fill="#0F221A" fill-opacity="0.55" stroke="#DFB676" stroke-opacity="0.22" stroke-width="1"/>
+                  <!-- Decorative pine clusters -->
+                  <g fill="#2E5E4B" fill-opacity="0.45" stroke="#DFB676" stroke-opacity="0.2" stroke-width="0.8">
+                    <circle cx="38" cy="36" r="14"/><circle cx="62" cy="30" r="11"/><circle cx="84" cy="40" r="13"/>
+                    <circle cx="430" cy="34" r="14"/><circle cx="458" cy="42" r="16"/><circle cx="484" cy="30" r="12"/>
+                    <circle cx="486" cy="84" r="13"/><circle cx="482" cy="120" r="15"/><circle cx="34" cy="328" r="14"/>
+                  </g>
+                  <!-- Courtyard pathways & cobblestone circle -->
+                  <circle cx="235" cy="212" r="34" fill="none" stroke="#DFB676" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="4 3"/>
+                  <circle cx="235" cy="212" r="12" fill="#2E5E4B" fill-opacity="0.5" stroke="#DFB676" stroke-opacity="0.4"/>
+                  <path d="M235 246 L235 352 M200 212 L135 212 M269 212 L342 212 M235 178 L235 128" stroke="#DFB676" stroke-opacity="0.28" stroke-width="1.4"/>
+                  <!-- Decorative pond -->
+                  <ellipse cx="148" cy="292" rx="34" ry="18" fill="#25545B" fill-opacity="0.5" stroke="#7CC0C9" stroke-opacity="0.45" stroke-width="1"/>
+                  <text x="148" y="295" text-anchor="middle" fill="#D4ECEF" font-size="9" font-family="IBM Plex Sans, sans-serif">водоём</text>
+
+                  <!-- ZONE 1: Основной дом -->
+                  <g class="zone-hotspot is-active" data-zone="main-house" tabindex="0" role="button" aria-label="Основной дом усадьбы">
+                    <rect class="zone-shape" x="150" y="54" width="170" height="72" rx="2" fill="#DFB676" fill-opacity="0.18" stroke="#DFB676" stroke-width="1.5"/>
+                    <text x="235" y="84" text-anchor="middle" fill="#FCFBF8" font-size="12" font-weight="600" font-family="Playfair Display, serif">Основной дом</text>
+                    <text x="235" y="102" text-anchor="middle" fill="#DFB676" font-size="10" font-family="IBM Plex Sans, sans-serif">стол на 12 · изразцовая печь</text>
+                    <circle class="zone-pin" cx="164" cy="68" r="9" fill="#142B22" stroke="#DFB676" stroke-width="1.4"/>
+                    <text class="zone-pin-num" x="164" y="71.5" text-anchor="middle" fill="#FCFBF8" font-size="10" font-weight="600">1</text>
+                  </g>
+
+                  <!-- ZONE 2: Баня и каминный зал -->
+                  <g class="zone-hotspot" data-zone="bathhouse" tabindex="0" role="button" aria-label="Баня и каминный зал XVIII века">
+                    <rect class="zone-shape" x="28" y="148" width="120" height="82" rx="2" fill="#DFB676" fill-opacity="0.14" stroke="#DFB676" stroke-opacity="0.7" stroke-width="1.3"/>
+                    <text x="88" y="182" text-anchor="middle" fill="#FCFBF8" font-size="12" font-weight="600" font-family="Playfair Display, serif">Русская баня</text>
+                    <text x="88" y="198" text-anchor="middle" fill="#E5DEC9" font-size="9.5" font-family="IBM Plex Sans, sans-serif">каминный зал XVIII в.</text>
+                    <text x="88" y="212" text-anchor="middle" fill="#DFB676" font-size="9" font-family="IBM Plex Sans, sans-serif">+ спальня 3–4 чел.</text>
+                    <circle class="zone-pin" cx="42" cy="162" r="9" fill="#142B22" stroke="#DFB676" stroke-width="1.4"/>
+                    <text class="zone-pin-num" x="42" y="165.5" text-anchor="middle" fill="#FCFBF8" font-size="10" font-weight="600">2</text>
+                  </g>
+
+                  <!-- ZONE 3: Винный погреб -->
+                  <g class="zone-hotspot" data-zone="cellar" tabindex="0" role="button" aria-label="Винный погреб в подвале бани">
+                    <rect class="zone-shape" x="28" y="242" width="90" height="62" rx="2" fill="#DFB676" fill-opacity="0.14" stroke="#DFB676" stroke-opacity="0.7" stroke-width="1.3"/>
+                    <text x="73" y="271" text-anchor="middle" fill="#FCFBF8" font-size="11.5" font-weight="600" font-family="Playfair Display, serif">Погреб</text>
+                    <text x="73" y="286" text-anchor="middle" fill="#E5DEC9" font-size="9" font-family="IBM Plex Sans, sans-serif">бочки · медь</text>
+                    <circle class="zone-pin" cx="42" cy="256" r="9" fill="#142B22" stroke="#DFB676" stroke-width="1.4"/>
+                    <text class="zone-pin-num" x="42" y="259.5" text-anchor="middle" fill="#FCFBF8" font-size="10" font-weight="600">3</text>
+                  </g>
+
+                  <!-- ZONE 4: Гостевой домик -->
+                  <g class="zone-hotspot" data-zone="guest-house" tabindex="0" role="button" aria-label="Гостевой домик">
+                    <rect class="zone-shape" x="346" y="156" width="124" height="74" rx="2" fill="#DFB676" fill-opacity="0.14" stroke="#DFB676" stroke-opacity="0.7" stroke-width="1.3"/>
+                    <text x="408" y="188" text-anchor="middle" fill="#FCFBF8" font-size="12" font-weight="600" font-family="Playfair Display, serif">Гостевой дом</text>
+                    <text x="408" y="205" text-anchor="middle" fill="#E5DEC9" font-size="9.5" font-family="IBM Plex Sans, sans-serif">2 спальни по 2 чел.</text>
+                    <circle class="zone-pin" cx="360" cy="170" r="9" fill="#142B22" stroke="#DFB676" stroke-width="1.4"/>
+                    <text class="zone-pin-num" x="360" y="173.5" text-anchor="middle" fill="#FCFBF8" font-size="10" font-weight="600">4</text>
+                  </g>
+
+                  <!-- ZONE 5: Банкетный зал, беседка и барбекю -->
+                  <g class="zone-hotspot" data-zone="terrace" tabindex="0" role="button" aria-label="Банкетный зал, беседка и терраса с барбекю">
+                    <rect class="zone-shape" x="334" y="64" width="124" height="68" rx="2" fill="#DFB676" fill-opacity="0.14" stroke="#DFB676" stroke-opacity="0.7" stroke-width="1.3"/>
+                    <text x="396" y="94" text-anchor="middle" fill="#FCFBF8" font-size="11.5" font-weight="600" font-family="Playfair Display, serif">Зал и барбекю</text>
+                    <text x="396" y="110" text-anchor="middle" fill="#E5DEC9" font-size="9" font-family="IBM Plex Sans, sans-serif">терраса · беседка</text>
+                    <circle class="zone-pin" cx="348" cy="78" r="9" fill="#142B22" stroke="#DFB676" stroke-width="1.4"/>
+                    <text class="zone-pin-num" x="348" y="81.5" text-anchor="middle" fill="#FCFBF8" font-size="10" font-weight="600">5</text>
+                  </g>
+
+                  <!-- ZONE 6: Сосновый бор и спортплощадка -->
+                  <g class="zone-hotspot" data-zone="forest" tabindex="0" role="button" aria-label="Сосновый лес, спортплощадка и озеро">
+                    <rect class="zone-shape" x="282" y="254" width="194" height="72" rx="2" fill="#DFB676" fill-opacity="0.14" stroke="#DFB676" stroke-opacity="0.7" stroke-width="1.3"/>
+                    <text x="379" y="284" text-anchor="middle" fill="#FCFBF8" font-size="11.5" font-weight="600" font-family="Playfair Display, serif">Лес и спортплощадка</text>
+                    <text x="379" y="301" text-anchor="middle" fill="#E5DEC9" font-size="9.5" font-family="IBM Plex Sans, sans-serif">волейбол · озеро 1 км · байдарки</text>
+                    <circle class="zone-pin" cx="296" cy="268" r="9" fill="#142B22" stroke="#DFB676" stroke-width="1.4"/>
+                    <text class="zone-pin-num" x="296" y="271.5" text-anchor="middle" fill="#FCFBF8" font-size="10" font-weight="600">6</text>
+                  </g>
+
+                  <text x="235" y="357" text-anchor="middle" fill="#DFB676" fill-opacity="0.75" font-size="9.5" font-family="IBM Plex Sans, sans-serif">▲ Въезд и парковка · ул. Подлесная, 27</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Fast Clickable Architectural Zone Buttons (Mobile-friendly >=44px tap targets) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2 mt-4" id="zone-tabs">
+              <button type="button" data-zone-btn="main-house" class="btn-sharp min-h-[44px] text-left px-3 py-2.5 text-[13px] border border-brass-400 bg-brass-500/20 text-paper-50 font-medium">
+                1. Основной дом
+              </button>
+              <button type="button" data-zone-btn="bathhouse" class="btn-sharp min-h-[44px] text-left px-3 py-2.5 text-[13px] border border-paper-50/15 bg-white/5 hover:border-paper-50/35 text-paper-200">
+                2. Баня и камин
+              </button>
+              <button type="button" data-zone-btn="cellar" class="btn-sharp min-h-[44px] text-left px-3 py-2.5 text-[13px] border border-paper-50/15 bg-white/5 hover:border-paper-50/35 text-paper-200">
+                3. Винный погреб
+              </button>
+              <button type="button" data-zone-btn="guest-house" class="btn-sharp min-h-[44px] text-left px-3 py-2.5 text-[13px] border border-paper-50/15 bg-white/5 hover:border-paper-50/35 text-paper-200">
+                4. Гостевой дом
+              </button>
+              <button type="button" data-zone-btn="terrace" class="btn-sharp min-h-[44px] text-left px-3 py-2.5 text-[13px] border border-paper-50/15 bg-white/5 hover:border-paper-50/35 text-paper-200">
+                5. Зал и барбекю
+              </button>
+              <button type="button" data-zone-btn="forest" class="btn-sharp min-h-[44px] text-left px-3 py-2.5 text-[13px] border border-paper-50/15 bg-white/5 hover:border-paper-50/35 text-paper-200">
+                6. Лес и озеро
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column (7 cols): Real Photo Stage + Stay Configurator -->
+          <div class="lg:col-span-7 flex flex-col justify-between bg-black/20 border border-paper-50/15 p-4 sm:p-6">
+            <div>
+              <!-- Real Photo Viewport -->
+              <div class="relative overflow-hidden bg-black/40 border border-paper-50/15 aspect-[16/10]">
+                <img
+                  id="zone-stage-img"
+                  src="img/dining-table.jpg"
+                  alt="Основной дом усадьбы Павлиново — антикварный дубовый стол на 12 человек"
+                  loading="lazy"
+                  width="1600"
+                  height="1066"
+                  class="stage-img h-full w-full object-cover object-center"
+                >
+                <div class="absolute bottom-3 left-3 bg-forest-950/85 backdrop-blur-sm border border-paper-50/15 px-3 py-1.5 text-[12px] text-brass-300 font-medium">
+                  <span id="zone-stage-badge">День · Основной дом</span>
+                </div>
+              </div>
+
+              <!-- Active Zone Editorial Description -->
+              <div class="mt-5">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 id="zone-title" class="font-serif text-[24px] sm:text-[28px] font-medium text-paper-50">
+                    Основной дом усадьбы
+                  </h3>
+                  <span id="zone-meta" class="text-[13px] text-brass-300 tabular-nums">
+                    Стол на 12 персон · 3+2 спальных места
+                  </span>
+                </div>
+                <p id="zone-desc" class="mt-2.5 text-[14px] sm:text-[15px] leading-relaxed text-paper-200/85">
+                  Светлая столовая с большим резным столом, антикварной горкой с фигурами, зеркалом с комодом и настоящей изразцовой печью. Оборудованная дубовая кухня, полы с подогревом, санузел с душем и стиральной машиной.
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Stay Constructor (Passes straight to booking modal!) -->
+            <div class="mt-6 pt-5 border-t border-paper-50/15">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">
+                <span class="text-[13px] font-medium text-paper-100">Соберите формат отдыха для заявки:</span>
+                <div class="inline-flex gap-1.5" role="group" aria-label="Количество гостей">
+                  <button type="button" data-guests="2–5 гостей" class="guest-btn btn-sharp min-h-[40px] px-3 py-2 text-[12.5px] border border-brass-400 bg-brass-500/20 text-paper-50 font-medium tabular-nums">2–5 чел.</button>
+                  <button type="button" data-guests="6–10 гостей" class="guest-btn btn-sharp min-h-[40px] px-3 py-2 text-[12.5px] border border-paper-50/20 text-paper-200 hover:border-paper-50/45 tabular-nums">6–10 чел.</button>
+                  <button type="button" data-guests="11–15 гостей" class="guest-btn btn-sharp min-h-[40px] px-3 py-2 text-[12.5px] border border-paper-50/20 text-paper-200 hover:border-paper-50/45 tabular-nums">11–15 чел.</button>
+                </div>
+              </div>
+
+              <!-- Selectable Real Services -->
+              <div class="flex flex-wrap gap-2 mb-5" id="extra-options">
+                <button type="button" data-extra="Русская баня" class="extra-btn btn-sharp min-h-[40px] px-3 py-2 text-[13px] border border-brass-400 bg-brass-500/20 text-paper-50" aria-pressed="true">✓ Русская баня</button>
+                <button type="button" data-extra="Домашняя белорусская кухня" class="extra-btn btn-sharp min-h-[40px] px-3 py-2 text-[13px] border border-paper-50/20 text-paper-200 hover:border-paper-50/45" aria-pressed="false">+ Домашняя кухня</button>
+                <button type="button" data-extra="Сплав на 2-местных байдарках" class="extra-btn btn-sharp min-h-[40px] px-3 py-2 text-[13px] border border-paper-50/20 text-paper-200 hover:border-paper-50/45" aria-pressed="false">+ Байдарки</button>
+                <button type="button" data-extra="Экскурсии (Несвиж / Мир / Жировичи)" class="extra-btn btn-sharp min-h-[40px] px-3 py-2 text-[13px] border border-paper-50/20 text-paper-200 hover:border-paper-50/45" aria-pressed="false">+ Экскурсии</button>
+                <button type="button" data-extra="Мастер-класс (резьба / вышивка)" class="extra-btn btn-sharp min-h-[40px] px-3 py-2 text-[13px] border border-paper-50/20 text-paper-200 hover:border-paper-50/45" aria-pressed="false">+ Мастер-класс</button>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-black/25 border border-paper-50/10 p-3.5">
+                <div class="text-[13px] leading-snug text-paper-200/90">
+                  <div class="text-brass-300 font-medium mb-0.5">Ваш выбор:</div>
+                  <div id="builder-summary">2–5 гостей · День в соснах · Основной дом · Русская баня</div>
+                </div>
+                <button type="button" id="builder-book-btn" class="btn-sharp bg-brass-500 hover:bg-brass-400 text-forest-950 font-semibold px-5 py-3 text-[14px] whitespace-nowrap shrink-0">
+                  Запросить расчёт
+                </button>
+              </div>
+              <p class="mt-2 text-[12px] text-paper-200/60">
+                Цена договорная, оплата в белорусских рублях. Хозяева уточнят свободные даты и точную сумму под вашу компанию.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: ACCOMMODATION (3 Buildings & 13 Beds) ==================== -->
+    <section id="stay" class="py-16 lg:py-24 bg-paper-50 border-b border-paper-300">
+      <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <p class="text-[13px] font-medium text-brass-600 mb-2">Размещение и удобства</p>
+            <h2 class="font-serif text-[30px] sm:text-[38px] lg:text-[42px] leading-[1.14] font-semibold text-forest-950">
+              Три строения для тихого семейного отдыха и тёплых компаний
+            </h2>
+          </div>
+          <p class="text-[14px] sm:text-[15px] text-ink-700 max-w-md md:text-right">
+            Всего <strong class="font-semibold text-forest-950 tabular-nums">13 спальных мест</strong> с комфортным приёмом компаний <strong class="font-semibold text-forest-950 tabular-nums">до&nbsp;15&nbsp;человек</strong>. Заезд с&nbsp;14:00, отъезд до&nbsp;12:00.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+          <!-- Card 1: Main House -->
+          <article class="flex flex-col bg-paper-100 border border-paper-300">
+            <div class="aspect-[4/3] overflow-hidden bg-forest-900">
+              <img src="img/kitchen-oak.jpg" alt="Дубовая кухня ручной работы в основном доме усадьбы Павлиново" loading="lazy" width="1600" height="1066" class="h-full w-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-1 justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[12px] font-medium text-brass-600 mb-2">
+                  <span>Строение 01</span>
+                  <span class="tabular-nums">3 + 2 доп. места</span>
+                </div>
+                <h3 class="font-serif text-[24px] font-semibold text-forest-950 mb-3">Основной дом усадьбы</h3>
+                <p class="text-[14px] leading-relaxed text-ink-700 mb-4">
+                  Атмосфера старинной панской усадьбы: большой стол на&nbsp;12&nbsp;гостей, настоящая изразцовая печь, резная горка и зеркало с комодом.
+                </p>
+                <ul class="space-y-2 text-[13px] text-ink-700 border-t border-paper-300 pt-4">
+                  <li>• 3-местная комната на 2-м этаже + доп. 2 места в доме</li>
+                  <li>• Полная кухня: газовая плита, СВЧ, холодильник</li>
+                  <li>• Санузел с душевой кабиной, стиральная машина, тёплые полы</li>
+                  <li>• Спутниковое ТВ, DVD, стабильный Wi-Fi</li>
+                </ul>
+              </div>
+              <button type="button" data-open-booking data-preset="Основной дом усадьбы" class="btn-sharp mt-6 w-full border border-forest-900 text-forest-950 hover:bg-forest-900 hover:text-paper-50 py-2.5 text-[14px] font-medium">
+                Уточнить свободные даты
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: Bathhouse + Fireplace Hall + Cellar -->
+          <article class="flex flex-col bg-paper-100 border border-paper-300">
+            <div class="aspect-[4/3] overflow-hidden bg-forest-900">
+              <img src="img/fireplace-portal.jpg" alt="Каминный портал XVIII века с живым огнём в усадьбе Павлиново" loading="lazy" width="1280" height="960" class="h-full w-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-1 justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[12px] font-medium text-brass-600 mb-2">
+                  <span>Строение 02</span>
+                  <span class="tabular-nums">3–4 места на 2-м этаже</span>
+                </div>
+                <h3 class="font-serif text-[24px] font-semibold text-forest-950 mb-3">Баня, камин XVIII&nbsp;в. и погреб</h3>
+                <p class="text-[14px] leading-relaxed text-ink-700 mb-4">
+                  Сердце усадьбы: русская парная на дровах, каминный зал с мягкой кожаной мебелью и подвальный винный погреб с коллекцией старинной утвари.
+                </p>
+                <ul class="space-y-2 text-[13px] text-ink-700 border-t border-paper-300 pt-4">
+                  <li>• Русская баня с душевой и комнатой отдыха</li>
+                  <li>• Каминный зал со старинным порталом XVIII&nbsp;века</li>
+                  <li>• Винный погреб: дубовые бочки, медная посуда, 2 старинных буфета</li>
+                  <li>• Уютная мансардная комната на 3–4 человека наверху</li>
+                </ul>
+              </div>
+              <button type="button" data-open-booking data-preset="Баня с каминным залом и погребом" class="btn-sharp mt-6 w-full border border-forest-900 text-forest-950 hover:bg-forest-900 hover:text-paper-50 py-2.5 text-[14px] font-medium">
+                Забронировать с баней
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: Guest House + Terrace -->
+          <article class="flex flex-col bg-paper-100 border border-paper-300">
+            <div class="aspect-[4/3] overflow-hidden bg-forest-900">
+              <img src="img/bedroom-attic.jpg" alt="Светлая деревянная спальня для гостей в усадьбе Павлиново" loading="lazy" width="1600" height="1066" class="h-full w-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-1 justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[12px] font-medium text-brass-600 mb-2">
+                  <span>Строение 03 + двор</span>
+                  <span class="tabular-nums">2 комнаты по 2 места</span>
+                </div>
+                <h3 class="font-serif text-[24px] font-semibold text-forest-950 mb-3">Гостевой домик и терраса</h3>
+                <p class="text-[14px] leading-relaxed text-ink-700 mb-4">
+                  Уединённый деревянный домик для спокойного отдыха, а рядом на ухоженном дворе — беседка в соснах, крытая терраса с барбекю и банкетный зал.
+                </p>
+                <ul class="space-y-2 text-[13px] text-ink-700 border-t border-paper-300 pt-4">
+                  <li>• 2 спальные комнаты по 2 человека (двуспальные кровати)</li>
+                  <li>• Большая крытая терраса с кирпичной печью-барбекю</li>
+                  <li>• Уютная беседка, декоративный водоём и цветники</li>
+                  <li>• Просторный банкетный зал и собственная парковка</li>
+                </ul>
+              </div>
+              <button type="button" data-open-booking data-preset="Гостевой домик и вся усадьба" class="btn-sharp mt-6 w-full border border-forest-900 text-forest-950 hover:bg-forest-900 hover:text-paper-50 py-2.5 text-[14px] font-medium">
+                Узнать стоимость аренды
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Honest Terms Strip -->
+        <div class="mt-8 bg-forest-900 text-paper-50 p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 border border-forest-800">
+          <div>
+            <div class="text-[12px] text-brass-300 mb-1">Оплата</div>
+            <div class="text-[14px] font-medium">Цена договорная, в белорусских рублях (BYN)</div>
+          </div>
+          <div>
+            <div class="text-[12px] text-brass-300 mb-1">Вместимость</div>
+            <div class="text-[14px] font-medium tabular-nums">13 спальных мест · до 15 человек</div>
+          </div>
+          <div>
+            <div class="text-[12px] text-brass-300 mb-1">Заезд и отъезд</div>
+            <div class="text-[14px] font-medium tabular-nums">Заезд с 14:00 · отъезд до 12:00</div>
+          </div>
+          <div>
+            <div class="text-[12px] text-brass-300 mb-1">Удобства на месте</div>
+            <div class="text-[14px] font-medium">Парковка · Wi-Fi · мангал и дрова</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: HERITAGE, HOSTS & REAL AWARDS (Deep Charcoal Oak Contrast Band) ==================== -->
+    <section id="heritage" class="py-16 lg:py-24 bg-oak-950 text-paper-50 border-b border-brass-500/20">
+      <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Visual Composition: Antique Interiors + Real Grand-Prix Award Photo -->
+          <div class="lg:col-span-6 grid grid-cols-12 gap-3.5">
+            <div class="col-span-12 overflow-hidden border border-paper-50/15 bg-oak-900 aspect-[16/10]">
+              <img src="img/main-dining.jpg" alt="Винный погреб усадьбы Павлиново с медной посудой, дубовым столом и кованой люстрой" loading="lazy" width="1600" height="1066" class="h-full w-full object-cover">
+            </div>
+            <div class="col-span-7 overflow-hidden border border-paper-50/15 bg-oak-900 aspect-[4/3]">
+              <img src="img/antique-mirror.jpg" alt="Старинное резное зеркало и комод в интерьере усадьбы Павлиново" loading="lazy" width="1600" height="1066" class="h-full w-full object-cover">
+            </div>
+            <div class="col-span-5 overflow-hidden border border-paper-50/15 bg-oak-900 aspect-[4/3]">
+              <img src="img/award-grandprix.jpg" alt="Диплом и статуэтка Гран-при Лучшая агроэкоусадьба 2010 года Белагропромбанка" loading="lazy" width="1000" height="750" class="h-full w-full object-cover">
+            </div>
+          </div>
+
+          <!-- Right Editorial Story & Awards Chronicle -->
+          <div class="lg:col-span-6">
+            <p class="text-[13px] font-medium text-brass-300 mb-2">Хозяева и характер усадьбы</p>
+            <h2 class="font-serif text-[30px] sm:text-[38px] leading-[1.15] font-medium text-paper-50 mb-5">
+              Создано руками Валерия и&nbsp;Елены Онипченко
+            </h2>
+            <div class="space-y-4 text-[15px] leading-relaxed text-paper-200/85">
+              <p>
+                Прежде чем открыть двери гостям, хозяева много лет собирали и бережно реставрировали антикварную мебель, старинные буфеты, бочки, весы и медную утварь. Сегодня эти вещи живут в интерьерах усадьбы, а не за музейным стеклом.
+              </p>
+              <p>
+                Валерий увлекается резьбой по дереву — часть мебели в доме сделана им самим, а ещё он свободно общается на разговорном немецком языке. Елена увлекается вышиванием и по договорённости готовит для гостей домашнюю белорусскую кухню: овощной салат, мясную нарезку и горячее блюдо по заказному меню.
+              </p>
+            </div>
+
+            <!-- Real Awards Chronicle -->
+            <div class="mt-8 pt-6 border-t border-paper-50/15">
+              <h3 class="text-[13px] font-medium tracking-wide text-brass-300 mb-4">Признание республиканских и областных конкурсов</h3>
+              <ul class="space-y-3 text-[14px]">
+                <li class="flex gap-4 items-baseline border-b border-paper-50/10 pb-2.5">
+                  <span class="font-serif text-[18px] text-brass-300 tabular-nums shrink-0">2014</span>
+                  <span class="text-paper-100">Победитель конкурса на лучшую агроэкоусадьбу Брестской области в номинации «Стиль и гармония»</span>
+                </li>
+                <li class="flex gap-4 items-baseline border-b border-paper-50/10 pb-2.5">
+                  <span class="font-serif text-[18px] text-brass-300 tabular-nums shrink-0">2012</span>
+                  <span class="text-paper-100">Лауреат областного конкурса в номинации «Здоровый образ жизни»</span>
+                </li>
+                <li class="flex gap-4 items-baseline border-b border-paper-50/10 pb-2.5">
+                  <span class="font-serif text-[18px] text-brass-300 tabular-nums shrink-0">2011</span>
+                  <span class="text-paper-100">Победитель конкурса Брестской области в номинации «Здоровый образ жизни»</span>
+                </li>
+                <li class="flex gap-4 items-baseline">
+                  <span class="font-serif text-[18px] text-brass-300 tabular-nums shrink-0">2010</span>
+                  <span class="text-paper-100">Гран-при республиканского конкурса «Лучшая агроэкоусадьба 2010» (ОАО «Белагропромбанк»)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: ACTIVITIES, EXCURSIONS & NATURE ==================== -->
+    <section id="activities" class="py-16 lg:py-24 bg-paper-100 border-b border-paper-300">
+      <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <p class="text-[13px] font-medium text-brass-600 mb-2">Досуг в любое время года</p>
+          <h2 class="font-serif text-[30px] sm:text-[38px] lg:text-[42px] leading-[1.14] font-semibold text-forest-950">
+            От русской парной и байдарок до&nbsp;замков и&nbsp;мастер-классов
+          </h2>
+          <p class="mt-3 text-[15px] text-ink-700 leading-relaxed">
+            За забором начинается сосновый лес с ягодами и грибами, в&nbsp;1&nbsp;км — озеро с пляжем и санаторий «Чабарок», а рядом — историческое поместье Яна Оттона Бохвица.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Activity 1 -->
+          <div class="bg-paper-50 border border-paper-300 flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden bg-forest-900">
+              <img src="img/sauna-steam.jpg" alt="Парная русской бани в усадьбе Павлиново" loading="lazy" width="800" height="600" class="h-full w-full object-cover">
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-[21px] font-semibold text-forest-950 mb-2">Русская баня и каминный зал</h3>
+                <p class="text-[14px] leading-relaxed text-ink-700">
+                  Жаркая баня на дровах с выходом в каминный зал XVIII&nbsp;века и прохладный винный погреб. Зимой после прогулки особенно уютно у изразцовой печи.
+                </p>
+              </div>
+              <button type="button" data-open-booking data-preset="Баня и каминный зал" class="mt-3 self-start inline-flex min-h-[40px] items-center text-[13px] font-semibold text-forest-900 hover:text-brass-600 underline decoration-forest-900/30 underline-offset-4 transition-colors">
+                Обсудить при бронировании →
+              </button>
+            </div>
+          </div>
+
+          <!-- Activity 2 -->
+          <div class="bg-paper-50 border border-paper-300 flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden bg-forest-900">
+              <img src="img/wine-barrels.jpg" alt="Уголок домашней белорусской кухни и старинной утвари в погребе усадьбы" loading="lazy" width="1600" height="1066" class="h-full w-full object-cover">
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-[21px] font-semibold text-forest-950 mb-2">Домашняя белорусская кухня</h3>
+                <p class="text-[14px] leading-relaxed text-ink-700">
+                  Питание по предварительной договорённости: блюда белорусской кухни — овощной салат, мясная нарезка и горячее блюдо по заказному меню. Рядом есть пасека с натуральным мёдом.
+                </p>
+              </div>
+              <button type="button" data-open-booking data-preset="Отдых с домашней белорусской кухней" class="mt-3 self-start inline-flex min-h-[40px] items-center text-[13px] font-semibold text-forest-900 hover:text-brass-600 underline decoration-forest-900/30 underline-offset-4 transition-colors">
+                Заказать ужин к приезду →
+              </button>
+            </div>
+          </div>
+
+          <!-- Activity 3 -->
+          <div class="bg-paper-50 border border-paper-300 flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden bg-forest-900">
+              <img src="img/sport-pine.jpg" alt="Оборудованная спортивная площадка для волейбола и бадминтона на опушке соснового леса" loading="lazy" width="1600" height="1066" class="h-full w-full object-cover">
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-[21px] font-semibold text-forest-950 mb-2">Байдарки, велосипеды и спорт</h3>
+                <p class="text-[14px] leading-relaxed text-ink-700">
+                  Путешествия по рекам и озёрам края на 2-местных байдарках, волейбол и бадминтон на оборудованной площадке, велосипеды. Зимой — лыжи, лыжероллерная трасса (10&nbsp;км) и ледовый дворец.
+                </p>
+              </div>
+              <button type="button" data-open-booking data-preset="Активный отдых и сплав на байдарках" class="mt-3 self-start inline-flex min-h-[40px] items-center text-[13px] font-semibold text-forest-900 hover:text-brass-600 underline decoration-forest-900/30 underline-offset-4 transition-colors">
+                Уточнить маршруты на байдарках →
+              </button>
+            </div>
+          </div>
+
+          <!-- Activity 4 -->
+          <div class="bg-paper-50 border border-paper-300 flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden bg-forest-900">
+              <img src="img/courtyard.jpg" alt="Двор усадьбы Павлиново с деревянными домами и кирпичным погребом" loading="lazy" width="1280" height="960" class="h-full w-full object-cover">
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-[21px] font-semibold text-forest-950 mb-2">Экскурсии и санаторий «Чабарок»</h3>
+                <p class="text-[14px] leading-relaxed text-ink-700">
+                  Хозяева организуют поездки в Несвижский и Мирский замки, Жировичский монастырь, Барановичский музей ж/д техники и поместье Бохвицев. В&nbsp;1&nbsp;км — санаторий «Чабарок» (лечение и зимний бассейн).
+                </p>
+              </div>
+              <button type="button" data-open-booking data-preset="Проживание + экскурсионная программа" class="mt-3 self-start inline-flex min-h-[40px] items-center text-[13px] font-semibold text-forest-900 hover:text-brass-600 underline decoration-forest-900/30 underline-offset-4 transition-colors">
+                Запланировать экскурсию →
+              </button>
+            </div>
+          </div>
+
+          <!-- Activity 5 -->
+          <div class="bg-paper-50 border border-paper-300 flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden bg-forest-900">
+              <img src="img/fireplace-lounge.jpg" alt="Комната отдыха в бане с кожаными креслами, камином и банными шапками" loading="lazy" width="1600" height="1066" class="h-full w-full object-cover">
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-[21px] font-semibold text-forest-950 mb-2">Мастер-классы от хозяев</h3>
+                <p class="text-[14px] leading-relaxed text-ink-700">
+                  Валерий и Елена радушно делятся ремеслом: гости могут попробовать резьбу по дереву и традиционное вышивание в спокойной обстановке усадьбы.
+                </p>
+              </div>
+              <button type="button" data-open-booking data-preset="Мастер-класс по резьбе по дереву / вышивке" class="mt-3 self-start inline-flex min-h-[40px] items-center text-[13px] font-semibold text-forest-900 hover:text-brass-600 underline decoration-forest-900/30 underline-offset-4 transition-colors">
+                Записаться на урок мастерства →
+              </button>
+            </div>
+          </div>
+
+          <!-- Activity 6 -->
+          <div class="bg-paper-50 border border-paper-300 flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden bg-forest-900">
+              <img src="img/bbq-zone.jpg" alt="Кирпичная печь-барбекю под крытым навесом с дровами" loading="lazy" width="800" height="600" class="h-full w-full object-cover">
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-[21px] font-semibold text-forest-950 mb-2">Беседка, терраса и печь-барбекю</h3>
+                <p class="text-[14px] leading-relaxed text-ink-700">
+                  Просторная крытая терраса с кирпичной печью-барбекю, уютная деревянная беседка в тени сосен и большой банкетный зал для семейных праздников.
+                </p>
+              </div>
+              <button type="button" data-open-booking data-preset="Аренда усадьбы для семейного праздника" class="mt-3 self-start inline-flex min-h-[40px] items-center text-[13px] font-semibold text-forest-900 hover:text-brass-600 underline decoration-forest-900/30 underline-offset-4 transition-colors">
+                Обсудить дату праздника →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: REAL PHOTO GALLERY + LIGHTBOX ==================== -->
+    <section id="gallery" class="py-16 lg:py-24 bg-paper-50 border-b border-paper-300">
+      <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-[13px] font-medium text-brass-600 mb-2">Настоящие кадры усадьбы</p>
+            <h2 class="font-serif text-[30px] sm:text-[38px] leading-[1.14] font-semibold text-forest-950">
+              Фотогалерея Павлиново
+            </h2>
+          </div>
+
+          <!-- Clean Gallery Filter -->
+          <div class="flex flex-wrap gap-2" id="gallery-filters" role="group" aria-label="Фильтр фотографий">
+            <button type="button" data-filter="all" class="gallery-filter-btn btn-sharp min-h-[42px] px-4 py-2 text-[13px] font-medium bg-forest-900 text-paper-50">Все фото</button>
+            <button type="button" data-filter="territory" class="gallery-filter-btn btn-sharp min-h-[42px] px-4 py-2 text-[13px] font-medium border border-paper-300 text-ink-700 hover:border-forest-900">Территория</button>
+            <button type="button" data-filter="interiors" class="gallery-filter-btn btn-sharp min-h-[42px] px-4 py-2 text-[13px] font-medium border border-paper-300 text-ink-700 hover:border-forest-900">Интерьеры</button>
+            <button type="button" data-filter="bath" class="gallery-filter-btn btn-sharp min-h-[42px] px-4 py-2 text-[13px] font-medium border border-paper-300 text-ink-700 hover:border-forest-900">Баня и погреб</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4" id="gallery-grid">
+          <button type="button" data-cat="territory" data-src="img/hero-estate.jpg" data-cap="Главный дом усадьбы «Павлиново» в сосновом лесу" class="gallery-card group text-left overflow-hidden border border-paper-300 bg-paper-100 aspect-[4/3] relative">
+            <img src="img/hero-estate.jpg" alt="Главный дом усадьбы Павлиново" loading="lazy" width="1280" height="960" class="h-full w-full object-cover">
+            <span class="sr-only">Увеличить: Главный дом усадьбы</span>
+          </button>
+          <button type="button" data-cat="interiors" data-src="img/banquet-hall.jpg" data-cap="Просторный банкетный зал с деревянными балками и каминным порталом" class="gallery-card group text-left overflow-hidden border border-paper-300 bg-paper-100 aspect-[4/3] relative">
+            <img src="img/banquet-hall.jpg" alt="Банкетный зал усадьбы Павлиново" loading="lazy" width="1280" height="960" class="h-full w-full object-cover">
+            <span class="sr-only">Увеличить: Банкетный зал</span>
+          </button>
+          <button type="button" data-cat="bath" data-src="img/evening-candle.jpg" data-cap="Кованая дубовая люстра в винном погребе бани" class="gallery-card group text-left overflow-hidden border border-paper-300 bg-paper-100 aspect-[4/3] relative">
+            <img src="img/evening-candle.jpg" alt="Кованая люстра в винном погребе" loading="lazy" width="1600" height="1066" class="h-full w-full object-cover">
+            <span class="sr-only">Увеличить: Люстра в винном погребе</span>
+          </button>
+          <button type="button" data-cat="bath" data-src="img/evening-fireplace.jpg" data-cap="Антикварный резной камин в комнате отдыха бани" class="gallery-card group text-left overflow-hidden border border-paper-300 bg-paper-100 aspect-[4/3] relative">
+            <img src="img/evening-fireplace.jpg" alt="Резной камин в бане" loading="lazy" width="1600" height="1066" class="h-full w-full object-cover">
+            <span class="sr-only">Увеличить: Резной камин в бане</span>
+          </button>
+          <button type="button" data-cat="territory" data-src="img/gazebo.jpg" data-cap="Уютная деревянная беседка под соснами" class="gallery-card group text-left overflow-hidden border border-paper-300 bg-paper-100 aspect-[4/3] relative">
+            <img src="img/gazebo.jpg" alt="Деревянная беседка в сосновом лесу" loading="lazy" width="1600" height="1066" class="h-full w-full object-cover">
+            <span class="sr-only">Увеличить: Беседка в сосновом лесу</span>
+          </button>
+          <button type="button" data-cat="interiors" data-src="img/dining-table.jpg" data-cap="Столовая основного дома со столом на 12 гостей и резной горкой" class="gallery-card group text-left overflow-hidden border border-paper-300 bg-paper-100 aspect-[4/3] relative">
+            <img src="img/dining-table.jpg" alt="Столовая основного дома усадьбы" loading="lazy" width="1600" height="1066" class="h-full w-full object-cover">
+            <span class="sr-only">Увеличить: Столовая основного дома</span>
+          </button>
+          <button type="button" data-cat="bath" data-src="img/wine-cellar.jpg" data-cap="Коллекция старинной медной посуды, весов и винных стеллажей в погребе" class="gallery-card group text-left overflow-hidden border border-paper-300 bg-paper-100 aspect-[4/3] relative">
+            <img src="img/wine-cellar.jpg" alt="Винный погреб и старинная медная посуда" loading="lazy" width="1600" height="1066" class="h-full w-full object-cover">
+            <span class="sr-only">Увеличить: Винный погреб</span>
+          </button>
+          <button type="button" data-cat="territory" data-src="img/winter-twilight.jpg" data-cap="Зимний вечер в Павлиново — дым из трубы на фоне соснового леса" class="gallery-card group text-left overflow-hidden border border-paper-300 bg-paper-100 aspect-[4/3] relative">
+            <img src="img/winter-twilight.jpg" alt="Усадьба Павлиново зимой на фоне соснового леса" loading="lazy" width="800" height="600" class="h-full w-full object-cover">
+            <span class="sr-only">Увеличить: Зимняя усадьба Павлиново</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 7: YANDEX REVIEWS (Verified ORG_ID=89124500606 · 5.0 · 80 Reviews) ==================== -->
+    <section id="reviews" class="py-16 lg:py-24 bg-paper-100 border-b border-paper-300">
+      <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div class="lg:col-span-4">
+            <p class="text-[13px] font-medium text-brass-600 mb-2">Живые впечатления гостей</p>
+            <h2 class="font-serif text-[30px] sm:text-[38px] leading-[1.14] font-semibold text-forest-950 mb-4">
+              Рейтинг 5.0 на&nbsp;Яндекс Картах
+            </h2>
+            <p class="text-[15px] leading-relaxed text-ink-700 mb-6">
+              Реальные отзывы гостей, которые отдыхали в «Павлиново» с семьёй, отмечали праздники и парились в русской бане. Все оценки подгружаются напрямую из Яндекс Карт.
+            </p>
+            <div class="bg-paper-50 border border-paper-300 p-5 space-y-3">
+              <div class="flex items-baseline gap-3">
+                <span class="font-serif text-[46px] leading-none font-semibold text-forest-950 tabular-nums">5.0</span>
+                <div>
+                  <div class="text-brass-500 text-[16px] tracking-wider" aria-label="Пять из пяти звёзд">★★★★★</div>
+                  <div class="text-[13px] text-ink-500 tabular-nums">80 проверенных отзывов</div>
+                </div>
+              </div>
+              <a href="https://yandex.by/maps/org/usadba_pavlinovo/89124500606/reviews/" target="_blank" rel="noopener noreferrer" class="btn-sharp inline-flex items-center justify-center w-full border border-forest-900/35 hover:border-forest-900 bg-transparent hover:bg-paper-100 py-2.5 text-[13px] font-medium text-forest-950">
+                Открыть все отзывы на Яндекс Картах
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8">
+            <div id="yandex-reviews-wrap" class="bg-paper-50 border border-paper-300 overflow-hidden shadow-card">
+              <iframe
+                id="yandex-reviews-iframe"
+                title="Отзывы об агроусадьбе Павлиново на Яндекс Картах"
+                src="https://yandex.by/maps-reviews-widget/89124500606?comments"
+                loading="lazy"
+                class="w-full h-[620px] block border-0"
+              ></iframe>
+            </div>
+            <div id="yandex-reviews-blocked" class="hidden bg-paper-50 border border-paper-300 p-8 text-center">
+              <p class="font-serif text-[22px] text-forest-950 mb-2">Виджет отзывов Яндекс Карт скрыт настройками cookie</p>
+              <p class="text-[14px] text-ink-700 mb-5">Вы отклонили загрузку сторонних карт и виджетов. Вы можете включить их в любой момент.</p>
+              <button type="button" data-enable-widgets class="btn-sharp bg-forest-900 hover:bg-forest-800 text-paper-50 px-5 py-2.5 text-[14px] font-medium">
+                Показать отзывы Яндекс Карт
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 8: LOCATION, DIRECTIONS, BOOKING FORM & YANDEX MAP ==================== -->
+    <section id="contacts" class="py-16 lg:py-24 bg-forest-900 text-paper-50">
+      <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <p class="text-[13px] font-medium text-brass-300 mb-2">Проезд и связь с хозяевами</p>
+          <h2 class="font-serif text-[30px] sm:text-[38px] lg:text-[42px] leading-[1.14] font-medium text-paper-50">
+            12&nbsp;км от Барановичей, 2&nbsp;км от&nbsp;трассы&nbsp;М1
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left (6 cols): Direct Contacts + Directions + Inline Booking Form -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="bg-black/20 border border-paper-50/15 p-5 sm:p-6 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4 border-b border-paper-50/15">
+                <div>
+                  <div class="text-[12px] text-brass-300 mb-1">Телефоны хозяев</div>
+                  <div class="space-y-1">
+                    <a href="tel:+375297236342" class="inline-flex min-h-[40px] items-center text-[18px] font-semibold text-paper-50 hover:text-brass-300 tabular-nums transition-colors">+375 (29) 723-63-42</a>
+                    <a href="tel:+375297266469" class="flex min-h-[40px] items-center text-[15px] text-paper-200 hover:text-brass-300 tabular-nums transition-colors">+375 (29) 726-64-69</a>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-[12px] text-brass-300 mb-1">Хозяева и почта</div>
+                  <div class="text-[15px] font-medium text-paper-50">Валерий и Елена Онипченко</div>
+                  <a href="mailto:onipka@ya.ru" class="text-[14px] text-paper-200 hover:text-brass-300 underline decoration-paper-50/30 underline-offset-4 transition-colors">onipka@ya.ru</a>
+                  <div class="text-[12px] text-paper-200/70 mt-1 tabular-nums">Звонки ежедневно 09:00–21:00</div>
+                </div>
+              </div>
+
+              <div class="space-y-2 text-[14px] leading-relaxed text-paper-200/90">
+                <p><strong class="text-paper-50">Адрес:</strong> 225358, Брестская обл., Барановичский р-н, д.&nbsp;Павлиново, ул.&nbsp;Подлесная,&nbsp;27.</p>
+                <p><strong class="text-paper-50">Как доехать:</strong> поворот с трассы М1 Е30 Брест–Москва между 203 и 204&nbsp;км в сторону г.&nbsp;Слонима (Р99), через 2&nbsp;км — съезд в д.&nbsp;Павлиново.</p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <span class="text-[13px] text-brass-300 tabular-nums">GPS: 53.023748, 25.82168</span>
+                  <button type="button" id="copy-gps-btn" class="btn-sharp min-h-[40px] border border-paper-50/25 hover:border-brass-300 px-3 py-1.5 text-[12px] text-paper-100">
+                    Скопировать GPS
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline Booking Form (Law 99-З Compliant: unchecked required checkbox, buttons OUTSIDE label) -->
+            <form id="inline-booking-form" class="bg-paper-50 text-ink-900 p-5 sm:p-6 border border-paper-300 space-y-4">
+              <div>
+                <h3 class="font-serif text-[24px] font-semibold text-forest-950">Оставить заявку на даты</h3>
+                <p class="text-[13px] text-ink-500 mt-0.5">Валерий или Елена перезвонят, подтвердят свободные даты и назовут стоимость в&nbsp;BYN.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="inline-name" class="block text-[13px] font-medium text-ink-700 mb-1">Ваше имя</label>
+                  <input id="inline-name" name="name" type="text" required placeholder="Например, Андрей" class="w-full rounded-[3px] border border-paper-300 bg-white px-3.5 py-2.5 text-[14px] text-ink-900 placeholder:text-ink-500/60 focus:border-forest-800 focus:outline-none">
+                </div>
+                <div>
+                  <label for="inline-phone" class="block text-[13px] font-medium text-ink-700 mb-1">Телефон для связи</label>
+                  <input id="inline-phone" name="phone" type="tel" inputmode="tel" required placeholder="+375 (29) ___-__-__" class="w-full rounded-[3px] border border-paper-300 bg-white px-3.5 py-2.5 text-[14px] text-ink-900 placeholder:text-ink-500/60 tabular-nums focus:border-forest-800 focus:outline-none">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="inline-dates" class="block text-[13px] font-medium text-ink-700 mb-1">Желаемые даты</label>
+                  <input id="inline-dates" name="dates" type="text" placeholder="Например, 15–17 мая" class="w-full rounded-[3px] border border-paper-300 bg-white px-3.5 py-2.5 text-[14px] text-ink-900 placeholder:text-ink-500/60 focus:border-forest-800 focus:outline-none">
+                </div>
+                <div>
+                  <label for="inline-guests" class="block text-[13px] font-medium text-ink-700 mb-1">Сколько гостей (до 15)</label>
+                  <input id="inline-guests" name="guests" type="text" placeholder="Например, 6 человек + баня" class="w-full rounded-[3px] border border-paper-300 bg-white px-3.5 py-2.5 text-[14px] text-ink-900 placeholder:text-ink-500/60 focus:border-forest-800 focus:outline-none">
+                </div>
+              </div>
+
+              <!-- Law 99-З Checkbox: NO checked by default, NO button inside label -->
+              <div class="flex items-start gap-2.5 pt-1">
+                <input id="inline-consent" name="consent" type="checkbox" required class="mt-1 h-4 w-4 rounded-[2px] border-paper-300 text-forest-900 accent-forest-900 shrink-0">
+                <div class="text-[12px] leading-snug text-ink-700">
+                  <label for="inline-consent" class="cursor-pointer">Я даю согласие на обработку персональных данных в соответствии с Законом РБ №&nbsp;99-З и ознакомлен(а) с документами:</label>
+                  <span class="flex flex-wrap gap-x-3 mt-0.5">
+                    <button type="button" data-open-legal="privacy-modal" class="inline-flex min-h-[42px] items-center underline text-forest-900 hover:text-brass-600 font-medium">Политика обработки ПД</button>
+                    <button type="button" data-open-legal="consent-modal" class="inline-flex min-h-[42px] items-center underline text-forest-900 hover:text-brass-600 font-medium">Текст согласия</button>
+                  </span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-sharp w-full bg-forest-900 hover:bg-forest-800 text-paper-50 py-3 text-[15px] font-medium">
+                Отправить заявку хозяевам
+              </button>
+              <div id="inline-form-msg" class="hidden rounded-[3px] bg-forest-100 border border-forest-600/30 p-3 text-[13px] text-forest-950" role="status"></div>
+            </form>
+          </div>
+
+          <!-- Right (6 cols): Yandex Map Widget -->
+          <div class="lg:col-span-6">
+            <div id="yandex-map-wrap" class="border border-paper-50/15 bg-forest-950 overflow-hidden shadow-frame">
+              <iframe
+                id="yandex-map-iframe"
+                title="Агроусадьба Павлиново на Яндекс Карте"
+                src="https://yandex.by/map-widget/v1/?ll=25.821712%2C53.02372&z=15&pt=25.821712,53.02372,pm2blm"
+                loading="lazy"
+                class="w-full h-[460px] lg:h-[620px] block border-0"
+              ></iframe>
+            </div>
+            <div id="yandex-map-blocked" class="hidden border border-paper-50/20 bg-black/25 p-8 text-center">
+              <p class="font-serif text-[22px] text-paper-50 mb-2">Интерактивная карта скрыта настройками cookie</p>
+              <p class="text-[14px] text-paper-200/80 mb-5">Вы можете включить сторонние карты Яндекс или построить маршрут по координатам 53.023748, 25.82168.</p>
+              <button type="button" data-enable-widgets class="btn-sharp bg-brass-500 hover:bg-brass-400 text-forest-950 font-semibold px-5 py-2.5 text-[14px]">
+                Показать Яндекс Карту
+              </button>
+            </div>
+            <p class="mt-3 text-[13px] text-paper-200/75">
+              В деревне Павлиново есть магазин и почта; в&nbsp;1&nbsp;км — санаторий «Чабарок», озеро и пляж.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER (Art. 407 Civil Code RB + Hosts + Legal Modals) ==================== -->
+  <footer class="bg-forest-950 text-paper-200/80 border-t border-paper-50/10 pt-12 pb-28 md:pb-12">
+    <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-paper-50/10">
+        <div class="md:col-span-5 space-y-2.5">
+          <div class="font-serif text-[22px] font-semibold text-paper-50">Агроусадьба «Павлиново»</div>
+          <p class="text-[13px] leading-relaxed">
+            Хозяева: Онипченко Валерий и Елена.<br>
+            225358, Брестская обл., Барановичский р-н, д.&nbsp;Павлиново, ул.&nbsp;Подлесная,&nbsp;27.
+          </p>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[13px] tabular-nums">
+            <a href="tel:+375297236342" class="inline-flex min-h-[40px] items-center text-paper-50 hover:text-brass-300">+375 (29) 723-63-42</a>
+            <span class="text-paper-200/40" aria-hidden="true">·</span>
+            <a href="tel:+375297266469" class="inline-flex min-h-[40px] items-center hover:text-brass-300">+375 (29) 726-64-69</a>
+            <span class="text-paper-200/40" aria-hidden="true">·</span>
+            <a href="mailto:onipka@ya.ru" class="inline-flex min-h-[40px] items-center hover:text-brass-300">onipka@ya.ru</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 text-[13px]">
+          <div class="text-paper-50 font-medium mb-2">Разделы</div>
+          <a href="#estate-plan" class="block hover:text-brass-300">План усадьбы</a>
+          <a href="#stay" class="block hover:text-brass-300">Размещение и условия</a>
+          <a href="#heritage" class="block hover:text-brass-300">Наследие и награды</a>
+          <a href="#activities" class="block hover:text-brass-300">Досуг и экскурсии</a>
+          <a href="#reviews" class="block hover:text-brass-300">Отзывы гостей</a>
+        </div>
+
+        <div class="md:col-span-4 space-y-0.5 text-[13px]">
+          <div class="text-paper-50 font-medium mb-1">Документы и приватность (РБ)</div>
+          <button type="button" data-open-legal="privacy-modal" class="flex min-h-[40px] items-center text-left hover:text-brass-300 underline decoration-paper-50/25 underline-offset-4">Политика обработки персональных данных (Закон №&nbsp;99-З)</button>
+          <button type="button" data-open-legal="consent-modal" class="flex min-h-[40px] items-center text-left hover:text-brass-300 underline decoration-paper-50/25 underline-offset-4">Согласие на обработку персональных данных</button>
+          <button type="button" data-open-legal="cookie-modal" class="flex min-h-[40px] items-center text-left hover:text-brass-300 underline decoration-paper-50/25 underline-offset-4">Настройки файлов cookie</button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col md:flex-row justify-between gap-4 text-[12px] text-paper-200/60 leading-relaxed">
+        <p class="max-w-3xl">
+          Информация, размещённая на данном сайте, носит справочный характер и не является публичной офертой в соответствии со ст.&nbsp;407 Гражданского кодекса Республики Беларусь. Оплата услуг агроэкотуризма производится в белорусских рублях.
+        </p>
+        <p class="whitespace-nowrap shrink-0">© Усадьба «Павлиново»</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE STICKY DOCK (<768px, hidden while cookie banner is open; ONLY original channels) ==================== -->
+  <div id="mobile-dock" class="is-hidden fixed inset-x-0 bottom-0 z-40 md:hidden border-t border-paper-300 bg-paper-50/95 backdrop-blur-md px-3 py-2 shadow-modal">
+    <div class="grid grid-cols-3 gap-2">
+      <a href="tel:+375297236342" class="btn-sharp flex items-center justify-center gap-1.5 border border-forest-900/30 bg-paper-100 py-2.5 text-[13px] font-semibold text-forest-950">
+        <svg class="h-4 w-4 text-forest-800 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>Позвонить</span>
+      </a>
+      <a href="#contacts" class="btn-sharp flex items-center justify-center gap-1.5 border border-forest-900/30 bg-paper-100 py-2.5 text-[13px] font-medium text-forest-950">
+        <svg class="h-4 w-4 text-brass-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>Проезд</span>
+      </a>
+      <button type="button" data-open-booking class="btn-sharp bg-forest-900 hover:bg-forest-800 text-paper-50 py-2.5 text-[13px] font-semibold">
+        Заявка
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== COMPACT COOKIE BANNER (Equal-weight buttons, Law 99-З / НЦЗПД) ==================== -->
+  <aside id="cookie-banner" aria-label="Уведомление о файлах cookie" class="fixed bottom-2.5 left-2.5 right-2.5 sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-[440px] z-[45] bg-paper-50 border border-forest-900/25 shadow-modal px-3.5 py-2.5 sm:p-4">
+    <div class="flex items-center justify-between gap-2 text-[11.5px] sm:text-[13px] leading-snug text-ink-700 mb-2">
+      <span>
+        <strong class="text-forest-950 font-semibold">Cookie:</strong>
+        технические файлы и Яндекс Карты (по выбору).
+      </span>
+      <button type="button" data-open-legal="cookie-modal" class="inline-flex min-h-[40px] items-center underline text-forest-900 hover:text-brass-600 font-medium shrink-0 px-1">Настроить</button>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <button type="button" id="cookie-accept-all" class="btn-sharp min-h-[42px] border border-forest-900 bg-forest-900 hover:bg-forest-800 text-paper-50 py-1.5 px-2.5 text-[12px] sm:text-[13px] font-medium">
+        Принять все
+      </button>
+      <button type="button" id="cookie-reject-opt" class="btn-sharp min-h-[42px] border border-forest-900 bg-paper-50 hover:bg-paper-200 text-forest-950 py-1.5 px-2.5 text-[12px] sm:text-[13px] font-medium">
+        Отклонить необязательные
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== BOOKING MODAL (z-[50], receives interactive Estate Builder state) ==================== -->
+  <div id="booking-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-forest-950/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" hidden>
+    <div class="modal-panel relative w-full max-w-[520px] max-h-[90svh] overflow-y-auto bg-paper-50 border border-paper-300 shadow-modal p-6 sm:p-7">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <p class="text-[12px] font-medium text-brass-600 mb-1">Бронирование напрямую у хозяев</p>
+          <h3 id="booking-modal-title" class="font-serif text-[26px] leading-tight font-semibold text-forest-950">
+            Уточнить даты и стоимость
+          </h3>
+        </div>
+        <button type="button" data-close-modal="booking-modal" class="btn-sharp flex h-10 w-10 items-center justify-center border border-paper-300 text-ink-700 hover:bg-paper-200 shrink-0" aria-label="Закрыть окно">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <!-- Dynamic Pre-filled Summary from Estate Plan / Activity -->
+      <div id="modal-preset-box" class="mb-4 bg-paper-100 border border-paper-300 p-3 text-[13px] text-ink-700">
+        <div class="text-[11px] font-medium text-brass-600 mb-0.5">Выбранный формат отдыха:</div>
+        <div id="modal-preset-text" class="font-medium text-forest-950">Усадьба «Павлиново» · до 15 гостей</div>
+      </div>
+
+      <form id="modal-booking-form" class="space-y-3.5">
+        <input type="hidden" id="modal-selection-input" name="selection" value="">
+        <div>
+          <label for="m-name" class="block text-[13px] font-medium text-ink-700 mb-1">Ваше имя</label>
+          <input id="m-name" name="name" type="text" required placeholder="Как к вам обращаться" class="w-full rounded-[3px] border border-paper-300 bg-white px-3.5 py-2.5 text-[14px] text-ink-900 focus:border-forest-800 focus:outline-none">
+        </div>
+        <div>
+          <label for="m-phone" class="block text-[13px] font-medium text-ink-700 mb-1">Номер телефона</label>
+          <input id="m-phone" name="phone" type="tel" inputmode="tel" required placeholder="+375 (29) ___-__-__" class="w-full rounded-[3px] border border-paper-300 bg-white px-3.5 py-2.5 text-[14px] text-ink-900 tabular-nums focus:border-forest-800 focus:outline-none">
+        </div>
+        <div>
+          <label for="m-dates" class="block text-[13px] font-medium text-ink-700 mb-1">Планируемые даты и пожелания</label>
+          <textarea id="m-dates" name="dates" rows="2" placeholder="Даты заезда/отъезда, нужна ли баня или ужин" class="w-full rounded-[3px] border border-paper-300 bg-white px-3.5 py-2.5 text-[14px] text-ink-900 focus:border-forest-800 focus:outline-none"></textarea>
+        </div>
+
+        <!-- Law 99-З Consent: Unchecked by default, NO <button> inside <label>, opens legal modal OVER this modal (z-[60]) -->
+        <div class="flex items-start gap-2.5 pt-1">
+          <input id="m-consent" name="consent" type="checkbox" required class="mt-1 h-4 w-4 rounded-[2px] border-paper-300 accent-forest-900 shrink-0">
+          <div class="text-[12px] leading-snug text-ink-700">
+            <label for="m-consent" class="cursor-pointer">Даю согласие на обработку персональных данных по Закону РБ №&nbsp;99-З:</label>
+            <span class="flex flex-wrap gap-x-3 mt-0.5">
+              <button type="button" data-open-legal="privacy-modal" class="inline-flex min-h-[42px] items-center underline text-forest-900 hover:text-brass-600 font-medium">Политика обработки ПД</button>
+              <button type="button" data-open-legal="consent-modal" class="inline-flex min-h-[42px] items-center underline text-forest-900 hover:text-brass-600 font-medium">Текст согласия</button>
+            </span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-sharp w-full bg-forest-900 hover:bg-forest-800 text-paper-50 py-3 text-[15px] font-medium">
+          Отправить заявку
+        </button>
+        <div id="modal-form-msg" class="hidden rounded-[3px] bg-forest-100 border border-forest-600/30 p-3 text-[13px] text-forest-950" role="status"></div>
+      </form>
+
+      <div class="mt-4 pt-3.5 border-t border-paper-300 flex items-center justify-between text-[13px] text-ink-500">
+        <span>Или позвоните напрямую:</span>
+        <a href="tel:+375297236342" class="inline-flex min-h-[40px] items-center font-semibold text-forest-950 hover:text-brass-600 tabular-nums">+375 (29) 723-63-42</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GALLERY LIGHTBOX MODAL (z-[55]) ==================== -->
+  <div id="lightbox-modal" class="modal-backdrop fixed inset-0 z-[55] flex items-center justify-center bg-forest-950/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" hidden>
+    <div class="modal-panel relative w-full max-w-4xl">
+      <div class="flex items-center justify-between text-paper-100 mb-3">
+        <p id="lightbox-cap" class="text-[14px] pr-4"></p>
+        <button type="button" data-close-modal="lightbox-modal" class="btn-sharp flex h-10 w-10 items-center justify-center border border-paper-50/25 text-paper-50 hover:bg-white/10 shrink-0" aria-label="Закрыть фото">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="border border-paper-50/20 bg-black">
+        <img id="lightbox-img" src="img/hero-estate.jpg" alt="" width="1280" height="960" class="w-full max-h-[76svh] object-contain mx-auto block">
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LEGAL & COOKIE MODALS (z-[60] — open OVER booking form without resetting it!) ==================== -->
+  <div id="privacy-modal" class="modal-backdrop fixed inset-0 z-[60] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="privacy-title" hidden>
+    <div class="modal-panel w-full max-w-2xl max-h-[85svh] overflow-y-auto bg-paper-50 border border-paper-300 shadow-modal p-6 sm:p-7 text-ink-900">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-paper-300">
+        <h3 id="privacy-title" class="font-serif text-[24px] font-semibold text-forest-950">Политика обработки персональных данных</h3>
+        <button type="button" data-close-modal="privacy-modal" class="btn-sharp flex h-10 w-10 items-center justify-center border border-paper-300 text-ink-700 hover:bg-paper-200 shrink-0" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="mt-4 space-y-3 text-[13.5px] leading-relaxed text-ink-700">
+        <p><strong>1. Оператор персональных данных:</strong> субъект агроэкотуризма — агроусадьба «Павлиново» (хозяева Онипченко Валерий и Елена), адрес: 225358, Брестская обл., Барановичский р-н, д.&nbsp;Павлиново, ул.&nbsp;Подлесная,&nbsp;27, e-mail: onipka@ya.ru, тел. +375 (29) 723-63-42.</p>
+        <p><strong>2. Правовое основание:</strong> обработка осуществляется в соответствии с Законом Республики Беларусь от 7 мая 2021 г. №&nbsp;99-З «О защите персональных данных».</p>
+        <p><strong>3. Состав и цель обработки:</strong> имя, номер телефона, желаемые даты и параметры отдыха обрабатываются исключительно для обратной связи по запросу гостя, уточнения наличия свободных дат и расчёта стоимости услуг агроэкотуризма.</p>
+        <p><strong>4. Срок хранения и передача:</strong> данные хранятся не дольше, чем требуется для обработки заявки и исполнения договорённостей с гостем, и не передаются третьим лицам без законных оснований. Сторонние виджеты Яндекс Карт загружаются с учётом настроек cookie пользователя.</p>
+        <p><strong>5. Права субъекта данных (ст. 10–13 Закона №&nbsp;99-З):</strong> вы вправе в любое время отозвать согласие, запросить информацию об обработке, требовать уточнения или удаления ваших данных, направив обращение на e-mail onipka@ya.ru или по почтовому адресу усадьбы.</p>
+      </div>
+      <div class="mt-5 pt-4 border-t border-paper-300 text-right">
+        <button type="button" data-close-modal="privacy-modal" class="btn-sharp min-h-[42px] bg-forest-900 hover:bg-forest-800 text-paper-50 px-5 py-2.5 text-[13px] font-medium">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="consent-modal" class="modal-backdrop fixed inset-0 z-[60] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="consent-title" hidden>
+    <div class="modal-panel w-full max-w-xl max-h-[85svh] overflow-y-auto bg-paper-50 border border-paper-300 shadow-modal p-6 sm:p-7 text-ink-900">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-paper-300">
+        <h3 id="consent-title" class="font-serif text-[24px] font-semibold text-forest-950">Согласие на обработку персональных данных</h3>
+        <button type="button" data-close-modal="consent-modal" class="btn-sharp flex h-10 w-10 items-center justify-center border border-paper-300 text-ink-700 hover:bg-paper-200 shrink-0" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="mt-4 space-y-3 text-[13.5px] leading-relaxed text-ink-700">
+        <p>В соответствии со статьёй 5 Закона Республики Беларусь от 7 мая 2021 г. №&nbsp;99-З «О защите персональных данных», проставляя отметку в форме на сайте, я свободно и осознанно даю согласие агроусадьбе «Павлиново» (Онипченко Валерий и Елена, д.&nbsp;Павлиново, ул.&nbsp;Подлесная,&nbsp;27) на сбор, систематизацию, хранение и использование указанных мною данных (имя, телефон, пожелания по датам отдыха) в целях обратной связи и бронирования проживания и услуг бани.</p>
+        <p>Согласие действует до достижения цели обработки (1 год с момента обращения) и может быть отозвано в любой момент направлением письма на onipka@ya.ru. Мне разъяснены права субъекта персональных данных и механизм их реализации.</p>
+      </div>
+      <div class="mt-5 pt-4 border-t border-paper-300 text-right">
+        <button type="button" data-close-modal="consent-modal" class="btn-sharp min-h-[42px] bg-forest-900 hover:bg-forest-800 text-paper-50 px-5 py-2.5 text-[13px] font-medium">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cookie-modal" class="modal-backdrop fixed inset-0 z-[60] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="cookie-title" hidden>
+    <div class="modal-panel w-full max-w-lg max-h-[85svh] overflow-y-auto bg-paper-50 border border-paper-300 shadow-modal p-6 sm:p-7 text-ink-900">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-paper-300">
+        <h3 id="cookie-title" class="font-serif text-[24px] font-semibold text-forest-950">Настройки файлов cookie</h3>
+        <button type="button" data-close-modal="cookie-modal" class="btn-sharp flex h-10 w-10 items-center justify-center border border-paper-300 text-ink-700 hover:bg-paper-200 shrink-0" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="mt-4 space-y-4 text-[13.5px] text-ink-700">
+        <div class="flex items-start justify-between gap-4 pb-3 border-b border-paper-300">
+          <div>
+            <div class="font-semibold text-forest-950">Технические (обязательные)</div>
+            <p class="text-[12.5px] text-ink-500 mt-0.5">Сохраняют ваш выбор настроек cookie и корректную работу форм.</p>
+          </div>
+          <input type="checkbox" checked disabled aria-label="Технические cookie всегда включены" class="mt-1 h-4 w-4 accent-forest-900 shrink-0">
+        </div>
+
+        <!-- 0 pre-checked optional cookie categories (НЦЗПД / 99-З) -->
+        <div class="flex items-start justify-between gap-4 pb-3 border-b border-paper-300">
+          <div>
+            <label for="ck-widgets" class="font-semibold text-forest-950 cursor-pointer">Карты и виджеты (Яндекс Карты)</label>
+            <p class="text-[12.5px] text-ink-500 mt-0.5">Интерактивная карта проезда и блок проверенных отзывов гостей.</p>
+          </div>
+          <input id="ck-widgets" type="checkbox" class="mt-1 h-4 w-4 accent-forest-900 shrink-0">
+        </div>
+
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <label for="ck-analytics" class="font-semibold text-forest-950 cursor-pointer">Аналитика посещений</label>
+            <p class="text-[12.5px] text-ink-500 mt-0.5">Помогает улучшать удобство сайта без передачи данных для рекламы.</p>
+          </div>
+          <input id="ck-analytics" type="checkbox" class="mt-1 h-4 w-4 accent-forest-900 shrink-0">
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-paper-300 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button type="button" id="cookie-save-prefs" class="btn-sharp min-h-[42px] bg-forest-900 hover:bg-forest-800 text-paper-50 py-2.5 px-4 text-[13px] font-medium">
+          Сохранить выбор
+        </button>
+        <button type="button" id="cookie-modal-accept-all" class="btn-sharp min-h-[42px] border border-forest-900 bg-paper-50 hover:bg-paper-200 text-forest-950 py-2.5 px-4 text-[13px] font-medium">
+          Принять все
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- 1. Live Europe/Minsk Working Hours Status (09:00–21:00 daily) ---------- */
+      function updateMinskStatus() {
+        const dot = document.getElementById('minsk-dot');
+        const label = document.getElementById('minsk-status');
+        if (!dot || !label) return;
+        try {
+          const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/Minsk',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).formatToParts(new Date());
+          const h = parseInt(parts.find(p => p.type === 'hour').value, 10);
+          if (h >= 9 && h < 21) {
+            dot.className = 'h-2 w-2 rounded-full bg-forest-600 shrink-0';
+            label.textContent = 'На связи до 21:00';
+          } else {
+            dot.className = 'h-2 w-2 rounded-full bg-brass-500 shrink-0';
+            label.textContent = 'Звонки 09:00–21:00';
+          }
+        } catch (_) {
+          label.textContent = 'Приём звонков 09:00–21:00';
+        }
+      }
+      updateMinskStatus();
+
+      /* ---------- 2. Mobile Drawer (strictly outside </header>) ---------- */
+      const burgerBtn = document.getElementById('burger-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const burgerIcon = document.getElementById('burger-icon');
+      const closeIcon = document.getElementById('close-icon');
+
+      function setMobileMenu(open) {
+        if (!mobileMenu || !burgerBtn) return;
+        mobileMenu.classList.toggle('is-open', open);
+        burgerBtn.setAttribute('aria-expanded', String(open));
+        burgerIcon.classList.toggle('hidden', open);
+        closeIcon.classList.toggle('hidden', !open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      if (burgerBtn) {
+        burgerBtn.addEventListener('click', () => {
+          const isOpen = mobileMenu.classList.contains('is-open');
+          setMobileMenu(!isOpen);
+        });
+      }
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      /* ---------- 3. Interactive Estate Plan & Atmosphere (Day / Evening) + Stay Builder ---------- */
+      const ZONES = {
+        'main-house': {
+          name: 'Основной дом усадьбы',
+          meta: 'Стол на 12 персон · 3+2 спальных места',
+          day: {
+            img: 'img/dining-table.jpg',
+            alt: 'Столовая основного дома усадьбы Павлиново с резным дубовым столом на 12 человек',
+            desc: 'Светлая столовая с большим резным столом на 12 персон, антикварной горкой с фигурами, зеркалом с комодом и дубовой кухней. На втором этаже — 3-местная комната (+ доп. 2 места в доме), тёплые полы и Wi-Fi.'
+          },
+          evening: {
+            img: 'img/fireplace-portal.jpg',
+            alt: 'Вечерний огонь в резном каминном портале XVIII века в усадьбе Павлиново',
+            desc: 'Вечером в основном доме царит тихое тепло настоящей изразцовой печи и живого огня — уютно собираться всей семьёй за длинным дубовым столом после прогулки по сосновому бору.'
+          }
+        },
+        'bathhouse': {
+          name: 'Русская баня и каминный зал XVIII в.',
+          meta: 'Парная на дровах · спальня 3–4 чел.',
+          day: {
+            img: 'img/sauna-steam.jpg',
+            alt: 'Деревянная парная русской бани усадьбы Павлиново',
+            desc: 'Настоящая русская парная на дровах с мягким паром, душевой и просторной комнатой отдыха. На втором этаже бани обустроена тёплая мансардная комната на 3–4 человека.'
+          },
+          evening: {
+            img: 'img/evening-fireplace.jpg',
+            alt: 'Антикварный резной камин и банные шапки в каминном зале усадьбы Павлиново',
+            desc: 'После парной приятно устроиться в мягких кожаных креслах у старинного каминного портала XVIII века, послушать треск берёзовых дров и выпить травяного чаю.'
+          }
+        },
+        'cellar': {
+          name: 'Винный погреб в подвале бани',
+          meta: 'Коллекция бочек, весов и медной посуды',
+          day: {
+            img: 'img/wine-cellar.jpg',
+            alt: 'Винный погреб усадьбы Павлиново с медной утварью и каменной кладкой',
+            desc: 'Под сводами бани хозяева собрали уникальную коллекцию старинных дубовых бочек, весов, медной посуды, два старинных буфета и изящный комод — прохладное и колоритное пространство.'
+          },
+          evening: {
+            img: 'img/evening-candle.jpg',
+            alt: 'Вечерний свет кованой дубовой люстры со свечами в винном погребе Павлиново',
+            desc: 'При мягком свете кованой дубовой люстры погреб превращается в камерный зал для душевных разговоров, домашнего ужина и неспешного отдыха.'
+          }
+        },
+        'guest-house': {
+          name: 'Гостевой домик',
+          meta: '2 отдельные спальни · двуспальные кровати',
+          day: {
+            img: 'img/bedroom-guest.jpg',
+            alt: 'Уютная деревянная спальня с антикварным буфетом в гостевом домике Павлиново',
+            desc: 'Отдельное деревянное строение с двумя уютными спальными комнатами по 2 человека — тихое уединение для пар и семей с детьми в окружении цветников.'
+          },
+          evening: {
+            img: 'img/winter-twilight.jpg',
+            alt: 'Тихий вечер в усадьбе Павлиново с дымом из трубы на фоне соснового леса',
+            desc: 'За окнами — полная тишина соснового леса и чистый воздух вдали от города. Здесь спится глубоко и спокойно в любое время года.'
+          }
+        },
+        'terrace': {
+          name: 'Банкетный зал, беседка и барбекю',
+          meta: 'Крытая терраса · печь-барбекю · до 15 гостей',
+          day: {
+            img: 'img/banquet-hall.jpg',
+            alt: 'Просторный банкетный зал с балками и столами в усадьбе Павлиново',
+            desc: 'Просторный зал с деревянными балками для семейных торжеств, а на дворе — уютная беседка в тени сосен и большая крытая терраса для обедов на свежем воздухе.'
+          },
+          evening: {
+            img: 'img/bbq-zone.jpg',
+            alt: 'Кирпичная печь-барбекю под крытой террасой усадьбы Павлиново',
+            desc: 'Вечером под крытой террасой разжигают кирпичную печь-барбекю для шашлыков и овощей на углях — дождь или ветер не помешают застолью.'
+          }
+        },
+        'forest': {
+          name: 'Сосновый лес, спортплощадка и озеро',
+          meta: 'Волейбол · озеро 1 км · 2-местные байдарки',
+          day: {
+            img: 'img/sport-pine.jpg',
+            alt: 'Спортивная площадка для волейбола и бадминтона прямо у соснового леса',
+            desc: 'Сразу за забором — сосновый бор с ягодами, грибами и травами. На территории оборудована площадка для волейбола и бадминтона, есть велосипеды и 2-местные байдарки; в 1 км — озеро с пляжем и санаторий «Чабарок».'
+          },
+          evening: {
+            img: 'img/gazebo.jpg',
+            alt: 'Деревянная беседка на опушке соснового леса в усадьбе Павлиново',
+            desc: 'На закате приятно вернуться с озера или велопрогулки в сосновую беседку — воздух наполнен ароматом хвои и тёплого дерева.'
+          }
+        }
+      };
+
+      const state = {
+        mood: 'day',
+        zone: 'main-house',
+        guests: '2–5 гостей',
+        extras: new Set(['Русская баня'])
+      };
+
+      const planSection = document.getElementById('estate-plan');
+      const dayBtn = document.getElementById('mood-day-btn');
+      const eveningBtn = document.getElementById('mood-evening-btn');
+      const moodCaption = document.getElementById('mood-caption');
+      const stageImg = document.getElementById('zone-stage-img');
+      const stageBadge = document.getElementById('zone-stage-badge');
+      const zoneTitle = document.getElementById('zone-title');
+      const zoneMeta = document.getElementById('zone-meta');
+      const zoneDesc = document.getElementById('zone-desc');
+      const builderSummary = document.getElementById('builder-summary');
+
+      function buildSummaryText() {
+        const moodText = state.mood === 'day' ? 'День в соснах' : 'Вечер у камина';
+        const extrasArr = Array.from(state.extras);
+        const parts = [state.guests, moodText, ZONES[state.zone].name];
+        if (extrasArr.length) parts.push(extrasArr.join(', '));
+        return parts.join(' · ');
+      }
+
+      function renderEstateStage(animateImg) {
+        const z = ZONES[state.zone];
+        const m = z[state.mood];
+
+        if (planSection) planSection.setAttribute('data-mood', state.mood);
+        if (moodCaption) {
+          moodCaption.textContent = state.mood === 'day'
+            ? 'Дневной свет · сосновый бор'
+            : 'Вечерний уют · камин и свечи';
+        }
+
+        // Toggle Day / Evening buttons
+        if (dayBtn && eveningBtn) {
+          const isDay = state.mood === 'day';
+          dayBtn.setAttribute('aria-pressed', String(isDay));
+          eveningBtn.setAttribute('aria-pressed', String(!isDay));
+          dayBtn.className = 'btn-sharp flex items-center gap-2 px-4 py-2.5 text-[14px] font-medium ' +
+            (isDay ? 'bg-paper-50 text-forest-950' : 'text-paper-200 hover:text-paper-50');
+          eveningBtn.className = 'btn-sharp flex items-center gap-2 px-4 py-2.5 text-[14px] font-medium ' +
+            (!isDay ? 'bg-brass-500 text-forest-950 font-semibold' : 'text-paper-200 hover:text-paper-50');
+        }
+
+        // Highlight SVG hotspots & buttons
+        document.querySelectorAll('.zone-hotspot').forEach(el => {
+          el.classList.toggle('is-active', el.dataset.zone === state.zone);
+        });
+        document.querySelectorAll('[data-zone-btn]').forEach(btn => {
+          const active = btn.dataset.zoneBtn === state.zone;
+          btn.className = 'btn-sharp min-h-[44px] text-left px-3 py-2.5 text-[13px] border ' + (active
+            ? 'border-brass-400 bg-brass-500/20 text-paper-50 font-medium'
+            : 'border-paper-50/15 bg-white/5 hover:border-paper-50/35 text-paper-200');
+        });
+
+        // Swap photo smoothly
+        if (stageImg) {
+          if (animateImg && stageImg.getAttribute('src') !== m.img) {
+            stageImg.classList.add('is-switching');
+            setTimeout(() => {
+              stageImg.src = m.img;
+              stageImg.alt = m.alt;
+              stageImg.classList.remove('is-switching');
+            }, 130);
+          } else {
+            stageImg.src = m.img;
+            stageImg.alt = m.alt;
+          }
+        }
+
+        if (stageBadge) {
+          stageBadge.textContent = (state.mood === 'day' ? 'День' : 'Вечер') + ' · ' + z.name;
+        }
+        if (zoneTitle) zoneTitle.textContent = z.name;
+        if (zoneMeta) zoneMeta.textContent = z.meta;
+        if (zoneDesc) zoneDesc.textContent = m.desc;
+        if (builderSummary) builderSummary.textContent = buildSummaryText();
+      }
+
+      if (dayBtn) dayBtn.addEventListener('click', () => { state.mood = 'day'; renderEstateStage(true); });
+      if (eveningBtn) eveningBtn.addEventListener('click', () => { state.mood = 'evening'; renderEstateStage(true); });
+
+      document.querySelectorAll('.zone-hotspot').forEach(el => {
+        const activate = () => {
+          state.zone = el.dataset.zone;
+          renderEstateStage(true);
+        };
+        el.addEventListener('click', activate);
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-zone-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.zone = btn.dataset.zoneBtn;
+          renderEstateStage(true);
+        });
+      });
+
+      document.querySelectorAll('.guest-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.guests = btn.dataset.guests;
+          document.querySelectorAll('.guest-btn').forEach(b => {
+            const active = b === btn;
+            b.className = 'guest-btn btn-sharp min-h-[40px] px-3 py-2 text-[12.5px] border tabular-nums ' + (active
+              ? 'border-brass-400 bg-brass-500/20 text-paper-50 font-medium'
+              : 'border-paper-50/20 text-paper-200 hover:border-paper-50/45');
+          });
+          if (builderSummary) builderSummary.textContent = buildSummaryText();
+        });
+      });
+
+      document.querySelectorAll('.extra-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.extra;
+          if (state.extras.has(val)) {
+            state.extras.delete(val);
+            btn.setAttribute('aria-pressed', 'false');
+            btn.textContent = '+ ' + btn.textContent.replace(/^[✓+]\s*/, '');
+            btn.className = 'extra-btn btn-sharp min-h-[40px] px-3 py-2 text-[13px] border border-paper-50/20 text-paper-200 hover:border-paper-50/45';
+          } else {
+            state.extras.add(val);
+            btn.setAttribute('aria-pressed', 'true');
+            btn.textContent = '✓ ' + btn.textContent.replace(/^[✓+]\s*/, '');
+            btn.className = 'extra-btn btn-sharp min-h-[40px] px-3 py-2 text-[13px] border border-brass-400 bg-brass-500/20 text-paper-50';
+          }
+          if (builderSummary) builderSummary.textContent = buildSummaryText();
+        });
+      });
+
+      renderEstateStage(false);
+
+      /* ---------- 4. Gallery Filter & Lightbox ---------- */
+      document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.filter;
+          document.querySelectorAll('.gallery-filter-btn').forEach(b => {
+            const active = b === btn;
+            b.className = 'gallery-filter-btn btn-sharp min-h-[42px] px-4 py-2 text-[13px] font-medium ' + (active
+              ? 'bg-forest-900 text-paper-50'
+              : 'border border-paper-300 text-ink-700 hover:border-forest-900');
+          });
+          document.querySelectorAll('#gallery-grid .gallery-card').forEach(card => {
+            const show = cat === 'all' || card.dataset.cat === cat;
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCap = document.getElementById('lightbox-cap');
+      document.querySelectorAll('#gallery-grid .gallery-card').forEach(card => {
+        card.addEventListener('click', () => {
+          if (lbImg) {
+            lbImg.src = card.dataset.src;
+            lbImg.alt = card.dataset.cap || '';
+          }
+          if (lbCap) lbCap.textContent = card.dataset.cap || '';
+          openModal('lightbox-modal');
+        });
+      });
+
+      /* ---------- 5. Layered Modals (Legal modals open OVER booking form without clearing inputs!) ---------- */
+      const openStack = [];
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.hidden = false;
+        requestAnimationFrame(() => {
+          el.classList.add('is-open');
+        });
+        if (!openStack.includes(id)) openStack.push(id);
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('is-open');
+        setTimeout(() => {
+          if (!el.classList.contains('is-open')) el.hidden = true;
+        }, 190);
+        const idx = openStack.indexOf(id);
+        if (idx !== -1) openStack.splice(idx, 1);
+        if (openStack.length === 0 && (!mobileMenu || !mobileMenu.classList.contains('is-open'))) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      function openBookingWithPreset(presetText) {
+        setMobileMenu(false);
+        const text = presetText || buildSummaryText();
+        const presetEl = document.getElementById('modal-preset-text');
+        const hiddenInput = document.getElementById('modal-selection-input');
+        const msgBox = document.getElementById('modal-form-msg');
+        if (presetEl) presetEl.textContent = text;
+        if (hiddenInput) hiddenInput.value = text;
+        if (msgBox) msgBox.classList.add('hidden');
+        openModal('booking-modal');
+      }
+
+      document.querySelectorAll('[data-open-booking]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openBookingWithPreset(btn.dataset.preset || buildSummaryText());
+        });
+      });
+
+      const builderBookBtn = document.getElementById('builder-book-btn');
+      if (builderBookBtn) {
+        builderBookBtn.addEventListener('click', () => openBookingWithPreset(buildSummaryText()));
+      }
+
+      // Open Legal/Cookie modals OVER any active form modal (NO closeAllModals!)
+      document.querySelectorAll('[data-open-legal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.openLegal;
+          if (targetId === 'cookie-modal') syncCookieModalFromStorage();
+          openModal(targetId);
+        });
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', e => {
+          if (e.target === backdrop) closeModal(backdrop.id);
+        });
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && openStack.length > 0) {
+          closeModal(openStack[openStack.length - 1]);
+        }
+      });
+
+      /* ---------- 6. Form Submissions (Demo Preview Feedback) ---------- */
+      function bindForm(formId, msgId) {
+        const form = document.getElementById(formId);
+        const msg = document.getElementById(msgId);
+        if (!form || !msg) return;
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          const name = (form.querySelector('[name="name"]')?.value || '').trim();
+          const phone = (form.querySelector('[name="phone"]')?.value || '').trim();
+          msg.textContent = `Спасибо${name ? ', ' + name : ''}! Заявка принята (демо-режим макета). Для прямого бронирования звоните хозяевам: +375 (29) 723-63-42${phone ? ' (ваш номер: ' + phone + ')' : ''}.`;
+          msg.classList.remove('hidden');
+          form.reset();
+        });
+      }
+      bindForm('inline-booking-form', 'inline-form-msg');
+      bindForm('modal-booking-form', 'modal-form-msg');
+
+      /* ---------- 7. Copy GPS Helper ---------- */
+      const copyGpsBtn = document.getElementById('copy-gps-btn');
+      if (copyGpsBtn) {
+        copyGpsBtn.addEventListener('click', () => {
+          const coords = '53.023748, 25.82168';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(coords).then(() => {
+              copyGpsBtn.textContent = 'Скопировано!';
+              setTimeout(() => { copyGpsBtn.textContent = 'Скопировать GPS'; }, 2000);
+            }).catch(() => {});
+          }
+        });
+      }
+
+      /* ---------- 8. Cookie Consent (Law 99-З / НЦЗПД) + Mobile Sticky Dock Sync ---------- */
+      const CK_KEY = 'pavlinovo_cookie_consent_v1';
+      const cookieBanner = document.getElementById('cookie-banner');
+      const mobileDock = document.getElementById('mobile-dock');
+      const ckWidgets = document.getElementById('ck-widgets');
+      const ckAnalytics = document.getElementById('ck-analytics');
+
+      const mapWrap = document.getElementById('yandex-map-wrap');
+      const mapBlocked = document.getElementById('yandex-map-blocked');
+      const revWrap = document.getElementById('yandex-reviews-wrap');
+      const revBlocked = document.getElementById('yandex-reviews-blocked');
+
+      function readConsent() {
+        try {
+          const raw = localStorage.getItem(CK_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function applyWidgetsVisibility(allowWidgets) {
+        if (mapWrap && mapBlocked) {
+          mapWrap.classList.toggle('hidden', !allowWidgets);
+          mapBlocked.classList.toggle('hidden', allowWidgets);
+        }
+        if (revWrap && revBlocked) {
+          revWrap.classList.toggle('hidden', !allowWidgets);
+          revBlocked.classList.toggle('hidden', allowWidgets);
+        }
+      }
+
+      function syncCookieModalFromStorage() {
+        const saved = readConsent();
+        if (ckWidgets) ckWidgets.checked = saved ? Boolean(saved.widgets) : false;
+        if (ckAnalytics) ckAnalytics.checked = saved ? Boolean(saved.analytics) : false;
+      }
+
+      function saveConsent(widgets, analytics) {
+        const payload = { necessary: true, widgets: Boolean(widgets), analytics: Boolean(analytics), ts: Date.now() };
+        try { localStorage.setItem(CK_KEY, JSON.stringify(payload)); } catch (_) {}
+        if (cookieBanner) cookieBanner.classList.add('is-hidden');
+        if (mobileDock) mobileDock.classList.remove('is-hidden');
+        applyWidgetsVisibility(payload.widgets);
+        syncCookieModalFromStorage();
+      }
+
+      const initialConsent = readConsent();
+      if (initialConsent) {
+        if (cookieBanner) cookieBanner.classList.add('is-hidden');
+        if (mobileDock) mobileDock.classList.remove('is-hidden');
+        applyWidgetsVisibility(Boolean(initialConsent.widgets));
+      } else {
+        // First visit: cookie banner visible, mobile sticky dock strictly hidden!
+        if (cookieBanner) cookieBanner.classList.remove('is-hidden');
+        if (mobileDock) mobileDock.classList.add('is-hidden');
+      }
+      syncCookieModalFromStorage();
+
+      document.getElementById('cookie-accept-all')?.addEventListener('click', () => saveConsent(true, true));
+      document.getElementById('cookie-reject-opt')?.addEventListener('click', () => saveConsent(false, false));
+      document.getElementById('cookie-save-prefs')?.addEventListener('click', () => {
+        saveConsent(Boolean(ckWidgets?.checked), Boolean(ckAnalytics?.checked));
+        closeModal('cookie-modal');
+      });
+      document.getElementById('cookie-modal-accept-all')?.addEventListener('click', () => {
+        saveConsent(true, true);
+        closeModal('cookie-modal');
+      });
+      document.querySelectorAll('[data-enable-widgets]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cur = readConsent();
+          saveConsent(true, cur ? Boolean(cur.analytics) : false);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

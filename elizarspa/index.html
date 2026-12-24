@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elizar.SPA — студия массажа, остеопатии и косметологии в Гомеле</title>
+  <meta name="description" content="SPA-салон Elizar.SPA в Гомеле: релакс, классический, оздоровительный и антицеллюлитный массаж, остеопатия, косметические уходы и чистки. Два филиала: ул. Мазурова, 28в и ул. Плеханова, 36. Рейтинг 5.0 на Яндекс Картах.">
+  <meta property="og:title" content="Elizar.SPA — студия массажа, остеопатии и косметологии в Гомеле">
+  <meta property="og:description" content="Релакс и оздоровительный массаж от 40 BYN, косметология от 60 BYN, остеопатия. Два филиала в Гомеле, ежедневно 09:00–21:00.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/photo_02.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23161412'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23D6AE72'/%3E%3Ccircle cx='39' cy='27' r='13' fill='%23161412'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#F7F2EA',
+            parchment: '#EFE7DA',
+            ivory: '#FBF8F3',
+            obsidian: '#161412',
+            charcoal: '#211E1B',
+            ink: '#1A1715',
+            stone: '#5E554B',
+            muted: '#7B7064',
+            bronze: '#8F622C',
+            gold: '#D6AE72',
+            goldsoft: '#E7C998',
+            eucalyptus: '#2F5246'
+          },
+          fontFamily: {
+            display: ['"Tenor Sans"', 'Georgia', 'serif'],
+            sans: ['"Golos Text"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --linen: #F7F2EA;
+      --obsidian: #161412;
+      --bronze: #8F622C;
+      --gold: #D6AE72;
+    }
+
+    html {
+      overflow-x: clip;
+      background-color: var(--linen);
+      color: #1A1715;
+    }
+
+    body {
+      overflow-x: clip;
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--linen);
+      color: #1A1715;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2 {
+      text-wrap: balance;
+    }
+
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+
+    ::selection {
+      background-color: rgba(214, 174, 114, 0.38);
+      color: #161412;
+    }
+
+    :focus-visible {
+      outline: 2px solid #8F622C;
+      outline-offset: 2px;
+    }
+
+    a, button, input, select, textarea, label {
+      touch-action: manipulation;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Smooth tactile transitions — strictly explicit GPU/color properties */
+    .ui-btn {
+      transition-property: transform, background-color, border-color, color, opacity;
+      transition-duration: 200ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .ui-btn:active {
+      transform: scale(0.98);
+    }
+
+    .ui-link {
+      transition-property: color, border-color, opacity;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .ui-card {
+      transition-property: transform, border-color, background-color, opacity;
+      transition-duration: 220ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .ui-fade-img {
+      transition-property: opacity, transform;
+      transition-duration: 240ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    /* Modals with scale(0.96) + opacity: 0 -> scale(1) + opacity: 1 */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition-property: opacity, visibility;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-out);
+      overscroll-behavior: contain;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+      transition-duration: 220ms;
+    }
+
+    .modal-panel {
+      transform: scale(0.96) translateY(6px);
+      opacity: 0;
+      transition-property: transform, opacity;
+      transition-duration: 170ms;
+      transition-timing-function: var(--ease-out);
+      overscroll-behavior: contain;
+    }
+
+    .modal-backdrop.is-open .modal-panel {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      transition-duration: 230ms;
+    }
+
+    /* Mobile drawer */
+    .mobile-drawer {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition-property: opacity, visibility;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .mobile-drawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .mobile-drawer-panel {
+      transform: translateX(100%);
+      transition-property: transform;
+      transition-duration: 240ms;
+      transition-timing-function: var(--ease-out);
+      overscroll-behavior: contain;
+    }
+
+    .mobile-drawer.is-open .mobile-drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* Gift Certificate Tactile Themes */
+    .cert-card {
+      position: relative;
+      transition-property: background-color, border-color, color, transform;
+      transition-duration: 240ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .cert-theme-moon {
+      background: radial-gradient(circle at 82% 18%, rgba(214, 174, 114, 0.22), transparent 52%), linear-gradient(145deg, #1E1A16 0%, #110F0D 100%);
+      border-color: rgba(214, 174, 114, 0.42);
+      color: #F7F2EA;
+    }
+
+    .cert-theme-moon .cert-border-sub {
+      border-color: rgba(247, 242, 234, 0.22);
+    }
+
+    .cert-theme-linen {
+      background: radial-gradient(circle at 85% 15%, rgba(143, 98, 44, 0.14), transparent 55%), linear-gradient(145deg, #FBF8F3 0%, #EFE5D5 100%);
+      border-color: rgba(143, 98, 44, 0.35);
+      color: #1A1715;
+    }
+
+    .cert-theme-linen .cert-border-sub {
+      border-color: rgba(26, 23, 21, 0.22);
+    }
+
+    .cert-theme-eucalyptus {
+      background: radial-gradient(circle at 82% 20%, rgba(214, 174, 114, 0.22), transparent 54%), linear-gradient(145deg, #253D34 0%, #152520 100%);
+      border-color: rgba(214, 174, 114, 0.38);
+      color: #F7F2EA;
+    }
+
+    .cert-theme-eucalyptus .cert-border-sub {
+      border-color: rgba(247, 242, 234, 0.22);
+    }
+
+    /* Subtle tactile noise/grain feel on dark obsidian sections */
+    .obsidian-surface {
+      background: radial-gradient(circle at 18% 0%, rgba(214, 174, 114, 0.10), transparent 44%), #161412;
+    }
+
+    /* Custom subtle scrollbar inside service lists or modals */
+    .soft-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .soft-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .soft-scroll::-webkit-scrollbar-thumb {
+      background: rgba(143, 98, 44, 0.3);
+      border-radius: 999px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-linen text-ink selection:bg-gold/30">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-40 h-[66px] lg:h-[74px] bg-linen/90 backdrop-blur-md border-b border-ink/10">
+    <div class="max-w-[1220px] h-full mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
+      <!-- Brand Logo (Real Moon Emblem from client photo_01.jpg) -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 min-h-[44px] ui-link hover:opacity-85">
+        <span class="relative w-9 h-9 rounded-full overflow-hidden bg-obsidian border border-gold/45 shrink-0 shadow-[0_4px_12px_-4px_rgba(22,20,18,0.45)]">
+          <img src="img/moon_emblem.jpg" alt="Логотип Elizar.SPA" class="w-full h-full object-cover">
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display text-[17px] sm:text-[18px] tracking-[0.14em] text-ink whitespace-nowrap">ELIZAR.SPA</span>
+          <span class="text-[11px] text-stone tracking-wide mt-0.5 whitespace-nowrap">Гомель · 2 филиала</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation (single row, whitespace-nowrap) -->
+      <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-6 text-[14px] text-stone">
+        <a href="#ritual-finder" class="ui-link hover:text-ink whitespace-nowrap py-2">Подбор ритуала</a>
+        <a href="#services" class="ui-link hover:text-ink whitespace-nowrap py-2">Услуги и цены</a>
+        <a href="#certificate" class="ui-link hover:text-ink whitespace-nowrap py-2">Сертификат</a>
+        <a href="#about" class="ui-link hover:text-ink whitespace-nowrap py-2">О салоне</a>
+        <a href="#reviews" class="ui-link hover:text-ink whitespace-nowrap py-2">Отзывы</a>
+        <a href="#contacts" class="ui-link hover:text-ink whitespace-nowrap py-2">Контакты</a>
+      </nav>
+
+      <!-- Desktop Right Controls (clean outlined pill so Hero keeps the only filled CTA on first screen) -->
+      <div class="hidden lg:flex items-center gap-4 shrink-0">
+        <div class="flex flex-col items-end leading-tight">
+          <a href="tel:+375445611174" class="text-[14px] font-medium text-ink tabular-nums whitespace-nowrap ui-link hover:text-bronze">+375 (44) 561-11-74</a>
+          <span id="live-status-desktop" class="inline-flex items-center gap-1.5 text-[11px] text-stone whitespace-nowrap mt-0.5">
+            <span id="live-dot-desktop" class="w-1.5 h-1.5 rounded-full bg-eucalyptus"></span>
+            <span id="live-text-desktop">Открыто до 21:00</span>
+          </span>
+        </div>
+        <button type="button" onclick="openBookingModal()" class="ui-btn rounded-full border border-ink/25 bg-ivory/80 hover:border-ink hover:bg-obsidian hover:text-linen px-5 min-h-[44px] text-[14px] font-medium text-ink whitespace-nowrap">
+          Записаться
+        </button>
+      </div>
+
+      <!-- Mobile Controls: visible clickable tel: + burger (>= 44px targets) -->
+      <div class="flex lg:hidden items-center gap-2 shrink-0">
+        <a href="tel:+375445611174" aria-label="Позвонить в Elizar.SPA +375 (44) 561-11-74" class="ui-btn inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-ivory px-3.5 min-h-[44px] text-[13px] font-medium text-ink tabular-nums whitespace-nowrap hover:border-ink">
+          <svg class="w-4 h-4 text-bronze shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>Позвонить</span>
+        </a>
+        <button type="button" id="mobile-menu-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu(true)" class="ui-btn inline-flex items-center justify-center w-11 h-11 rounded-full border border-ink/20 bg-ivory text-ink hover:border-ink">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE MENU (STRICTLY OUTSIDE </header>, z-[55] > cookie banner) ==================== -->
+  <div id="mobile-menu" class="mobile-drawer fixed inset-0 z-[55] bg-obsidian/55 backdrop-blur-sm" aria-hidden="true">
+    <div class="absolute inset-0" onclick="toggleMobileMenu(false)"></div>
+    <div class="mobile-drawer-panel absolute top-0 right-0 bottom-0 w-[86%] max-w-[340px] bg-linen text-ink shadow-[-16px_0_40px_rgba(22,20,18,0.22)] flex flex-col justify-between p-6 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-ink/10">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full overflow-hidden bg-obsidian border border-gold/45">
+              <img src="img/moon_emblem.jpg" alt="Elizar.SPA" class="w-full h-full object-cover">
+            </span>
+            <span class="font-display text-[17px] tracking-[0.14em]">ELIZAR.SPA</span>
+          </div>
+          <button type="button" aria-label="Закрыть меню" onclick="toggleMobileMenu(false)" class="ui-btn w-11 h-11 rounded-full border border-ink/15 inline-flex items-center justify-center text-ink">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"/>
+              <line x1="18" y1="6" x2="6" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="flex flex-col mt-4 text-[17px]" aria-label="Мобильное меню">
+          <a href="#ritual-finder" onclick="toggleMobileMenu(false)" class="min-h-[46px] flex items-center justify-between border-b border-ink/10 ui-link hover:text-bronze">
+            <span>Подбор ритуала</span>
+            <span class="text-bronze text-sm">→</span>
+          </a>
+          <a href="#services" onclick="toggleMobileMenu(false)" class="min-h-[46px] flex items-center justify-between border-b border-ink/10 ui-link hover:text-bronze">
+            <span>Услуги и цены</span>
+            <span class="text-bronze text-sm">→</span>
+          </a>
+          <a href="#certificate" onclick="toggleMobileMenu(false)" class="min-h-[46px] flex items-center justify-between border-b border-ink/10 ui-link hover:text-bronze">
+            <span>Подарочный сертификат</span>
+            <span class="text-bronze text-sm">→</span>
+          </a>
+          <a href="#about" onclick="toggleMobileMenu(false)" class="min-h-[46px] flex items-center justify-between border-b border-ink/10 ui-link hover:text-bronze">
+            <span>Атмосфера и команда</span>
+            <span class="text-bronze text-sm">→</span>
+          </a>
+          <a href="#reviews" onclick="toggleMobileMenu(false)" class="min-h-[46px] flex items-center justify-between border-b border-ink/10 ui-link hover:text-bronze">
+            <span>Отзывы · 5.0</span>
+            <span class="text-bronze text-sm">→</span>
+          </a>
+          <a href="#contacts" onclick="toggleMobileMenu(false)" class="min-h-[46px] flex items-center justify-between ui-link hover:text-bronze">
+            <span>Контакты и филиалы</span>
+            <span class="text-bronze text-sm">→</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-ink/10 space-y-3">
+        <div class="text-xs text-stone space-y-1">
+          <p class="font-medium text-ink">Пн–Вс: 09:00 – 21:00</p>
+          <p>ул. Мазурова, 28в (3 эт., БЦ «Астория»)</p>
+          <p>ул. Плеханова, 36 (каб. 203)</p>
+        </div>
+        <a href="tel:+375445611174" class="ui-btn w-full min-h-[46px] rounded-full bg-obsidian text-linen font-medium text-[15px] tabular-nums inline-flex items-center justify-center">
+          +375 (44) 561-11-74
+        </a>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="https://t.me/+375445611174" class="ui-btn min-h-[44px] rounded-full border border-ink/20 bg-ivory text-[14px] text-ink inline-flex items-center justify-center gap-1.5">
+            <span>Telegram</span>
+          </a>
+          <a href="https://wa.me/375445611174" class="ui-btn min-h-[44px] rounded-full border border-ink/20 bg-ivory text-[14px] text-ink inline-flex items-center justify-center gap-1.5">
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HERO: type-top-wide-stage ==================== -->
+  <main id="top">
+    <section class="relative min-h-[calc(100svh-66px)] lg:min-h-[calc(100svh-74px)] flex flex-col justify-start lg:justify-center pt-3.5 pb-4 lg:py-6">
+      <div class="max-w-[1160px] w-full mx-auto px-4 sm:px-6 flex flex-col gap-4 lg:gap-6">
+
+        <!-- TOP TYPOGRAPHY STRIP (order-2 on mobile below clean photo; order-1 on desktop for type-top-wide-stage) -->
+        <div class="order-2 lg:order-1 grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-8 lg:items-end">
+          <div class="lg:col-span-7">
+            <div class="flex items-center gap-2 text-[11.5px] sm:text-[12.5px] tracking-[0.06em] uppercase text-bronze font-medium mb-2">
+              <span>Гомель</span>
+              <span class="w-1 h-1 rounded-full bg-bronze/60" aria-hidden="true"></span>
+              <span>Мазурова, 28в · Плеханова, 36</span>
+            </div>
+            <h1 class="font-display text-[30px] sm:text-[44px] lg:text-[52px] leading-[1.06] tracking-[-0.015em] text-ink">
+              Массаж, остеопатия и&nbsp;уход за лицом
+            </h1>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col items-start lg:items-end gap-3.5 lg:gap-4">
+            <p class="text-[14.5px] sm:text-[15.5px] leading-[1.48] text-stone lg:text-right max-w-[430px]">
+              Индивидуальный подбор процедур, спокойные кабинеты и&nbsp;оценка <strong class="font-semibold text-ink tabular-nums">5.0</strong> на&nbsp;Яндекс Картах.
+            </p>
+            <!-- pill-clean: strictly 1 filled pill CTA + calm arrow link -->
+            <div class="w-full lg:w-auto flex flex-col sm:flex-row items-stretch sm:items-center lg:justify-end gap-1.5 sm:gap-5">
+              <button type="button" onclick="openBookingModal()" class="ui-btn w-full sm:w-auto rounded-full bg-obsidian text-linen hover:bg-bronze px-7 min-h-[46px] lg:min-h-[48px] text-[15px] font-medium shadow-[0_12px_26px_-12px_rgba(22,20,18,0.55)]">
+                Записаться на сеанс
+              </button>
+              <a href="#ritual-finder" class="ui-link inline-flex items-center justify-center sm:justify-start gap-2 min-h-[40px] lg:min-h-[44px] text-[14.5px] lg:text-[15px] font-medium text-ink hover:text-bronze group whitespace-nowrap">
+                <span>Подобрать ритуал</span>
+                <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDE PANORAMIC PHOTO STAGE (order-1 clean bright photo at top on mobile; order-2 wide stage below headline on desktop) -->
+        <div class="order-1 lg:order-2 relative w-full h-[252px] sm:h-[360px] lg:h-[520px] xl:h-[545px] rounded-[20px] lg:rounded-[24px] overflow-hidden bg-obsidian border border-ink/10 shadow-[0_28px_60px_-28px_rgba(22,20,18,0.34)]">
+          <img
+            src="img/photo_02.jpg"
+            alt="Релакс-массаж спины при свечах в SPA-салоне Elizar.SPA в Гомеле"
+            fetchpriority="high"
+            class="w-full h-full object-cover object-[50%_38%]"
+          >
+          <!-- Desktop-only delicate bottom architectural bar kept cleanly on the left so bottom-right cookie banner never overlaps it -->
+          <div class="hidden lg:flex absolute inset-x-0 bottom-0 bg-gradient-to-t from-obsidian/85 via-obsidian/40 to-transparent pt-16 pb-5 px-7 items-end justify-start gap-6 text-linen">
+            <a href="#reviews" class="ui-link inline-flex items-center gap-2 text-[14px] text-linen/95 hover:text-goldsoft shrink-0">
+              <span class="inline-flex items-center gap-1 text-gold font-semibold tabular-nums">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.22l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.6z"/></svg>
+                5.0
+              </span>
+              <span class="text-linen/80">Яндекс · 32&nbsp;отзыва</span>
+            </a>
+
+            <span class="w-px h-4 bg-linen/25" aria-hidden="true"></span>
+
+            <div class="flex items-center gap-4 text-[13.5px] text-linen/90 tabular-nums">
+              <span>Массаж от&nbsp;<strong class="font-medium text-goldsoft">40&nbsp;BYN</strong></span>
+              <span class="w-1 h-1 rounded-full bg-gold/55" aria-hidden="true"></span>
+              <span>Косметология от&nbsp;<strong class="font-medium text-goldsoft">60&nbsp;BYN</strong></span>
+              <span class="w-1 h-1 rounded-full bg-gold/55" aria-hidden="true"></span>
+              <span>Остеопатия от&nbsp;<strong class="font-medium text-goldsoft">20&nbsp;BYN</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile compact fact strip below CTA (clean, >=44px touch target, honest pricing) -->
+        <div class="order-3 lg:hidden flex items-center justify-between gap-2 pt-1.5 border-t border-ink/10 text-[12px] text-stone tabular-nums">
+          <a href="#reviews" class="inline-flex items-center gap-1 font-medium text-ink min-h-[44px] whitespace-nowrap">
+            <svg class="w-3.5 h-3.5 text-bronze fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.22l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.6z"/></svg>
+            <span>5.0 Яндекс · 32&nbsp;отз.</span>
+          </a>
+          <span class="whitespace-nowrap">09:00–21:00</span>
+          <span class="font-medium text-ink whitespace-nowrap">Массаж от&nbsp;40&nbsp;BYN</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== WOW FEATURE #1: INTERACTIVE RITUAL FINDER (DEEP OBSIDIAN) ==================== -->
+    <section id="ritual-finder" class="obsidian-surface text-linen py-16 lg:py-24 border-y border-gold/15">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+        <div class="max-w-[680px] mb-10 lg:mb-12">
+          <p class="text-[12px] tracking-[0.14em] uppercase text-gold font-medium mb-3">Интерактивный подбор</p>
+          <h2 class="font-display text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.08] text-linen mb-3">
+            Подберите процедуру по&nbsp;ощущению и&nbsp;задаче
+          </h2>
+          <p class="text-[15px] sm:text-[16px] leading-relaxed text-linen/70">
+            Выберите, что сейчас важнее — покажем подходящие процедуры из&nbsp;нашего прайса с&nbsp;точной длительностью и&nbsp;стоимостью и&nbsp;сразу передадим выбор в&nbsp;заявку.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Controls (7 cols) -->
+          <div class="lg:col-span-7 space-y-7">
+            <!-- Step 1: Goal / Sensation -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[12.5px] uppercase tracking-[0.1em] text-gold/90 font-medium">Шаг 1 · Ваше состояние сейчас</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="rf-goals" role="radiogroup" aria-label="Выберите цель процедуры">
+                <button type="button" data-goal="relax" class="rf-goal-btn ui-btn text-left rounded-[16px] px-4 py-3.5 min-h-[60px] border border-gold bg-gold/15 text-linen">
+                  <span class="block text-[15px] font-medium">Усталость и напряжение</span>
+                  <span class="block text-[12.5px] text-linen/70 mt-0.5">Мягкий релакс и снятие стресса</span>
+                </button>
+                <button type="button" data-goal="back" class="rf-goal-btn ui-btn text-left rounded-[16px] px-4 py-3.5 min-h-[60px] border border-linen/15 bg-charcoal/70 text-linen/85 hover:border-gold/50">
+                  <span class="block text-[15px] font-medium">Спина, шея и зажимы</span>
+                  <span class="block text-[12.5px] text-linen/60 mt-0.5">Оздоровительный массаж и остеопатия</span>
+                </button>
+                <button type="button" data-goal="face" class="rf-goal-btn ui-btn text-left rounded-[16px] px-4 py-3.5 min-h-[60px] border border-linen/15 bg-charcoal/70 text-linen/85 hover:border-gold/50">
+                  <span class="block text-[15px] font-medium">Сияние и уход за лицом</span>
+                  <span class="block text-[12.5px] text-linen/60 mt-0.5">Чистки, пилинги, карбокси и витамин C</span>
+                </button>
+                <button type="button" data-goal="tone" class="rf-goal-btn ui-btn text-left rounded-[16px] px-4 py-3.5 min-h-[60px] border border-linen/15 bg-charcoal/70 text-linen/85 hover:border-gold/50">
+                  <span class="block text-[15px] font-medium">Тонус тела и лёгкость ног</span>
+                  <span class="block text-[12.5px] text-linen/60 mt-0.5">Коррекция фигуры и массаж ног</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Matching Real Services -->
+            <div>
+              <span class="block text-[12.5px] uppercase tracking-[0.1em] text-gold/90 font-medium mb-3">Шаг 2 · Выберите процедуру и время</span>
+              <div id="rf-services" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Populated by JS with 100% real brief.md services -->
+              </div>
+            </div>
+
+            <!-- Step 3: Branch -->
+            <div>
+              <span class="block text-[12.5px] uppercase tracking-[0.1em] text-gold/90 font-medium mb-3">Шаг 3 · Удобный филиал в Гомеле</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="rf-branches">
+                <button type="button" data-branch="ул. Мазурова, 28в (3 этаж, БЦ «Астория»)" data-phone="+375 (44) 561-11-74" data-tel="+375445611174" class="rf-branch-btn ui-btn text-left rounded-full px-5 py-3 min-h-[48px] border border-gold bg-gold/15 text-linen text-[14px]">
+                  <span class="font-medium block">ул. Мазурова, 28в</span>
+                  <span class="text-[12px] text-linen/70">3 этаж, БЦ «Астория»</span>
+                </button>
+                <button type="button" data-branch="ул. Плеханова, 36 (каб. 203)" data-phone="+375 (29) 734-09-48" data-tel="+375297340948" class="rf-branch-btn ui-btn text-left rounded-full px-5 py-3 min-h-[48px] border border-linen/15 bg-charcoal/70 text-linen/85 hover:border-gold/50 text-[14px]">
+                  <span class="font-medium block">ул. Плеханова, 36</span>
+                  <span class="text-[12px] text-linen/60">кабинет 203</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Result Preview Card (5 cols) -->
+          <div class="lg:col-span-5 rounded-[22px] overflow-hidden bg-charcoal border border-gold/25 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.65)]">
+            <div class="relative aspect-[16/11] bg-obsidian overflow-hidden">
+              <img id="rf-photo" src="img/photo_02.jpg" alt="Подобранная процедура в Elizar.SPA" loading="lazy" class="ui-fade-img w-full h-full object-cover object-center">
+              <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-charcoal to-transparent"></div>
+              <span id="rf-category-badge" class="absolute top-4 left-4 rounded-full bg-obsidian/80 backdrop-blur-sm border border-gold/30 px-3.5 py-1 text-[12px] text-goldsoft">
+                Массаж
+              </span>
+            </div>
+
+            <div class="p-6 space-y-5">
+              <div>
+                <h3 id="rf-title" class="font-display text-[26px] leading-[1.15] text-linen">Релакс массаж</h3>
+                <p id="rf-desc" class="text-[14px] leading-relaxed text-linen/75 mt-2">
+                  Плавная техника для глубокого расслабления нервной системы, снятия усталости и спокойного сна.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-4 border-t border-linen/10 text-[13.5px]">
+                <div>
+                  <span class="block text-[11.5px] uppercase tracking-wider text-linen/55">Длительность</span>
+                  <span id="rf-duration" class="block text-[16px] font-medium text-linen tabular-nums mt-0.5">60&nbsp;мин</span>
+                </div>
+                <div>
+                  <span class="block text-[11.5px] uppercase tracking-wider text-linen/55">Стоимость</span>
+                  <span id="rf-price" class="block text-[20px] font-semibold text-goldsoft tabular-nums mt-0.5">50&nbsp;BYN</span>
+                </div>
+              </div>
+
+              <div class="text-[13px] text-linen/70 bg-obsidian/55 rounded-[14px] px-4 py-3 border border-linen/10">
+                <span class="text-linen/50">Филиал: </span>
+                <span id="rf-branch-label" class="text-linen">ул. Мазурова, 28в (3 этаж, БЦ «Астория»)</span>
+              </div>
+
+              <!-- pill-clean: 1 filled gold pill CTA -->
+              <div class="flex flex-col gap-2.5 pt-1">
+                <button type="button" id="rf-book-btn" class="ui-btn w-full rounded-full bg-gold hover:bg-goldsoft text-obsidian font-medium min-h-[48px] px-6 text-[15px]">
+                  Записаться на эту процедуру
+                </button>
+                <a id="rf-call-link" href="tel:+375445611174" class="ui-link inline-flex items-center justify-center gap-2 min-h-[44px] text-[14px] text-linen/80 hover:text-goldsoft tabular-nums">
+                  <span>Уточнить время по телефону: +375 (44) 561-11-74</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: SERVICES & REAL PRICES ==================== -->
+    <section id="services" class="py-16 lg:py-24 bg-linen">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-[460px]">
+            <p class="text-[12px] tracking-[0.14em] uppercase text-bronze font-medium mb-3">Прайс-лист студии</p>
+            <h2 class="font-display text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.08] text-ink">
+              Услуги и&nbsp;актуальные цены
+            </h2>
+          </div>
+
+          <!-- Category Tabs (single row on desktop) -->
+          <div class="flex flex-wrap lg:flex-nowrap gap-2 shrink-0" role="tablist" aria-label="Категории услуг">
+            <button type="button" role="tab" aria-selected="true" data-cat="massage" class="svc-tab ui-btn rounded-full px-5 min-h-[44px] text-[14px] font-medium bg-obsidian text-linen border border-obsidian">
+              Массаж <span class="opacity-65 ml-1 tabular-nums">6</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="cosmetic" class="svc-tab ui-btn rounded-full px-5 min-h-[44px] text-[14px] font-medium bg-ivory text-ink border border-ink/15 hover:border-ink/40">
+              Косметология <span class="opacity-65 ml-1 tabular-nums">10</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="osteopathy" class="svc-tab ui-btn rounded-full px-5 min-h-[44px] text-[14px] font-medium bg-ivory text-ink border border-ink/15 hover:border-ink/40">
+              Остеопатия <span class="opacity-65 ml-1 tabular-nums">2</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="all" class="svc-tab ui-btn rounded-full px-5 min-h-[44px] text-[14px] font-medium bg-ivory text-ink border border-ink/15 hover:border-ink/40">
+              Все <span class="opacity-65 ml-1 tabular-nums">18</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left Sticky Visual Card (4 cols, works thanks to overflow-x: clip) -->
+          <div class="lg:col-span-4 lg:sticky lg:top-24">
+            <div class="rounded-[20px] overflow-hidden bg-ivory border border-ink/10 shadow-[0_18px_40px_-24px_rgba(22,20,18,0.2)]">
+              <div class="aspect-[4/3] lg:aspect-[4/4.3] overflow-hidden bg-parchment">
+                <img id="svc-side-img" src="img/photo_03.jpg" alt="Процедура в студии Elizar.SPA" loading="lazy" class="ui-fade-img w-full h-full object-cover object-top">
+              </div>
+              <div class="p-5 sm:p-6">
+                <p id="svc-side-kicker" class="text-[12px] uppercase tracking-[0.12em] text-bronze font-medium">Массаж тела и спины</p>
+                <p id="svc-side-text" class="text-[14px] leading-relaxed text-stone mt-2">
+                  Релакс, классический, оздоровительный, антицеллюлитный массаж и&nbsp;работа с&nbsp;отдельными зонами — подбираем интенсивность под ваше самочувствие.
+                </p>
+                <p class="text-[12.5px] text-muted mt-4 pt-3 border-t border-ink/10">
+                  Нажмите «Записаться» напротив любой позиции — название и&nbsp;цена подставятся в&nbsp;заявку автоматически.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Clean Editorial Price Rows (8 cols) -->
+          <div class="lg:col-span-8">
+            <div id="svc-list" class="bg-ivory rounded-[20px] border border-ink/10 divide-y divide-ink/10 overflow-hidden shadow-[0_18px_40px_-28px_rgba(22,20,18,0.16)]">
+              <!-- Populated by JS from exact brief.md catalog -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WOW FEATURE #2: GIFT CERTIFICATE CONSTRUCTOR ==================== -->
+    <section id="certificate" class="py-16 lg:py-24 obsidian-surface text-linen border-y border-gold/15">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+        <div class="max-w-[660px] mb-10 lg:mb-12">
+          <p class="text-[12px] tracking-[0.14em] uppercase text-gold font-medium mb-3">Подарок со смыслом</p>
+          <h2 class="font-display text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.08] text-linen mb-3">
+            Соберите подарочный сертификат Elizar.SPA
+          </h2>
+          <p class="text-[15px] sm:text-[16px] leading-relaxed text-linen/70">
+            Укажите имя получателя, выберите процедуру из&nbsp;прайса и&nbsp;стиль оформления — сертификат подготовим в&nbsp;конверте в&nbsp;салоне или отправим в&nbsp;мессенджер.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Interactive Certificate Card Preview (6 cols) -->
+          <div class="lg:col-span-6">
+            <div id="cert-preview" class="cert-card cert-theme-moon rounded-[22px] border p-6 sm:p-8 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.65)] flex flex-col justify-between min-h-[300px] sm:min-h-[330px]">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-full overflow-hidden bg-obsidian border border-gold/45 shrink-0">
+                    <img src="img/moon_emblem.jpg" alt="Elizar.SPA" loading="lazy" class="w-full h-full object-cover">
+                  </span>
+                  <div>
+                    <span class="block font-display text-[17px] tracking-[0.18em]">ELIZAR.SPA</span>
+                    <span class="block text-[11px] opacity-70 tracking-wider uppercase mt-0.5">Подарочный сертификат</span>
+                  </div>
+                </div>
+                <span id="cert-format-badge" class="cert-border-sub rounded-full border px-3 py-1 text-[11.5px] opacity-85 whitespace-nowrap">
+                  Бумажный конверт
+                </span>
+              </div>
+
+              <div class="my-7">
+                <span class="block text-[11.5px] uppercase tracking-[0.14em] opacity-65">Персональное приглашение</span>
+                <p id="cert-recipient-out" class="font-display text-[26px] sm:text-[32px] leading-[1.15] mt-1">
+                  Для близкого человека
+                </p>
+                <p id="cert-ritual-out" class="text-[15px] opacity-85 mt-2">
+                  Релакс массаж · 90&nbsp;мин
+                </p>
+              </div>
+
+              <div class="cert-border-sub flex items-end justify-between gap-4 pt-5 border-t">
+                <div class="text-[12px] opacity-70 leading-snug">
+                  <p>г. Гомель, ул. Мазурова, 28в</p>
+                  <p>г. Гомель, ул. Плеханова, 36</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="block text-[11px] uppercase tracking-wider opacity-60">Номинал</span>
+                  <span id="cert-price-out" class="font-display text-[26px] sm:text-[30px] leading-none tabular-nums text-goldsoft">75&nbsp;BYN</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Constructor Form Controls (6 cols) -->
+          <div class="lg:col-span-6 space-y-5">
+            <div>
+              <label for="cert-name-input" class="block text-[12.5px] uppercase tracking-[0.1em] text-gold/90 font-medium mb-2">
+                1 · Кому дарите (подпись на сертификате)
+              </label>
+              <input
+                id="cert-name-input"
+                type="text"
+                maxlength="42"
+                placeholder="Например: Для Анны, Для мамы, Для любимой"
+                class="w-full rounded-[14px] bg-charcoal border border-linen/20 focus:border-gold px-4 min-h-[48px] text-[15px] text-linen placeholder:text-linen/40"
+              >
+            </div>
+
+            <div>
+              <span class="block text-[12.5px] uppercase tracking-[0.1em] text-gold/90 font-medium mb-2">2 · Процедура из прайса</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="cert-options">
+                <button type="button" data-cert-title="Релакс массаж · 60 мин" data-cert-price="50" class="cert-opt-btn ui-btn text-left rounded-[14px] px-3.5 py-2.5 min-h-[48px] border border-linen/15 bg-charcoal/70 text-linen/85 hover:border-gold/50 text-[13.5px]">
+                  <span class="block font-medium">Релакс массаж · 60&nbsp;мин</span>
+                  <span class="text-goldsoft tabular-nums">50&nbsp;BYN</span>
+                </button>
+                <button type="button" data-cert-title="Релакс массаж · 90 мин" data-cert-price="75" class="cert-opt-btn ui-btn text-left rounded-[14px] px-3.5 py-2.5 min-h-[48px] border border-gold bg-gold/15 text-linen text-[13.5px]">
+                  <span class="block font-medium">Релакс массаж · 90&nbsp;мин</span>
+                  <span class="text-goldsoft tabular-nums">75&nbsp;BYN</span>
+                </button>
+                <button type="button" data-cert-title="Остеопатия · ~75 мин" data-cert-price="109" class="cert-opt-btn ui-btn text-left rounded-[14px] px-3.5 py-2.5 min-h-[48px] border border-linen/15 bg-charcoal/70 text-linen/85 hover:border-gold/50 text-[13.5px]">
+                  <span class="block font-medium">Остеопатия · ~75&nbsp;мин</span>
+                  <span class="text-goldsoft tabular-nums">109&nbsp;BYN</span>
+                </button>
+                <button type="button" data-cert-title="Уход с витамином C (лицо + шея) · 60 мин" data-cert-price="140" class="cert-opt-btn ui-btn text-left rounded-[14px] px-3.5 py-2.5 min-h-[48px] border border-linen/15 bg-charcoal/70 text-linen/85 hover:border-gold/50 text-[13.5px]">
+                  <span class="block font-medium">Уход с витамином C · 60&nbsp;мин</span>
+                  <span class="text-goldsoft tabular-nums">140&nbsp;BYN</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <span class="block text-[12.5px] uppercase tracking-[0.1em] text-gold/90 font-medium mb-2">3 · Дизайн открытки</span>
+                <div class="flex gap-2" id="cert-themes">
+                  <button type="button" data-theme="moon" class="cert-theme-btn ui-btn flex-1 rounded-full min-h-[44px] px-3 text-[13px] font-medium border border-gold bg-gold/15 text-linen">Луна</button>
+                  <button type="button" data-theme="linen" class="cert-theme-btn ui-btn flex-1 rounded-full min-h-[44px] px-3 text-[13px] font-medium border border-linen/20 bg-charcoal text-linen/80 hover:border-gold/50">Лён</button>
+                  <button type="button" data-theme="eucalyptus" class="cert-theme-btn ui-btn flex-1 rounded-full min-h-[44px] px-3 text-[13px] font-medium border border-linen/20 bg-charcoal text-linen/80 hover:border-gold/50">Эвкалипт</button>
+                </div>
+              </div>
+
+              <div>
+                <span class="block text-[12.5px] uppercase tracking-[0.1em] text-gold/90 font-medium mb-2">4 · Формат вручения</span>
+                <div class="flex gap-2" id="cert-formats">
+                  <button type="button" data-format="Бумажный конверт" class="cert-fmt-btn ui-btn flex-1 rounded-full min-h-[44px] px-3 text-[13px] font-medium border border-gold bg-gold/15 text-linen">Конверт</button>
+                  <button type="button" data-format="Электронный PDF" class="cert-fmt-btn ui-btn flex-1 rounded-full min-h-[44px] px-3 text-[13px] font-medium border border-linen/20 bg-charcoal text-linen/80 hover:border-gold/50">Онлайн</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button type="button" id="cert-order-btn" class="ui-btn w-full sm:w-auto rounded-full bg-gold hover:bg-goldsoft text-obsidian font-medium min-h-[48px] px-8 text-[15px]">
+                Оформить такой сертификат
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: ATMOSPHERE, VALUES & REAL TEAM ==================== -->
+    <section id="about" class="py-16 lg:py-24 bg-linen">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-16">
+
+        <!-- 3 Real Values from original site -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-4">
+            <p class="text-[12px] tracking-[0.14em] uppercase text-bronze font-medium mb-3">О салоне</p>
+            <h2 class="font-display text-[32px] sm:text-[40px] leading-[1.08] text-ink">
+              Спокойный ритм и&nbsp;внимание к&nbsp;деталям
+            </h2>
+          </div>
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="pt-4 border-t border-ink/15">
+              <span class="text-[12px] text-bronze font-medium tabular-nums">01</span>
+              <h3 class="font-display text-[21px] text-ink mt-2">Индивидуальный подход</h3>
+              <p class="text-[14px] leading-relaxed text-stone mt-2">
+                Подбираем процедуры с&nbsp;учётом ваших задач: расслабление, здоровье спины, уход за&nbsp;кожей, коррекция фигуры.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-ink/15">
+              <span class="text-[12px] text-bronze font-medium tabular-nums">02</span>
+              <h3 class="font-display text-[21px] text-ink mt-2">Профильные специалисты</h3>
+              <p class="text-[14px] leading-relaxed text-stone mt-2">
+                Массажисты, косметологи и&nbsp;остеопат с&nbsp;профильным образованием и&nbsp;практическим опытом работы.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-ink/15">
+              <span class="text-[12px] text-bronze font-medium tabular-nums">03</span>
+              <h3 class="font-display text-[21px] text-ink mt-2">Комфорт и забота</h3>
+              <p class="text-[14px] leading-relaxed text-stone mt-2">
+                Тихая атмосфера, тёплый свет, чистые кабинеты и&nbsp;бережное отношение на&nbsp;каждом этапе сеанса.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Atmosphere Strip (real photos from client Dikidi) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <figure class="rounded-[18px] overflow-hidden bg-parchment border border-ink/10">
+            <img src="img/photo_03.jpg" alt="Кабинет оздоровительного массажа Elizar.SPA" loading="lazy" class="w-full aspect-square object-cover object-top">
+            <figcaption class="px-3.5 py-2.5 text-[12.5px] text-stone bg-ivory">Оздоровительный массаж</figcaption>
+          </figure>
+          <figure class="rounded-[18px] overflow-hidden bg-parchment border border-ink/10">
+            <img src="img/photo_04.jpg" alt="Классический массаж спины и шеи" loading="lazy" class="w-full aspect-square object-cover object-center">
+            <figcaption class="px-3.5 py-2.5 text-[12.5px] text-stone bg-ivory">Классический массаж</figcaption>
+          </figure>
+          <figure class="rounded-[18px] overflow-hidden bg-parchment border border-ink/10">
+            <img src="img/photo_06.jpg" alt="Антицеллюлитный массаж и коррекция фигуры" loading="lazy" class="w-full aspect-square object-cover object-top">
+            <figcaption class="px-3.5 py-2.5 text-[12.5px] text-stone bg-ivory">Коррекция фигуры и ног</figcaption>
+          </figure>
+          <figure class="rounded-[18px] overflow-hidden bg-parchment border border-ink/10">
+            <img src="img/photo_05.jpg" alt="Светлый кабинет SPA-студии" loading="lazy" class="w-full aspect-square object-cover object-center">
+            <figcaption class="px-3.5 py-2.5 text-[12.5px] text-stone bg-ivory">Натуральные масла и уход</figcaption>
+          </figure>
+        </div>
+
+        <!-- Real Team Portraits (100% honest, zero invented names or guessed individual specialties) -->
+        <div class="pt-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p class="text-[12px] tracking-[0.14em] uppercase text-bronze font-medium mb-2">Команда студии</p>
+              <h3 class="font-display text-[28px] sm:text-[36px] leading-[1.1] text-ink">
+                Специалисты Elizar.SPA
+              </h3>
+            </div>
+            <p class="text-[14.5px] text-stone max-w-[440px]">
+              Массажисты, косметологи и&nbsp;остеопат с&nbsp;профильным образованием и&nbsp;опытом работы. При записи поможем выбрать мастера под ваш запрос.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            <figure class="rounded-[18px] overflow-hidden bg-ivory border border-ink/10 shadow-[0_14px_30px_-24px_rgba(22,20,18,0.22)]">
+              <div class="aspect-[4/4.6] overflow-hidden bg-parchment">
+                <img src="img/photo_07.jpg" alt="Специалист студии Elizar.SPA" loading="lazy" class="w-full h-full object-cover object-top">
+              </div>
+            </figure>
+
+            <figure class="rounded-[18px] overflow-hidden bg-ivory border border-ink/10 shadow-[0_14px_30px_-24px_rgba(22,20,18,0.22)]">
+              <div class="aspect-[4/4.6] overflow-hidden bg-parchment">
+                <img src="img/photo_08.jpg" alt="Специалист студии Elizar.SPA" loading="lazy" class="w-full h-full object-cover object-top">
+              </div>
+            </figure>
+
+            <figure class="rounded-[18px] overflow-hidden bg-ivory border border-ink/10 shadow-[0_14px_30px_-24px_rgba(22,20,18,0.22)]">
+              <div class="aspect-[4/4.6] overflow-hidden bg-parchment">
+                <img src="img/photo_09.jpg" alt="Специалист студии Elizar.SPA" loading="lazy" class="w-full h-full object-cover object-[50%_14%] scale-[1.06]">
+              </div>
+            </figure>
+
+            <figure class="rounded-[18px] overflow-hidden bg-ivory border border-ink/10 shadow-[0_14px_30px_-24px_rgba(22,20,18,0.22)]">
+              <div class="aspect-[4/4.6] overflow-hidden bg-parchment">
+                <img src="img/photo_10.jpg" alt="Специалист студии Elizar.SPA" loading="lazy" class="w-full h-full object-cover object-top">
+              </div>
+            </figure>
+
+            <figure class="col-span-2 sm:col-span-1 rounded-[18px] overflow-hidden bg-ivory border border-ink/10 shadow-[0_14px_30px_-24px_rgba(22,20,18,0.22)]">
+              <div class="aspect-[4/3] sm:aspect-[4/4.6] overflow-hidden bg-parchment">
+                <img src="img/photo_11.jpg" alt="Специалист студии Elizar.SPA" loading="lazy" class="w-full h-full object-cover object-[50%_15%]">
+              </div>
+            </figure>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: LIVE YANDEX REVIEWS (5.0 · 32) ==================== -->
+    <section id="reviews" class="py-16 lg:py-24 bg-parchment border-y border-ink/10">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div class="lg:col-span-4 space-y-5">
+            <p class="text-[12px] tracking-[0.14em] uppercase text-bronze font-medium">Живые отзывы</p>
+            <h2 class="font-display text-[32px] sm:text-[40px] leading-[1.08] text-ink">
+              Рейтинг 5.0 на&nbsp;Яндекс Картах
+            </h2>
+            <p class="text-[15px] leading-relaxed text-stone">
+              Отзывы загружаются напрямую из&nbsp;карточки салона Elizar.SPA на&nbsp;Яндекс Картах — без модерации и&nbsp;выдуманных цитат.
+            </p>
+
+            <div class="rounded-[18px] bg-ivory border border-ink/10 p-5 flex items-center gap-4">
+              <div class="font-display text-[44px] leading-none text-ink tabular-nums">5.0</div>
+              <div>
+                <div class="flex items-center gap-1 text-bronze" aria-label="Оценка 5 из 5">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.22l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.6z"/></svg>
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.22l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.6z"/></svg>
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.22l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.6z"/></svg>
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.22l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.6z"/></svg>
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.22l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.6z"/></svg>
+                </div>
+                <p class="text-[13px] text-stone mt-1 tabular-nums">32&nbsp;отзыва гостей на&nbsp;Яндекс Картах</p>
+              </div>
+            </div>
+
+            <a href="https://yandex.by/maps/org/elizar_spa/58038391484/reviews/" target="_blank" rel="noopener noreferrer" class="ui-link inline-flex items-center gap-2 min-h-[44px] text-[14.5px] font-medium text-ink hover:text-bronze">
+              <span>Открыть все отзывы на Яндекс Картах</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="lg:col-span-8">
+            <div class="relative rounded-[20px] overflow-hidden bg-ivory border border-ink/10 shadow-[0_20px_44px_-26px_rgba(22,20,18,0.2)]">
+              <div id="yandex-reviews-wrap" class="w-full h-[600px]">
+                <iframe
+                  id="yandex-reviews-iframe"
+                  data-src="https://yandex.by/maps-reviews-widget/58038391484?comments"
+                  src="https://yandex.by/maps-reviews-widget/58038391484?comments"
+                  title="Отзывы о SPA-салоне Elizar.SPA на Яндекс Картах"
+                  loading="lazy"
+                  class="w-full h-full border-0"
+                ></iframe>
+              </div>
+              <div id="yandex-reviews-blocked" class="hidden p-8 text-center space-y-4">
+                <p class="text-[15px] text-stone">Вы отключили загрузку внешних виджетов Яндекс Карт в настройках cookie.</p>
+                <button type="button" onclick="enableYandexWidgets()" class="ui-btn rounded-full border border-ink/25 bg-linen hover:bg-obsidian hover:text-linen px-6 min-h-[44px] text-[14px] font-medium text-ink">
+                  Показать виджет отзывов Яндекса
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: TWO BRANCHES, MAP & INLINE BOOKING ==================== -->
+    <section id="contacts" class="py-16 lg:py-24 bg-linen">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+        <div class="max-w-[640px] mb-10">
+          <p class="text-[12px] tracking-[0.14em] uppercase text-bronze font-medium mb-3">Контакты и запись</p>
+          <h2 class="font-display text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.08] text-ink">
+            Два филиала в&nbsp;Гомеле — открыты ежедневно
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: 2 Branch Cards + Messengers + Map (7 cols) -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Branch 1 -->
+              <div class="rounded-[18px] bg-ivory border border-ink/10 p-5 space-y-2.5">
+                <span class="inline-block text-[11.5px] uppercase tracking-[0.1em] text-bronze font-medium">Филиал 1 · БЦ «Астория»</span>
+                <h3 class="font-display text-[21px] leading-snug text-ink">ул.&nbsp;Мазурова,&nbsp;28в</h3>
+                <p class="text-[13.5px] text-stone">г. Гомель · 3 этаж · Пн–Вс: 09:00–21:00</p>
+                <a href="tel:+375445611174" class="ui-link inline-flex items-center gap-2 min-h-[44px] text-[16px] font-semibold text-ink hover:text-bronze tabular-nums">
+                  <span>+375 (44) 561-11-74</span>
+                </a>
+              </div>
+
+              <!-- Branch 2 -->
+              <div class="rounded-[18px] bg-ivory border border-ink/10 p-5 space-y-2.5">
+                <span class="inline-block text-[11.5px] uppercase tracking-[0.1em] text-bronze font-medium">Филиал 2 · Центр</span>
+                <h3 class="font-display text-[21px] leading-snug text-ink">ул.&nbsp;Плеханова,&nbsp;36</h3>
+                <p class="text-[13.5px] text-stone">г. Гомель · каб. 203 · Пн–Вс: 09:00–21:00</p>
+                <a href="tel:+375297340948" class="ui-link inline-flex items-center gap-2 min-h-[44px] text-[16px] font-semibold text-ink hover:text-bronze tabular-nums">
+                  <span>+375 (29) 734-09-48</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Messengers STRICTLY from original site (Telegram + WhatsApp, working links, NO target="_blank") -->
+            <div class="rounded-[18px] bg-ivory border border-ink/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p class="text-[15px] font-medium text-ink">Удобнее написать в мессенджер?</p>
+                <p class="text-[13.5px] text-stone mt-0.5">Ответим по свободным окнам и подскажем процедуру</p>
+              </div>
+              <div class="flex flex-wrap gap-2.5 shrink-0">
+                <a href="https://t.me/+375445611174" class="ui-btn inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 bg-linen hover:bg-obsidian hover:text-linen px-5 min-h-[44px] text-[14px] font-medium text-ink">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.3-1.2-.5-1.7-1.4-1.3L2.8 10.1c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 10.5-6.6c.5-.3.9-.1.6.2l-8.5 7.7-.3 4.6c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l2.7-14.3z"/></svg>
+                  <span>Telegram</span>
+                </a>
+                <a href="https://wa.me/375445611174" class="ui-btn inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 bg-linen hover:bg-obsidian hover:text-linen px-5 min-h-[44px] text-[14px] font-medium text-ink">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.82 14.12c-.24.69-1.42 1.31-1.97 1.39-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.35.07.12.07.72-.17 1.41z"/></svg>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Yandex Map -->
+            <div class="rounded-[20px] overflow-hidden bg-ivory border border-ink/10 shadow-[0_18px_40px_-28px_rgba(22,20,18,0.2)]">
+              <div id="yandex-map-wrap" class="w-full h-[300px] sm:h-[340px]">
+                <iframe
+                  id="yandex-map-iframe"
+                  data-src="https://yandex.by/map-widget/v1/?ll=31.022456%2C52.449959&z=16&pt=31.022456,52.449959,pm2blm"
+                  src="https://yandex.by/map-widget/v1/?ll=31.022456%2C52.449959&z=16&pt=31.022456,52.449959,pm2blm"
+                  title="Карта расположения SPA-салона Elizar.SPA в Гомеле, ул. Мазурова, 28в"
+                  loading="lazy"
+                  class="w-full h-full border-0"
+                ></iframe>
+              </div>
+              <div id="yandex-map-blocked" class="hidden p-8 text-center space-y-4">
+                <p class="text-[14.5px] text-stone">Карта скрыта по вашим настройкам cookie. Адреса: ул. Мазурова, 28в и ул. Плеханова, 36.</p>
+                <button type="button" onclick="enableYandexWidgets()" class="ui-btn rounded-full border border-ink/25 bg-linen hover:bg-obsidian hover:text-linen px-6 min-h-[44px] text-[14px] font-medium text-ink">
+                  Показать Яндекс Карту
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Inline Quick Booking Form (5 cols, 100% 99-З compliant) -->
+          <div class="lg:col-span-5 rounded-[22px] bg-ivory border border-ink/10 p-6 sm:p-7 shadow-[0_24px_50px_-30px_rgba(22,20,18,0.22)]">
+            <h3 class="font-display text-[26px] leading-[1.15] text-ink">Записаться онлайн</h3>
+            <p class="text-[14px] text-stone mt-1.5">
+              Оставьте номер телефона — администратор свяжется с&nbsp;вами в&nbsp;рабочее время и&nbsp;подберёт удобное окно.
+            </p>
+
+            <form id="inline-booking-form" class="mt-6 space-y-4" novalidate>
+              <div>
+                <label for="inline-name" class="block text-[13px] font-medium text-ink mb-1.5">Ваше имя</label>
+                <input id="inline-name" name="name" type="text" autocomplete="name" required placeholder="Как к вам обращаться" class="w-full rounded-[14px] bg-linen/70 border border-ink/15 focus:border-bronze px-4 min-h-[46px] text-[15px] text-ink placeholder:text-muted">
+              </div>
+
+              <div>
+                <label for="inline-phone" class="block text-[13px] font-medium text-ink mb-1.5">Телефон</label>
+                <input id="inline-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+375 (44) 000-00-00" class="w-full rounded-[14px] bg-linen/70 border border-ink/15 focus:border-bronze px-4 min-h-[46px] text-[15px] text-ink tabular-nums placeholder:text-muted">
+              </div>
+
+              <div>
+                <label for="inline-service" class="block text-[13px] font-medium text-ink mb-1.5">Интересующая процедура</label>
+                <select id="inline-service" name="service" class="w-full rounded-[14px] bg-linen/70 border border-ink/15 focus:border-bronze px-4 min-h-[46px] text-[14.5px] text-ink">
+                  <option value="Подбор процедуры с администратором">Помочь с выбором процедуры</option>
+                  <option value="Релакс массаж (60 мин — 50 BYN / 90 мин — 75 BYN)">Релакс массаж (от 50 BYN)</option>
+                  <option value="Оздоровительный массаж (45–90 мин, 40–75 BYN)">Оздоровительный массаж (от 40 BYN)</option>
+                  <option value="Классический массаж всего тела (от 50 BYN)">Классический массаж всего тела (от 50 BYN)</option>
+                  <option value="Антицеллюлитный массаж (50 мин — 50 BYN)">Антицеллюлитный массаж (50 BYN)</option>
+                  <option value="Косметические процедуры (чистка / пилинг / карбокси)">Косметические процедуры (от 60 BYN)</option>
+                  <option value="Остеопатия / консультация остеопата">Остеопатия / консультация (от 20 BYN)</option>
+                  <option value="Подарочный сертификат">Подарочный сертификат</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="inline-branch" class="block text-[13px] font-medium text-ink mb-1.5">Филиал</label>
+                <select id="inline-branch" name="branch" class="w-full rounded-[14px] bg-linen/70 border border-ink/15 focus:border-bronze px-4 min-h-[46px] text-[14.5px] text-ink">
+                  <option value="ул. Мазурова, 28в (3 этаж, БЦ «Астория»)">ул. Мазурова, 28в (БЦ «Астория»)</option>
+                  <option value="ул. Плеханова, 36 (каб. 203)">ул. Плеханова, 36 (каб. 203)</option>
+                  <option value="Любой удобный филиал">Любой удобный филиал</option>
+                </select>
+              </div>
+
+              <!-- 99-З consent checkbox: required, NO checked, NO <button> inside <label> -->
+              <div class="flex items-start gap-3 pt-1">
+                <input id="inline-consent" name="consent" type="checkbox" required class="mt-1 w-5 h-5 shrink-0 rounded border-ink/30 text-bronze accent-[#8F622C]">
+                <div class="text-[12.5px] leading-relaxed text-stone">
+                  <label for="inline-consent" class="cursor-pointer">Я даю согласие на обработку моих персональных данных в соответствии с Законом Республики Беларусь № 99-З и ознакомлен(а) с</label>
+                  <a href="#privacy" onclick="event.preventDefault(); openLegalModal('privacy')" class="underline text-ink hover:text-bronze inline ml-1">Политикой обработки ПД</a>
+                  <span>и</span>
+                  <a href="#consent" onclick="event.preventDefault(); openLegalModal('consent')" class="underline text-ink hover:text-bronze inline ml-1">условиями согласия</a>.
+                </div>
+              </div>
+
+              <p id="inline-error" class="hidden text-[13px] text-red-700 bg-red-50 border border-red-200 rounded-[12px] px-3.5 py-2.5"></p>
+              <div id="inline-success" class="hidden rounded-[14px] bg-eucalyptus/10 border border-eucalyptus/30 px-4 py-3.5 text-[14px] text-ink space-y-1">
+                <p class="font-medium text-eucalyptus">Заявка принята</p>
+                <p class="text-[13px] text-stone">Это демонстрационный макет сайта. Для реальной записи позвоните на <a href="tel:+375445611174" class="underline font-medium text-ink tabular-nums">+375 (44) 561-11-74</a>.</p>
+              </div>
+
+              <button type="submit" class="ui-btn w-full rounded-full bg-obsidian hover:bg-bronze text-linen font-medium min-h-[48px] px-6 text-[15px]">
+                Отправить заявку на запись
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER (OBSIDIAN + FULL RB LEGAL REQUISITES) ==================== -->
+  <footer class="bg-obsidian text-linen/80 pt-14 pb-24 md:pb-12 border-t border-gold/15">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-linen/10">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full overflow-hidden bg-obsidian border border-gold/45">
+              <img src="img/moon_emblem.jpg" alt="Elizar.SPA" loading="lazy" class="w-full h-full object-cover">
+            </span>
+            <span class="font-display text-[19px] tracking-[0.16em] text-linen">ELIZAR.SPA</span>
+          </div>
+          <p class="text-[13.5px] leading-relaxed text-linen/65 max-w-[360px]">
+            Студия массажа, остеопатии и&nbsp;косметических услуг в&nbsp;Гомеле. Работаем ежедневно с&nbsp;09:00 до&nbsp;21:00.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 text-[13.5px] space-y-1">
+          <p class="text-gold text-[12px] uppercase tracking-[0.12em] font-medium mb-2">Филиалы и телефоны</p>
+          <p>г. Гомель, ул. Мазурова, 28в (3 эт., БЦ «Астория»)</p>
+          <p><a href="tel:+375445611174" class="ui-link inline-flex items-center min-h-[44px] text-linen hover:text-goldsoft tabular-nums">+375 (44) 561-11-74</a></p>
+          <p class="pt-1">г. Гомель, ул. Плеханова, 36 (каб. 203)</p>
+          <p><a href="tel:+375297340948" class="ui-link inline-flex items-center min-h-[44px] text-linen hover:text-goldsoft tabular-nums">+375 (29) 734-09-48</a></p>
+        </div>
+
+        <div class="md:col-span-3 text-[13.5px] flex flex-col items-start gap-1">
+          <p class="text-gold text-[12px] uppercase tracking-[0.12em] font-medium mb-1">Документы и настройки</p>
+          <button type="button" onclick="openLegalModal('privacy')" class="ui-link text-left text-linen/75 hover:text-goldsoft py-2 min-h-[44px]">Политика обработки ПД</button>
+          <button type="button" onclick="openLegalModal('consent')" class="ui-link text-left text-linen/75 hover:text-goldsoft py-2 min-h-[44px]">Согласие (Закон № 99-З)</button>
+          <button type="button" onclick="openCookieSettings()" class="ui-link text-left text-linen/75 hover:text-goldsoft py-2 min-h-[44px]">Настройки cookie</button>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-between gap-4 text-[12.5px] leading-relaxed text-linen/55">
+        <div class="space-y-1">
+          <p class="text-linen/75">ИП Елизаров Даниил Русланович · УНП 491641419</p>
+          <p>Информация на сайте носит справочный характер и не является публичной офертой (ст.&nbsp;407 Гражданского кодекса Республики Беларусь).</p>
+        </div>
+        <div class="md:text-right shrink-0">
+          <p>© 2026 SPA-салон «Elizar.SPA»</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE STICKY DOCK (<768px, hidden while cookie banner is visible) ==================== -->
+  <div id="mobile-dock" class="hidden md:hidden fixed bottom-0 inset-x-0 z-40 bg-linen/95 backdrop-blur-md border-t border-ink/10 px-3 py-2 shadow-[0_-10px_28px_rgba(22,20,18,0.12)]">
+    <div class="grid grid-cols-3 gap-2 max-w-[440px] mx-auto">
+      <a href="tel:+375445611174" class="ui-btn rounded-full border border-ink/20 bg-ivory text-ink min-h-[44px] text-[13px] font-medium inline-flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4 text-bronze shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Позвонить</span>
+      </a>
+      <a href="https://t.me/+375445611174" class="ui-btn rounded-full border border-ink/20 bg-ivory text-ink min-h-[44px] text-[13px] font-medium inline-flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4 text-bronze shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.3-1.2-.5-1.7-1.4-1.3L2.8 10.1c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 10.5-6.6c.5-.3.9-.1.6.2l-8.5 7.7-.3 4.6c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l2.7-14.3z"/></svg>
+        <span>Telegram</span>
+      </a>
+      <button type="button" onclick="openBookingModal()" class="ui-btn rounded-full bg-obsidian text-linen min-h-[44px] text-[13px] font-medium inline-flex items-center justify-center">
+        Записаться
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== COOKIE BANNER (RB НЦЗПД, visually equal Accept / Decline) ==================== -->
+  <div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Уведомление об использовании файлов cookie" class="fixed bottom-2.5 inset-x-3 sm:left-auto sm:right-5 sm:bottom-4 sm:max-w-[430px] z-50 rounded-[18px] bg-ivory/95 backdrop-blur-md border border-ink/15 shadow-[0_20px_44px_-16px_rgba(22,20,18,0.3)] px-3.5 py-3 sm:px-4 sm:py-3.5">
+    <p class="text-[12px] sm:text-[12.5px] leading-snug text-stone">
+      Используем технические cookie и, с вашего согласия, виджеты Яндекс Карт.
+      <a href="#privacy" onclick="event.preventDefault(); openLegalModal('privacy')" class="underline text-ink hover:text-bronze inline ml-1">Политика ПД</a>
+      <span class="mx-1 text-ink/30">·</span>
+      <a href="#cookie-settings" onclick="event.preventDefault(); openCookieSettings()" class="underline text-ink hover:text-bronze inline">Настроить</a>
+    </p>
+    <div class="mt-2.5 grid grid-cols-2 gap-2">
+      <!-- Equal-weight buttons per НЦЗПД -->
+      <button type="button" onclick="setCookieChoice(true, true)" class="ui-btn rounded-full border border-ink bg-obsidian text-linen hover:bg-bronze hover:border-bronze px-3 py-1.5 min-h-[42px] text-[12px] sm:text-[12.5px] font-medium leading-tight">
+        Принять все
+      </button>
+      <button type="button" onclick="setCookieChoice(false, false)" class="ui-btn rounded-full border border-ink bg-obsidian text-linen hover:bg-bronze hover:border-bronze px-3 py-1.5 min-h-[42px] text-[12px] sm:text-[12.5px] font-medium leading-tight">
+        Отклонить необязательные
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== BOOKING MODAL (z-50) ==================== -->
+  <div id="booking-modal" class="modal-backdrop fixed inset-0 z-50 bg-obsidian/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" aria-hidden="true">
+    <div class="absolute inset-0" onclick="closeBookingModal()"></div>
+    <div class="modal-panel relative w-full max-w-[490px] max-h-[90svh] overflow-y-auto soft-scroll rounded-[22px] bg-ivory border border-ink/15 shadow-[0_32px_70px_-24px_rgba(0,0,0,0.45)] p-6 sm:p-7">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-[11.5px] uppercase tracking-[0.12em] text-bronze font-medium">Elizar.SPA · Гомель</p>
+          <h3 id="booking-modal-title" class="font-display text-[26px] leading-tight text-ink mt-1">Запись на процедуру</h3>
+        </div>
+        <button type="button" aria-label="Закрыть окно записи" onclick="closeBookingModal()" class="ui-btn w-11 h-11 rounded-full border border-ink/15 inline-flex items-center justify-center text-ink hover:border-ink shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Dynamic Pre-filled Summary from Ritual Finder / Price List / Gift Certificate -->
+      <div id="modal-context-box" class="hidden mt-4 rounded-[14px] bg-parchment border border-bronze/25 px-4 py-3 text-[13.5px]">
+        <span class="block text-[11px] uppercase tracking-wider text-bronze font-medium">Выбранные параметры</span>
+        <p id="modal-context-text" class="text-ink font-medium mt-0.5"></p>
+      </div>
+
+      <form id="modal-booking-form" class="mt-5 space-y-4" novalidate>
+        <input type="hidden" id="modal-hidden-summary" name="summary" value="">
+        <div>
+          <label for="modal-name" class="block text-[13px] font-medium text-ink mb-1.5">Ваше имя</label>
+          <input id="modal-name" name="name" type="text" autocomplete="name" required placeholder="Например: Елена" class="w-full rounded-[14px] bg-linen/70 border border-ink/15 focus:border-bronze px-4 min-h-[46px] text-[15px] text-ink placeholder:text-muted">
+        </div>
+
+        <div>
+          <label for="modal-phone" class="block text-[13px] font-medium text-ink mb-1.5">Телефон для связи</label>
+          <input id="modal-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+375 (44) 000-00-00" class="w-full rounded-[14px] bg-linen/70 border border-ink/15 focus:border-bronze px-4 min-h-[46px] text-[15px] text-ink tabular-nums placeholder:text-muted">
+        </div>
+
+        <div>
+          <label for="modal-branch" class="block text-[13px] font-medium text-ink mb-1.5">Удобный филиал</label>
+          <select id="modal-branch" name="branch" class="w-full rounded-[14px] bg-linen/70 border border-ink/15 focus:border-bronze px-4 min-h-[46px] text-[14.5px] text-ink">
+            <option value="ул. Мазурова, 28в (3 этаж, БЦ «Астория»)">ул. Мазурова, 28в (3 этаж, БЦ «Астория»)</option>
+            <option value="ул. Плеханова, 36 (каб. 203)">ул. Плеханова, 36 (каб. 203)</option>
+            <option value="Любой филиал">Любой удобный филиал</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="modal-note" class="block text-[13px] font-medium text-ink mb-1.5">Пожелания по дню и времени</label>
+          <textarea id="modal-note" name="note" rows="2" placeholder="Например: удобно в будни после 18:00" class="w-full rounded-[14px] bg-linen/70 border border-ink/15 focus:border-bronze px-4 py-3 text-[14.5px] text-ink placeholder:text-muted"></textarea>
+        </div>
+
+        <!-- 99-З consent checkbox: required, NO checked, NO <button> inside <label>, legal modal opens ON TOP (z-[60]) -->
+        <div class="flex items-start gap-3">
+          <input id="modal-consent" name="consent" type="checkbox" required class="mt-1 w-5 h-5 shrink-0 rounded border-ink/30 text-bronze accent-[#8F622C]">
+          <div class="text-[12.5px] leading-relaxed text-stone">
+            <label for="modal-consent" class="cursor-pointer">Я даю согласие на обработку персональных данных в соответствии с Законом Республики Беларусь № 99-З и принимаю</label>
+            <a href="#privacy" onclick="event.preventDefault(); openLegalModal('privacy')" class="underline text-ink hover:text-bronze inline ml-1">Политику обработки ПД</a>
+            <span>и</span>
+            <a href="#consent" onclick="event.preventDefault(); openLegalModal('consent')" class="underline text-ink hover:text-bronze inline ml-1">текст согласия</a>.
+          </div>
+        </div>
+
+        <p id="modal-error" class="hidden text-[13px] text-red-700 bg-red-50 border border-red-200 rounded-[12px] px-3.5 py-2.5"></p>
+        <div id="modal-success" class="hidden rounded-[14px] bg-eucalyptus/10 border border-eucalyptus/30 px-4 py-3.5 text-[14px] text-ink space-y-1.5">
+          <p class="font-medium text-eucalyptus">Заявка сформирована</p>
+          <p class="text-[13px] text-stone">На боевом сайте заявка сразу уходит администратору в Telegram или на почту. Сейчас вы можете позвонить напрямую: <a href="tel:+375445611174" class="underline font-medium text-ink tabular-nums">+375 (44) 561-11-74</a>.</p>
+        </div>
+
+        <button type="submit" class="ui-btn w-full rounded-full bg-obsidian hover:bg-bronze text-linen font-medium min-h-[48px] px-6 text-[15px]">
+          Отправить заявку
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== COOKIE SETTINGS MODAL (z-[60], 0 pre-checked optional checkboxes) ==================== -->
+  <div id="cookie-modal" class="modal-backdrop fixed inset-0 z-[60] bg-obsidian/65 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cookie-modal-title" aria-hidden="true">
+    <div class="absolute inset-0" onclick="closeCookieSettings()"></div>
+    <div class="modal-panel relative w-full max-w-[470px] max-h-[90svh] overflow-y-auto soft-scroll rounded-[22px] bg-ivory border border-ink/15 shadow-[0_32px_70px_-24px_rgba(0,0,0,0.45)] p-6">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-ink/10">
+        <h3 id="cookie-modal-title" class="font-display text-[24px] text-ink">Настройки файлов cookie</h3>
+        <button type="button" aria-label="Закрыть настройки cookie" onclick="closeCookieSettings()" class="ui-btn w-11 h-11 rounded-full border border-ink/15 inline-flex items-center justify-center text-ink">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4 text-[13.5px]">
+        <div class="flex items-start justify-between gap-4 p-3.5 rounded-[14px] bg-parchment/70 border border-ink/10">
+          <div>
+            <p class="font-medium text-ink">Технические (обязательные)</p>
+            <p class="text-[12.5px] text-stone mt-0.5">Необходимы для корректного отображения сайта и сохранения вашего выбора cookie.</p>
+          </div>
+          <input type="checkbox" id="cookie-essential" checked disabled aria-label="Технические cookie всегда включены" class="mt-1 w-5 h-5 shrink-0 accent-[#8F622C]">
+        </div>
+
+        <div class="flex items-start justify-between gap-4 p-3.5 rounded-[14px] bg-linen border border-ink/10">
+          <div>
+            <label for="cookie-widgets" class="font-medium text-ink cursor-pointer">Карты и отзывы Яндекс</label>
+            <p class="text-[12.5px] text-stone mt-0.5">Отображение интерактивной карты филиала и живой ленты отзывов с Яндекс Карт.</p>
+          </div>
+          <input type="checkbox" id="cookie-widgets" name="cookie_widgets" class="mt-1 w-5 h-5 shrink-0 accent-[#8F622C]">
+        </div>
+
+        <div class="flex items-start justify-between gap-4 p-3.5 rounded-[14px] bg-linen border border-ink/10">
+          <div>
+            <label for="cookie-analytics" class="font-medium text-ink cursor-pointer">Аналитика посещений</label>
+            <p class="text-[12.5px] text-stone mt-0.5">Обезличенная статистика для улучшения удобства записи на процедуры.</p>
+          </div>
+          <input type="checkbox" id="cookie-analytics" name="cookie_analytics" class="mt-1 w-5 h-5 shrink-0 accent-[#8F622C]">
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-2.5">
+        <button type="button" onclick="saveCookieSettings()" class="ui-btn flex-1 rounded-full bg-obsidian hover:bg-bronze text-linen min-h-[44px] px-5 text-[14px] font-medium">
+          Сохранить выбор
+        </button>
+        <button type="button" onclick="setCookieChoice(false, false); closeCookieSettings();" class="ui-btn flex-1 rounded-full border border-ink/25 bg-linen hover:border-ink text-ink min-h-[44px] px-5 text-[14px] font-medium">
+          Только обязательные
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LEGAL MODAL (z-[60], opens ON TOP of booking modal without resetting fields!) ==================== -->
+  <div id="legal-modal" class="modal-backdrop fixed inset-0 z-[60] bg-obsidian/65 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" aria-hidden="true">
+    <div class="absolute inset-0" onclick="closeLegalModal()"></div>
+    <div class="modal-panel relative w-full max-w-[600px] max-h-[86svh] overflow-y-auto soft-scroll rounded-[22px] bg-ivory border border-ink/15 shadow-[0_32px_70px_-24px_rgba(0,0,0,0.45)] p-6 sm:p-7">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-ink/10 sticky top-0 bg-ivory">
+        <h3 id="legal-modal-title" class="font-display text-[24px] leading-snug text-ink">Политика обработки персональных данных</h3>
+        <button type="button" aria-label="Закрыть документ" onclick="closeLegalModal()" class="ui-btn w-11 h-11 rounded-full border border-ink/15 inline-flex items-center justify-center text-ink shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="legal-modal-body" class="mt-4 space-y-3.5 text-[13.5px] leading-relaxed text-stone"></div>
+      <div class="mt-6 pt-4 border-t border-ink/10 flex justify-end">
+        <button type="button" onclick="closeLegalModal()" class="ui-btn rounded-full bg-obsidian hover:bg-bronze text-linen min-h-[44px] px-6 text-[14px] font-medium">
+          Понятно, закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    (function () {
+      // 100% REAL CATALOG FROM brief.md (18 services across 3 categories)
+      const SERVICES = [
+        // Массаж (6)
+        {
+          id: 'm1', cat: 'massage', catLabel: 'Массаж',
+          name: 'Релакс массаж',
+          variants: [
+            { duration: '60 мин', price: 50 },
+            { duration: '90 мин', price: 75 }
+          ]
+        },
+        {
+          id: 'm2', cat: 'massage', catLabel: 'Массаж',
+          name: 'Антицеллюлитный массаж любых зон',
+          variants: [{ duration: '50 мин', price: 50 }]
+        },
+        {
+          id: 'm3', cat: 'massage', catLabel: 'Массаж',
+          name: 'Классический массаж всего тела',
+          variants: [
+            { duration: '60 мин', price: 50 },
+            { duration: '90 мин', price: 75 }
+          ]
+        },
+        {
+          id: 'm4', cat: 'massage', catLabel: 'Массаж',
+          name: 'Оздоровительный массаж',
+          variants: [
+            { duration: '45 мин', price: 40 },
+            { duration: '60 мин', price: 50 },
+            { duration: '90 мин', price: 75 }
+          ]
+        },
+        {
+          id: 'm5', cat: 'massage', catLabel: 'Массаж',
+          name: 'Массаж ног',
+          variants: [{ duration: '40 мин', price: 40 }]
+        },
+        {
+          id: 'm6', cat: 'massage', catLabel: 'Массаж',
+          name: 'Массаж спины',
+          variants: [{ duration: '40 мин', price: 40 }]
+        },
+
+        // Косметические процедуры (10)
+        { id: 'c1', cat: 'cosmetic', catLabel: 'Косметология', name: 'Карбокситерапия', variants: [{ duration: '50 мин', price: 75 }] },
+        { id: 'c2', cat: 'cosmetic', catLabel: 'Косметология', name: 'Карбокситерапия + уход с витамином C', variants: [{ duration: '90 мин', price: 160 }] },
+        { id: 'c3', cat: 'cosmetic', catLabel: 'Косметология', name: 'КОМБИ чистка + пилинг', variants: [{ duration: '60 мин', price: 110 }] },
+        { id: 'c4', cat: 'cosmetic', catLabel: 'Косметология', name: 'Комбинированная чистка', variants: [{ duration: '90 мин', price: 90 }] },
+        { id: 'c5', cat: 'cosmetic', catLabel: 'Косметология', name: 'Пилинг по типу кожи', variants: [{ duration: '60 мин', price: 60 }] },
+        { id: 'c6', cat: 'cosmetic', catLabel: 'Косметология', name: 'Программа: УЗ чистка + пилинг', variants: [{ duration: '60 мин', price: 75 }] },
+        { id: 'c7', cat: 'cosmetic', catLabel: 'Косметология', name: 'УЗ чистка + карбокситерапия', variants: [{ duration: '80 мин', price: 120 }] },
+        { id: 'c8', cat: 'cosmetic', catLabel: 'Косметология', name: 'УЗ чистка + уход с витамином C (лицо)', variants: [{ duration: '90 мин', price: 150 }] },
+        { id: 'c9', cat: 'cosmetic', catLabel: 'Косметология', name: 'Ультразвуковая чистка лица', variants: [{ duration: '60 мин', price: 65 }] },
+        { id: 'c10', cat: 'cosmetic', catLabel: 'Косметология', name: 'Уход с витамином C (лицо + шея)', variants: [{ duration: '60 мин', price: 140 }] },
+
+        // Остеопатия (2)
+        { id: 'o1', cat: 'osteopathy', catLabel: 'Остеопатия', name: 'Консультация остеопата', variants: [{ duration: '~20 мин', price: 20 }] },
+        { id: 'o2', cat: 'osteopathy', catLabel: 'Остеопатия', name: 'Остеопатия', variants: [{ duration: '~75 мин', price: 109 }] }
+      ];
+
+      // ===== 1. LIVE MINSK WORKING STATUS (Пн–Вс 09:00–21:00) =====
+      function updateWorkingStatus() {
+        try {
+          const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'Europe/Minsk',
+            hour: 'numeric',
+            minute: 'numeric',
+            hour12: false
+          }).formatToParts(new Date());
+          const hour = parseInt(parts.find(p => p.type === 'hour')?.value || '12', 10);
+          const isOpen = hour >= 9 && hour < 21;
+          const dot = document.getElementById('live-dot-desktop');
+          const txt = document.getElementById('live-text-desktop');
+          if (dot && txt) {
+            if (isOpen) {
+              dot.className = 'w-1.5 h-1.5 rounded-full bg-eucalyptus';
+              txt.textContent = 'Сейчас открыто · до 21:00';
+            } else {
+              dot.className = 'w-1.5 h-1.5 rounded-full bg-bronze';
+              txt.textContent = 'Откроемся в 09:00 · Пн–Вс';
+            }
+          }
+        } catch (e) {}
+      }
+      updateWorkingStatus();
+
+      // ===== 2. INTERACTIVE RITUAL FINDER =====
+      const RITUAL_GOALS = {
+        relax: {
+          photo: 'img/photo_02.jpg',
+          catLabel: 'Релакс и восстановление',
+          items: [
+            { title: 'Релакс массаж', duration: '60 мин', price: 50, desc: 'Мягкая расслабляющая техника при приглушённом свете для снятия накопленной усталости.' },
+            { title: 'Релакс массаж', duration: '90 мин', price: 75, desc: 'Полное полуторачасовое восстановление с проработкой всего тела в спокойном темпе.' },
+            { title: 'Классический массаж всего тела', duration: '60 мин', price: 50, desc: 'Сбалансированный массаж для снятия мышечной тяжести и возвращения лёгкости.' },
+            { title: 'Классический массаж всего тела', duration: '90 мин', price: 75, desc: 'Углублённый сеанс на всё тело — когда хочется выдохнуть и перезагрузиться.' }
+          ]
+        },
+        back: {
+          photo: 'img/photo_03.jpg',
+          catLabel: 'Спина и остеопатия',
+          items: [
+            { title: 'Массаж спины', duration: '40 мин', price: 40, desc: 'Прицельная проработка спины и воротниковой зоны при сидячей работе и зажимах.' },
+            { title: 'Оздоровительный массаж', duration: '60 мин', price: 50, desc: 'Внимательная работа с напряжёнными участками для комфорта движений.' },
+            { title: 'Остеопатия', duration: '~75 мин', price: 109, desc: 'Мягкая остеопатическая коррекция с учётом индивидуальных особенностей организма.' },
+            { title: 'Консультация остеопата', duration: '~20 мин', price: 20, desc: 'Первичный осмотр и разбор запроса перед началом курса процедур.' }
+          ]
+        },
+        face: {
+          photo: 'img/photo_05.jpg',
+          catLabel: 'Косметические процедуры',
+          items: [
+            { title: 'Карбокситерапия', duration: '50 мин', price: 75, desc: 'Деликатное обновление и свежесть тона кожи без травматичного вмешательства.' },
+            { title: 'КОМБИ чистка + пилинг', duration: '60 мин', price: 110, desc: 'Глубокое очищение и выравнивание текстуры кожи в одном визите.' },
+            { title: 'Уход с витамином C (лицо + шея)', duration: '60 мин', price: 140, desc: 'Насыщенный антиоксидантный уход для ровного тона и сияния кожи.' },
+            { title: 'Ультразвуковая чистка лица', duration: '60 мин', price: 65, desc: 'Бережное ультразвуковое очищение для поддержания свежести кожи.' }
+          ]
+        },
+        tone: {
+          photo: 'img/photo_06.jpg',
+          catLabel: 'Коррекция и лёгкость',
+          items: [
+            { title: 'Антицеллюлитный массаж любых зон', duration: '50 мин', price: 50, desc: 'Интенсивная проработка выбранных зон для гладкости и тонуса кожи.' },
+            { title: 'Массаж ног', duration: '40 мин', price: 40, desc: 'Снимает тяжесть и усталость в ногах после активного дня.' },
+            { title: 'Оздоровительный массаж', duration: '45 мин', price: 40, desc: 'Компактный сеанс для тонуса мышц и бодрого самочувствия.' },
+            { title: 'Оздоровительный массаж', duration: '90 мин', price: 75, desc: 'Полная проработка тела, когда нужен комплексный эффект.' }
+          ]
+        }
+      };
+
+      const rfState = {
+        goal: 'relax',
+        itemIdx: 0,
+        branch: 'ул. Мазурова, 28в (3 этаж, БЦ «Астория»)',
+        phone: '+375 (44) 561-11-74',
+        tel: '+375445611174'
+      };
+
+      function renderRitualFinder() {
+        const goalData = RITUAL_GOALS[rfState.goal];
+        const current = goalData.items[rfState.itemIdx] || goalData.items[0];
+
+        // Update goal buttons
+        document.querySelectorAll('.rf-goal-btn').forEach(btn => {
+          const active = btn.dataset.goal === rfState.goal;
+          btn.className = active
+            ? 'rf-goal-btn ui-btn text-left rounded-[16px] px-4 py-3.5 min-h-[60px] border border-gold bg-gold/15 text-linen'
+            : 'rf-goal-btn ui-btn text-left rounded-[16px] px-4 py-3.5 min-h-[60px] border border-linen/15 bg-charcoal/70 text-linen/85 hover:border-gold/50';
+        });
+
+        // Render service buttons for selected goal
+        const svcWrap = document.getElementById('rf-services');
+        if (svcWrap) {
+          svcWrap.innerHTML = goalData.items.map((item, idx) => {
+            const active = idx === rfState.itemIdx;
+            const cls = active
+              ? 'rf-svc-btn ui-btn text-left rounded-[14px] px-4 py-3 min-h-[54px] border border-gold bg-gold/15 text-linen'
+              : 'rf-svc-btn ui-btn text-left rounded-[14px] px-4 py-3 min-h-[54px] border border-linen/15 bg-charcoal/70 text-linen/85 hover:border-gold/50';
+            return `<button type="button" data-idx="${idx}" class="${cls}">
+              <span class="block text-[14px] font-medium leading-snug">${item.title}</span>
+              <span class="block text-[12.5px] text-goldsoft tabular-nums mt-0.5">${item.duration} · ${item.price}&nbsp;BYN</span>
+            </button>`;
+          }).join('');
+          svcWrap.querySelectorAll('.rf-svc-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              rfState.itemIdx = parseInt(btn.dataset.idx, 10);
+              renderRitualFinder();
+            });
+          });
+        }
+
+        // Update branch buttons
+        document.querySelectorAll('.rf-branch-btn').forEach(btn => {
+          const active = btn.dataset.branch === rfState.branch;
+          btn.className = active
+            ? 'rf-branch-btn ui-btn text-left rounded-full px-5 py-3 min-h-[48px] border border-gold bg-gold/15 text-linen text-[14px]'
+            : 'rf-branch-btn ui-btn text-left rounded-full px-5 py-3 min-h-[48px] border border-linen/15 bg-charcoal/70 text-linen/85 hover:border-gold/50 text-[14px]';
+        });
+
+        // Update preview card smoothly
+        const photoEl = document.getElementById('rf-photo');
+        if (photoEl && photoEl.getAttribute('src') !== goalData.photo) {
+          photoEl.style.opacity = '0.35';
+          setTimeout(() => {
+            photoEl.setAttribute('src', goalData.photo);
+            photoEl.style.opacity = '1';
+          }, 120);
+        }
+
+        document.getElementById('rf-category-badge').textContent = goalData.catLabel;
+        document.getElementById('rf-title').textContent = current.title;
+        document.getElementById('rf-desc').textContent = current.desc;
+        document.getElementById('rf-duration').innerHTML = current.duration.replace(' ', '&nbsp;');
+        document.getElementById('rf-price').innerHTML = `${current.price}&nbsp;BYN`;
+        document.getElementById('rf-branch-label').textContent = rfState.branch;
+
+        const callLink = document.getElementById('rf-call-link');
+        if (callLink) {
+          callLink.setAttribute('href', `tel:${rfState.tel}`);
+          callLink.querySelector('span').textContent = `Уточнить время по телефону: ${rfState.phone}`;
+        }
+      }
+
+      document.querySelectorAll('.rf-goal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          rfState.goal = btn.dataset.goal;
+          rfState.itemIdx = 0;
+          renderRitualFinder();
+        });
+      });
+
+      document.querySelectorAll('.rf-branch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          rfState.branch = btn.dataset.branch;
+          rfState.phone = btn.dataset.phone;
+          rfState.tel = btn.dataset.tel;
+          renderRitualFinder();
+        });
+      });
+
+      document.getElementById('rf-book-btn')?.addEventListener('click', () => {
+        const goalData = RITUAL_GOALS[rfState.goal];
+        const item = goalData.items[rfState.itemIdx] || goalData.items[0];
+        openBookingModal(`${item.title} (${item.duration} — ${item.price} BYN)`, rfState.branch);
+      });
+
+      renderRitualFinder();
+
+      // ===== 3. SERVICES & PRICES TABS =====
+      const CAT_META = {
+        massage: {
+          img: 'img/photo_03.jpg',
+          kicker: 'Массаж тела и спины',
+          text: 'Релакс, классический, оздоровительный, антицеллюлитный массаж и работа с отдельными зонами — подбираем интенсивность под ваше самочувствие.'
+        },
+        cosmetic: {
+          img: 'img/photo_05.jpg',
+          kicker: 'Косметические процедуры',
+          text: 'Ультразвуковые и комбинированные чистки, пилинги по типу кожи, карбокситерапия и уходовые программы с витамином C.'
+        },
+        osteopathy: {
+          img: 'img/photo_04.jpg',
+          kicker: 'Остеопатия',
+          text: 'Бережная работа с первопричиной дискомфорта в теле. Можно начать с короткой консультации остеопата (~20 мин).'
+        },
+        all: {
+          img: 'img/photo_02.jpg',
+          kicker: 'Полный прайс-лист Elizar.SPA',
+          text: 'Все 18 актуальных направлений студии в Гомеле с прозрачными ценами в белорусских рублях.'
+        }
+      };
+
+      function renderServices(cat) {
+        const list = document.getElementById('svc-list');
+        if (!list) return;
+        const filtered = cat === 'all' ? SERVICES : SERVICES.filter(s => s.cat === cat);
+
+        list.innerHTML = filtered.map(s => {
+          const variantsHtml = s.variants.map(v => {
+            const label = `${s.name} (${v.duration} — ${v.price} BYN)`;
+            return `
+              <div class="flex items-center justify-between sm:justify-end gap-3 sm:gap-4">
+                <span class="text-[13.5px] text-stone tabular-nums whitespace-nowrap">${v.duration}</span>
+                <span class="text-[16px] font-semibold text-ink tabular-nums whitespace-nowrap min-w-[74px] text-right">${v.price}&nbsp;BYN</span>
+                <button type="button" data-book="${label.replace(/"/g, '&quot;')}" class="svc-book-btn ui-btn rounded-full border border-ink/20 bg-linen hover:bg-obsidian hover:text-linen hover:border-obsidian px-4 min-h-[44px] text-[13px] font-medium text-ink whitespace-nowrap">
+                  Записаться
+                </button>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="px-5 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-parchment/45 transition-colors duration-150">
+              <div class="pr-2">
+                ${cat === 'all' ? `<span class="block text-[11px] uppercase tracking-wider text-bronze font-medium mb-0.5">${s.catLabel}</span>` : ''}
+                <h3 class="text-[15.5px] sm:text-[16px] font-medium text-ink leading-snug">${s.name}</h3>
+              </div>
+              <div class="flex flex-col gap-2 shrink-0">
+                ${variantsHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.svc-book-btn').forEach(btn => {
+          btn.addEventListener('click', () => openBookingModal(btn.dataset.book));
+        });
+
+        // Update tabs visual state
+        document.querySelectorAll('.svc-tab').forEach(tab => {
+          const active = tab.dataset.cat === cat;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.className = active
+            ? 'svc-tab ui-btn rounded-full px-5 min-h-[44px] text-[14px] font-medium bg-obsidian text-linen border border-obsidian'
+            : 'svc-tab ui-btn rounded-full px-5 min-h-[44px] text-[14px] font-medium bg-ivory text-ink border border-ink/15 hover:border-ink/40';
+        });
+
+        // Update side editorial photo card
+        const meta = CAT_META[cat] || CAT_META.massage;
+        const sideImg = document.getElementById('svc-side-img');
+        if (sideImg && sideImg.getAttribute('src') !== meta.img) {
+          sideImg.style.opacity = '0.4';
+          setTimeout(() => {
+            sideImg.setAttribute('src', meta.img);
+            sideImg.style.opacity = '1';
+          }, 120);
+        }
+        document.getElementById('svc-side-kicker').textContent = meta.kicker;
+        document.getElementById('svc-side-text').textContent = meta.text;
+      }
+
+      document.querySelectorAll('.svc-tab').forEach(tab => {
+        tab.addEventListener('click', () => renderServices(tab.dataset.cat));
+      });
+      renderServices('massage');
+
+      // ===== 4. GIFT CERTIFICATE LIVE CONSTRUCTOR =====
+      const certState = {
+        recipient: '',
+        title: 'Релакс массаж · 90 мин',
+        price: 75,
+        theme: 'moon',
+        format: 'Бумажный конверт'
+      };
+
+      function renderCert() {
+        const card = document.getElementById('cert-preview');
+        const priceEl = document.getElementById('cert-price-out');
+        card.className = `cert-card cert-theme-${certState.theme} rounded-[22px] border p-6 sm:p-8 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.65)] flex flex-col justify-between min-h-[300px] sm:min-h-[330px]`;
+        priceEl.className = certState.theme === 'linen'
+          ? 'font-display text-[26px] sm:text-[30px] leading-none tabular-nums text-bronze'
+          : 'font-display text-[26px] sm:text-[30px] leading-none tabular-nums text-goldsoft';
+
+        const nameVal = certState.recipient.trim();
+        document.getElementById('cert-recipient-out').textContent = nameVal || 'Для близкого человека';
+        document.getElementById('cert-ritual-out').textContent = certState.title;
+        document.getElementById('cert-price-out').innerHTML = `${certState.price}&nbsp;BYN`;
+        document.getElementById('cert-format-badge').textContent = certState.format;
+
+        document.querySelectorAll('.cert-opt-btn').forEach(btn => {
+          const active = btn.dataset.certTitle === certState.title;
+          btn.className = active
+            ? 'cert-opt-btn ui-btn text-left rounded-[14px] px-3.5 py-2.5 min-h-[48px] border border-gold bg-gold/15 text-linen text-[13.5px]'
+            : 'cert-opt-btn ui-btn text-left rounded-[14px] px-3.5 py-2.5 min-h-[48px] border border-linen/15 bg-charcoal/70 text-linen/85 hover:border-gold/50 text-[13.5px]';
+        });
+
+        document.querySelectorAll('.cert-theme-btn').forEach(btn => {
+          const active = btn.dataset.theme === certState.theme;
+          btn.className = active
+            ? 'cert-theme-btn ui-btn flex-1 rounded-full min-h-[44px] px-3 text-[13px] font-medium border border-gold bg-gold/15 text-linen'
+            : 'cert-theme-btn ui-btn flex-1 rounded-full min-h-[44px] px-3 text-[13px] font-medium border border-linen/20 bg-charcoal text-linen/80 hover:border-gold/50';
+        });
+
+        document.querySelectorAll('.cert-fmt-btn').forEach(btn => {
+          const active = btn.dataset.format === certState.format;
+          btn.className = active
+            ? 'cert-fmt-btn ui-btn flex-1 rounded-full min-h-[44px] px-3 text-[13px] font-medium border border-gold bg-gold/15 text-linen'
+            : 'cert-fmt-btn ui-btn flex-1 rounded-full min-h-[44px] px-3 text-[13px] font-medium border border-linen/20 bg-charcoal text-linen/80 hover:border-gold/50';
+        });
+      }
+
+      document.getElementById('cert-name-input')?.addEventListener('input', (e) => {
+        certState.recipient = e.target.value;
+        renderCert();
+      });
+
+      document.querySelectorAll('.cert-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          certState.title = btn.dataset.certTitle;
+          certState.price = parseInt(btn.dataset.certPrice, 10);
+          renderCert();
+        });
+      });
+
+      document.querySelectorAll('.cert-theme-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          certState.theme = btn.dataset.theme;
+          renderCert();
+        });
+      });
+
+      document.querySelectorAll('.cert-fmt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          certState.format = btn.dataset.format;
+          renderCert();
+        });
+      });
+
+      document.getElementById('cert-order-btn')?.addEventListener('click', () => {
+        const who = certState.recipient.trim() ? `получатель: ${certState.recipient.trim()}, ` : '';
+        const themeNames = { moon: 'дизайн «Луна»', linen: 'дизайн «Лён»', eucalyptus: 'дизайн «Эвкалипт»' };
+        const summary = `Подарочный сертификат: ${certState.title} (${certState.price} BYN), ${who}${certState.format}, ${themeNames[certState.theme]}`;
+        openBookingModal(summary);
+      });
+
+      renderCert();
+
+      // ===== 5. MOBILE MENU =====
+      window.toggleMobileMenu = function (open) {
+        const menu = document.getElementById('mobile-menu');
+        const btn = document.getElementById('mobile-menu-btn');
+        if (!menu) return;
+        menu.classList.toggle('is-open', open);
+        menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.style.overflow = open ? 'hidden' : '';
+      };
+
+      // ===== 6. BOOKING MODAL =====
+      window.openBookingModal = function (summary, branch) {
+        const modal = document.getElementById('booking-modal');
+        const ctxBox = document.getElementById('modal-context-box');
+        const ctxTxt = document.getElementById('modal-context-text');
+        const hidden = document.getElementById('modal-hidden-summary');
+        const branchSel = document.getElementById('modal-branch');
+
+        if (summary) {
+          ctxBox.classList.remove('hidden');
+          ctxTxt.textContent = summary;
+          hidden.value = summary;
+        } else {
+          ctxBox.classList.add('hidden');
+          ctxTxt.textContent = '';
+          hidden.value = '';
+        }
+
+        if (branch && branchSel) {
+          for (const opt of branchSel.options) {
+            if (opt.value === branch) {
+              branchSel.value = branch;
+              break;
+            }
+          }
+        }
+
+        document.getElementById('modal-error').classList.add('hidden');
+        document.getElementById('modal-success').classList.add('hidden');
+
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      };
+
+      window.closeBookingModal = function () {
+        const modal = document.getElementById('booking-modal');
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        if (!document.getElementById('legal-modal').classList.contains('is-open')) {
+          document.body.style.overflow = '';
+        }
+      };
+
+      // Form validation helper (both inline and modal)
+      function wireForm(formId, errId, okId) {
+        const form = document.getElementById(formId);
+        if (!form) return;
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const err = document.getElementById(errId);
+          const ok = document.getElementById(okId);
+          err.classList.add('hidden');
+          ok.classList.add('hidden');
+
+          const name = form.querySelector('[name="name"]').value.trim();
+          const phone = form.querySelector('[name="phone"]').value.trim();
+          const consent = form.querySelector('[name="consent"]').checked;
+
+          if (!name) {
+            err.textContent = 'Пожалуйста, укажите ваше имя.';
+            err.classList.remove('hidden');
+            return;
+          }
+          if (phone.replace(/\D/g, '').length < 9) {
+            err.textContent = 'Укажите корректный номер телефона (например, +375 44 561-11-74).';
+            err.classList.remove('hidden');
+            return;
+          }
+          if (!consent) {
+            err.textContent = 'Для отправки заявки необходимо отметить согласие на обработку персональных данных (Закон № 99-З).';
+            err.classList.remove('hidden');
+            return;
+          }
+          ok.classList.remove('hidden');
+        });
+      }
+      wireForm('inline-booking-form', 'inline-error', 'inline-success');
+      wireForm('modal-booking-form', 'modal-error', 'modal-success');
+
+      // ===== 7. LEGAL MODALS (z-[60], opens on top without closing booking form) =====
+      const LEGAL_DOCS = {
+        privacy: {
+          title: 'Политика обработки персональных данных',
+          html: `
+            <p><strong>Оператор персональных данных:</strong> Индивидуальный предприниматель Елизаров Даниил Русланович, УНП 491641419, SPA-салон «Elizar.SPA», г. Гомель, ул. Мазурова, 28в (3 этаж, БЦ «Астория») и ул. Плеханова, 36 (каб. 203).</p>
+            <p>Настоящая Политика разработана в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p>
+            <p><strong>Цели обработки:</strong> обратная связь с посетителем сайта, согласование даты и времени записи на процедуры (массаж, остеопатия, косметические услуги) и оформление подарочных сертификатов.</p>
+            <p><strong>Перечень обрабатываемых данных:</strong> имя, номер телефона, выбранная процедура, филиал и комментарий к заявке.</p>
+            <p><strong>Срок хранения и права субъекта:</strong> данные обрабатываются до достижения цели обработки либо до отзыва согласия. Вы вправе в любой момент запросить информацию о своих данных, их изменение или удаление, обратившись по телефону +375 (44) 561-11-74.</p>
+          `
+        },
+        consent: {
+          title: 'Согласие на обработку персональных данных (Закон № 99-З)',
+          html: `
+            <p>Отмечая чекбокс в форме записи, вы свободно, однозначно и информированно даёте согласие ИП Елизарову Даниилу Руслановичу (УНП 491641419) на обработку указанных вами персональных данных (имя, номер телефона, сведения о выбранной процедуре и филиале).</p>
+            <p><strong>Действия с данными:</strong> сбор, систематизация, хранение и использование исключительно для связи с вами и подтверждения записи в SPA-салоне «Elizar.SPA». Данные не передаются третьим лицам в рекламных целях.</p>
+            <p><strong>Порядок отзыва согласия:</strong> согласие действует в течение 1 года с момента отправки заявки и может быть отозвано вами в любой момент в порядке, предусмотренном ст. 10 Закона Республики Беларусь № 99-З, путём обращения по контактным данным оператора.</p>
+          `
+        }
+      };
+
+      window.openLegalModal = function (type) {
+        const doc = LEGAL_DOCS[type] || LEGAL_DOCS.privacy;
+        document.getElementById('legal-modal-title').textContent = doc.title;
+        document.getElementById('legal-modal-body').innerHTML = doc.html;
+        const modal = document.getElementById('legal-modal');
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+      };
+
+      window.closeLegalModal = function () {
+        const modal = document.getElementById('legal-modal');
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+      };
+
+      // ===== 8. COOKIE BANNER + SETTINGS + STICKY DOCK VISIBILITY =====
+      const COOKIE_KEY = 'elizarspa_cookie_prefs_v1';
+
+      function applyWidgetPrefs(widgetsAllowed) {
+        const mapWrap = document.getElementById('yandex-map-wrap');
+        const mapBlocked = document.getElementById('yandex-map-blocked');
+        const revWrap = document.getElementById('yandex-reviews-wrap');
+        const revBlocked = document.getElementById('yandex-reviews-blocked');
+        const mapIframe = document.getElementById('yandex-map-iframe');
+        const revIframe = document.getElementById('yandex-reviews-iframe');
+
+        if (widgetsAllowed === false) {
+          mapWrap?.classList.add('hidden');
+          mapBlocked?.classList.remove('hidden');
+          revWrap?.classList.add('hidden');
+          revBlocked?.classList.remove('hidden');
+          if (mapIframe) mapIframe.removeAttribute('src');
+          if (revIframe) revIframe.removeAttribute('src');
+        } else {
+          mapWrap?.classList.remove('hidden');
+          mapBlocked?.classList.add('hidden');
+          revWrap?.classList.remove('hidden');
+          revBlocked?.classList.add('hidden');
+          if (mapIframe && !mapIframe.getAttribute('src')) mapIframe.setAttribute('src', mapIframe.dataset.src);
+          if (revIframe && !revIframe.getAttribute('src')) revIframe.setAttribute('src', revIframe.dataset.src);
+        }
+      }
+
+      function syncCookieUI() {
+        const banner = document.getElementById('cookie-banner');
+        const dock = document.getElementById('mobile-dock');
+        let saved = null;
+        try {
+          const raw = localStorage.getItem(COOKIE_KEY);
+          if (raw) saved = JSON.parse(raw);
+        } catch (e) {}
+
+        const wCb = document.getElementById('cookie-widgets');
+        const aCb = document.getElementById('cookie-analytics');
+
+        if (saved) {
+          banner?.classList.add('hidden');
+          dock?.classList.remove('hidden');
+          if (wCb) wCb.checked = !!saved.widgets;
+          if (aCb) aCb.checked = !!saved.analytics;
+          applyWidgetPrefs(saved.widgets);
+        } else {
+          banner?.classList.remove('hidden');
+          dock?.classList.add('hidden');
+          if (wCb) wCb.checked = false;
+          if (aCb) aCb.checked = false;
+        }
+      }
+
+      window.setCookieChoice = function (widgets, analytics) {
+        try {
+          localStorage.setItem(COOKIE_KEY, JSON.stringify({ widgets: !!widgets, analytics: !!analytics }));
+        } catch (e) {}
+        syncCookieUI();
+      };
+
+      window.openCookieSettings = function () {
+        syncCookieUI();
+        const modal = document.getElementById('cookie-modal');
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+      };
+
+      window.closeCookieSettings = function () {
+        const modal = document.getElementById('cookie-modal');
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+      };
+
+      window.saveCookieSettings = function () {
+        const widgets = !!document.getElementById('cookie-widgets')?.checked;
+        const analytics = !!document.getElementById('cookie-analytics')?.checked;
+        setCookieChoice(widgets, analytics);
+        closeCookieSettings();
+      };
+
+      window.enableYandexWidgets = function () {
+        let analytics = false;
+        try {
+          const raw = localStorage.getItem(COOKIE_KEY);
+          if (raw) analytics = !!JSON.parse(raw).analytics;
+        } catch (e) {}
+        setCookieChoice(true, analytics);
+      };
+
+      // Close topmost modal on Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (document.getElementById('legal-modal').classList.contains('is-open')) {
+          closeLegalModal();
+        } else if (document.getElementById('cookie-modal').classList.contains('is-open')) {
+          closeCookieSettings();
+        } else if (document.getElementById('booking-modal').classList.contains('is-open')) {
+          closeBookingModal();
+        } else if (document.getElementById('mobile-menu').classList.contains('is-open')) {
+          toggleMobileMenu(false);
+        }
+      });
+
+      syncCookieUI();
+    })();
+  </script>
+</body>
+</html>

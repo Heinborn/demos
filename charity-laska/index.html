@@ -229,14 +229,10 @@
       flex-shrink: 0;
     }
 
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.12);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+    .brand-logo {
+      height: 38px;
+      width: auto;
+      display: block;
     }
 
     .site-nav {
@@ -1939,15 +1935,16 @@
     }
 
     .cookie-btn-equal {
-      min-height: 40px;
-      padding: 8px 10px;
+      min-height: 38px;
+      padding: 8px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--line-strong);
       background: var(--surface-tint);
       color: var(--ink);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       line-height: 1.2;
+      white-space: nowrap;
       text-align: center;
       transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 140ms var(--ease-out);
     }
@@ -1977,7 +1974,7 @@
       border-radius: var(--radius-pill);
       padding: 6px;
       box-shadow: 0 14px 36px -8px rgba(4, 24, 21, 0.5);
-      grid-template-columns: 1fr 1fr 1.1fr;
+      grid-template-columns: 1fr 1.25fr 0.95fr;
       gap: 6px;
     }
 
@@ -1992,13 +1989,14 @@
       background: rgba(255, 255, 255, 0.1);
       color: var(--ink-on-dark);
       text-decoration: none;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
+      white-space: nowrap;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      padding: 0 10px;
+      padding: 0 8px;
     }
 
     .dock-item.is-accent {
@@ -2096,8 +2094,11 @@
       .btn-header {
         display: none;
       }
+      .brand-logo {
+        height: 32px;
+      }
       .hero {
-        min-height: 100svh;
+        min-height: auto;
       }
       .hero-media img {
         object-position: 64% 24%;
@@ -2106,13 +2107,17 @@
         background:
           linear-gradient(180deg, rgba(8, 41, 37, 0.78) 0%, rgba(13, 59, 54, 0.68) 38%, rgba(8, 41, 37, 0.90) 76%, rgba(8, 41, 37, 0.96) 100%);
       }
-      /* Mobile Hero tuned so H1 + CTA + floating ERIP card sit cleanly ABOVE mobile cookie banner (0 px² overlap!) */
+      /* Natural mobile Hero height (no empty hole after dismissing cookie banner) */
       .hero-inner {
         padding-top: calc(var(--header-h) + 12px);
-        padding-bottom: 160px;
-        min-height: 100svh;
+        padding-bottom: 28px;
+        min-height: auto;
         gap: 14px;
         align-content: start;
+      }
+      .section {
+        padding-top: 48px;
+        padding-bottom: 56px;
       }
       .hero-copy {
         padding-bottom: 0;
@@ -2200,26 +2205,6 @@
         flex-direction: column;
         align-items: flex-start;
       }
-      .cookie-banner {
-        left: 12px;
-        right: 12px;
-        bottom: 12px;
-        width: auto;
-        padding: 12px 14px;
-      }
-      .cookie-banner-head {
-        margin-bottom: 5px;
-      }
-      .cookie-banner-text {
-        font-size: 0.76rem;
-        line-height: 1.35;
-        margin-bottom: 9px;
-      }
-      .cookie-btn-equal {
-        min-height: 38px;
-        font-size: 0.75rem;
-        padding: 6px 8px;
-      }
       .mobile-dock {
         display: grid;
       }
@@ -2228,6 +2213,44 @@
       }
       .modal-box {
         padding: 22px 18px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cookie-banner {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        width: auto;
+        padding: 8px 12px;
+        border-radius: 12px;
+      }
+      .cookie-banner-head {
+        margin-bottom: 2px;
+      }
+      .cookie-banner-title {
+        font-size: 0.78rem;
+        line-height: 1.2;
+      }
+      .cookie-settings-link {
+        font-size: 0.75rem;
+        line-height: 1.2;
+        padding: 0;
+      }
+      .cookie-banner-text {
+        font-size: 11.5px;
+        line-height: 1.24;
+        margin-bottom: 6px;
+      }
+      .cookie-actions {
+        gap: 8px;
+      }
+      .cookie-btn-equal {
+        min-height: 34px;
+        height: 34px;
+        padding: 0 10px;
+        font-size: 0.78rem;
+        white-space: nowrap;
       }
     }
 
@@ -2246,13 +2269,8 @@
   <!-- ================= HEADER ================= -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Ласковые крылья — на главную">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F28C38" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 19c-4.5 0-8.5-3.4-9.5-9.5 3.1 1.3 6 3.5 7.8 6.2-.4-3.6.7-6.8 1.7-8.7 1 1.9 2.1 5.1 1.7 8.7 1.8-2.7 4.7-4.9 7.8-6.2-1 6.1-5 9.5-9.5 9.5Z"/>
-          </svg>
-        </span>
-        <span>Ласковые крылья</span>
+      <a class="brand" href="#top" aria-label="Благотворительное учреждение «Ласковые крылья» — на главную">
+        <img class="brand-logo" src="img/logo.svg" alt="Благотворительное учреждение «Ласковые крылья» (Laska.by)" width="101" height="38">
       </a>
 
       <nav class="site-nav" aria-label="Основная навигация">
@@ -2281,12 +2299,7 @@
     <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Навигация по сайту">
       <div class="mobile-menu-head">
         <span class="brand">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F28C38" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 19c-4.5 0-8.5-3.4-9.5-9.5 3.1 1.3 6 3.5 7.8 6.2-.4-3.6.7-6.8 1.7-8.7 1 1.9 2.1 5.1 1.7 8.7 1.8-2.7 4.7-4.9 7.8-6.2-1 6.1-5 9.5-9.5 9.5Z"/>
-            </svg>
-          </span>
-          <span>Ласковые крылья</span>
+          <img class="brand-logo" src="img/logo.svg" alt="Благотворительное учреждение «Ласковые крылья» (Laska.by)" width="85" height="32">
         </span>
         <button class="mobile-menu-close" id="mobile-menu-close" type="button" aria-label="Закрыть меню">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -3082,15 +3095,10 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-col">
-          <div class="brand" style="margin-bottom:12px;">
-            <span class="brand-mark" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F28C38" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 19c-4.5 0-8.5-3.4-9.5-9.5 3.1 1.3 6 3.5 7.8 6.2-.4-3.6.7-6.8 1.7-8.7 1 1.9 2.1 5.1 1.7 8.7 1.8-2.7 4.7-4.9 7.8-6.2-1 6.1-5 9.5-9.5 9.5Z"/>
-              </svg>
-            </span>
-            <span>Благотворительное учреждение «Ласковые крылья»</span>
+          <div class="brand" style="margin-bottom:14px;">
+            <img class="brand-logo" src="img/logo.svg" alt="Благотворительное учреждение «Ласковые крылья» (Laska.by)" width="101" height="38">
           </div>
-          <p style="line-height:1.55;">Зарегистрировано Минским горисполкомом 30 июля 2019 года. УНП <span class="tabular">193288720</span>, ОКПО <span class="tabular">503250325000</span>. Юридический адрес: 220141, г. Минск, ул. Шугаева, 27, пом. 73. Директор: Грунтович Татьяна Александровна.</p>
+          <p style="line-height:1.55;">Благотворительное учреждение «Ласковые крылья». Зарегистрировано Минским горисполкомом 30 июля 2019 года. УНП <span class="tabular">193288720</span>, ОКПО <span class="tabular">503250325000</span>. Юридический адрес: 220141, г. Минск, ул. Шугаева, 27, пом. 73. Директор: Грунтович Татьяна Александровна.</p>
         </div>
 
         <div class="footer-col">
@@ -3272,10 +3280,10 @@
       <span class="cookie-banner-title">Файлы cookie</span>
       <button class="cookie-settings-link" type="button" id="cookie-open-settings">Настроить</button>
     </div>
-    <p class="cookie-banner-text">Используем обязательные cookie для работы сайта. Вы можете принять аналитические cookie или отклонить необязательные.</p>
+    <p class="cookie-banner-text">Используем обязательные cookie, остальные — по выбору.</p>
     <div class="cookie-actions">
-      <button class="cookie-btn-equal" type="button" id="cookie-accept-all">Принять все</button>
-      <button class="cookie-btn-equal" type="button" id="cookie-reject-all">Отклонить необязательные</button>
+      <button class="cookie-btn-equal" type="button" id="cookie-accept-all">Принять</button>
+      <button class="cookie-btn-equal" type="button" id="cookie-reject-all">Отклонить</button>
     </div>
   </aside>
 

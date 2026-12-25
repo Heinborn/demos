@@ -231,8 +231,9 @@
 
     .brand-logo {
       width: 44px;
-      height: 38px;
+      height: 50px;
       object-fit: contain;
+      flex-shrink: 0;
     }
 
     .brand-text {
@@ -523,7 +524,7 @@
     .hero {
       background-color: var(--bg-base);
       padding-top: clamp(20px, 2.6vh, 30px);
-      padding-bottom: clamp(138px, 16vh, 176px);
+      padding-bottom: clamp(48px, 6.8vh, 68px);
     }
 
     .hero-top {
@@ -1764,12 +1765,13 @@
     }
 
     .footer-brand img {
-      width: 46px;
-      height: 40px;
+      width: 58px;
+      height: 58px;
       object-fit: contain;
-      background-color: #FFFFFF;
-      padding: 5px;
-      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      padding: 5px 8px;
+      border-radius: 10px;
+      flex-shrink: 0;
     }
 
     .footer-title {
@@ -1852,11 +1854,11 @@
       bottom: 14px;
       z-index: 800;
       width: calc(100vw - 40px);
-      max-width: 388px;
+      max-width: 396px;
       background-color: #FFFFFF;
       border: 1px solid var(--forest-border);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 11px 14px;
       box-shadow: var(--shadow-soft);
       color: var(--ink-primary);
     }
@@ -1891,9 +1893,9 @@
     }
 
     .cookie-text {
-      margin: 0 0 11px;
-      font-size: 0.81rem;
-      line-height: 1.42;
+      margin: 0 0 10px;
+      font-size: 0.79rem;
+      line-height: 1.38;
       color: var(--ink-secondary);
     }
 
@@ -1905,16 +1907,17 @@
     }
 
     .cookie-btn {
-      min-height: 38px;
-      padding: 7px 10px;
+      min-height: 36px;
+      padding: 7px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid #C2D4CB;
       background-color: #F3F7F5;
       color: #0E1F16;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       text-align: center;
       line-height: 1.2;
+      white-space: nowrap;
       transition: background-color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-out);
     }
 
@@ -2120,9 +2123,15 @@
         justify-content: center;
       }
 
+      .brand-logo {
+        width: 38px;
+        height: 44px;
+      }
+
       .hero {
+        min-height: auto;
         padding-top: 14px;
-        padding-bottom: 172px;
+        padding-bottom: 28px;
       }
 
       .hero-top {
@@ -2173,15 +2182,15 @@
 
       .triptych-frame--radio,
       .triptych-frame--sunset {
-        height: 132px;
+        height: 136px;
       }
 
       .triptych-caption {
         left: 8px;
         bottom: 8px;
-        padding: 4px 8px;
-        font-size: 0.72rem;
-        gap: 6px;
+        padding: 4px 7px;
+        font-size: 0.7rem;
+        gap: 5px;
         max-width: calc(100% - 16px);
       }
 
@@ -2210,23 +2219,40 @@
       }
 
       .cookie-banner {
-        left: 12px;
-        right: 12px;
+        left: 10px;
+        right: 10px;
         bottom: 10px;
         width: auto;
         max-width: none;
-        padding: 12px 13px;
+        padding: 8px 12px;
+      }
+
+      .cookie-head {
+        margin-bottom: 2px;
+      }
+
+      .cookie-title {
+        font-size: 0.78rem;
+        line-height: 1.15;
+      }
+
+      .cookie-settings-link {
+        font-size: 0.75rem;
+        line-height: 1.15;
+        padding: 0;
       }
 
       .cookie-text {
-        font-size: 0.78rem;
-        margin-bottom: 9px;
+        font-size: 11.5px;
+        line-height: 1.25;
+        margin-bottom: 6px;
       }
 
       .cookie-btn {
-        font-size: 0.76rem;
-        padding: 6px 8px;
-        min-height: 36px;
+        font-size: 0.78rem;
+        padding: 0 10px;
+        min-height: 34px;
+        height: 34px;
       }
 
       .mobile-dock {
@@ -2258,6 +2284,13 @@
       body.has-mobile-dock {
         padding-bottom: 72px;
       }
+
+      .toast {
+        bottom: 78px;
+        padding: 9px 15px;
+        font-size: 0.84rem;
+        white-space: nowrap;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2275,7 +2308,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="ПСО Симуран — на главную">
-        <img class="brand-logo" src="./img/simuran-logo.webp" alt="Эмблема ПСО Симуран" width="220" height="186">
+        <img class="brand-logo" src="./img/logo.png" alt="Герб ОО ПСО Симуран" width="1450" height="1650">
         <span class="brand-text">
           <span class="brand-name" translate="no">СИМУРАН</span>
           <span class="brand-sub">Гомель и область</span>
@@ -2315,7 +2348,13 @@
     <div class="mobile-menu-panel">
       <div>
         <div class="mobile-menu-top">
-          <span class="brand-name" translate="no">ПСО «СИМУРАН»</span>
+          <a class="brand" href="#top" data-close-mobile-menu aria-label="ПСО Симуран — на главную">
+            <img class="brand-logo" src="./img/logo.png" alt="Герб ОО ПСО Симуран" width="1450" height="1650">
+            <span class="brand-text">
+              <span class="brand-name" translate="no">ПСО «СИМУРАН»</span>
+              <span class="brand-sub">Гомель и область</span>
+            </span>
+          </a>
           <button class="icon-close-btn" type="button" data-close-mobile-menu aria-label="Закрыть меню">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"/>
@@ -3000,7 +3039,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img src="./img/simuran-logo.webp" alt="Эмблема ПСО Симуран" width="220" height="186" loading="lazy">
+            <img src="./img/logo.png" alt="Герб ОО ПСО Симуран" width="1450" height="1650" loading="lazy">
             <span class="footer-title">ОО «ПСО „Симуран“»</span>
           </div>
           <p class="footer-text">
@@ -3050,11 +3089,11 @@
       <button class="cookie-settings-link" type="button" data-open-cookie-settings>Настроить</button>
     </div>
     <p class="cookie-text">
-      Используем технические cookie для работы сайта. Аналитику и сторонние сервисы включаем только с вашего согласия.
+      Используем технические cookie. Аналитика — по согласию.
     </p>
     <div class="cookie-actions">
-      <button class="cookie-btn" type="button" id="cookie-accept-all">Принять все</button>
-      <button class="cookie-btn" type="button" id="cookie-reject-optional">Отклонить необязательные</button>
+      <button class="cookie-btn" type="button" id="cookie-accept-all">Принять</button>
+      <button class="cookie-btn" type="button" id="cookie-reject-optional">Отклонить</button>
     </div>
   </aside>
 

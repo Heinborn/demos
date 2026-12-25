@@ -11,7 +11,7 @@
   <meta property="og:title" content="ПСО «Ангел» — Поиск пропавших людей по всей Беларуси · 7733">
   <meta property="og:description" content="Первое в Беларуси добровольное поисково-спасательное движение с 2012 года. Безвозмездная помощь круглосуточно: 7733 и +375 (33) 666-68-56.">
   <meta property="og:image" content="img/photo-3.jpg">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23D9264B'/%3E%3Cpath d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7V6z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -246,10 +246,20 @@
       min-height: 44px;
     }
 
-    .brand-mark {
-      width: 26px;
-      height: 26px;
+    .brand-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #111111;
+      padding: 5px 10px;
+      border-radius: 0;
       flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      display: block;
+      height: 34px;
+      width: auto;
     }
 
     .brand-name {
@@ -2056,10 +2066,13 @@
       gap: 8px;
     }
 
-    /* Identical visual weight for Accept All & Reject Optional (NCZPD RB) */
+    /* Identical visual weight for Accept & Reject (NCZPD RB) */
     .cookie-btn-equal {
-      min-height: 38px;
-      padding: 8px 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 6px 12px;
       border: 1px solid var(--ink);
       background: var(--bg);
       color: var(--ink);
@@ -2067,7 +2080,8 @@
       font-weight: 600;
       cursor: pointer;
       text-align: center;
-      line-height: 1.25;
+      line-height: 1.2;
+      white-space: nowrap;
       transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 140ms var(--ease-out);
     }
 
@@ -2479,11 +2493,22 @@
 
     @media (max-width: 767px) {
       body {
-        padding-bottom: 60px;
+        padding-bottom: 56px;
+      }
+
+      .hero-section {
+        min-height: auto;
+        padding-bottom: 24px;
       }
 
       .mobile-dock {
         display: grid;
+      }
+
+      .toast {
+        bottom: 68px;
+        max-width: calc(100vw - 24px);
+        text-align: center;
       }
 
       .cookie-banner {
@@ -2492,13 +2517,162 @@
         bottom: 10px;
         width: auto;
         max-width: none;
-        padding: 12px 14px;
+        padding: 10px 12px;
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-brand-cell {
+        padding: 0 10px 0 14px;
+      }
+
+      .header-nav-cell {
+        padding: 0 14px 0 0;
+      }
+
+      .brand-link {
+        gap: 9px;
+      }
+
+      .brand-logo-badge {
+        padding: 5px 10px;
+      }
+
+      .brand-logo-img {
+        height: 28px;
+      }
+
+      .brand-name {
+        font-size: 15px;
+      }
+
+      .hero-section {
+        min-height: auto;
+        padding-bottom: 24px;
+      }
+
+      .hotline-block {
+        padding: 16px 16px 14px;
+        gap: 10px;
+      }
+
+      .hotline-status {
+        padding-bottom: 8px;
+        font-size: 12px;
+      }
+
+      .hotline-number-wrap {
+        gap: 5px;
+      }
+
+      .hotline-number {
+        font-size: 2.75rem;
+      }
+
+      .hotline-desc {
+        font-size: 13.5px;
+        line-height: 1.38;
+      }
+
+      .hotline-cta-group {
+        gap: 8px;
+      }
+
+      .btn-emergency-white {
+        min-height: 44px;
+        padding: 10px 14px;
+        font-size: 14.5px;
+      }
+
+      .hotline-alt-tel {
+        font-size: 12.5px;
+      }
+
+      .hero-headline-cell {
+        padding: 16px 16px 14px;
+      }
+
+      .hero-h1 {
+        font-size: 1.65rem;
+        line-height: 1.1;
+        margin-bottom: 6px;
+      }
+
+      .hero-lead {
+        font-size: 14px;
+        line-height: 1.42;
+      }
+
+      .hero-media-cell {
+        height: 190px;
+      }
+
+      .hero-photo-caption {
+        left: 10px;
+        bottom: 10px;
+        padding: 5px 10px;
+        font-size: 11px;
+      }
+
+      .hero-action-strip {
+        grid-template-columns: 1fr 1fr;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-strip-btn {
+        min-height: 48px;
+        padding: 10px 12px;
+        font-size: 13px;
+        gap: 6px;
+        letter-spacing: -0.01em;
+      }
+
+      .hero-strip-btn svg {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+      }
+
+      .hero-strip-btn--crimson {
+        border-right: 1px solid var(--line);
+        border-bottom: 0;
+      }
+
+      .cookie-banner {
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        padding: 8px 12px;
+        gap: 4px;
+      }
+
+      .cookie-title {
+        font-size: 12.5px;
+        line-height: 1.2;
+      }
+
+      .cookie-settings-link {
+        font-size: 12px;
+        line-height: 1.2;
+        padding: 0;
+      }
+
+      .cookie-text {
+        font-size: 11.5px;
+        line-height: 1.25;
+      }
+
+      .cookie-actions {
         gap: 8px;
       }
 
       .cookie-btn-equal {
+        min-height: 34px;
+        height: 34px;
+        padding: 0 10px;
         font-size: 12px;
-        padding: 8px 6px;
+        line-height: 1;
       }
     }
 
@@ -2521,10 +2695,9 @@
     <div class="header-inner">
       <div class="header-brand-cell">
         <a href="#top" class="brand-link" aria-label="ПСО «Ангел» — на главную">
-          <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <rect width="28" height="28" fill="#D9264B"/>
-            <path d="M11.5 5.5H16.5V11.5H22.5V16.5H16.5V22.5H11.5V16.5H5.5V11.5H11.5V5.5Z" fill="#FFFFFF"/>
-          </svg>
+          <span class="brand-logo-badge">
+            <img class="brand-logo-img" src="img/logo.png" width="396" height="324" alt="Поисково-спасательный отряд «Ангел»">
+          </span>
           <span class="brand-name" translate="no">ПСО «Ангел»</span>
           <span class="brand-sub">Беларусь · с 2012</span>
         </a>
@@ -3341,10 +3514,9 @@
       <div class="footer-grid">
         <div class="footer-left">
           <div class="brand-link">
-            <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <rect width="28" height="28" fill="#D9264B"/>
-              <path d="M11.5 5.5H16.5V11.5H22.5V16.5H16.5V22.5H11.5V16.5H5.5V11.5H11.5V5.5Z" fill="#FFFFFF"/>
-            </svg>
+            <span class="brand-logo-badge">
+              <img class="brand-logo-img" src="img/logo.png" width="396" height="324" alt="Поисково-спасательный отряд «Ангел»">
+            </span>
             <span class="brand-name" translate="no">ПСО «Ангел»</span>
           </div>
           <p class="footer-requisites">
@@ -3411,10 +3583,10 @@
       <span class="cookie-title">Файлы cookie</span>
       <button type="button" class="cookie-settings-link" id="cookie-open-settings">Настроить</button>
     </div>
-    <p class="cookie-text">Используем обязательные cookie для работы сайта. Аналитика и сторонние виджеты включаются только с вашего согласия (Закон РБ № 99-З).</p>
+    <p class="cookie-text">Обязательные cookie. Аналитика по согласию (99-З).</p>
     <div class="cookie-actions">
-      <button type="button" class="cookie-btn-equal" id="cookie-accept-all">Принять все</button>
-      <button type="button" class="cookie-btn-equal" id="cookie-reject-opt">Отклонить необязательные</button>
+      <button type="button" class="cookie-btn-equal" id="cookie-accept-all">Принять</button>
+      <button type="button" class="cookie-btn-equal" id="cookie-reject-opt">Отклонить</button>
     </div>
   </aside>
 
